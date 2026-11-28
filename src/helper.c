@@ -43,6 +43,13 @@
 #include "fixed_stars.h"
 
 
+
+bool path_exists(const char *caminho) {
+    struct stat buffer;
+    return (stat(caminho, &buffer) == 0);
+}
+
+
 void abrir_no_navegador(const char *url) {
     #if defined(_WIN32) || defined(_WIN64)
         // No Windows, o 'start' precisa do cmd. Usamos spawn ou mantemos um comando em thread.

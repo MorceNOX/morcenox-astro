@@ -3420,6 +3420,21 @@ void converter_zodiacal_com_latitude(double jd, double longitude, double latitud
 }
 
 
+const char *get_promissor_type_name(int type) {
+    switch(type) {
+        case PROM_PLANET: return _("Planet");
+        case PROM_TERM: return _("Term");
+        case PROM_POINT: return _("Point");
+        case PROM_ANTISCIUM: return _("Antiscium");
+        case PROM_CONTRANTISCIUM: return _("Contrantiscium");
+        case PROM_CUSP: return _("Cusp");
+        case PROM_ANGLE: return _("Angle");
+        case PROM_PART: return _("Part");
+        case PROM_STAR: return _("Star");
+        default: return "";
+    }
+}
+
 
 
 void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix *matrix, PontosHylegiacos pontos, int regente_dia, int regente_hora, char *nome_anareta, char *nome_senhor_da_casa8, int tipo_h_natal, int idx_hyleg_natal, bool mapa_retorno, double jd, int tipo_san, PlanetDignities *dig, double ramc, double lat, Promissor *prom, ChartObject for_m) {
@@ -5644,11 +5659,28 @@ void print_directions_to_csv(LinhaDirecao *dir, int qtd_direcoes, MetodoDirecaoG
 
     snprintf(file_name, 120, "%s_%s_%s_%s_%s", sig_name, motion_str, sphere_str, method_name, key_str);
 
-    set_file_name(file_name, sizeof(file_name));    
+    set_file_name(file_name, sizeof(file_name));
     char file_path[512];
     snprintf(file_path, sizeof(file_path), "%s/export/%s.csv", CONFIG_PATH, file_name);
 
-    FILE *file = fopen(file_path, "w");
+    bool overwrite = false;
+    int count = 1;
+
+    while (path_exists(file_path)) {
+        if (show_confirm_yesno(file_name, _("File already exists! Overwrite it?"))) {
+            overwrite = true;
+            break;
+        } else {
+            show_alert_popup(_("Please, choose a name different than"), file_name);
+            snprintf(file_name, 120, "%s_%s_%s_%s_%s_%d", sig_name, motion_str, sphere_str, method_name, key_str, count);
+            set_file_name(file_name, sizeof(file_name));
+            snprintf(file_path, sizeof(file_path), "%s/export/%s.csv", CONFIG_PATH, file_name);
+
+            count++;
+        }        
+    }
+
+    FILE *file = fopen(file_path, overwrite ? "w" : "wx");
     if (file == NULL) {
         show_alert_popup(_("Error attempting to save directions to file!"), file_path);
         ativar_arrasto_mouse();
@@ -5656,16 +5688,18 @@ void print_directions_to_csv(LinhaDirecao *dir, int qtd_direcoes, MetodoDirecaoG
         return;
     }
 
-    fprintf(file, _("Age;Date;Promissor Glyph;Promissor Name;Event;Significator Glyph;Significator Name;Arc;Sphere;Motion;Divisor Glyph;Divisor Name\n"));
+    fprintf(file, _("Age;Date;Promissor Type;Promissor Glyph;Promissor Name;Event;Significator Glyph;Significator Name;Arc;Sphere;Motion;Divisor Glyph;Divisor Name\n"));
 
     for (int i = 0; i < qtd_direcoes; i++) {
         LinhaDirecao *d = &dir[i];
 
-        fprintf(file, "%f;%02d/%02d/%04d;%s;%s;%s;%s;%s;%f;%s;%s;%s;%s\n",
+        fprintf(file, "%f;%02d/%02d/%04d;%d - %s;%s;%s;%s;%s;%s;%f;%s;%s;%s;%s\n",
                        d->idade_evento,
                        d->dia_calendario,
                        d->mes_calendario,
                        d->ano_calendario,
+                       d->promissor_type,
+                       get_promissor_type_name(d->promissor_type),
                        d->promissor_glifo,
                        d->promissor_name,
                        d->aspecto_symbol,
@@ -5700,8 +5734,8 @@ void print_directions_to_csv(LinhaDirecao *dir, int qtd_direcoes, MetodoDirecaoG
     fprintf(info, "%s: %s\n", _("Sphere"), (sphere == 0 ? _("Zodiacal") : (sphere == 1 ? _("Mundane") : _("Zodiacal & Mundane"))));
     fprintf(info, "%s: %s\n", _("Motion"), (motion == 0 ? _("Direct") : (motion == 1 ? _("Converse") : _("Direct & Converse"))));
     fprintf(info, "%s: %s - %s\n", _("Active Significator Target"), sig_glyph, sig_name);
-    fprintf(info, "%s: %s\n", _("csv File:"), file_csv);
-    fprintf(info, "%s: %d\n", _("Total Directions:"), qtd_direcoes);
+    fprintf(info, "%s: %s\n", _("csv File"), file_csv);
+    fprintf(info, "%s: %d\n", _("Total Directions"), qtd_direcoes);
     fclose(info);
 
     char file_info[128];

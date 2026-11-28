@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:28-0300\n"
+"POT-Creation-Date: 2026-11-28 00:00-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -40,7 +40,7 @@ msgstr ""
 msgid "Ascendant"
 msgstr ""
 
-#: src/almuten.c:561 src/directions.c:3481 src/directions.c:4560
+#: src/almuten.c:561 src/directions.c:3496 src/directions.c:4575
 #: src/draw-chart.c:453 src/draw-chart.c:1620 src/draw-chart.c:7322
 #: src/draw-chart.c:10022 src/draw-chart.c:10040 src/draw-chart.c:10076
 #: src/draw-chart.c:10148 src/draw-chart.c:10266 src/draw-chart.c:10349
@@ -60,7 +60,7 @@ msgstr " Time "
 msgid "Planetary"
 msgstr ""
 
-#: src/almuten.c:606 src/directions.c:3949 src/directions.c:5043
+#: src/almuten.c:606 src/directions.c:3964 src/directions.c:5058
 #: src/draw-chart.c:2421 src/draw-chart.c:5957 src/selections.c:4304
 msgid "Day"
 msgstr "Day"
@@ -681,8 +681,8 @@ msgid "Position"
 msgstr ""
 
 #: src/arabic_parts.c:529 src/arabic_parts.c:1104 src/draw-chart.c:2519
-#: src/draw-chart.c:3695 src/draw-chart.c:4563 src/profections.c:273
-#: src/profections.c:724
+#: src/draw-chart.c:3695 src/draw-chart.c:4563 src/profections.c:292
+#: src/profections.c:748
 #, fuzzy
 msgid "House"
 msgstr "House System"
@@ -949,7 +949,7 @@ msgstr ""
 msgid "Failed to persist data correctly!"
 msgstr "Failed to prepare statement:"
 
-#: src/directions.c:1395 src/directions.c:5700
+#: src/directions.c:1395 src/directions.c:5734
 msgid "Mundane"
 msgstr ""
 
@@ -960,14 +960,14 @@ msgid "Sol"
 msgstr ""
 
 #: src/directions.c:1842 src/draw-chart.c:417 src/draw-chart.c:7806
-#: src/firdaria.c:97 src/hyleg.c:337 src/profections.c:627
+#: src/firdaria.c:97 src/hyleg.c:337 src/profections.c:651
 #: src/solar_return.c:1334 src/solar_return.c:1503
 #, fuzzy
 msgid "Sun"
 msgstr "Saturn orb"
 
 #: src/directions.c:1845 src/draw-chart.c:420 src/draw-chart.c:7809
-#: src/firdaria.c:98 src/hyleg.c:338 src/profections.c:626
+#: src/firdaria.c:98 src/hyleg.c:338 src/profections.c:650
 #: src/solar_return.c:1334 src/solar_return.c:1503
 #, fuzzy
 msgid "Moon"
@@ -976,45 +976,45 @@ msgstr "Moon orb"
 #: src/directions.c:1848 src/draw-chart.c:423 src/draw-chart.c:645
 #: src/draw-chart.c:662 src/draw-chart.c:1725 src/draw-chart.c:7277
 #: src/draw-chart.c:7808 src/firdaria.c:99 src/hyleg.c:339
-#: src/profections.c:625 src/solar_return.c:1334 src/solar_return.c:1503
+#: src/profections.c:649 src/solar_return.c:1334 src/solar_return.c:1503
 #, fuzzy
 msgid "Mercury"
 msgstr "Mercury orb"
 
-#: src/directions.c:1851 src/directions.c:4013 src/directions.c:5102
+#: src/directions.c:1851 src/directions.c:4028 src/directions.c:5117
 #: src/draw-chart.c:426 src/draw-chart.c:646 src/draw-chart.c:663
 #: src/draw-chart.c:1677 src/draw-chart.c:7278 src/draw-chart.c:7807
-#: src/firdaria.c:100 src/hyleg.c:340 src/hyleg.c:486 src/profections.c:624
+#: src/firdaria.c:100 src/hyleg.c:340 src/hyleg.c:486 src/profections.c:648
 #: src/solar_return.c:1334 src/solar_return.c:1503 src/solar_return.c:1565
 #: src/solar_return.c:1723
 #, fuzzy
 msgid "Venus"
 msgstr "Venus orb"
 
-#: src/directions.c:1854 src/directions.c:4003 src/directions.c:5092
+#: src/directions.c:1854 src/directions.c:4018 src/directions.c:5107
 #: src/draw-chart.c:429 src/draw-chart.c:647 src/draw-chart.c:664
 #: src/draw-chart.c:1701 src/draw-chart.c:7278 src/draw-chart.c:7812
-#: src/firdaria.c:101 src/hyleg.c:341 src/hyleg.c:489 src/profections.c:623
+#: src/firdaria.c:101 src/hyleg.c:341 src/hyleg.c:489 src/profections.c:647
 #: src/solar_return.c:1334 src/solar_return.c:1503 src/solar_return.c:1562
 #: src/solar_return.c:1720
 #, fuzzy
 msgid "Mars"
 msgstr "Mars orb"
 
-#: src/directions.c:1857 src/directions.c:4012 src/directions.c:5101
+#: src/directions.c:1857 src/directions.c:4027 src/directions.c:5116
 #: src/draw-chart.c:432 src/draw-chart.c:648 src/draw-chart.c:665
 #: src/draw-chart.c:1709 src/draw-chart.c:7278 src/draw-chart.c:7811
-#: src/firdaria.c:102 src/hyleg.c:342 src/hyleg.c:486 src/profections.c:628
+#: src/firdaria.c:102 src/hyleg.c:342 src/hyleg.c:486 src/profections.c:652
 #: src/solar_return.c:1334 src/solar_return.c:1503 src/solar_return.c:1565
 #: src/solar_return.c:1723
 #, fuzzy
 msgid "Jupiter"
 msgstr "Jupiter orb"
 
-#: src/directions.c:1860 src/directions.c:4004 src/directions.c:5093
+#: src/directions.c:1860 src/directions.c:4019 src/directions.c:5108
 #: src/draw-chart.c:435 src/draw-chart.c:649 src/draw-chart.c:666
 #: src/draw-chart.c:1717 src/draw-chart.c:7279 src/draw-chart.c:7810
-#: src/firdaria.c:103 src/hyleg.c:343 src/hyleg.c:489 src/profections.c:629
+#: src/firdaria.c:103 src/hyleg.c:343 src/hyleg.c:489 src/profections.c:653
 #: src/solar_return.c:1334 src/solar_return.c:1503 src/solar_return.c:1562
 #: src/solar_return.c:1720
 #, fuzzy
@@ -1042,16 +1042,16 @@ msgstr "Neptune orb"
 msgid "Pluto"
 msgstr "Pluto orb"
 
-#: src/directions.c:1872 src/directions.c:1896 src/directions.c:4014
-#: src/directions.c:5103 src/draw-chart.c:447 src/draw-chart.c:653
+#: src/directions.c:1872 src/directions.c:1896 src/directions.c:4029
+#: src/directions.c:5118 src/draw-chart.c:447 src/draw-chart.c:653
 #: src/draw-chart.c:670 src/draw-chart.c:1733 src/draw-chart.c:7280
 #: src/firdaria.c:104 src/solar_return.c:1503 src/solar_return.c:1565
 #: src/solar_return.c:1723
 msgid "North Node"
 msgstr ""
 
-#: src/directions.c:1875 src/directions.c:1897 src/directions.c:4005
-#: src/directions.c:5094 src/draw-chart.c:450 src/draw-chart.c:654
+#: src/directions.c:1875 src/directions.c:1897 src/directions.c:4020
+#: src/directions.c:5109 src/draw-chart.c:450 src/draw-chart.c:654
 #: src/draw-chart.c:671 src/draw-chart.c:1733 src/draw-chart.c:7280
 #: src/firdaria.c:105 src/solar_return.c:1503 src/solar_return.c:1562
 #: src/solar_return.c:1720
@@ -1098,264 +1098,308 @@ msgstr ""
 msgid "TSArcRA-Birth"
 msgstr ""
 
-#: src/directions.c:3626
+#: src/directions.c:3425 src/fixed_stars.c:597 src/fixed_stars.c:636
+#: src/fixed_stars.c:648 src/fixed_stars.c:682 src/profections.c:785
+msgid "Planet"
+msgstr ""
+
+#: src/directions.c:3426 src/directions.c:4007 src/directions.c:5096
+#: src/draw-chart.c:4575
+msgid "Term"
+msgstr ""
+
+#: src/directions.c:3427
+msgid "Point"
+msgstr ""
+
+#: src/directions.c:3428
+msgid "Antiscium"
+msgstr ""
+
+#: src/directions.c:3429
+msgid "Contrantiscium"
+msgstr ""
+
+#: src/directions.c:3430
+msgid "Cusp"
+msgstr ""
+
+#: src/directions.c:3431
+#, fuzzy
+msgid "Angle"
+msgstr "Chart saved!"
+
+#: src/directions.c:3432 src/profections.c:815
+#, fuzzy
+msgid "Part"
+msgstr " Chart's Name "
+
+#: src/directions.c:3433
+msgid "Star"
+msgstr ""
+
+#: src/directions.c:3641
 #, fuzzy
 msgid " Primary Directions "
 msgstr "Location: "
 
-#: src/directions.c:3850 src/directions.c:4929
+#: src/directions.c:3865 src/directions.c:4944
 msgid "Active Significator Target: "
 msgstr ""
 
-#: src/directions.c:3856
+#: src/directions.c:3871
 msgid " [HYLEG] "
 msgstr ""
 
-#: src/directions.c:3858 src/directions.c:4947
+#: src/directions.c:3873 src/directions.c:4962
 msgid "Point not calculated in this chart"
 msgstr ""
 
-#: src/directions.c:3905 src/directions.c:4998
+#: src/directions.c:3920 src/directions.c:5013
 #, fuzzy
 msgid " │ Directions: "
 msgstr "Location: "
 
-#: src/directions.c:3936 src/directions.c:5029
+#: src/directions.c:3951 src/directions.c:5044
 msgid "[←/→] Signif."
 msgstr ""
 
-#: src/directions.c:3946 src/directions.c:5040 src/profections.c:235
+#: src/directions.c:3961 src/directions.c:5055 src/profections.c:254
 #: src/selections.c:2704 src/selections.c:3022
 msgid "Age"
 msgstr "Age"
 
-#: src/directions.c:3947 src/directions.c:5041 src/profections.c:236
+#: src/directions.c:3962 src/directions.c:5056 src/profections.c:255
 #: src/selections.c:4302
 msgid "Year"
 msgstr "Year"
 
-#: src/directions.c:3948 src/directions.c:5042
+#: src/directions.c:3963 src/directions.c:5057
 #, fuzzy
 msgid " Mo"
 msgstr "Moon orb"
 
-#: src/directions.c:3950 src/directions.c:5044
+#: src/directions.c:3965 src/directions.c:5059
 msgid "Directional Event"
 msgstr ""
 
-#: src/directions.c:3951 src/directions.c:5045
+#: src/directions.c:3966 src/directions.c:5060
 msgid "Arc"
 msgstr ""
 
-#: src/directions.c:3952 src/directions.c:5046 src/directions.c:5700
+#: src/directions.c:3967 src/directions.c:5061 src/directions.c:5734
 msgid "Sphere"
 msgstr ""
 
-#: src/directions.c:3953 src/directions.c:5047 src/directions.c:5701
+#: src/directions.c:3968 src/directions.c:5062 src/directions.c:5735
 #, fuzzy
 msgid "Motion"
 msgstr "Location: "
 
-#: src/directions.c:3954 src/directions.c:5048
+#: src/directions.c:3969 src/directions.c:5063
 msgid "Divisor"
 msgstr ""
 
-#: src/directions.c:3966 src/directions.c:5061
+#: src/directions.c:3981 src/directions.c:5076
 msgid "No directional contacts available for this specific point."
 msgstr ""
 
-#: src/directions.c:3992 src/directions.c:5081 src/draw-chart.c:4575
-msgid "Term"
-msgstr ""
-
-#: src/directions.c:4090 src/directions.c:5177 src/directions.c:5701
+#: src/directions.c:4105 src/directions.c:5192 src/directions.c:5735
 msgid "Direct"
 msgstr ""
 
-#: src/directions.c:4090 src/directions.c:5177 src/directions.c:5701
+#: src/directions.c:4105 src/directions.c:5192 src/directions.c:5735
 msgid "Converse"
 msgstr ""
 
-#: src/directions.c:4109 src/directions.c:5196
+#: src/directions.c:4124 src/directions.c:5211
 #, c-format
 msgid "Time Key: %s (1° of Equatorial Rotation = %6.4f Years). ε: Dynamic."
 msgstr ""
 
-#: src/directions.c:4112 src/directions.c:5199
+#: src/directions.c:4127 src/directions.c:5214
 #, c-format
 msgid "Time Key: %s (Dynamic). ε: Dynamic."
 msgstr ""
 
-#: src/directions.c:4118 src/directions.c:5205
+#: src/directions.c:4133 src/directions.c:5220
 msgid "Topocentric Method: Zodiacal (Oblique Ascensions under the Pole)."
 msgstr ""
 
-#: src/directions.c:4120 src/directions.c:5207
+#: src/directions.c:4135 src/directions.c:5222
 msgid "Topocentric Method: Mundane (Continuous Local Poles)."
 msgstr ""
 
-#: src/directions.c:4122 src/directions.c:5209
+#: src/directions.c:4137 src/directions.c:5224
 msgid ""
 "Topocentric Method: Zodiacal (Oblique Ascensions under the Pole) + Mundane "
 "(Continuous Local Poles)."
 msgstr ""
 
-#: src/directions.c:4126 src/directions.c:5213
+#: src/directions.c:4141 src/directions.c:5228
 msgid ""
 "Placidus Method: Zodiacal (Ecliptic Projection w/ Lat. Bianchini Method)."
 msgstr ""
 
-#: src/directions.c:4128 src/directions.c:5215
+#: src/directions.c:4143 src/directions.c:5230
 msgid "Placidus Method: Mundane (Proportional Semi-Arcs In Mundo)."
 msgstr ""
 
-#: src/directions.c:4130 src/directions.c:5217
+#: src/directions.c:4145 src/directions.c:5232
 msgid ""
 "Placidus Method: Zodiacal (Ecliptic Projection w/ Lat.) + Mundane "
 "(Proportional Semi-Arcs)."
 msgstr ""
 
-#: src/directions.c:4134 src/directions.c:5221
+#: src/directions.c:4149 src/directions.c:5236
 msgid ""
 "Regiomontanus Method: Zodiacal (Oblique Ascensions under the Significator's "
 "Pole)."
 msgstr ""
 
-#: src/directions.c:4136 src/directions.c:5223
+#: src/directions.c:4151 src/directions.c:5238
 msgid ""
 "Regiomontanus Method: Mundane (Equator Trisection via Circles of Position)."
 msgstr ""
 
-#: src/directions.c:4138 src/directions.c:5225
+#: src/directions.c:4153 src/directions.c:5240
 msgid ""
 "Regiomontanus Method: Zodiacal (OA under Sig. Pole) + Mundane (Equator "
 "Trisection via Circles of Position)."
 msgstr ""
 
-#: src/directions.c:4147 src/directions.c:4348 src/directions.c:4393
-#: src/directions.c:4475 src/directions.c:5234 src/directions.c:5435
-#: src/directions.c:5480 src/directions.c:5562 src/profections.c:312
-#: src/profections.c:426 src/profections.c:470 src/profections.c:549
+#: src/directions.c:4162 src/directions.c:4363 src/directions.c:4408
+#: src/directions.c:4490 src/directions.c:5249 src/directions.c:5450
+#: src/directions.c:5495 src/directions.c:5577 src/profections.c:331
+#: src/profections.c:450 src/profections.c:494 src/profections.c:573
 msgid "Showing"
 msgstr ""
 
-#: src/directions.c:4150 src/directions.c:4351 src/directions.c:4396
-#: src/directions.c:4478 src/directions.c:5237 src/directions.c:5438
-#: src/directions.c:5483 src/directions.c:5565 src/profections.c:315
-#: src/profections.c:429 src/profections.c:473 src/profections.c:552
+#: src/directions.c:4165 src/directions.c:4366 src/directions.c:4411
+#: src/directions.c:4493 src/directions.c:5252 src/directions.c:5453
+#: src/directions.c:5498 src/directions.c:5580 src/profections.c:334
+#: src/profections.c:453 src/profections.c:497 src/profections.c:576
 msgid "of"
 msgstr ""
 
-#: src/directions.c:4154 src/directions.c:4355 src/directions.c:4400
-#: src/directions.c:4482 src/directions.c:5241 src/directions.c:5442
-#: src/directions.c:5487 src/directions.c:5569
+#: src/directions.c:4169 src/directions.c:4370 src/directions.c:4415
+#: src/directions.c:4497 src/directions.c:5256 src/directions.c:5457
+#: src/directions.c:5502 src/directions.c:5584
 #, fuzzy
 msgid ""
 "[↑/↓][PgUp/PgDn] Scroll │ [←/→] Change Target │ [C] Conv [D] Dir [A] All │ "
 "[Z] Zod [M] Mund [B] Both"
 msgstr "Use [↑/↓] to adjust. [Enter] to confirm."
 
-#: src/directions.c:4157 src/directions.c:5244
+#: src/directions.c:4172 src/directions.c:5259
 msgid ""
 "Use [←/→] Change Target │ [C] Conv [D] Dir [A] All │ [Z] Zod [M] Mund [B] "
 "Both"
 msgstr ""
 
-#: src/directions.c:4159 src/directions.c:5246
+#: src/directions.c:4174 src/directions.c:5261
 msgid ""
 "Mundane Aspects: [1] (☌ ⚹ □ △ ☍ ∥ ∦ R∥ R∦)    │ [2] (☌ △ ☍ ∥ ∦ R∥ R∦)    │ "
 "[3] (☌ □ △ ☍ ∥ ∦ R∥ R∦) │ [4] (☌ ⚹ □ △ ☍ )"
 msgstr ""
 
-#: src/directions.c:4162 src/directions.c:5249
+#: src/directions.c:4177 src/directions.c:5264
 #, fuzzy
 msgid "Press ESC to return to chart ─ [P] Print to File"
 msgstr "Press [ESC] to cancel"
 
-#: src/directions.c:4692
+#: src/directions.c:4707
 #, fuzzy
 msgid " Primary Directions to Arabic Parts "
 msgstr "Location: "
 
-#: src/directions.c:5634
+#: src/directions.c:5649
 msgid "Topo"
 msgstr ""
 
-#: src/directions.c:5634 src/draw-chart.c:5362
+#: src/directions.c:5649 src/draw-chart.c:5362
 msgid "Placidus"
 msgstr ""
 
-#: src/directions.c:5634
+#: src/directions.c:5649
 msgid "Regio"
 msgstr ""
 
-#: src/directions.c:5653
-msgid "Error attempting to save directions to file!"
+#: src/directions.c:5670 src/profections.c:113
+msgid "File already exists! Overwrite it?"
 msgstr ""
 
-#: src/directions.c:5659
-#, c-format
-msgid ""
-"Age;Date;Promissor Glyph;Promissor Name;Event;Significator "
-"Glyph;Significator Name;Arc;Sphere;Motion;Divisor Glyph;Divisor Name\n"
+#: src/directions.c:5674 src/profections.c:117
+msgid "Please, choose a name different than"
 msgstr ""
 
 #: src/directions.c:5685
+msgid "Error attempting to save directions to file!"
+msgstr ""
+
+#: src/directions.c:5691
+#, c-format
+msgid ""
+"Age;Date;Promissor Type;Promissor Glyph;Promissor Name;Event;Significator "
+"Glyph;Significator Name;Arc;Sphere;Motion;Divisor Glyph;Divisor Name\n"
+msgstr ""
+
+#: src/directions.c:5719
 msgid "Directions exported to file:"
 msgstr ""
 
-#: src/directions.c:5692
+#: src/directions.c:5726
 msgid "Error attempting to save directions metadata to file!"
 msgstr ""
 
-#: src/directions.c:5698
+#: src/directions.c:5732
 #, fuzzy
 msgid "Primary Directions Calculation Method"
 msgstr "Location: "
 
-#: src/directions.c:5698
+#: src/directions.c:5732
 msgid "Topocentric Method"
 msgstr ""
 
-#: src/directions.c:5698
+#: src/directions.c:5732
 msgid "Placidus Proportional Semi-Arcs Method"
 msgstr ""
 
-#: src/directions.c:5698
+#: src/directions.c:5732
 msgid "Regiomontanus Method"
 msgstr ""
 
-#: src/directions.c:5699
+#: src/directions.c:5733
 #, fuzzy
 msgid "Time Key"
 msgstr " Time "
 
-#: src/directions.c:5700
+#: src/directions.c:5734
 msgid "Zodiacal"
 msgstr ""
 
-#: src/directions.c:5700
+#: src/directions.c:5734
 msgid "Zodiacal & Mundane"
 msgstr ""
 
-#: src/directions.c:5701
+#: src/directions.c:5735
 msgid "Direct & Converse"
 msgstr ""
 
-#: src/directions.c:5702
+#: src/directions.c:5736
 msgid "Active Significator Target"
 msgstr ""
 
-#: src/directions.c:5703
-msgid "csv File:"
+#: src/directions.c:5737
+msgid "csv File"
 msgstr ""
 
-#: src/directions.c:5704
+#: src/directions.c:5738
 #, fuzzy
-msgid "Total Directions:"
+msgid "Total Directions"
 msgstr "Location: "
 
-#: src/directions.c:5709
+#: src/directions.c:5743
 msgid "Directions metadata exported to file:"
 msgstr ""
 
@@ -1914,7 +1958,7 @@ msgstr ""
 
 #: src/draw-chart.c:5363
 #, c-format
-msgid "PM & HD according to %s."
+msgid "(**)PM & HD according to %s."
 msgstr ""
 
 #: src/draw-chart.c:5363
@@ -3301,11 +3345,6 @@ msgstr "Location: "
 msgid " Fixed Stars Parans (Max Orb: %.0f min | Total: %d) "
 msgstr ""
 
-#: src/fixed_stars.c:597 src/fixed_stars.c:636 src/fixed_stars.c:648
-#: src/fixed_stars.c:682 src/profections.c:761
-msgid "Planet"
-msgstr ""
-
 #: src/fixed_stars.c:598 src/fixed_stars.c:683
 msgid "Planet Angle"
 msgstr ""
@@ -3660,31 +3699,31 @@ msgid ""
 "  [FIXED STARS END] - Press 'Q' or ESC to return to the Chart interface.\n"
 msgstr ""
 
-#: src/helper.c:455
+#: src/helper.c:462
 msgid "Sunday"
 msgstr ""
 
-#: src/helper.c:456
+#: src/helper.c:463
 msgid "Monday"
 msgstr ""
 
-#: src/helper.c:457
+#: src/helper.c:464
 msgid "Tuesday"
 msgstr ""
 
-#: src/helper.c:458
+#: src/helper.c:465
 msgid "Wednesday"
 msgstr ""
 
-#: src/helper.c:459
+#: src/helper.c:466
 msgid "Thursday"
 msgstr ""
 
-#: src/helper.c:460
+#: src/helper.c:467
 msgid "Friday"
 msgstr ""
 
-#: src/helper.c:461
+#: src/helper.c:468
 #, fuzzy
 msgid "Saturday"
 msgstr "Saturn orb"
@@ -4808,140 +4847,140 @@ msgstr ""
 msgid "No file created!"
 msgstr ""
 
-#: src/profections.c:109
+#: src/profections.c:103 src/profections.c:118
+#, fuzzy
+msgid "profections_table"
+msgstr "Location: "
+
+#: src/profections.c:128
 msgid "Error attempting to save profections to file!"
 msgstr ""
 
-#: src/profections.c:115
+#: src/profections.c:134
 #, c-format
 msgid ""
 "Age;Year;Activated House;Sign Glyph;Sign Name;Degrees Profected Asc;Lord of "
 "Year Glyph;Lord of Year Name\n"
 msgstr ""
 
-#: src/profections.c:125
+#: src/profections.c:144
 #, c-format
 msgid "%d;%d;House %d;%d;%s;%d;%s;%.4f;%s;%s\n"
 msgstr ""
 
-#: src/profections.c:143
+#: src/profections.c:162
 #, fuzzy
 msgid "Profections File:"
 msgstr "Location: "
 
-#: src/profections.c:206
+#: src/profections.c:225
 #, fuzzy
 msgid " Profections "
 msgstr "Location: "
 
-#: src/profections.c:224
+#: src/profections.c:243
 #, fuzzy
 msgid "Selected Age"
 msgstr "Select City in"
 
-#: src/profections.c:224 src/profections.c:239
+#: src/profections.c:243 src/profections.c:258
 #, fuzzy
 msgid "Lord of the Year"
 msgstr "Save the Chart"
 
-#: src/profections.c:237
+#: src/profections.c:256
 msgid "Activated House"
 msgstr ""
 
-#: src/profections.c:238
+#: src/profections.c:257
 msgid "Profected Sign"
 msgstr ""
 
-#: src/profections.c:240
+#: src/profections.c:259
 msgid "Critical Year?"
 msgstr ""
 
-#: src/profections.c:252
+#: src/profections.c:271
 msgid "No profection data available for this chart."
 msgstr ""
 
-#: src/profections.c:319 src/profections.c:433
+#: src/profections.c:338 src/profections.c:457
 #, fuzzy
 msgid "[↑/↓][PgUp/PgDn] Scroll"
 msgstr "Use [↑/↓] to adjust. [Enter] to confirm."
 
-#: src/profections.c:325
-msgid "( ☠️  ) Critical Years = Years of Alcochoden Return."
+#: src/profections.c:349
+msgid "Critical Years = Years of Alcochoden Return."
 msgstr ""
 
-#: src/profections.c:326
+#: src/profections.c:350
 msgid "Profection System: Sign-by-Sign (Traditional Wheel) ─ 1 Sign = 1 Year"
 msgstr ""
 
-#: src/profections.c:329
+#: src/profections.c:353
 #, fuzzy
-msgid "Press ESC to return to chart ─ [P] Export to CSV"
+msgid " Press ESC to return ─ [P] Export table to CSV "
 msgstr "Press [ESC] to cancel"
 
-#: src/profections.c:671
+#: src/profections.c:695
 #, fuzzy
 msgid " Annual Profections Panel "
 msgstr "Location: "
 
-#: src/profections.c:713
+#: src/profections.c:737
 msgid "  [CRITICAL ALCOCHODEN RETURN YEAR!]"
 msgstr ""
 
-#: src/profections.c:723
+#: src/profections.c:747
 msgid "ACTIVATED NATAL HOUSE: "
 msgstr ""
 
-#: src/profections.c:726
+#: src/profections.c:750
 msgid " (Focusing your natal experiences into this specific area of life)"
 msgstr ""
 
-#: src/profections.c:729
+#: src/profections.c:753
 msgid "PROFECTED ZODIAC SIGN: "
 msgstr ""
 
-#: src/profections.c:740
+#: src/profections.c:764
 msgid "LORD OF THE YEAR (Chronocrator): "
 msgstr ""
 
-#: src/profections.c:744
+#: src/profections.c:768
 msgid "This planet rules your entire year and all transits to it"
 msgstr ""
 
-#: src/profections.c:752
+#: src/profections.c:776
 msgid "NATAL PLANETS WOKEN UP IN THIS HOUSE:"
 msgstr ""
 
-#: src/profections.c:769
+#: src/profections.c:793
 msgid "is natally placed here and is now triggered."
 msgstr ""
 
-#: src/profections.c:778
+#: src/profections.c:802
 msgid "No natal planets placed in House"
 msgstr ""
 
-#: src/profections.c:778
+#: src/profections.c:802
 msgid "The Lord of the Year acts alone."
 msgstr ""
 
-#: src/profections.c:791
-#, fuzzy
-msgid "Part"
-msgstr " Chart's Name "
-
-#: src/profections.c:797
+#: src/profections.c:821
 msgid "is placed here in your natal chart and is now triggered."
 msgstr ""
 
-#: src/profections.c:806
+#: src/profections.c:830
 msgid "No natal parts placed in House"
 msgstr ""
 
-#: src/profections.c:810
+#: src/profections.c:834
 #, fuzzy
 msgid "        Press [F2] to Open The Profections Table"
 msgstr "Press [ESC] to cancel"
 
-#: src/profections.c:811
+#: src/profections.c:835
 #, fuzzy
 msgid "Press ESC to return to chart ─ F2 to Profections Table"
 msgstr "Press [ESC] to cancel"
@@ -7134,10 +7173,6 @@ msgstr ""
 #, fuzzy
 #~ msgid " Filter Selection "
 #~ msgstr " Gender Selection "
-
-#, fuzzy
-#~ msgid "Profections"
-#~ msgstr "Location: "
 
 #, fuzzy
 #~ msgid "[↑/↓][PgUp/PgDn] Scroll │ [←/→] Change Target"

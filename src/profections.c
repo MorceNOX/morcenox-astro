@@ -100,11 +100,30 @@ void exportar_profecoes_to_csv(LinhaProfecao *tabela_prof, int qtd_profecoes) {
     char file_name[120];
     memset(file_name, 0, sizeof(file_name));
 
+    snprintf(file_name, 120, "%s_%s", CHART_NAME, _("profections_table"));
+
     set_file_name(file_name, sizeof(file_name));    
     char file_path[512];
     snprintf(file_path, sizeof(file_path), "%s/export/%s.csv", CONFIG_PATH, file_name);
 
-    FILE *file = fopen(file_path, "w");
+    bool overwrite = false;
+    int count = 1;
+
+    while (path_exists(file_path)) {
+        if (show_confirm_yesno(file_name, _("File already exists! Overwrite it?"))) {
+            overwrite = true;
+            break;
+        } else {
+            show_alert_popup(_("Please, choose a name different than"), file_name);
+            snprintf(file_name, 120, "%s_%s_%d", CHART_NAME, _("profections_table"), count);
+            set_file_name(file_name, sizeof(file_name));
+            snprintf(file_path, sizeof(file_path), "%s/export/%s.csv", CONFIG_PATH, file_name);
+
+            count++;
+        }        
+    }
+
+    FILE *file = fopen(file_path, overwrite ? "w" : "wx");
     if (file == NULL) {
         show_alert_popup(_("Error attempting to save profections to file!"), file_path);
         ativar_arrasto_mouse();
@@ -180,14 +199,14 @@ void exibir_janela_tabela_profecoes(LinhaProfecao *cronograma_prof, int qtd_prof
     wbkgd(scroll_pad, COLOR_PAIR(13) | FLAGS); 
 
     // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(table_win) - 4;
 
-    wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 0, col_fechar, "[");
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(table_win);
@@ -287,9 +306,9 @@ void exibir_janela_tabela_profecoes(LinhaProfecao *cronograma_prof, int qtd_prof
                 // Exibe o Senhor do Ano (Glifo + Nome Traduzido) capturado das suas funções
                 mvwprintw(scroll_pad, row_pad, col_senhor, "%s  %s", p->senhor_ano_glifo, p->senhor_ano_nome);
 
-                wattron(scroll_pad, COLOR_PAIR(11) | A_REVERSE | A_BOLD);
-                mvwprintw(scroll_pad, row_pad, col_caveira, "%s", (p->idade % p->anos_alcochoden == 0) ? " ☠️  " : "");
-                wattroff(scroll_pad, COLOR_PAIR(11) | A_REVERSE | A_BOLD);
+                wattron(scroll_pad, COLOR_PAIR(35) | A_BOLD);
+                mvwprintw(scroll_pad, row_pad, col_caveira, "%s", (p->idade % p->anos_alcochoden == 0) ? "   ☠️    " : "");
+                wattroff(scroll_pad, COLOR_PAIR(35) | A_BOLD);
 
                 wattroff(scroll_pad, par_cor_ativo | atributo_extra);
 
@@ -321,12 +340,17 @@ void exibir_janela_tabela_profecoes(LinhaProfecao *cronograma_prof, int qtd_prof
         }
         
         // Rodapé descritivo focado em profecções tradicionais
+                
+        wattron(table_win, COLOR_PAIR(35) | A_BOLD);
+        mvwprintw(table_win, table_height - 8, 4, "( ☠️  )");
+        wattroff(table_win, COLOR_PAIR(35) | A_BOLD);
+
         wattron(table_win, A_ITALIC);
-        mvwprintw(table_win, table_height - 8, 4, _("( ☠️  ) Critical Years = Years of Alcochoden Return."));
+        wprintw(table_win, " %s", _("Critical Years = Years of Alcochoden Return."));
         mvwprintw(table_win, table_height - 7, 4, _("Profection System: Sign-by-Sign (Traditional Wheel) ─ 1 Sign = 1 Year"));
         wattroff(table_win, A_ITALIC);
 
-        mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart ─ [P] Export to CSV"));
+        mvwprintw(table_win, table_height - 1, 2, _(" Press ESC to return ─ [P] Export table to CSV "));
 
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;

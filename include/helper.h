@@ -46,6 +46,7 @@ EpheInitStatus inicializar_swiss_ephemeris(void);
 EpheInitStatus obter_status_ephemeris(void);
 int estrelas_fixas_disponiveis(void);
 
+bool path_exists(const char *caminho);
 void abrir_no_navegador(const char *url);
 int converter_coluna_para_indice_byte(const char *str, int col_alvo);
 char* extrair_url_da_posicao(const char *linha_texto, int col_clique);
