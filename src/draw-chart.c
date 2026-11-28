@@ -5360,7 +5360,7 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
     if (!show_modern_planets) row_pad += 2;
 
     mvwprintw(table_win, table_height - 3, 2, "(*)%s = %s (%s).", fortuna_m->object, fortuna_m->object_name, METODO_CALCULO_ATIVO == METODO_PLACIDUS_SEMI_ARCO ? _("Placidus") : _("Regiomontanus"));
-    mvwprintw(table_win, table_height - 3, table_width - 50, _("PM & HD according to %s."), (METODO_CALCULO_ATIVO == METODO_PLACIDUS_SEMI_ARCO ? _("Method Placidus") : (METODO_CALCULO_ATIVO == METODO_REGIOMONTANUS ? _("Method Regiomontanus") : _("Method Topocentric"))));
+    mvwprintw(table_win, table_height - 3, table_width - 54, _("(**)PM & HD according to %s."), (METODO_CALCULO_ATIVO == METODO_PLACIDUS_SEMI_ARCO ? _("Method Placidus") : (METODO_CALCULO_ATIVO == METODO_REGIOMONTANUS ? _("Method Regiomontanus") : _("Method Topocentric"))));
 
     mvwprintw(table_win, table_height - 1, 2, _("Press ESC/Q to return - [↓↑/JK] Scroll"));
     
@@ -11613,7 +11613,7 @@ void open_menu_tables(ContextoMenu *ctx) {
         for (int i = 0; i < max_display_items; i++) {
             int item_index = i + scroll_offset;
             if (item_index < total_opcoes) {
-                int attr = (item_index == selected_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(87);
+                int attr = (item_index == selected_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(color_pair);
                 wattron(win, attr);
                 mvwprintw(win, i + 1, 1, " %s%*s ", opcoes[item_index], (menu_width - 1 - 4) - get_visual_width(opcoes[item_index]), " ");
                 wattroff(win, attr);
