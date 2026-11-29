@@ -67,7 +67,7 @@ Features a rich ASCII-art interface, real-motion celestial animation, and offlin
 * **Ephemeris:** [Swiss Ephemeris](https://github.com/aloistr/swisseph) (for astronomical precision).
 * **UI/UX:** `ncurses` (for the terminal-based interface).
 * **Database:** [SQLite](https://github.com/sqlite/sqlite) (for storing charts, settings, and a massive city database).
-* **Data Source:** Enhanced `countries-states-cities-database` (approx. 153k cities).
+* **Data Source:** Enhanced `countries-states-cities-database` (approx. 181k cities).
 * **Internationalization:** `libicu` (Unicode/ICU support) and `ZoneDetect` (https://github.com/BertoldVdb/ZoneDetect).
 
 ## 🚀 Getting Started

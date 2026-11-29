@@ -67,7 +67,7 @@ Possui uma interface rica em arte ASCII, animação celestial em tempo real e ca
 * **Efemérides:** [Swiss Ephemeris](https://github.com/aloistr/swisseph) (para precisão astronômica).
 * **UI/UX:** `ncurses` (para a interface baseada em terminal).
 * **Banco de Dados:** [SQLite](https://www.sqlite.org/index.html) (para armazenar mapas, configurações e um enorme banco de dados de cidades).
-* **Fonte de Dados:** Versão aprimorada do `countries-states-cities-database` (aprox. 153 mil cidades).
+* **Fonte de Dados:** Versão aprimorada do `countries-states-cities-database` (aprox. 181 mil cidades).
 * **Internacionalização:** `libicu` (suporte Unicode/ICU) e `ZoneDetect` (https://github.com/BertoldVdb/ZoneDetect).
 
 ## 🚀 Primeiros Passos
