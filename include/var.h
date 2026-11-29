@@ -30,7 +30,7 @@
 
 
 
-#define CURRENT_DB_SCHEMA_VERSION 1
+#define CURRENT_DB_SCHEMA_VERSION 2
 
 
 
