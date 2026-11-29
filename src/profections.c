@@ -131,7 +131,7 @@ void exportar_profecoes_to_csv(LinhaProfecao *tabela_prof, int qtd_profecoes) {
         return;
     }
 
-    fprintf(file, _("Age;Year;Activated House;Sign Glyph;Sign Name;Degrees Profected Asc;Lord of Year Glyph;Lord of Year Name\n"));
+    fprintf(file, _("Age;Year;Activated_House;Activated_Sign_Pos;Sign_Name;Profected_Asc_Long;Lord_of_Year_Glyph;Lord_of_Year_Name\n"));
 
     // 2. Varredura do Array Gravando as Linhas
     for (int i = 0; i < qtd_profecoes; i++) {
@@ -141,7 +141,7 @@ void exportar_profecoes_to_csv(LinhaProfecao *tabela_prof, int qtd_profecoes) {
         int grau_signo = (int)floor(posicao_no_signo);
         int minuto_signo = (int)floor((posicao_no_signo - grau_signo) * 60.0);
 
-        fprintf(file, _("%d;%d;House %d;%d;%s;%d;%s;%.4f;%s;%s\n"),
+        fprintf(file, _("%d;%d;House %d;%d°%s%d';%s;%.4f;%s;%s\n"),
             p->idade,
             p->ano_calendario,
             p->casa_profectada,
