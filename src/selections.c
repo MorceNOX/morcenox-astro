@@ -9282,7 +9282,7 @@ int select_country(char *country_chart) {
 }
 
 
-int load_city_coordinates(char *city_chart, char *country_chart, char *state_chart, char *tz_iana_chart, double *tz_offset_chart, double *lat, double *lon, double *elev) {
+int load_city_coordinates(char *city_chart, char *country_chart, char *state_chart, char *county_chart, char *tz_iana_chart, double *tz_offset_chart, double *lat, double *lon, double *elev) {
 
     sqlite3 *db;
     int rc;
@@ -9308,7 +9308,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     unsigned short term_h = get_terminal_height();
     
     // Calculate window size for country menu
-    int menu_width = 88;
+    int menu_width = term_w - 25;
     int menu_height = 20;
     int menu_start_x = (term_w - menu_width) / 2;
     int menu_start_y = (term_h - menu_height) / 2;
@@ -9379,7 +9379,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         wattroff(country_win, COLOR_PAIR(22) | A_BOLD);
 
         wattron(country_win, COLOR_PAIR(29) | A_DIM);
-        mvwprintw(country_win, 2, 2, "────────────────────────────────────────────────────────────────────────────────────");
+        wmove(country_win, 2, 2);
+        whline(country_win, ACS_HLINE, menu_width - 5);
         wattroff(country_win, COLOR_PAIR(29) | A_DIM);
         
         //wrefresh(country_win);
@@ -9390,7 +9391,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
             if (item_index < country_count) {
                 int attr = (item_index == selected_country_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                 wattron(country_win, attr);
-                mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index], 83 - get_visual_width(countries[item_index]), "");
+                mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index], menu_width - 5 - get_visual_width(countries[item_index]), "");
                 wattroff(country_win, attr);
             }
         }
@@ -9602,16 +9603,18 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     // Get cities for this country
     char **cities = NULL;
     char **states = NULL;
+    char **counties = NULL;
     int city_count = 0;
 
     char location[100];
     set_location_filter(location, 100);
-    get_cities_from_db_filter(selected_country_name, &cities, &states, &city_count, location);
+    get_cities_from_db_filter(selected_country_name, &cities, &counties, &states, &city_count, location);
     
     if (city_count == 0) {
         free_string_array(countries, country_count);
         free_string_array(cities, city_count);
         free_string_array(states, city_count);
+        free_string_array(counties, city_count);
         delwin(country_win);
         delwin(country_shadow);
         close_database(db);
@@ -9669,7 +9672,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
 
         const char *title2 = _("Select City in");
         mvwprintw(city_win, 0, (menu_width - get_visual_width(title2) - get_visual_width(selected_country_name)) / 2, " %s %s ", title2, selected_country_name);
-        mvwprintw(city_win, 1, 2, _("City                                          State/County/Region/Province"));
+        mvwprintw(city_win, 1, 2, _("City")); mvwprintw(city_win, 1, (menu_width) / 2, _("County / State/Region/Province"));
         wattroff(city_win, A_BOLD);
 
         wattron(city_win, COLOR_PAIR(22)); // Cor padrão para os colchetes
@@ -9682,7 +9685,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         wattroff(city_win, COLOR_PAIR(22) | A_BOLD);
         
         wattron(city_win, COLOR_PAIR(29) | A_DIM);
-        mvwprintw(city_win, 2, 2, "────────────────────────────────────────────────────────────────────────────────────");
+        wmove(city_win, 2, 2);
+        whline(city_win, ACS_HLINE, menu_width - 4);
         wattroff(city_win, COLOR_PAIR(29) | A_DIM);
 
         //wrefresh(city_win);
@@ -9696,18 +9700,20 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                 
                 // Create a proper formatted string with better UTF-8 handling
                 char display_line[256];
-                int city_width = get_visual_width(cities[item_index]);
-                int padding = 46 - city_width;
+                int city_width = get_visual_width(cities[item_index]);                
+                int adm_width = get_visual_width(states[item_index]) + get_visual_width(counties[item_index]) + 3;
+                int padding = (menu_width - 5) / 2 - city_width;
                 if (padding < 0) padding = 0;
-                int adm_width = get_visual_width(states[item_index]);
-                int padding2 = 37 - adm_width;
+                int padding2 = (menu_width - 5) / 2 - adm_width;
                 if (padding2 < 0) padding2 = 0;
                 
                 // Make sure we're handling UTF-8 properly - use mbstowcs for length calculation
-                snprintf(display_line, sizeof(display_line), " %s%*s%s%*s ", 
+                snprintf(display_line, sizeof(display_line), " %s%*s%s%s%s%*s ", 
                          cities[item_index], 
                          padding, 
-                         "", 
+                         "",
+                         counties[item_index],
+                         get_visual_width(counties[item_index]) > 0 ? " / " : "", 
                          states[item_index],
                          padding2,
                          "");
@@ -9808,6 +9814,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                             free_string_array(countries, country_count);
                             free_string_array(cities, city_count);
                             free_string_array(states, city_count);
+                            free_string_array(counties, city_count);
                             delwin(country_win);
                             delwin(country_shadow);
                             delwin(city_win);
@@ -9913,6 +9920,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                 free_string_array(countries, country_count);
                 free_string_array(cities, city_count);
                 free_string_array(states, city_count);
+                free_string_array(counties, city_count);
                 delwin(country_win);
                 delwin(country_shadow);
                 delwin(city_win);
@@ -9925,11 +9933,18 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     // Now we have the selected city
     const char *selected_city_name = cities[selected_city_index];
     const char *selected_state = states[selected_city_index];
+    const char *selected_county = counties[selected_city_index];
     
     // Get coordinates for the selected city
     sqlite3_stmt *stmt;
-    const char *sql_select = "SELECT lat, lon, elev, country, state, gmt_offset_secs, timezone FROM cities WHERE country = ? AND state = ? COLLATE GLOBAL_SEM_ACENTO AND city = ? COLLATE GLOBAL_SEM_ACENTO;";
-    rc = sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL);
+    const char *sql_select = 
+                "SELECT a.lat, a.lon, a.elev, a.country, a.state, COALESCE(c.county, '') AS county, a.gmt_offset_secs, a.timezone "
+                "FROM cities a "
+                "LEFT JOIN counties c ON a.county_id = c.id "
+                "WHERE a.country = ? "
+                "AND a.state = ? COLLATE GLOBAL_SEM_ACENTO "
+                "AND COALESCE(c.county, '') = ? "
+                "AND a.city = ? COLLATE GLOBAL_SEM_ACENTO;";    rc = sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL);
     
     if (rc != SQLITE_OK) {
         //fprintf(stderr, "Failed to prepare statement: %s\n", sqlite3_errmsg(db));
@@ -9939,6 +9954,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         free_string_array(countries, country_count);
         free_string_array(cities, city_count);
         free_string_array(states, city_count);
+        free_string_array(counties, city_count);
         delwin(country_win);
         delwin(country_shadow);
         delwin(city_win);
@@ -9949,11 +9965,13 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     
     sqlite3_bind_text(stmt, 1, selected_country_name, -1, SQLITE_TRANSIENT);
     sqlite3_bind_text(stmt, 2, selected_state, -1, SQLITE_TRANSIENT);
-    sqlite3_bind_text(stmt, 3, selected_city_name, -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 3, selected_county, -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 4, selected_city_name, -1, SQLITE_TRANSIENT);
 
     //double lat = 0.0, lon = 0.0;
     char country[100];
     char state[100];
+    char county[100];
     char tz_iana[100];
     int found = 0;
     
@@ -9963,12 +9981,14 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         *elev = sqlite3_column_double(stmt, 2);
         snprintf(country, sizeof(country), "%s", sqlite3_column_text(stmt, 3));
         snprintf(state, sizeof(state), "%s", sqlite3_column_text(stmt, 4));
-        int gmt_offset_secs = sqlite3_column_int(stmt, 5);
-        snprintf(tz_iana, sizeof(tz_iana), "%s", sqlite3_column_text(stmt, 6));
+        snprintf(county, sizeof(county), "%s", sqlite3_column_text(stmt, 5));
+        int gmt_offset_secs = sqlite3_column_int(stmt, 6);
+        snprintf(tz_iana, sizeof(tz_iana), "%s", sqlite3_column_text(stmt, 7));
 
         snprintf(city_chart, 100, "%s", selected_city_name);
         snprintf(country_chart, 100, "%s", selected_country_name);
         snprintf(state_chart, 100, "%s", selected_state);
+        snprintf(county_chart, 100, "%s", selected_county);
         snprintf(tz_iana_chart, 100, "%s", tz_iana);
 
         double tz_offset = -1;
@@ -9984,6 +10004,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         free_string_array(countries, country_count);
         free_string_array(cities, city_count);
         free_string_array(states, city_count);
+        free_string_array(counties, city_count);
         delwin(country_win);
         delwin(country_shadow);
         delwin(city_win);
@@ -9998,6 +10019,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     free_string_array(countries, country_count);
     free_string_array(cities, city_count);
     free_string_array(states, city_count);
+    free_string_array(counties, city_count);
     delwin(country_win);
     delwin(country_shadow);
     delwin(city_win);
@@ -10012,16 +10034,18 @@ void set_default_city() {
     char city_bkp[100] = "";
     char country_bkp[100] = "";
     char state_bkp[100] = "";
+    char county_bkp[100] = "";
     char tz_iana_bkp[100] = "";
     double tz_offset_bkp = TZ_OFFSET;
     snprintf(city_bkp, 100, "%s", CITY);
     snprintf(country_bkp, 100, "%s", COUNTRY);
+    snprintf(county_bkp, 100, "%s", COUNTY);
     snprintf(state_bkp, 100, "%s", STATE);
     snprintf(tz_iana_bkp, 100, "%s", TZ_IANA);
 
     double lat = 0.0, lon = 0.0, elev = 0.0;
 
-    if (! load_city_coordinates(DEFAULT_CITY, DEFAULT_COUNTRY, DEFAULT_STATE, DEFAULT_TZ_IANA, &DEFAULT_TZ_OFFSET, &lat, &lon, &elev)) {
+    if (! load_city_coordinates(DEFAULT_CITY, DEFAULT_COUNTRY, DEFAULT_STATE, DEFAULT_COUNTY, DEFAULT_TZ_IANA, &DEFAULT_TZ_OFFSET, &lat, &lon, &elev)) {
         snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Default city has not changed"));
 
         return;
@@ -10029,10 +10053,12 @@ void set_default_city() {
     snprintf(DEFAULT_CITY, sizeof(DEFAULT_CITY), "%s", CITY);
     snprintf(DEFAULT_STATE, sizeof(DEFAULT_STATE), "%s", STATE);
     snprintf(DEFAULT_COUNTRY, sizeof(DEFAULT_COUNTRY), "%s", COUNTRY);
+    snprintf(DEFAULT_COUNTY, sizeof(DEFAULT_COUNTY), "%s", COUNTY);
 
     snprintf(CITY, 100, "%s", city_bkp);
     snprintf(COUNTRY, 100, "%s", country_bkp);
     snprintf(STATE, 100, "%s", state_bkp);
+    snprintf(COUNTY, 100, "%s", county_bkp);
     snprintf(TZ_IANA, 100, "%s", tz_iana_bkp);
     TZ_OFFSET = tz_offset_bkp;
 
@@ -10046,7 +10072,7 @@ void set_default_city() {
         return;
     }
 
-    const char *sql_select_city = "SELECT id FROM cities WHERE country = ? AND state = ? COLLATE GLOBAL_SEM_ACENTO AND city = ? COLLATE GLOBAL_SEM_ACENTO;";
+    const char *sql_select_city = "SELECT a.id FROM cities a INNER JOIN counties c ON a.county_id = c.id WHERE a.country = ? AND a.state = ? COLLATE GLOBAL_SEM_ACENTO AND c.county = ? AND a.city = ? COLLATE GLOBAL_SEM_ACENTO;";
     rc = sqlite3_prepare_v2(db, sql_select_city, -1, &stmt, NULL);
     if (rc != SQLITE_OK) {
         fprintf(stderr, "Failed to prepare statement: %s\n", sqlite3_errmsg(db));
@@ -10055,7 +10081,8 @@ void set_default_city() {
     }
     sqlite3_bind_text(stmt, 1, DEFAULT_COUNTRY, -1, SQLITE_STATIC);
     sqlite3_bind_text(stmt, 2, DEFAULT_STATE, -1, SQLITE_STATIC);
-    sqlite3_bind_text(stmt, 3, DEFAULT_CITY, -1, SQLITE_STATIC);
+    sqlite3_bind_text(stmt, 3, DEFAULT_COUNTY, -1, SQLITE_STATIC);
+    sqlite3_bind_text(stmt, 4, DEFAULT_CITY, -1, SQLITE_STATIC);
 
     int found = 0;
     int city_id = 0;

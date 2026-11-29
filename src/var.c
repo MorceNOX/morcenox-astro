@@ -40,11 +40,13 @@ char LANGUAGE[8] = "en";
 char DEFAULT_CITY[100] = "Guarulhos";
 char DEFAULT_COUNTRY[100] = "Brazil";
 char DEFAULT_STATE[100] = "São Paulo";
+char DEFAULT_COUNTY[100] = "";
 char DEFAULT_TZ_IANA[100] = "America/Sao_Paulo";
 double DEFAULT_TZ_OFFSET = -3.0;
 char CITY[100] = "Guarulhos";
 char COUNTRY[100] = "Brazil";
 char STATE[100] = "São Paulo";
+char COUNTY[100] = "";
 char TZ_IANA[100] = "America/Sao_Paulo";
 int CITY_ID = 12070;
 

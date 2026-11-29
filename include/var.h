@@ -30,7 +30,7 @@
 
 
 
-#define CURRENT_DB_SCHEMA_VERSION 2
+#define CURRENT_DB_SCHEMA_VERSION 3
 
 
 
@@ -81,12 +81,14 @@ extern char LANGUAGE[8];
 extern char DEFAULT_CITY[100];
 extern char DEFAULT_COUNTRY[100];
 extern char DEFAULT_STATE[100];
+extern char DEFAULT_COUNTY[100];
 extern char DEFAULT_TZ_IANA[100];
 extern double DEFAULT_TZ_OFFSET;
 
 extern char CITY[100];
 extern char COUNTRY[100];
 extern char STATE[100];
+extern char COUNTY[100];
 extern char TZ_IANA[100];
 extern int CITY_ID;
 

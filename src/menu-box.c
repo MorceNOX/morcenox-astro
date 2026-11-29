@@ -635,6 +635,10 @@ void run_database_migrations(const char *db_path) {
             snprintf(pragma_cmd, sizeof(pragma_cmd), "PRAGMA user_version = %d;", v);
             sqlite3_exec(db, pragma_cmd, NULL, NULL, NULL);
             sqlite3_exec(db, "COMMIT;", NULL, NULL, NULL);
+
+            reconstruir_indice_cidades(db);
+            save_ram_to_disk(db);
+
         } else {
             fprintf(stderr, "[MIGRATION ERROR v%d] %s\n", v, err_msg);
             sqlite3_free(err_msg);
@@ -643,6 +647,7 @@ void run_database_migrations(const char *db_path) {
             break;
         }
 
+        
         free(sql_buf);
     }
 
@@ -688,11 +693,13 @@ void set_data() {
     char city_bkp[100];
     char country_bkp[100];
     char state_bkp[100];
+    char county_bkp[100];
     char tz_iana_bkp[100];
     double tz_offset_bkp = TZ_OFFSET;
     strncpy(city_bkp, CITY, 100);
     strncpy(country_bkp, COUNTRY, 100);
     strncpy(state_bkp, STATE, 100);
+    strncpy(county_bkp, COUNTY, 100);
     strncpy(tz_iana_bkp, TZ_IANA, 100);
     int yy_bkp = YY;
     int mm_bkp = MM;
@@ -740,7 +747,7 @@ void set_data() {
     bool found_city = false;
 
     while (cont) {
-        found_city = load_city_coordinates(CITY, COUNTRY, STATE, TZ_IANA, &TZ_OFFSET, &lat, &lon, &elev);
+        found_city = load_city_coordinates(CITY, COUNTRY, STATE, COUNTY, TZ_IANA, &TZ_OFFSET, &lat, &lon, &elev);
 
         touchwin(stdscr);
         wnoutrefresh(stdscr);
@@ -838,6 +845,7 @@ void set_data() {
                             strncpy(CITY, city_bkp, 100);
                             strncpy(COUNTRY, country_bkp, 100);
                             strncpy(STATE, state_bkp, 100);
+                            strncpy(COUNTY, county_bkp, 100);
                             strncpy(TZ_IANA, tz_iana_bkp, 100);
                             TZ_OFFSET = tz_offset_bkp;
                             YY = yy_bkp;
@@ -908,6 +916,7 @@ void set_data() {
                     strncpy(CITY, city_bkp, 100);
                     strncpy(COUNTRY, country_bkp, 100);
                     strncpy(STATE, state_bkp, 100);
+                    strncpy(COUNTY, county_bkp, 100);
                     strncpy(TZ_IANA, tz_iana_bkp, 100);
                     TZ_OFFSET = tz_offset_bkp;
                     YY = yy_bkp;
@@ -924,6 +933,7 @@ void set_data() {
                 strncpy(CITY, city_bkp, 100);
                 strncpy(COUNTRY, country_bkp, 100);
                 strncpy(STATE, state_bkp, 100);
+                strncpy(COUNTY, county_bkp, 100);
                 strncpy(TZ_IANA, tz_iana_bkp, 100);
                 TZ_OFFSET = tz_offset_bkp;
                 YY = yy_bkp;
@@ -940,6 +950,7 @@ void set_data() {
             strncpy(CITY, city_bkp, 100);
             strncpy(COUNTRY, country_bkp, 100);
             strncpy(STATE, state_bkp, 100);
+            strncpy(COUNTY, county_bkp, 100);
             strncpy(TZ_IANA, tz_iana_bkp, 100);
             TZ_OFFSET = tz_offset_bkp;
             YY = yy_bkp;

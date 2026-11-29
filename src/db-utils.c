@@ -34,6 +34,17 @@
 
 #include "var.h" // Garante o acesso à variável global_db e ao DB_PATH
 
+void save_ram_to_disk(sqlite3 *mem_db) {
+    sqlite3 *disk_db = NULL;
+    if (sqlite3_open(DB_PATH, &disk_db) == SQLITE_OK) {
+        sqlite3_backup *pBackup = sqlite3_backup_init(disk_db, "main", mem_db, "main");
+        if (pBackup) {
+            sqlite3_backup_step(pBackup, -1);
+            sqlite3_backup_finish(pBackup);
+        }
+        sqlite3_close(disk_db);
+    }
+}
 
 sqlite3* open_database() {
     if (global_db != NULL) {
@@ -82,12 +93,13 @@ sqlite3* open_database() {
     // 6. Re-apply connection-specific settings
     // Note: Custom collations (like ICU) and PRAGMAs must be re-applied 
     // to the new connection because they are connection-specific, not file-specific.
+    configurar_banco(global_db);
     activate_foreign_keys(global_db);
     auto_vacuum(global_db);
-    configurar_banco(global_db);
-
+    
     if (REINDEX_DB) {
         reconstruir_indice_cidades(global_db);
+        save_ram_to_disk(global_db);
     }
 
     printf("Database successfully loaded into RAM.\n");
@@ -192,12 +204,22 @@ int reconstruir_indice_cidades(sqlite3 *db) {
     const char *sql_commands[] = {
         "BEGIN TRANSACTION;",
         
-        // 1. Exclui o índice antigo se ele já existir
+        "DROP INDEX IF EXISTS idx_city_county_search;",
+        
+        "CREATE INDEX IF NOT EXISTS idx_city_county_search ON cities (country, state COLLATE GLOBAL_SEM_ACENTO, city COLLATE GLOBAL_SEM_ACENTO, COALESCE(county_id, -1));",
+
+        "DROP INDEX IF EXISTS idx_counties_id_name;",
+
+        "CREATE INDEX IF NOT EXISTS idx_counties_id_name ON counties (id, TRIM(LOWER(COALESCE(county, ''))));",
+        
         "DROP INDEX IF EXISTS idx_city_search;",
         
-        // 2. Cria o novo índice robusto com a colação universal na cidade
         "CREATE INDEX idx_city_search ON cities (country, state COLLATE GLOBAL_SEM_ACENTO, city COLLATE GLOBAL_SEM_ACENTO);",
 
+        "DROP INDEX IF EXISTS idx_city_state;",
+        
+        "CREATE INDEX IF NOT EXISTS idx_city_state ON cities (city COLLATE GLOBAL_SEM_ACENTO, state COLLATE GLOBAL_SEM_ACENTO);",
+        
         "DROP INDEX IF EXISTS idx_chart_search;",
 
         "CREATE INDEX idx_chart_search ON charts (chart_name COLLATE GLOBAL_SEM_ACENTO);",
@@ -263,13 +285,40 @@ int configurar_banco(sqlite3 *db) {
 
     
     // Executa o comando de criação do índice logo após registrar a colação
-    const char* sql_index = "CREATE INDEX IF NOT EXISTS idx_city_search ON cities (country, state COLLATE GLOBAL_SEM_ACENTO, city COLLATE GLOBAL_SEM_ACENTO);";
-
+    const char* sql_index = "CREATE INDEX IF NOT EXISTS idx_city_county_search ON cities (country, state COLLATE GLOBAL_SEM_ACENTO, city COLLATE GLOBAL_SEM_ACENTO, COALESCE(county_id, -1));";
     if (sqlite3_exec(db, sql_index, NULL, NULL, &zErrMsg) != SQLITE_OK) {
         fprintf(stderr, "Erro ao criar índice: %s\n", zErrMsg);
         sqlite3_free(zErrMsg);
         return 0;
     }
+
+
+    const char* sql_index0 = "CREATE INDEX IF NOT EXISTS idx_counties_id_name ON counties (id, TRIM(LOWER(COALESCE(county, ''))));";
+    if (sqlite3_exec(db, sql_index0, NULL, NULL, &zErrMsg) != SQLITE_OK) {
+        fprintf(stderr, "Erro ao criar índice: %s\n", zErrMsg);
+        sqlite3_free(zErrMsg);
+        return 0;
+    }
+    
+
+    // Executa o comando de criação do índice logo após registrar a colação
+    const char* sql_index1 = "CREATE INDEX IF NOT EXISTS idx_city_search ON cities (country, state COLLATE GLOBAL_SEM_ACENTO, city COLLATE GLOBAL_SEM_ACENTO);";
+
+    if (sqlite3_exec(db, sql_index1, NULL, NULL, &zErrMsg) != SQLITE_OK) {
+        fprintf(stderr, "Erro ao criar índice: %s\n", zErrMsg);
+        sqlite3_free(zErrMsg);
+        return 0;
+    }
+
+
+    const char* sql_index1a = "CREATE INDEX IF NOT EXISTS idx_city_state ON cities (city COLLATE GLOBAL_SEM_ACENTO, state COLLATE GLOBAL_SEM_ACENTO);";
+
+    if (sqlite3_exec(db, sql_index1a, NULL, NULL, &zErrMsg) != SQLITE_OK) {
+        fprintf(stderr, "Erro ao criar índice: %s\n", zErrMsg);
+        sqlite3_free(zErrMsg);
+        return 0;
+    }
+
 
     const char* sql_index2 = "CREATE INDEX IF NOT EXISTS idx_chart_search ON charts (chart_name COLLATE GLOBAL_SEM_ACENTO);";
 
@@ -739,7 +788,7 @@ int save_city() {
 
 
 
-int get_coordinates(char *city, char *country, char *state, double *lat, double *lon, double *elev, double *tz_offset, char *tz_iana) {    
+int get_coordinates(char *city, char *country, char *state, char *county, double *lat, double *lon, double *elev, double *tz_offset, char *tz_iana) {    
     sqlite3 *db;
     sqlite3_stmt *stmt;
     int rc;
@@ -750,7 +799,15 @@ int get_coordinates(char *city, char *country, char *state, double *lat, double 
         return 0;
     }
 
-    const char *sql_select = "SELECT lat, lon, elev, timezone, gmt_offset_secs FROM cities WHERE country = ? AND state = ? COLLATE GLOBAL_SEM_ACENTO AND city = ? COLLATE GLOBAL_SEM_ACENTO;";
+    const char *sql_select = 
+                        "SELECT a.lat, a.lon, a.elev, a.timezone, a.gmt_offset_secs "
+                        "FROM cities a "
+                        "LEFT JOIN counties c ON a.county_id = c.id "
+                        "WHERE a.country = ? "
+                        "AND a.state = ? COLLATE GLOBAL_SEM_ACENTO "
+                        "AND COALESCE(c.county, '') = ? "
+                        "AND a.city = ? COLLATE GLOBAL_SEM_ACENTO;";
+
     rc = sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL);
 
     if (rc != SQLITE_OK) {
@@ -761,7 +818,8 @@ int get_coordinates(char *city, char *country, char *state, double *lat, double 
 
     sqlite3_bind_text(stmt, 1, country, -1, SQLITE_STATIC);
     sqlite3_bind_text(stmt, 2, state, -1, SQLITE_STATIC);
-    sqlite3_bind_text(stmt, 3, city, -1, SQLITE_STATIC);
+    sqlite3_bind_text(stmt, 3, county, -1, SQLITE_STATIC);
+    sqlite3_bind_text(stmt, 4, city, -1, SQLITE_STATIC);
   
     int found = 0;
     if (sqlite3_step(stmt) == SQLITE_ROW) {
@@ -957,7 +1015,7 @@ void get_countries_from_db(char ***countries, int *count) {
 
 
 
-void get_cities_from_db_filter(const char *country, char ***cities, char ***states, int *count, char *location) {
+void get_cities_from_db_filter(const char *country, char ***cities, char ***counties, char ***states, int *count, char *location) {
      
     sqlite3 *db;
     int rc;
@@ -968,7 +1026,7 @@ void get_cities_from_db_filter(const char *country, char ***cities, char ***stat
         return;
     }
     
-    const char *sql_select = "SELECT city, state FROM cities WHERE country = ? AND city LIKE ('%' || ? || '%') ORDER BY city COLLATE GLOBAL_SEM_ACENTO;";
+    const char *sql_select = "SELECT a.city, COALESCE(c.county, '') AS county, a.state FROM cities a LEFT JOIN counties c ON a.county_id = c.id WHERE a.country = ? AND a.city LIKE ('%' || ? || '%') ORDER BY a.city COLLATE GLOBAL_SEM_ACENTO, a.state COLLATE GLOBAL_SEM_ACENTO;";
     sqlite3_stmt *stmt;
     rc = sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL);
     
@@ -995,13 +1053,16 @@ void get_cities_from_db_filter(const char *country, char ***cities, char ***stat
     *count = row_count;
     *cities = malloc(row_count * sizeof(char*));
     *states = malloc(row_count * sizeof(char*));
+    *counties = malloc(row_count * sizeof(char*));
     
     // Second pass: fill array
     int index = 0;
     while (sqlite3_step(stmt) == SQLITE_ROW) {
         const char *city = (const char*)sqlite3_column_text(stmt, 0);
-        const char *state = (const char*)sqlite3_column_text(stmt, 1);
+        const char *county = (const char*)sqlite3_column_text(stmt, 1);
+        const char *state = (const char*)sqlite3_column_text(stmt, 2);
         (*cities)[index] = strdup(city);
+        (*counties)[index] = strdup(county);
         (*states)[index] = strdup(state);
         index++;
     }
@@ -1015,7 +1076,7 @@ void get_cities_from_db_filter(const char *country, char ***cities, char ***stat
 
 
 // Helper function to get cities from database for a specific country
-void get_cities_from_db(const char *country, char ***cities, char ***states, int *count) {
+void get_cities_from_db(const char *country, char ***cities, char***counties, char ***states, int *count) {
      
     sqlite3 *db;
     int rc;
@@ -1026,7 +1087,7 @@ void get_cities_from_db(const char *country, char ***cities, char ***states, int
         return;
     }
     
-    const char *sql_select = "SELECT city, state FROM cities WHERE country = ? ORDER BY city COLLATE GLOBAL_SEM_ACENTO;";
+    const char *sql_select = "SELECT a.city, COALESCE(c.county, '') AS county, a.state FROM cities a LEFT JOIN counties c ON a.county_id = c.id WHERE a.country = ? ORDER BY a.city COLLATE GLOBAL_SEM_ACENTO, a.state COLLATE GLOBAL_SEM_ACENTO;";
     sqlite3_stmt *stmt;
     rc = sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL);
     
@@ -1052,13 +1113,16 @@ void get_cities_from_db(const char *country, char ***cities, char ***states, int
     *count = row_count;
     *cities = malloc(row_count * sizeof(char*));
     *states = malloc(row_count * sizeof(char*));
+    *counties = malloc(row_count * sizeof(char*));
     
     // Second pass: fill array
     int index = 0;
     while (sqlite3_step(stmt) == SQLITE_ROW) {
         const char *city = (const char*)sqlite3_column_text(stmt, 0);
-        const char *state = (const char*)sqlite3_column_text(stmt, 1);
+        const char *county = (const char*)sqlite3_column_text(stmt, 1);
+        const char *state = (const char*)sqlite3_column_text(stmt, 2);
         (*cities)[index] = strdup(city);
+        (*counties)[index] = strdup(county);
         (*states)[index] = strdup(state);
         index++;
     }

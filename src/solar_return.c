@@ -305,6 +305,7 @@ int disparar_revolucao_solar(double julian_day, char *chart_name, double *cusps_
     char cidade_retorno[100];
     char country_retorno[100];
     char state_retorno[100];
+    char county_retorno[100];
     char tz_iana_retorno[100];
     double tz_offset_retorno = 0.0;
 
@@ -312,17 +313,18 @@ int disparar_revolucao_solar(double julian_day, char *chart_name, double *cusps_
     
     
     if (!show_confirm_yesno(CITY, _("Keep the same city"))) {    
-        if (!load_city_coordinates(cidade_retorno, country_retorno, state_retorno, tz_iana_retorno, &tz_offset_retorno, &lat, &lon, &elev)) {
+        if (!load_city_coordinates(cidade_retorno, country_retorno, state_retorno, county_retorno, tz_iana_retorno, &tz_offset_retorno, &lat, &lon, &elev)) {
             return -1;
         }
     }
     else {
 
-        get_coordinates(CITY, COUNTRY, STATE, &lat, &lon, &elev, &tz_offset_retorno, tz_iana_retorno);
+        get_coordinates(CITY, COUNTRY, STATE, COUNTY, &lat, &lon, &elev, &tz_offset_retorno, tz_iana_retorno);
 
         snprintf(cidade_retorno, 100, "%s", CITY);
         snprintf(country_retorno, 100, "%s", COUNTRY);
         snprintf(state_retorno, 100, "%s", STATE);
+        snprintf(county_retorno, 100, "%s", COUNTY);
     }
     
     //tz_offset_retorno = tz_offset_retorno / 3600;
