@@ -414,7 +414,7 @@ Todos os dados são armazenados em um banco de dados SQLite fornecido por este a
 
 Utilizamos um banco de dados atualizado e gratuito de cidades fornecido por https://github.com/dr5hn/countries-states-cities-database, que aprimoramos com melhorias estruturais usando as bibliotecas pytz (timezonefinder) e srtm para servir melhor às necessidades do aplicativo (Essas bibliotecas foram apenas usadas para aprimorar o banco de dados durante a fase de desenvolvimento. Elas não são usadas pelo programa e você não precisa instalá-las).
 
-O banco de dados de cidades contém aproximadamente 153 mil cidades. É bom o suficiente para um banco de dados gratuito e bem estruturado, trabalhando em um software astrológico gratuito, mas vilarejos pequenos podem não estar listados. Portanto, para vilarejos, você deve procurar pelo nome da cidade onde ele está localizado, ou uma cidade muito próxima a ele. Ou então, a partir da versão v1.40.0, digitar as coordenadas manualmente e seguir os diálogos subsequentes para que a nova localidade seja incorporada ao banco de dados.
+O banco de dados de cidades contém aproximadamente 181 mil cidades. É bom o suficiente para um banco de dados gratuito e bem estruturado, trabalhando em um software astrológico gratuito, mas vilarejos pequenos podem não estar listados. Portanto, para vilarejos, você deve procurar pelo nome da cidade onde ele está localizado, ou uma cidade muito próxima a ele. Ou então, a partir da versão v1.40.0, digitar as coordenadas manualmente e seguir os diálogos subsequentes para que a nova localidade seja incorporada ao banco de dados.
 
 Por exemplo, Princess Diana nasceu em Sandringham, uma pequena vila localizada no distrito de King's Lynn, no condado de Norfolk. Você verá que Sandringham não está listada. Assim, para obter o mapa dela, você deve selecionar Reino Unido como país, depois procurar por King's Lynn em Norfolk ou estado. (Condado ou Estado é a 2ª coluna na tabela de cidades). Ou fechar a janela de seleção de cidade e digitar as coordenadas manualmente.
 
@@ -491,7 +491,7 @@ As caixas de seleção aparecem na seguinte sequência:
 
 4. País (Selecione da lista rolável).
 
-5. Cidade (Digite um fragmento do nome da localidade desejada e selecione da lista rolável que aparecerá em seguida, filtrada pelo fragmento de texto digitado; o Estado/Condado/Província é exibido na 2ª coluna para ajudar a distinguir cidades homônimas).
+5. Cidade (Digite um fragmento do nome da localidade desejada e selecione da lista rolável que aparecerá em seguida, filtrada pelo fragmento de texto digitado; o Condado, quando aplicável, e o Estado/Província/Região são exibidos na 2ª coluna para ajudar a distinguir cidades homônimas).
 
 6. Fuso Horário (TZ) (Exibe o fuso horário da cidade). Na verdade, isso é exibido apenas para referência, porque o programa sempre calcula o fuso horário correto para a cidade selecionada. (Esta opção tornou-se obsoleta da versão v1.40.0 em diante, e não será exibida).
 

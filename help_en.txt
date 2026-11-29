@@ -415,7 +415,7 @@ All data is stored in an SQLite database provided by this application.
 
 We utilize an up-to-date free database of cities provided by https://github.com/dr5hn/countries-states-cities-database, which we have enhanced with structural improvements using the pytz (timezonefinder) and srtm libraries to better serve the application's needs (These libraries were only used to enhance the application's database during the development phase. They are not used by the program and you don't need to install them).
 
-The cities' database contains approximately 153 thousand cities. It is good enough for a free and well-structured database, working on a free astrological software, but small villages may not be listed. Therefore, for small villages, you should look for the name of the town where it is located, or a city very close to it. Or, from the version v1.40.0 onwards, entering the coordinates manually, and following the next dialogs to incorporate the new location to the database.
+The cities' database contains approximately 181 thousand cities. It is good enough for a free and well-structured database, working on a free astrological software, but small villages may not be listed. Therefore, for small villages, you should look for the name of the town where it is located, or a city very close to it. Or, from the version v1.40.0 onwards, entering the coordinates manually, and following the next dialogs to incorporate the new location to the database.
 
 For example, Princess Diana was born in Sandringham, a small village located in King's Lynn borough, in the county of Norfolk. You will see that Sandringham is not listed. So, to get her chart, you must select United Kingdom as the country, then look for King's Lynn in Norfolk county or state. (County or State is the 2nd column in the cities table). Or you can close the city selection window and type the coordinates manually.
 
@@ -490,7 +490,7 @@ The selection boxes appear in the following sequence:
 
 4. Country (Select from the scrolling list).
 
-5. City (Select from the scrolling list; the State/County/Province/Region is displayed in the 2nd column to help you distinguish homonymous cities).
+5. City (Select from the scrolling list; the County, when exists, and the State/Province/Region are displayed in the 2nd column to help you distinguish homonymous cities).
 
 6. Timezone (TZ) (Displays the timezone from the cities database; you may confirm or manually type a new one). Actually this is shown only for reference, because the program always calculates the correct timezone for the selected city (From version v1.40.0 onwards it is automatically selected and the dialog does not appear aanymore). (Deprecated since version v1.40.0).
 
