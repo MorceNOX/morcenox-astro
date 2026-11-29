@@ -18,7 +18,7 @@
 ** separate file. This file contains only code for the core SQLite library.
 **
 ** The content in this amalgamation comes from Fossil check-in
-** a97d48b21e48f3422aad013154a551da7f8c with changes in files:
+** 2b6b1c2b36335d34b0c4a41993be80379925 with changes in files:
 **
 **    
 */
@@ -469,10 +469,10 @@ extern "C" {
 */
 #define SQLITE_VERSION        "3.55.0"
 #define SQLITE_VERSION_NUMBER 3055000
-#define SQLITE_SOURCE_ID      "2026-11-26 13:39:23 a97d48b21e48f3422aad013154a551da7f8cdc64656713faf943187238062f5c"
+#define SQLITE_SOURCE_ID      "2026-11-29 00:37:27 2b6b1c2b36335d34b0c4a41993be80379925b6afd93f52103920d158afb0276a"
 #define SQLITE_SCM_BRANCH     "trunk"
 #define SQLITE_SCM_TAGS       ""
-#define SQLITE_SCM_DATETIME   "2026-11-26T13:39:23.510Z"
+#define SQLITE_SCM_DATETIME   "2026-11-29T00:37:27.906Z"
 
 /*
 ** CAPI3REF: Run-Time Library Version Numbers
@@ -21893,6 +21893,7 @@ SQLITE_PRIVATE void sqlite3MultiValuesEnd(Parse *pParse, Select *pVal);
 #ifndef SQLITE_OMIT_WINDOWFUNC
 SQLITE_PRIVATE void sqlite3WindowDelete(sqlite3*, Window*);
 SQLITE_PRIVATE void sqlite3WindowUnlinkFromSelect(Window*);
+SQLITE_PRIVATE void sqlite3WindowRemoveExprFromSelect(Select*, Expr*);
 SQLITE_PRIVATE void sqlite3WindowListDelete(sqlite3 *db, Window *p);
 SQLITE_PRIVATE Window *sqlite3WindowAlloc(Parse*, int, int, Expr*, int , Expr*, u8);
 SQLITE_PRIVATE void sqlite3WindowAttach(Parse*, Expr*, Window*);
@@ -21911,6 +21912,7 @@ SQLITE_PRIVATE Window *sqlite3WindowAssemble(Parse*, Window*, ExprList*, ExprLis
 # define sqlite3WindowDelete(a,b)
 # define sqlite3WindowFunctions()
 # define sqlite3WindowAttach(a,b,c)
+# define sqlite3WindowRemoveExprFromSelect(a,b)
 #endif
 
 /*
@@ -25378,6 +25380,7 @@ SQLITE_PRIVATE const char *sqlite3OpcodeName(int);
 SQLITE_PRIVATE int sqlite3VdbeMemGrow(Mem *pMem, int n, int preserve);
 SQLITE_PRIVATE int sqlite3VdbeMemClearAndResize(Mem *pMem, int n);
 SQLITE_PRIVATE int sqlite3VdbeCloseStatement(Vdbe *, int);
+SQLITE_PRIVATE int sqlite3VdbeCloseStatementIfNeeded(Vdbe*,int);
 #ifdef SQLITE_DEBUG
 SQLITE_PRIVATE int sqlite3VdbeFrameIsValid(VdbeFrame*);
 #endif
@@ -27363,6 +27366,19 @@ static int daysAfterSunday(DateTime *pDate){
 }
 
 /*
+** Append the year Y to pStr as at least 4 digits, preceded by "-" if
+** the year is negative.  This is the same format used by date() and
+** datetime().
+*/
+static void appendYear(sqlite3_str *pStr, int Y){
+  if( Y<0 ){
+    sqlite3_str_appendf(pStr, "-%04d", -Y);
+  }else{
+    sqlite3_str_appendf(pStr, "%04d", Y);
+  }
+}
+
+/*
 **    strftime( FORMAT, TIMESTRING, MOD, MOD, ...)
 **
 ** Return a string described by FORMAT.  Conversions as follows:
@@ -27435,7 +27451,8 @@ static void strftimeFunc(
         break;
       }
       case 'F': {
-        sqlite3_str_appendf(pRes, "%04d-%02d-%02d", x.Y, x.M, x.D);
+        appendYear(pRes, x.Y);
+        sqlite3_str_appendf(pRes, "-%02d-%02d", x.M, x.D);
         break;
       }
       case 'G': /* Fall thru */
@@ -27447,9 +27464,9 @@ static void strftimeFunc(
         y.validYMD = 0;
         computeYMD(&y);
         if( cf=='g' ){
-          sqlite3_str_appendf(pRes, "%02d", y.Y%100);
+          sqlite3_str_appendf(pRes, "%02d", (y.Y<0 ? -y.Y : y.Y)%100);
         }else{
-          sqlite3_str_appendf(pRes, "%04d", y.Y);
+          appendYear(pRes, y.Y);
         }
         break;
       }
@@ -27541,7 +27558,7 @@ static void strftimeFunc(
         break;
       }
       case 'Y': {
-        sqlite3_str_appendf(pRes,"%04d",x.Y);
+        appendYear(pRes, x.Y);
         break;
       }
       case '%': {
@@ -59046,7 +59063,13 @@ static SQLITE_NOINLINE sqlite3_pcache_page *pcache1FetchStage2(
   /* Step 4. Try to recycle a page. */
   if( pCache->bPurgeable
    && !pGroup->lru.pLruPrev->isAnchor
-   && ((pCache->nPage+1>=pCache->nMax) || pcache1UnderMemoryPressure(pCache))
+   && (  pCache->nPage+1>=pCache->nMax
+#ifdef SQLITE_ENABLE_MEMORY_MANAGEMENT
+      /* See discussion at bug thread 2026-11-18T20:57:17Z */
+      || pGroup->nPurgeable+1>=pGroup->nMaxPage
+#endif
+      || pcache1UnderMemoryPressure(pCache)
+      )
   ){
     PCache1 *pOther;
     pPage = pGroup->lru.pLruPrev;
@@ -63708,8 +63731,10 @@ static void pagerFixMaplimit(Pager *pPager){
   if( isOpen(fd) && fd->pMethods->iVersion>=3 ){
     sqlite3_int64 sz;
     sz = pPager->szMmap;
-    pPager->bUseFetch = (sz>0);
-    setGetterMethod(pPager);
+    if( sz>0 || pPager->nMmapOut==0 ){
+      pPager->bUseFetch = (sz>0);
+      setGetterMethod(pPager);
+    }
     sqlite3OsFileControlHint(pPager->fd, SQLITE_FCNTL_MMAP_SIZE, &sz);
   }
 #endif
@@ -69533,6 +69558,11 @@ static int walIndexRecover(Wal *pWal){
     ){
       goto finished;
     }
+
+    /* If the WAL contains no committed frames, the frame checksum chain
+    ** starts from the checksum of the WAL header. */
+    aFrameCksum[0] = pWal->hdr.aFrameCksum[0];
+    aFrameCksum[1] = pWal->hdr.aFrameCksum[1];
 
     /* Verify that the version number on the WAL format is one that
     ** are able to understand */
@@ -80760,6 +80790,10 @@ static int allocateBtreePage(
     if( rc!=SQLITE_OK ){
       releasePage(*ppPage);
       *ppPage = 0;
+    }else if( pBt->btsFlags & BTS_FAST_SECURE ){
+      /* The page may have been loaded from content that an incremental
+      ** vacuum step vacated earlier in this transaction. */
+      memset((*ppPage)->aData, 0, pBt->pageSize);
     }
     TRACE(("ALLOCATE: %u from end of file\n", *pPgno));
   }
@@ -81658,6 +81692,11 @@ static int rebuildPage(
   put2byte(&aData[hdr+3], pPg->nCell);
   put2byte(&aData[hdr+5], pData - aData);
   aData[hdr+7] = 0x00;
+  if( pPg->pBt->btsFlags & BTS_FAST_SECURE ){
+    /* Overwrite stale content in the unallocated gap with zeros when
+    ** the secure_delete option is enabled */
+    memset(pCellptr, 0, pData - pCellptr);
+  }
   return SQLITE_OK;
 }
 
@@ -81848,8 +81887,8 @@ static int editPage(
   if( iOld<iNew ){
     int nShift = pageFreeArray(pPg, iOld, iNew-iOld, pCArray);
     if( NEVER(nShift>nCell) ) return SQLITE_CORRUPT_BKPT;
-    memmove(pPg->aCellIdx, &pPg->aCellIdx[nShift*2], nCell*2);
     nCell -= nShift;
+    memmove(pPg->aCellIdx, &pPg->aCellIdx[nShift*2], nCell*2);
   }
   if( iNewEnd < iOldEnd ){
     int nTail = pageFreeArray(pPg, iNewEnd, iOldEnd - iNewEnd, pCArray);
@@ -81857,7 +81896,7 @@ static int editPage(
     nCell -= nTail;
   }
 
-  pData = &aData[get2byte(&aData[hdr+5])];
+  pData = &aData[get2byteNotZero(&aData[hdr+5])];
   if( pData<pBegin ) goto editpage_fail;
   if( NEVER(pData>pPg->aDataEnd) ) goto editpage_fail;
 
@@ -82127,7 +82166,7 @@ static void copyNodeContent(MemPage *pFrom, MemPage *pTo, int *pRC){
     assert( get2byte(&aFrom[iFromHdr+5]) <= (int)pBt->usableSize );
 
     /* Copy the b-tree node content from page pFrom to page pTo. */
-    iData = get2byte(&aFrom[iFromHdr+5]);
+    iData = get2byteNotZero(&aFrom[iFromHdr+5]);
     memcpy(&aTo[iData], &aFrom[iData], pBt->usableSize-iData);
     memcpy(&aTo[iToHdr], &aFrom[iFromHdr], pFrom->cellOffset + 2*pFrom->nCell);
 
@@ -92006,7 +92045,7 @@ SQLITE_PRIVATE void sqlite3VdbeSchemaInUse(sqlite3 *db, Vdbe *pExcept, yDbMask *
 ** If an IO error occurs, an SQLITE_IOERR_XXX error code is returned.
 ** Otherwise SQLITE_OK.
 */
-static SQLITE_NOINLINE int vdbeCloseStatement(Vdbe *p, int eOp){
+SQLITE_PRIVATE SQLITE_NOINLINE int sqlite3VdbeCloseStatement(Vdbe *p, int eOp){
   sqlite3 *const db = p->db;
   int rc = SQLITE_OK;
   int i;
@@ -92050,11 +92089,11 @@ static SQLITE_NOINLINE int vdbeCloseStatement(Vdbe *p, int eOp){
     db->nDeferredCons = p->nStmtDefCons;
     db->nDeferredImmCons = p->nStmtDefImmCons;
   }
-  return rc;
+  return sqlite3FaultSim(203) ? SQLITE_IOERR_WRITE : rc;
 }
-SQLITE_PRIVATE int sqlite3VdbeCloseStatement(Vdbe *p, int eOp){
+SQLITE_PRIVATE int sqlite3VdbeCloseStatementIfNeeded(Vdbe *p, int eOp){
   if( p->db->nStatement && p->iStatement ){
-    return vdbeCloseStatement(p, eOp);
+    return sqlite3VdbeCloseStatement(p, eOp);
   }
   return SQLITE_OK;
 }
@@ -92120,6 +92159,11 @@ SQLITE_PRIVATE int sqlite3VdbeHalt(Vdbe *p){
   ** Then the internal cache might have been left in an inconsistent
   ** state.  We need to rollback the statement transaction, if there is
   ** one, or the complete transaction if there is no statement transaction.
+  **
+  ** An SQLITE_TOOBIG error is also treated as a special error.  It can
+  ** occur after some changes have already been made by the statement, for
+  ** example when the key for a second index is too big.  So roll back the
+  ** statement transaction if there is one, or else the complete transaction.
   */
 
   assert( p->eVdbeState==VDBE_RUN_STATE );
@@ -92145,15 +92189,16 @@ SQLITE_PRIVATE int sqlite3VdbeHalt(Vdbe *p){
       isSpecialError = mrc==SQLITE_NOMEM
                     || mrc==SQLITE_IOERR
                     || mrc==SQLITE_INTERRUPT
-                    || mrc==SQLITE_FULL;
+                    || mrc==SQLITE_FULL
+                    || mrc==SQLITE_TOOBIG;
     }else{
       mrc = isSpecialError = 0;
     }
     if( isSpecialError ){
-      /* If the query was read-only and the error code is SQLITE_INTERRUPT,
-      ** no rollback is necessary. Otherwise, at least a savepoint
-      ** transaction must be rolled back to restore the database to a
-      ** consistent state.
+      /* If the query was read-only and the error code is SQLITE_INTERRUPT
+      ** or SQLITE_TOOBIG, no rollback is necessary. Otherwise, at least a
+      ** savepoint transaction must be rolled back to restore the database
+      ** to a consistent state.
       **
       ** Even if the statement is read-only, it is important to perform
       ** a statement or transaction rollback operation. If the error
@@ -92162,8 +92207,10 @@ SQLITE_PRIVATE int sqlite3VdbeHalt(Vdbe *p){
       ** pagerStress() in pager.c), the rollback is required to restore
       ** the pager to a consistent state.
       */
-      if( !p->readOnly || mrc!=SQLITE_INTERRUPT ){
-        if( (mrc==SQLITE_NOMEM || mrc==SQLITE_FULL) && p->usesStmtJournal ){
+      if( !p->readOnly || (mrc!=SQLITE_INTERRUPT && mrc!=SQLITE_TOOBIG) ){
+        if( (mrc==SQLITE_NOMEM || mrc==SQLITE_FULL || mrc==SQLITE_TOOBIG)
+         && p->usesStmtJournal
+        ){
           eStatementOp = SAVEPOINT_ROLLBACK;
         }else{
           /* We are forced to roll back the active transaction. Before doing
@@ -92245,13 +92292,13 @@ SQLITE_PRIVATE int sqlite3VdbeHalt(Vdbe *p){
     }
 
     /* If eStatementOp is non-zero, then a statement transaction needs to
-    ** be committed or rolled back. Call sqlite3VdbeCloseStatement() to
-    ** do so. If this operation returns an error, and the current statement
-    ** error code is SQLITE_OK or SQLITE_CONSTRAINT, then promote the
-    ** current statement error code.
+    ** be committed or rolled back. Call sqlite3VdbeCloseStatementIfNeeded()
+    ** to do so. If this operation returns an error, and the current
+    ** statement error code is SQLITE_OK or SQLITE_CONSTRAINT, then
+    ** promote the current statement error code.
     */
     if( eStatementOp ){
-      rc = sqlite3VdbeCloseStatement(p, eStatementOp);
+      rc = sqlite3VdbeCloseStatementIfNeeded(p, eStatementOp);
       if( rc ){
         if( p->rc==SQLITE_OK || (p->rc&0xff)==SQLITE_CONSTRAINT ){
           p->rc = rc;
@@ -99496,6 +99543,16 @@ case OP_ResultRow: {
   }
 #endif
   if( db->mallocFailed ) goto no_mem;
+
+  /* A DML statement with RETURNING makes all changes before returning.
+  ** Release the statement txn so that it cannot be closed out of order
+  ** because of another RETURNING. */
+  if( db->nStatement
+   && p->iStatement
+  ){
+    rc = sqlite3VdbeCloseStatement(p, SAVEPOINT_RELEASE);
+    if( rc ) goto abort_due_to_error;
+  }
   if( db->mTrace & SQLITE_TRACE_ROW ){
     db->trace.xV2(SQLITE_TRACE_ROW, db->pTraceArg, p, 0);
   }
@@ -113959,7 +114016,7 @@ SQLITE_PRIVATE int sqlite3ResolveOrderGroupBy(
 
 #ifndef SQLITE_OMIT_WINDOWFUNC
 /*
-** Walker callback for windowRemoveExprFromSelect().
+** Walker callback for sqlite3WindowRemoveExprFromSelect().
 */
 static int resolveRemoveWindowsCb(Walker *pWalker, Expr *pExpr){
   UNUSED_PARAMETER(pWalker);
@@ -113974,7 +114031,7 @@ static int resolveRemoveWindowsCb(Walker *pWalker, Expr *pExpr){
 ** Remove any Window objects owned by the expression pExpr from the
 ** Select.pWin list of Select object pSelect.
 */
-static void windowRemoveExprFromSelect(Select *pSelect, Expr *pExpr){
+SQLITE_PRIVATE void sqlite3WindowRemoveExprFromSelect(Select *pSelect, Expr *pExpr){
   if( pSelect->pWin ){
     Walker sWalker;
     memset(&sWalker, 0, sizeof(Walker));
@@ -113983,8 +114040,6 @@ static void windowRemoveExprFromSelect(Select *pSelect, Expr *pExpr){
     sqlite3WalkExpr(&sWalker, pExpr);
   }
 }
-#else
-# define windowRemoveExprFromSelect(a, b)
 #endif /* SQLITE_OMIT_WINDOWFUNC */
 
 /*
@@ -114058,7 +114113,7 @@ static int resolveOrderGroupBy(
         /* Since this expression is being changed into a reference
         ** to an identical expression in the result set, remove all Window
         ** objects belonging to the expression from the Select.pWin list. */
-        windowRemoveExprFromSelect(pSelect, pE);
+        sqlite3WindowRemoveExprFromSelect(pSelect, pE);
         pItem->u.x.iOrderByCol = j+1;
       }
     }
@@ -117580,6 +117635,7 @@ static int exprNodeIsConstantOrGroupBy(Walker *pWalker, Expr *pExpr){
 */
 SQLITE_PRIVATE int sqlite3ExprIsConstantOrGroupBy(Parse *pParse, Expr *p, ExprList *pGroupBy){
   Walker w;
+  if( pParse->nErr ) return 0;  /* The sequel depends on a valid AST */
   w.eCode = 1;
   w.xExprCallback = exprNodeIsConstantOrGroupBy;
   w.xSelectCallback = 0;
@@ -125488,6 +125544,14 @@ static void dropConstraintFunc(
         if( cmp==0 || (iNotNull>=0 && t==TK_NOT) ){
           if( t!=TK_NOT && t!=TK_CHECK && t!=TK_REFERENCES && t!=TK_FOREIGN ){
             errorMPrintf(ctx, "constraint may not be dropped: %s", zCons);
+            return;
+          }
+          db = sqlite3_context_db_handle(ctx);
+          if( (t==TK_REFERENCES || t==TK_FOREIGN)
+           && (db->nDeferredCons>0 || db->nDeferredImmCons>0)
+          ){
+            errorMPrintf(ctx, "cannot drop foreign key %s: deferred foreign "
+                              "key violations are pending", zCons);
             return;
           }
           iEnd = iOff;
@@ -139664,7 +139728,6 @@ static void percentCompute(sqlite3_context *pCtx, int bIsFinal){
   Percentile *p;
   int settings = SQLITE_PTR_TO_INT(sqlite3_user_data(pCtx))&1; /* Discrete? */
   unsigned i1, i2;
-  double v1, v2;
   double ix, vx;
   p = (Percentile*)sqlite3_aggregate_context(pCtx, 0);
   if( p==0 ) return;
@@ -139684,10 +139747,13 @@ static void percentCompute(sqlite3_context *pCtx, int bIsFinal){
     if( settings & 1 ){
       vx = p->a[i1];
     }else{
-      i2 = ix==(double)i1 || i1==p->nUsed-1 ? i1 : i1+1;
-      v1 = p->a[i1];
-      v2 = p->a[i2];
-      vx = v1 + (v2-v1)*(ix-i1);
+      i2 = (ix==(double)i1 || i1==p->nUsed-1) ? i1 : i1+1;
+      if( i1==i2 ){
+        vx = p->a[i1];
+      }else{
+        double f = ix - (double)i1;
+        vx = (1.0-f)*p->a[i1] + f*p->a[i2];
+      }
     }
     sqlite3_result_double(pCtx, vx);
   }
@@ -146773,7 +146839,11 @@ static const sqlite3_api_routines sqlite3Apis = {
   0,
 #endif
   /* Version 3.54.0 and later */
+#ifdef SQLITE_OMIT_COMPLETE
+  0,
+#else
   sqlite3_incomplete,
+#endif
   sqlite3_result_str
 };
 
@@ -152256,7 +152326,10 @@ static void clearSelect(sqlite3 *db, Select *p, int bFree){
     if( OK_IF_ALWAYS_TRUE(p->pWinDefn) ){
       sqlite3WindowListDelete(db, p->pWinDefn);
     }
-    while( p->pWin ){
+    /* p->pWin is always NULL here, as far as anyone knows.  But a subtle
+    ** elsewhere might change that.  It was sometimes non-NULL in
+    ** check-in 2026-11-26T23:17:14.966Z, for example. */
+    while( NEVER(p->pWin) ){
       assert( p->pWin->ppThis==&p->pWin );
       sqlite3WindowUnlinkFromSelect(p->pWin);
     }
@@ -160093,6 +160166,24 @@ SQLITE_PRIVATE void sqlite3SelectCheckOnClauses(Parse *pParse, Select *pSelect){
 }
 
 /*
+** Omit the ORDER BY clause of SELECT statement p because it cannot affect
+** the result.  The ORDER BY expressions are not freed until the Parse
+** object is cleaned up, because an outer query might have an AggInfo that
+** points into them.  Remove any window functions in the ORDER BY from
+** p->pWin, so that sqlite3WindowRewrite() does not modify them.
+*/
+static void selectOmitOrderBy(Parse *pParse, Select *p){
+  ExprList *pOrderBy = p->pOrderBy;
+  int i;
+  assert( pOrderBy!=0 );
+  for(i=0; i<pOrderBy->nExpr; i++){
+    sqlite3WindowRemoveExprFromSelect(p, pOrderBy->a[i].pExpr);
+  }
+  sqlite3ParserAddCleanup(pParse, sqlite3ExprListDeleteGeneric, pOrderBy);
+  p->pOrderBy = 0;
+}
+
+/*
 ** If p2 exists and p1 and p2 have the same number of terms, then change
 ** every term of p1 to have the same sort order as p2 and return true.
 **
@@ -160221,10 +160312,8 @@ SQLITE_PRIVATE int sqlite3Select(
         sqlite3TreeViewExprList(0, p->pOrderBy, 0, "ORDERBY");
       }
 #endif
-      sqlite3ParserAddCleanup(pParse, sqlite3ExprListDeleteGeneric,
-                              p->pOrderBy);
+      selectOmitOrderBy(pParse, p);
       testcase( pParse->earlyCleanup );
-      p->pOrderBy = 0;
     }
     /* Do not ignore DISTINCT for an EXISTS subquery with an OFFSET clause.
     ** In this case the OFFSET must be applied after duplicates are discarded,
@@ -160432,9 +160521,7 @@ SQLITE_PRIVATE int sqlite3Select(
     ){
       TREETRACE(0x800,pParse,p,
                 ("omit superfluous ORDER BY on %r FROM-clause subquery\n",i+1));
-      sqlite3ParserAddCleanup(pParse, sqlite3ExprListDeleteGeneric,
-                              pSub->pOrderBy);
-      pSub->pOrderBy = 0;
+      selectOmitOrderBy(pParse, pSub);
     }
 
     /* If the outer query contains a "complex" result set (that is,
@@ -162574,7 +162661,7 @@ SQLITE_PRIVATE void sqlite3UnlinkAndDeleteTrigger(sqlite3 *db, int iDb, const ch
 */
 static int checkColumnOverlap(IdList *pIdList, ExprList *pEList){
   int e;
-  if( pIdList==0 || NEVER(pEList==0) ) return 1;
+  if( pIdList==0 || pEList==0 ) return 1;
   for(e=0; e<pEList->nExpr; e++){
     if( sqlite3IdListIndex(pIdList, pEList->a[e].zEName)>=0 ) return 1;
   }
@@ -162757,13 +162844,17 @@ static int sqlite3ReturningSubqueryVarSelect(Walker *NotUsed, Expr *pExpr){
 
 
 /*
-** If the SELECT references the table pWalker->u.pTab, then do two things:
+** If the SELECT directly references the table pWalker->u.pTab, then do
+** two things:
 **
 **    (1) Mark the SELECT as as SF_Correlated.
 **    (2) Set pWalker->eCode to non-zero so that the caller will know
 **        that (1) has happened.
 */
-static int sqlite3ReturningSubqueryCorrelated(Walker *pWalker, Select *pSelect){
+static int sqlite3ReturningSubqueryCorrelated1(
+  Walker *pWalker,
+  Select *pSelect
+){
   int i;
   SrcList *pSrc;
   assert( pSelect!=0 );
@@ -162776,6 +162867,27 @@ static int sqlite3ReturningSubqueryCorrelated(Walker *pWalker, Select *pSelect){
       pWalker->eCode = 1;
       break;
     }
+  }
+  return WRC_Continue;
+}
+
+/*
+** Mark the SELECT as SF_Correlated if it, or any subquery nested inside
+** it, references the table pWalker->u.pTab.  This way, an outer subquery
+** that merely contains a correlated subquery is not treated as constant.
+*/
+static int sqlite3ReturningSubqueryCorrelated(
+  Walker *pWalker,
+  Select *pSelect
+){
+  Walker w2;
+  w2 = *pWalker;
+  w2.eCode = 0;
+  w2.xSelectCallback = sqlite3ReturningSubqueryCorrelated1;
+  sqlite3WalkSelect(&w2, pSelect);
+  if( w2.eCode ){
+    pSelect->selFlags |= SF_Correlated;
+    pWalker->eCode = 1;
   }
   return WRC_Continue;
 }
@@ -164285,7 +164397,8 @@ SQLITE_PRIVATE void sqlite3Update(
     if( nChangeFrom==0 ){
       sqlite3ExprCode(pParse, pRowidExpr, regNewRowid);
     }else{
-      sqlite3VdbeAddOp3(v, OP_Column, iEph, iRowidExpr, regNewRowid);
+      int nOff = (isView ? pTab->nCol : 0);
+      sqlite3VdbeAddOp3(v, OP_Column, iEph, nOff+iRowidExpr, regNewRowid);
     }
     sqlite3VdbeAddOp1(v, OP_MustBeInt, regNewRowid); VdbeCoverage(v);
     sqlite3MayAbort(pParse);
@@ -165377,7 +165490,7 @@ SQLITE_PRIVATE SQLITE_NOINLINE int sqlite3RunVacuum(
     ** amount specified, if the amount is within range */
     zFilename = sqlite3BtreeGetFilename(pTemp);
     if( ALWAYS(zFilename) ){
-      int nNew = (int)sqlite3_uri_int64(zFilename, "reserve", nRes);
+      i64 nNew = sqlite3_uri_int64(zFilename, "reserve", nRes);
       if( nNew>=0 && nNew<=255 ) nRes = nNew;
     }
   }
@@ -166784,6 +166897,35 @@ SQLITE_PRIVATE FuncDef *sqlite3VtabOverloadFunction(
   return pNew;
 }
 
+#ifndef SQLITE_OMIT_SHARED_CACHE
+/*
+** Virtual table pTab is about to be written by the statement being
+** compiled. If pTab is in a shared-cache database, arrange for the
+** statement to take a write-lock on each of pTab's shadow tables (as
+** identified by the module's xShadowName method) before it runs.
+**
+** Without this, the module's xUpdate method might fail with SQLITE_LOCKED
+** partway through, after it has already written some of its shadow tables.
+*/
+static void vtabLockShadowTables(Parse *pParse, Table *pTab){
+  sqlite3 *db = pParse->db;
+  int iDb = sqlite3SchemaToIndex(db, pTab->pSchema);
+  HashElem *k;
+
+  if( iDb==1 || !sqlite3BtreeSharable(db->aDb[iDb].pBt) ) return;
+  for(k=sqliteHashFirst(&pTab->pSchema->tblHash); k; k=sqliteHashNext(k)){
+    Table *pOther = sqliteHashData(k);
+    if( IsOrdinaryTable(pOther)
+     && sqlite3IsShadowTableOf(db, pTab, pOther->zName)
+    ){
+      sqlite3TableLock(pParse, iDb, pOther->tnum, 1, pOther->zName);
+    }
+  }
+}
+#else
+# define vtabLockShadowTables(x,y)
+#endif
+
 /*
 ** Make sure virtual table pTab is contained in the pParse->apVirtualLock[]
 ** array so that an OP_VBegin will get generated for it.  Add pTab to the
@@ -166799,6 +166941,7 @@ SQLITE_PRIVATE void sqlite3VtabMakeWritable(Parse *pParse, Table *pTab){
   for(i=0; i<pToplevel->nVtabLock; i++){
     if( pTab==pToplevel->apVtabLock[i] ) return;
   }
+  vtabLockShadowTables(pParse, pTab);
   n = (pToplevel->nVtabLock+1)*sizeof(pToplevel->apVtabLock[0]);
   apVtabLock = sqlite3Realloc(pToplevel->apVtabLock, n);
   if( apVtabLock ){
@@ -174021,13 +174164,21 @@ static SQLITE_NOINLINE void constructAutomaticIndex(
         ){
           Index *pPk = sqlite3PrimaryKeyIndex(pTable);
           CollSeq *pX = sqlite3ExprCompareCollSeq(pParse, pExpr);
-          int iPk = sqlite3TableColumnToIndex(pPk, iCol);
-          assert( iPk>=0 && iPk<pPk->nKeyCol );
-          if( sqlite3IsBinary(pX)
-           || sqlite3StrICmp(pPk->azColl[iPk], pX->zName)==0
-          ){
-            pkCols |= cMask;
+          int bOk = 1;
+          if( !sqlite3IsBinary(pX) ){
+            /* A PK column might appear more than once, with different
+            ** collations.  Every appearance must use the same collation. */
+            int iPk;
+            for(iPk=0; iPk<pPk->nKeyCol; iPk++){
+              if( pPk->aiColumn[iPk]==iCol
+               && sqlite3StrICmp(pPk->azColl[iPk], pX->zName)!=0
+              ){
+                bOk = 0;
+                break;
+              }
+            }
           }
+          if( bOk ) pkCols |= cMask;
         }
       }
     }
@@ -198371,6 +198522,7 @@ struct Fts3Table {
   int nAutoincrmerge;             /* Value configured by 'automerge' */
   u32 nLeafAdd;                   /* Number of leaf blocks added this trans */
   int bLock;                      /* Used to prevent recursive content= tbls */
+  u64 nWrite;                     /* Incremented by each xUpdate call */
   Fts3HashWrapper *pWrapper;      /* Wrapper this table is linked into */
   Fts3Table *pNextTab;            /* Next in Fts3HashWrapper.pTabList */
 
@@ -198466,6 +198618,7 @@ struct Fts3Cursor {
   int nPhrase;                    /* Number of matchable phrases in query */
   Fts3DeferredToken *pDeferred;   /* Deferred search tokens, if any */
   sqlite3_int64 iPrevId;          /* Previous id read from aDoclist */
+  u64 nWrite;                     /* Value of Fts3Table.nWrite at xFilter */
   char *pNextId;                  /* Pointer into the body of aDoclist */
   char *aDoclist;                 /* List of docids for full-text queries */
   int nDoclist;                   /* Size of buffer at aDoclist */
@@ -200381,10 +200534,14 @@ static int fts3CursorSeek(sqlite3_context *pContext, Fts3Cursor *pCsr){
       }else{
         pTab->bLock--;
         rc = sqlite3_reset(pCsr->pStmt);
-        if( rc==SQLITE_OK && ((Fts3Table *)pCsr->base.pVtab)->zContentTbl==0 ){
-          /* If no row was found and no error has occurred, then the %_content
-          ** table is missing a row that is present in the full-text index.
-          ** The data structures are corrupt.  */
+        if( rc==SQLITE_OK
+         && pTab->zContentTbl==0
+         && pCsr->nWrite==pTab->nWrite
+        ){
+          /* Unless the table has been written since the query started, if no
+          ** row was found and no error has occurred, then the %_content table
+          ** is missing a row that is present in the full-text index.
+          ** Corruption.  */
           rc = FTS_CORRUPT_VTAB;
           pCsr->isEof = 1;
         }
@@ -201878,6 +202035,7 @@ static int fts3FilterMethod(
 
   /* In case the cursor has been used before, clear it now. */
   fts3ClearCursor(pCsr);
+  pCsr->nWrite = p->nWrite;
 
   /* Set the lower and upper bounds on docids to return */
   pCsr->iMinDocid = fts3DocidRange(pDocidGe, SMALLEST_INT64);
@@ -204354,6 +204512,7 @@ static void fts3EvalRestart(
       pPhrase->doclist.pNextDocid = 0;
       pPhrase->doclist.iDocid = 0;
       pPhrase->pOrPoslist = 0;
+      pPhrase->iOrDocid = 0;
     }
 
     pExpr->iDocid = 0;
@@ -204375,9 +204534,11 @@ SQLITE_PRIVATE int sqlite3Fts3MsrCancel(Fts3Cursor *pCsr, Fts3Expr *pExpr){
   if( pExpr->bEof==0 ){
     i64 iDocid = pExpr->iDocid;
     fts3EvalRestart(pCsr, pExpr, &rc);
-    while( rc==SQLITE_OK && pExpr->iDocid!=iDocid ){
-      fts3EvalNextRow(pCsr, pExpr, &rc);
-      if( pExpr->bEof ) rc = FTS_CORRUPT_VTAB;
+    if( rc==SQLITE_OK ){
+      do {
+        fts3EvalNextRow(pCsr, pExpr, &rc);
+        if( pExpr->bEof ) rc = FTS_CORRUPT_VTAB;
+      }while( rc==SQLITE_OK && pExpr->iDocid!=iDocid );
     }
   }
   return rc;
@@ -214738,6 +214899,10 @@ SQLITE_PRIVATE int sqlite3Fts3UpdateMethod(
   int nChng = 0;                  /* Net change in number of documents */
   int bInsertDone = 0;
 
+  /* Any open cursors on this table may now refer to rows that have been
+  ** deleted. See fts3CursorSeek(). */
+  p->nWrite++;
+
   /* At this point it must be known if the %_stat table exists or not.
   ** So bHasStat may not be 2.  */
   assert( p->bHasStat==0 || p->bHasStat==1 );
@@ -216616,7 +216781,13 @@ SQLITE_PRIVATE void sqlite3Fts3Offsets(
               "%d %d %d %d ", iCol, pTerm-sCtx.aTerm, iStart, iEnd-iStart
           );
           rc = fts3StringAppend(&res, aBuffer, -1);
-        }else if( rc==SQLITE_DONE && pTab->zContentTbl==0 ){
+        }else if( rc==SQLITE_DONE
+               && pTab->zContentTbl==0
+               && pCsr->nWrite==pTab->nWrite
+        ){
+          /* The document is shorter than the position lists indicate. This
+          ** is corruption, unless the row may have been modified since
+          ** the cursor loaded its doclists. See fts3CursorSeek().  */
           rc = FTS_CORRUPT_VTAB;
         }
       }
@@ -217827,6 +217998,7 @@ struct JsonParse {
   int delta;         /* Size change due to the edit */
   u32 nIns;          /* Number of bytes to insert */
   u32 iLabel;        /* Location of label if search landed on an object value */
+  u32 iArrayIdx;     /* Index if search landed on an array element */
   u8 *aIns;          /* Content to be inserted */
 };
 
@@ -220832,6 +221004,7 @@ static u32 jsonLookupStep(
     }
   }else if( zPath[0]=='[' ){
     u64 kk = 0;
+    u64 iElem;
     x = pParse->aBlob[iRoot] & 0x0f;
     if( x!=JSONB_ARRAY )  return JSON_LOOKUP_NOTFOUND;
     n = jsonbPayloadSize(pParse, iRoot, &sz);
@@ -220865,6 +221038,7 @@ static u32 jsonLookupStep(
         return JSON_LOOKUP_PATHERROR;
       }
     }
+    iElem = kk;
     j = iRoot+n;
     iEnd = j+sz;
     while( j<iEnd ){
@@ -220872,6 +221046,7 @@ static u32 jsonLookupStep(
         if( ++pParse->iDepth >= JSON_MAX_DEPTH ){
           return JSON_LOOKUP_TOODEEP;
         }
+        pParse->iArrayIdx = (u32)iElem;
         rc = jsonLookupStep(pParse, j, &zPath[i+1], 0);
         pParse->iDepth--;
         if( pParse->delta ) jsonAfterEditSizeAdjust(pParse, iRoot);
@@ -222801,6 +222976,7 @@ struct JsonEachCursor {
   u32 i;                     /* Index in sParse.aBlob[] of current row */
   u32 iEnd;                  /* EOF when i equals or exceeds this value */
   u32 nRoot;                 /* Size of the root path in bytes */
+  u32 iRootKey;              /* Array index of the root, if it is an element */
   u8 eType;                  /* Type of the container for element i */
   u8 bRecursive;             /* True for json_tree().  False for json_each() */
   u8 eMode;                  /* 1 for json_each().  2 for jsonb_each() */
@@ -223090,20 +223266,14 @@ static int jsonEachColumn(
   switch( iColumn ){
     case JEACH_KEY: {
       if( p->nParent==0 ){
-        u32 n, j;
-        if( p->nRoot==1 ) break;
-        j = jsonEachPathLength(p);
-        n = p->nRoot - j;
-        if( n==0 ){
-          break;
-        }else if( p->path.zBuf[j]=='[' ){
-          i64 x;
-          sqlite3Atoi64(&p->path.zBuf[j+1], &x, n-1, SQLITE_UTF8);
-          sqlite3_result_int64(ctx, x);
-        }else if( p->path.zBuf[j+1]=='"' ){
-          sqlite3_result_text(ctx, &p->path.zBuf[j+2], n-3, SQLITE_TRANSIENT);
+        /* The root row of json_tree() with a ROOT path argument.  Use the
+        ** key found by the path lookup rather than reparsing the path. */
+        if( p->nRoot==1 || !p->bRecursive ) break;
+        if( p->eType==JSONB_OBJECT ){
+          jsonReturnFromBlob(&p->sParse, p->i, ctx, 1);
         }else{
-          sqlite3_result_text(ctx, &p->path.zBuf[j+1], n-1, SQLITE_TRANSIENT);
+          assert( p->eType==JSONB_ARRAY );
+          sqlite3_result_int64(ctx, p->iRootKey);
         }
         break;
       }
@@ -223325,6 +223495,7 @@ static int jsonEachFilter(
       }else{
         p->i = i;
         p->eType = JSONB_ARRAY;
+        p->iRootKey = p->sParse.iArrayIdx;
       }
     }
     jsonAppendRaw(&p->path, zRoot, p->nRoot);
@@ -225622,9 +225793,9 @@ static int rtreeBestIndex(sqlite3_vtab *tab, sqlite3_index_info *pIdxInfo){
       switch( p->op ){
         case SQLITE_INDEX_CONSTRAINT_EQ:    op = RTREE_EQ;    doOmit = 0; break;
         case SQLITE_INDEX_CONSTRAINT_GT:    op = RTREE_GT;    doOmit = 0; break;
-        case SQLITE_INDEX_CONSTRAINT_LE:    op = RTREE_LE;    break;
+        case SQLITE_INDEX_CONSTRAINT_LE:    op = RTREE_LE;    doOmit = 0; break;
         case SQLITE_INDEX_CONSTRAINT_LT:    op = RTREE_LT;    doOmit = 0; break;
-        case SQLITE_INDEX_CONSTRAINT_GE:    op = RTREE_GE;    break;
+        case SQLITE_INDEX_CONSTRAINT_GE:    op = RTREE_GE;    doOmit = 0; break;
         case SQLITE_INDEX_CONSTRAINT_MATCH: op = RTREE_MATCH; break;
         default:                            op = 0;           break;
       }
@@ -227322,7 +227493,6 @@ static void rtreenode(sqlite3_context *ctx, int nArg, sqlite3_value **apArg){
   Rtree tree;
   int ii;
   int nData;
-  int errCode;
   sqlite3_str *pOut;
   i64 nDim64;
 
@@ -227357,9 +227527,7 @@ static void rtreenode(sqlite3_context *ctx, int nArg, sqlite3_value **apArg){
     }
     sqlite3_str_append(pOut, "}", 1);
   }
-  errCode = sqlite3_str_errcode(pOut);
-  sqlite3_result_error_code(ctx, errCode);
-  sqlite3_result_text(ctx, sqlite3_str_finish(pOut), -1, sqlite3_free);
+  sqlite3_result_str(ctx, pOut, SQLITE_FINISH);
 }
 
 /* This routine implements an SQL function that returns the "depth" parameter
@@ -228264,9 +228432,9 @@ static void geopolyJsonFunc(
     int i;
     sqlite3_str_append(x, "[", 1);
     for(i=0; i<p->nVertex; i++){
-      sqlite3_str_appendf(x, "[%!g,%!g],", GeoX(p,i), GeoY(p,i));
+      sqlite3_str_appendf(x, "[%!0.17g,%!0.17g],", GeoX(p,i), GeoY(p,i));
     }
-    sqlite3_str_appendf(x, "[%!g,%!g]]", GeoX(p,0), GeoY(p,0));
+    sqlite3_str_appendf(x, "[%!0.17g,%!0.17g]]", GeoX(p,0), GeoY(p,0));
     sqlite3_result_str(context, x, SQLITE_FINISH);
     sqlite3_free(p);
   }
@@ -228366,12 +228534,12 @@ static double geopolyArea(GeoPoly *p){
   double rArea = 0.0;
   int ii;
   for(ii=0; ii<p->nVertex-1; ii++){
-    rArea += (GeoX(p,ii) - GeoX(p,ii+1))           /* (x0 - x1) */
-              * (GeoY(p,ii) + GeoY(p,ii+1))        /* (y0 + y1) */
+    rArea += ((double)GeoX(p,ii) - GeoX(p,ii+1))   /* (x0 - x1) */
+              * ((double)GeoY(p,ii) + GeoY(p,ii+1))  /* (y0 + y1) */
               * 0.5;
   }
-  rArea += (GeoX(p,ii) - GeoX(p,0))                /* (xN - x0) */
-           * (GeoY(p,ii) + GeoY(p,0))              /* (yN + y0) */
+  rArea += ((double)GeoX(p,ii) - GeoX(p,0))        /* (xN - x0) */
+           * ((double)GeoY(p,ii) + GeoY(p,0))      /* (yN + y0) */
            * 0.5;
   return rArea;
 }
@@ -228804,7 +228972,7 @@ static void geopolyAddOneSegment(
   }
   pSeg = p->aSegment + p->nSegment;
   p->nSegment++;
-  pSeg->C = (y1-y0)/(x1-x0);
+  pSeg->C = ((double)y1-y0)/((double)x1-x0);
   pSeg->B = y1 - x1*pSeg->C;
   pSeg->y0 = y0;
   pSeg->side = side;
@@ -247744,7 +247912,7 @@ struct Fts5Config {
   char *zContentExprlist;
   Fts5TokenizerConfig t;
   int bLock;                      /* True when table is preparing statement */
-
+  int bInsttokenQuery;            /* Current query uses fts5_insttoken() */
 
   /* Values loaded from the %_config table */
   int iVersion;                   /* fts5 file format 'version' */
@@ -247758,7 +247926,7 @@ struct Fts5Config {
   char *zRankArgs;                /* Arguments to rank function */
   int bSecureDelete;              /* 'secure-delete' */
   int nDeleteMerge;               /* 'deletemerge' */
-  int bPrefixInsttoken;           /* 'prefix-insttoken' */
+  int bInsttoken;                 /* 'insttoken' */
 
   /* If non-NULL, points to sqlite3_vtab.base.zErrmsg. Often NULL. */
   char **pzErrmsg;
@@ -248083,6 +248251,7 @@ static int sqlite3Fts5IndexIntegrityCheck(Fts5Index*, u64 cksum, int bUseCksum);
 static int sqlite3Fts5IndexInit(sqlite3*);
 
 static int sqlite3Fts5IndexSetCookie(Fts5Index*, int);
+static int sqlite3Fts5IndexReadCookie(Fts5Index*, int*);
 
 /*
 ** Return the total number of entries read from the %_data table by
@@ -248270,6 +248439,7 @@ static int sqlite3Fts5StorageMerge(Fts5Storage *p, int nMerge);
 static int sqlite3Fts5StorageReset(Fts5Storage *p);
 
 static void sqlite3Fts5StorageReleaseDeleteRow(Fts5Storage*);
+static int sqlite3Fts5StorageTokenizeError(Fts5Storage*);
 static int sqlite3Fts5StorageFindDeleteRow(Fts5Storage *p, i64 iDel);
 
 /*
@@ -252300,7 +252470,7 @@ static int sqlite3Fts5ConfigSetValue(
     if( bVal<0 ){
       bBadkey = 1;
     }else{
-      pConfig->bPrefixInsttoken = (bVal ? 1 : 0);
+      pConfig->bInsttoken = (bVal ? 1 : 0);
     }
 
   }else{
@@ -252328,6 +252498,12 @@ static int sqlite3Fts5ConfigLoad(Fts5Config *pConfig, int iCookie){
   pConfig->nCrisisMerge = FTS5_DEFAULT_CRISISMERGE;
   pConfig->nHashSize = FTS5_DEFAULT_HASHSIZE;
   pConfig->nDeleteMerge = FTS5_DEFAULT_DELETE_AUTOMERGE;
+  sqlite3_free(pConfig->zRank);
+  sqlite3_free(pConfig->zRankArgs);
+  pConfig->zRank = 0;
+  pConfig->zRankArgs = 0;
+  pConfig->bSecureDelete = 0;
+  pConfig->bInsttoken = 0;
 
   zSql = sqlite3Fts5Mprintf(&rc, zSelect, pConfig->zDb, pConfig->zName);
   if( zSql ){
@@ -256680,6 +256856,7 @@ struct Fts5Index {
 
   sqlite3_stmt *pDeleteFromIdx;
   sqlite3_stmt *pIdxKeyUpdate;    /* UPDATE %_idx SET term WHERE (segid,pgno) */
+  sqlite3_stmt *pIdxClearDlidx;   /* UPDATE %_idx SET pgno=pgno&~1 WHERE ... */
 
   sqlite3_stmt *pDataVersion;
   i64 iStructVersion;             /* data_version when pStruct read */
@@ -261525,7 +261702,8 @@ static void fts5SecureUpdateIdxEntry(
   assert( iPgno!=1 );
   if( p->rc==SQLITE_OK && p->pIdxKeyUpdate==0 ){
     fts5IndexPrepareStmt(p, &p->pIdxKeyUpdate, sqlite3_mprintf(
-        "UPDATE '%q'.'%q_idx' SET term=?1 WHERE (segid, (pgno/2)) = (?2, ?3)",
+        "UPDATE OR FAIL '%q'.'%q_idx' SET term=?1 "
+        "WHERE (segid, (pgno/2)) = (?2, ?3)",
         p->pConfig->zDb, p->pConfig->zName
     ));
   }
@@ -261536,6 +261714,32 @@ static void fts5SecureUpdateIdxEntry(
     sqlite3_step(p->pIdxKeyUpdate);
     p->rc = sqlite3_reset(p->pIdxKeyUpdate);
     sqlite3_bind_null(p->pIdxKeyUpdate, 1);
+  }
+}
+
+/*
+** Execute the SQL statement:
+**
+**    UPDATE %_idx SET pgno=(pgno & ~1)
+**    WHERE (segid, (pgno/2)) = ($iSegid, $iPgno);
+*/
+static void fts5SecureClearDlidxFlag(
+  Fts5Index *p,                   /* FTS5 backend object */
+  int iSegid,                     /* Id of segment */
+  int iPgno                       /* Page number within segment */
+){
+  if( p->rc==SQLITE_OK && p->pIdxClearDlidx==0 ){
+    fts5IndexPrepareStmt(p, &p->pIdxClearDlidx, sqlite3_mprintf(
+        "UPDATE '%q'.'%q_idx' SET pgno=(pgno & ~1) "
+        "WHERE (segid, (pgno/2)) = (?1, ?2)",
+        p->pConfig->zDb, p->pConfig->zName
+    ));
+  }
+  if( p->rc==SQLITE_OK ){
+    sqlite3_bind_int(p->pIdxClearDlidx, 1, iSegid);
+    sqlite3_bind_int(p->pIdxClearDlidx, 2, iPgno);
+    sqlite3_step(p->pIdxClearDlidx);
+    p->rc = sqlite3_reset(p->pIdxClearDlidx);
   }
 }
 
@@ -261806,9 +262010,15 @@ static void fts5DoSecureDelete(
   }
 
   if( pSeg->bDel ){
+    /* This branch is taken if the position-list has the delete flag set. In
+    ** this case, instead of the entry being entirely removed, it is replaced
+    ** with an entry with the delete-flag set but no positions.
+    */
     iOff += sqlite3Fts5PutVarint(&aPg[iOff], iDelta);
     aPg[iOff++] = bDetailNone ? 0x00 : 0x01;
   }else if( bLastInDoclist==0 ){
+    /* This position list is not the final one in its doclist. So it will
+    ** simply be removed.  */
     if( iNextOff!=iPgIdx ){
       u64 iNextDelta = 0;
       iNextOff += fts5GetVarint(&aPg[iNextOff], &iNextDelta);
@@ -261819,12 +262029,13 @@ static void fts5DoSecureDelete(
       }
       iOff += sqlite3Fts5PutVarint(&aPg[iOff], iDelta + iNextDelta);
     }
-  }else if(
-      pSeg->iLeafPgno==pSeg->iTermLeafPgno
-   && iStart==pSeg->iTermLeafOffset
+  }else if( pSeg->iLeafPgno==pSeg->iTermLeafPgno
+         && iStart==pSeg->iTermLeafOffset
   ){
-    /* The entry being removed was the only position list in its
-    ** doclist. Therefore the term needs to be removed as well. */
+    /* This happens when this is the last entry in the doclist, and also
+    ** the first - since the position list is on the same page as the term and
+    ** immediately follows it. The term will be removed entirely. */
+
     int iKey = 0;
     int iKeyOff = 0;
 
@@ -261842,6 +262053,13 @@ static void fts5DoSecureDelete(
       FTS5_CORRUPT_IDX(p);
       sqlite3_free(aIdx);
       return;
+    }
+
+    /* If the term being removed has a doclist-index, it is the last term
+    ** on the page. Clear the doclist-index flag in the %_idx entry so
+    ** that the doclist-index is not used for the new last term. */
+    if( pSeg->pDlidx ){
+      fts5SecureClearDlidxFlag(p, iSegid, pSeg->iTermLeafPgno);
     }
 
     /* Set iDelKeyOff to the value of the footer entry to remove from
@@ -261923,6 +262141,10 @@ static void fts5DoSecureDelete(
       }
     }
   }else if( iStart==4 ){
+    /* This branch is taken when the entry being removed is the final one
+    ** in its doclist, and also the first thing on its leaf page. So it
+    ** is possible that a term on the previous leaf page needs to be
+    ** removed as well. */
     int iPgno;
 
     assert_nc( pSeg->iLeafPgno>pSeg->iTermLeafPgno );
@@ -261966,6 +262188,12 @@ static void fts5DoSecureDelete(
           memmove(&pTerm->p[iTermOff], &pTerm->p[pTerm->szLeaf], nTermIdx);
           fts5PutU16(&pTerm->p[2], iTermOff);
           fts5DataWrite(p, iId, pTerm->p, iTermOff+nTermIdx);
+          if( pSeg->pDlidx ){
+            /* The term just removed owned a doclist-index. Clear the
+            ** doclist-index flag so that it is not used for whatever
+            ** term is now the last on page iTermLeafPgno.  */
+            fts5SecureClearDlidxFlag(p, iSegid, pSeg->iTermLeafPgno);
+          }
           if( nTermIdx==0 ){
             fts5SecureDeleteIdxEntry(p, iSegid, pSeg->iTermLeafPgno);
           }
@@ -263212,7 +263440,7 @@ static void fts5SetupPrefixIter(
   s.nBuf = 32;
   if( iIdx==0
    && p->pConfig->eDetail==FTS5_DETAIL_FULL
-   && p->pConfig->bPrefixInsttoken
+   && (p->pConfig->bInsttoken || p->pConfig->bInsttokenQuery)
   ){
     s.pTokendata = &s2;
     s2.pT = (Fts5TokenDataIter*)fts5IdxMalloc(p, SZ_FTS5TOKENDATAITER(1));
@@ -263431,6 +263659,7 @@ static int sqlite3Fts5IndexClose(Fts5Index *p){
     sqlite3_finalize(p->pDataVersion);
     sqlite3_finalize(p->pDeleteFromIdx);
     sqlite3_finalize(p->pIdxKeyUpdate);
+    sqlite3_finalize(p->pIdxClearDlidx);
     sqlite3Fts5HashFree(p->pHash);
     sqlite3_free(p->zDataTbl);
     sqlite3_free(p);
@@ -264328,6 +264557,36 @@ static int sqlite3Fts5IndexSetCookie(Fts5Index *p, int iNew){
   if( rc==SQLITE_OK ){
     sqlite3_blob_write(pBlob, aCookie, 4, 0);
     rc = sqlite3_blob_close(pBlob);
+  }
+
+  return rc;
+}
+
+/*
+** Attempt to read the 32-bit cookie value from the first 4 bytes of the
+** structure record into output variable (*piCookie). If the structure
+** record does not exist, it is not an error and (*piCookie) is left
+** unmodified.
+**
+** If an error occurs, return an SQLite error code. Otherwise, SQLITE_OK.
+*/
+static int sqlite3Fts5IndexReadCookie(Fts5Index *p, int *piCookie){
+  Fts5Config *pConfig = p->pConfig;    /* Configuration object */
+  int rc = SQLITE_OK;                  /* Return code */
+  sqlite3_blob *pBlob = 0;             /* Blob handle */
+
+  rc = sqlite3_blob_open(pConfig->db, pConfig->zDb, p->zDataTbl,
+      "block", FTS5_STRUCTURE_ROWID, 0, &pBlob
+  );
+  if( rc==SQLITE_ERROR ){
+    rc = SQLITE_OK;
+  }else if( rc==SQLITE_OK ){
+    u8 aCookie[4];
+    if( sqlite3_blob_bytes(pBlob)>=sizeof(aCookie) ){
+      rc = sqlite3_blob_read(pBlob, aCookie, sizeof(aCookie), 0);
+      if( rc==SQLITE_OK ) *piCookie = sqlite3Fts5Get32(aCookie);
+    }
+    sqlite3_blob_close(pBlob);
   }
 
   return rc;
@@ -266241,6 +266500,12 @@ struct Fts5FullTable {
   Fts5Cursor *pSortCsr;           /* Sort data from this cursor */
   int iSavepoint;                 /* Successful xSavepoint()+1 */
 
+  /* If the tokenizer fails while a row is being added to or removed from
+  ** the FTS index, the table may be left partially modified. In this case
+  ** bTokenizeError is set, and all subsequent calls to xUpdate, xFilter
+  ** and xSync fail until the transaction is rolled back.  */
+  int bTokenizeError;             /* True after a tokenizer error */
+
 #ifdef SQLITE_DEBUG
   struct Fts5TransactionState ts;
 #endif
@@ -267406,6 +267671,19 @@ static void fts5SetVtabError(Fts5FullTable *p, const char *zFormat, ...){
 }
 
 /*
+** If a tokenizer error has left table pTab partially modified (see the
+** comments above Fts5FullTable.bTokenizeError), leave an error message
+** in the vtab object and return SQLITE_ERROR. Otherwise, return SQLITE_OK.
+*/
+static int fts5CheckTokenizeError(Fts5FullTable *pTab){
+  if( pTab->bTokenizeError ){
+    fts5SetVtabError(pTab, "fts5 tokenizer error");
+    return SQLITE_ERROR;
+  }
+  return SQLITE_OK;
+}
+
+/*
 ** Arrange for subsequent calls to sqlite3Fts5Tokenize() to use the locale
 ** specified by pLocale/nLocale. The buffer indicated by pLocale must remain
 ** valid until after the final call to sqlite3Fts5Tokenize() that will use
@@ -267563,12 +267841,13 @@ static int fts5FilterMethod(
   sqlite3_value *pRowidGe = 0;    /* rowid >= ? expression (or NULL) */
   int iCol;                       /* Column on LHS of MATCH operator */
   char **pzErrmsg = pConfig->pzErrmsg;
-  int bPrefixInsttoken = pConfig->bPrefixInsttoken;
   int i;
   int iIdxStr = 0;
   Fts5Expr *pExpr = 0;
 
   assert( pConfig->bLock==0 );
+  rc = fts5CheckTokenizeError(pTab);
+  if( rc!=SQLITE_OK ) return rc;
   if( pCsr->ePlan ){
     fts5FreeCursorComponents(pCsr);
     memset(&pCsr->ePlan, 0, sizeof(Fts5Cursor) - ((u8*)&pCsr->ePlan-(u8*)pCsr));
@@ -267600,7 +267879,7 @@ static int fts5FilterMethod(
         if( rc!=SQLITE_OK ) goto filter_out;
         if( zText==0 ) zText = "";
         if( sqlite3_value_subtype(apVal[i])==FTS5_INSTTOKEN_SUBTYPE ){
-          pConfig->bPrefixInsttoken = 1;
+          pConfig->bInsttokenQuery = 1;
         }
 
         iCol = 0;
@@ -267742,7 +268021,7 @@ static int fts5FilterMethod(
  filter_out:
   sqlite3Fts5ExprFree(pExpr);
   pConfig->pzErrmsg = pzErrmsg;
-  pConfig->bPrefixInsttoken = bPrefixInsttoken;
+  pConfig->bInsttokenQuery = 0;
   return rc;
 }
 
@@ -268055,6 +268334,8 @@ static int fts5UpdateMethod(
        || sqlite3_value_type(apVal[0])==SQLITE_NULL
   );
   assert( pTab->p.pConfig->pzErrmsg==0 );
+  rc = fts5CheckTokenizeError(pTab);
+  if( rc!=SQLITE_OK ) return rc;
   if( pConfig->pgsz==0 ){
     rc = sqlite3Fts5ConfigLoad(pTab->p.pConfig, pTab->p.pConfig->iCookie);
     if( rc!=SQLITE_OK ) return rc;
@@ -268203,6 +268484,14 @@ static int fts5UpdateMethod(
   }
 
  update_out:
+  /* If the tokenizer failed, the table may have been left partially
+  ** modified. Single-row writes to virtual tables are not protected by
+  ** statement journals, so this cannot be undone here. Instead, set a flag
+  ** that causes all subsequent calls to xUpdate, xFilter and xSync to fail
+  ** until the transaction is rolled back.  */
+  if( sqlite3Fts5StorageTokenizeError(pTab->pStorage) && rc!=SQLITE_OK ){
+    pTab->bTokenizeError = 1;
+  }
   sqlite3Fts5IndexCloseReader(pTab->p.pIndex);
   pTab->p.pConfig->pzErrmsg = 0;
   return rc;
@@ -268215,6 +268504,8 @@ static int fts5SyncMethod(sqlite3_vtab *pVtab){
   int rc;
   Fts5FullTable *pTab = (Fts5FullTable*)pVtab;
   fts5CheckTransactionState(pTab, FTS5_SYNC, 0);
+  rc = fts5CheckTokenizeError(pTab);
+  if( rc!=SQLITE_OK ) return rc;
   pTab->p.pConfig->pzErrmsg = &pTab->p.base.zErrMsg;
   rc = sqlite3Fts5FlushToDisk(&pTab->p);
   pTab->p.pConfig->pzErrmsg = 0;
@@ -268240,6 +268531,7 @@ static int fts5BeginMethod(sqlite3_vtab *pVtab){
 static int fts5CommitMethod(sqlite3_vtab *pVtab){
   UNUSED_PARAM(pVtab);  /* Call below is a no-op for NDEBUG builds */
   fts5CheckTransactionState((Fts5FullTable*)pVtab, FTS5_COMMIT, 0);
+  assert( ((Fts5FullTable*)pVtab)->bTokenizeError==0 );
   return SQLITE_OK;
 }
 
@@ -268254,6 +268546,7 @@ static int fts5RollbackMethod(sqlite3_vtab *pVtab){
   fts5TripCursors(pTab);
   rc = sqlite3Fts5StorageRollback(pTab->pStorage);
   pTab->p.pConfig->pgsz = 0;
+  pTab->bTokenizeError = 0;
   return rc;
 }
 
@@ -269284,6 +269577,7 @@ static int fts5ReleaseMethod(sqlite3_vtab *pVtab, int iSavepoint){
   Fts5FullTable *pTab = (Fts5FullTable*)pVtab;
   int rc = SQLITE_OK;
   fts5CheckTransactionState(pTab, FTS5_RELEASE, iSavepoint);
+
   if( (iSavepoint+1)<pTab->iSavepoint ){
     rc = sqlite3Fts5FlushToDisk(&pTab->p);
     if( rc==SQLITE_OK ){
@@ -269303,6 +269597,7 @@ static int fts5RollbackToMethod(sqlite3_vtab *pVtab, int iSavepoint){
   int rc = SQLITE_OK;
   fts5CheckTransactionState(pTab, FTS5_ROLLBACKTO, iSavepoint);
   fts5TripCursors(pTab);
+
   if( (iSavepoint+1)<=pTab->iSavepoint ){
     pTab->p.pConfig->pgsz = 0;
     rc = sqlite3Fts5StorageRollback(pTab->pStorage);
@@ -269728,7 +270023,7 @@ static void fts5SourceIdFunc(
 ){
   assert( nArg==0 );
   UNUSED_PARAM2(nArg, apUnused);
-  sqlite3_result_text(pCtx, "fts5: 2026-11-26 13:39:23 a97d48b21e48f3422aad013154a551da7f8cdc64656713faf943187238062f5c", -1, SQLITE_TRANSIENT);
+  sqlite3_result_text(pCtx, "fts5: 2026-11-29 00:37:27 2b6b1c2b36335d34b0c4a41993be80379925b6afd93f52103920d158afb0276a", -1, SQLITE_TRANSIENT);
 }
 
 /*
@@ -270055,6 +270350,7 @@ struct Fts5Storage {
   i64 *aTotalSize;                /* Total sizes of each column */
   sqlite3_stmt *pSavedRow;
   sqlite3_stmt *aStmt[12];
+  int bTokenizeError;             /* True if a tokenizer error has occurred */
 };
 
 
@@ -270591,6 +270887,7 @@ static int fts5StorageDeleteFromIndex(
         rc = sqlite3Fts5Tokenize(pConfig, FTS5_TOKENIZE_DOCUMENT,
             pText, nText, (void*)&ctx, fts5StorageInsertCallback
         );
+        if( rc!=SQLITE_OK ) p->bTokenizeError = 1;
         p->aTotalSize[iCol-1] -= (i64)ctx.szCol;
         if( rc==SQLITE_OK && p->aTotalSize[iCol-1]<0 ){
           rc = FTS5_CORRUPT;
@@ -270627,6 +270924,17 @@ static void sqlite3Fts5StorageReleaseDeleteRow(Fts5Storage *pStorage){
   );
   sqlite3_reset(pStorage->pSavedRow);
   pStorage->pSavedRow = 0;
+}
+
+/*
+** Return true if a tokenizer error has occurred while tokenizing a
+** document to add it to or remove it from the FTS index since the most
+** recent call to this function. Clear the flag before returning.
+*/
+static int sqlite3Fts5StorageTokenizeError(Fts5Storage *p){
+  int bRet = p->bTokenizeError;
+  p->bTokenizeError = 0;
+  return bRet;
 }
 
 /*
@@ -270852,14 +271160,17 @@ static int sqlite3Fts5StorageDeleteAll(Fts5Storage *p){
   int rc;
 
   p->bTotalsValid = 0;
+  rc = sqlite3Fts5IndexReadCookie(p->pIndex, &pConfig->iCookie);
 
   /* Delete the contents of the %_data and %_docsize tables. */
-  rc = fts5ExecPrintf(pConfig->db, 0,
-      "DELETE FROM %Q.'%q_data';"
-      "DELETE FROM %Q.'%q_idx';",
-      pConfig->zDb, pConfig->zName,
-      pConfig->zDb, pConfig->zName
-  );
+  if( rc==SQLITE_OK ){
+    rc = fts5ExecPrintf(pConfig->db, 0,
+        "DELETE FROM %Q.'%q_data';"
+        "DELETE FROM %Q.'%q_idx';",
+        pConfig->zDb, pConfig->zName,
+        pConfig->zDb, pConfig->zName
+    );
+  }
   if( rc==SQLITE_OK && pConfig->bColumnsize ){
     rc = fts5ExecPrintf(pConfig->db, 0,
         "DELETE FROM %Q.'%q_docsize';", pConfig->zDb, pConfig->zName
@@ -270873,8 +271184,10 @@ static int sqlite3Fts5StorageDeleteAll(Fts5Storage *p){
   }
 
   /* Reinitialize the %_data table. This call creates the initial structure
-  ** and averages records.  */
+  ** and averages records. The cookie value is incremented first so that the
+  ** new structure record contains a new cookie value.  */
   if( rc==SQLITE_OK ){
+    pConfig->iCookie++;
     rc = sqlite3Fts5IndexReinit(p->pIndex);
   }
   if( rc==SQLITE_OK ){
@@ -270937,6 +271250,7 @@ static int sqlite3Fts5StorageRebuild(Fts5Storage *p){
               (void*)&ctx,
               fts5StorageInsertCallback
           );
+          if( rc!=SQLITE_OK ) p->bTokenizeError = 1;
           sqlite3Fts5ClearLocale(pConfig);
         }
       }
@@ -271133,6 +271447,7 @@ static int sqlite3Fts5StorageIndexInsert(
             FTS5_TOKENIZE_DOCUMENT, pText, nText, (void*)&ctx,
             fts5StorageInsertCallback
         );
+        if( rc!=SQLITE_OK ) p->bTokenizeError = 1;
         sqlite3Fts5ClearLocale(pConfig);
       }
     }
