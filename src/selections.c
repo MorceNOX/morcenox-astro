@@ -9701,7 +9701,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                 // Create a proper formatted string with better UTF-8 handling
                 char display_line[256];
                 int city_width = get_visual_width(cities[item_index]);                
-                int adm_width = get_visual_width(states[item_index]) + get_visual_width(counties[item_index]) + 3;
+                int adm_width = get_visual_width(states[item_index]) + get_visual_width(counties[item_index]) + (get_visual_width(counties[item_index]) > 0 ? 3 : 0);
                 int padding = (menu_width - 5) / 2 - city_width;
                 if (padding < 0) padding = 0;
                 int padding2 = (menu_width - 5) / 2 - adm_width;
