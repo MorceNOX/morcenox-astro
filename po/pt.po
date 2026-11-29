@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:53-0300\n"
+"POT-Creation-Date: 2026-11-29 19:29-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -5480,8 +5480,7 @@ msgstr "Erro ao tentar salvar profecções para arquivo!"
 #: src/profections.c:134
 #, c-format
 msgid "Age;Year;Activated_House;Activated_Sign_Pos;Sign_Name;Profected_Asc_Long;Lord_of_Year_Glyph;Lord_of_Year_Name\n"
-msgstr ""
-"Idade;Ano;Casa_Ativada;Signo_Ativ_Pos;Signo_Nome;Asc_Profectado_Long;Regente_Ano_Glifo;Regente_Ano_Nome\n"
+msgstr "Idade;Ano;Casa_Ativada;Signo_Ativ_Pos;Signo_Nome;Asc_Profectado_Long;Regente_Ano_Glifo;Regente_Ano_Nome\n"
 
 #: src/profections.c:144
 #, c-format

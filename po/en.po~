@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 16:18-0300\n"
+"POT-Creation-Date: 2026-11-29 19:29-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -4858,14 +4858,12 @@ msgstr ""
 
 #: src/profections.c:134
 #, c-format
-msgid ""
-"Age;Year;Activated House;Sign Glyph;Sign Name;Degrees Profected Asc;Lord of "
-"Year Glyph;Lord of Year Name\n"
+msgid "Age;Year;Activated_House;Activated_Sign_Pos;Sign_Name;Profected_Asc_Long;Lord_of_Year_Glyph;Lord_of_Year_Name\n"
 msgstr ""
 
 #: src/profections.c:144
 #, c-format
-msgid "%d;%d;House %d;%d;%s;%d;%s;%.4f;%s;%s\n"
+msgid "%d;%d;House %d;%d°%s%d';%s;%.4f;%s;%s\n"
 msgstr ""
 
 #: src/profections.c:162
@@ -5500,44 +5498,45 @@ msgstr "Enter a name for your chart (max"
 msgid "Unnamed Chart"
 msgstr "Unnamed Chart"
 
-#: src/selections.c:8736
+#: src/selections.c:8738 src/selections.c:8926 src/selections.c:8984
+#: src/selections.c:9076
 msgid " Select a Topic "
 msgstr " Select a Topic "
 
-#: src/selections.c:9041 src/selections.c:9367
+#: src/selections.c:9246 src/selections.c:9572
 #, fuzzy
 msgid " Select Country "
 msgstr "Select Country"
 
-#: src/selections.c:9043 src/selections.c:9369
+#: src/selections.c:9248 src/selections.c:9574
 msgid "Country"
 msgstr "Country"
 
-#: src/selections.c:9673
+#: src/selections.c:9878
 msgid "Select City in"
 msgstr "Select City in"
 
-#: src/selections.c:9675
+#: src/selections.c:9880
 msgid "City"
 msgstr ""
 
-#: src/selections.c:9675
+#: src/selections.c:9880
 msgid "County / State/Region/Province"
 msgstr ""
 
-#: src/selections.c:9951
+#: src/selections.c:10156
 msgid "Failed to prepare statement:"
 msgstr "Failed to prepare statement:"
 
-#: src/selections.c:10003
+#: src/selections.c:10208
 msgid "Warning: City not found in database."
 msgstr "Warning: City not found in database."
 
-#: src/selections.c:10049
+#: src/selections.c:10254
 msgid "Default city has not changed"
 msgstr "Default city has not changed"
 
-#: src/selections.c:10114
+#: src/selections.c:10319
 msgid "Default city has changed"
 msgstr "Default city has changed"
 

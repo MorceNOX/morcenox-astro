@@ -8685,7 +8685,7 @@ int select_topic(char *file, int max_width) {
     unsigned short term_h = get_terminal_height();
     
     // Calculate window size for country menu
-    int menu_width = 65;
+    int menu_width = 75;
     int menu_height = 15;
     int menu_start_x = (term_w - menu_width) / 2;
     int menu_start_y = (term_h - menu_height) / 2;

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 16:18-0300\n"
+"POT-Creation-Date: 2026-11-29 19:29-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -5479,17 +5479,13 @@ msgstr "Erro ao tentar salvar profecções para arquivo!"
 
 #: src/profections.c:134
 #, c-format
-msgid ""
-"Age;Year;Activated House;Sign Glyph;Sign Name;Degrees Profected Asc;Lord of "
-"Year Glyph;Lord of Year Name\n"
-msgstr ""
-"Idade;Ano;Casa Ativada;Signo Glifo;Signo Nome;Graus Asc Profectado;Regente "
-"do Ano Glifo;Regente do Ano Nome\n"
+msgid "Age;Year;Activated_House;Activated_Sign_Pos;Sign_Name;Profected_Asc_Long;Lord_of_Year_Glyph;Lord_of_Year_Name\n"
+msgstr "Idade;Ano;Casa_Ativada;Signo_Ativ_Pos;Signo_Nome;Asc_Profectado_Long;Regente_Ano_Glifo;Regente_Ano_Nome\n"
 
 #: src/profections.c:144
 #, c-format
-msgid "%d;%d;House %d;%d;%s;%d;%s;%.4f;%s;%s\n"
-msgstr "%d;%d;Casa %d;%d;%s;%d;%s;%.4f;%s;%s\n"
+msgid "%d;%d;House %d;%d°%s%d';%s;%.4f;%s;%s\n"
+msgstr "%d;%d;Casa %d;%d°%s%d';%s;%.4f;%s;%s\n"
 
 #: src/profections.c:162
 msgid "Profections File:"
@@ -6092,43 +6088,44 @@ msgstr "Digite um Nome para o seu Mapa"
 msgid "Unnamed Chart"
 msgstr "Mapa Sem Nome"
 
-#: src/selections.c:8736
+#: src/selections.c:8738 src/selections.c:8926 src/selections.c:8984
+#: src/selections.c:9076
 msgid " Select a Topic "
 msgstr " Selecione um Tópico "
 
-#: src/selections.c:9041 src/selections.c:9367
+#: src/selections.c:9246 src/selections.c:9572
 msgid " Select Country "
 msgstr " Selecione o País "
 
-#: src/selections.c:9043 src/selections.c:9369
+#: src/selections.c:9248 src/selections.c:9574
 msgid "Country"
 msgstr "País"
 
-#: src/selections.c:9673
+#: src/selections.c:9878
 msgid "Select City in"
 msgstr "Selecione uma Cidade em"
 
-#: src/selections.c:9675
+#: src/selections.c:9880
 msgid "City"
 msgstr "Cidade"
 
-#: src/selections.c:9675
+#: src/selections.c:9880
 msgid "County / State/Region/Province"
 msgstr "Condado / Estado/Região/Província"
 
-#: src/selections.c:9951
+#: src/selections.c:10156
 msgid "Failed to prepare statement:"
 msgstr "Falha ao preparar statement"
 
-#: src/selections.c:10003
+#: src/selections.c:10208
 msgid "Warning: City not found in database."
 msgstr "Aviso: Cidade não encontrada no banco de dados."
 
-#: src/selections.c:10049
+#: src/selections.c:10254
 msgid "Default city has not changed"
 msgstr "Cidade padrão não alterada"
 
-#: src/selections.c:10114
+#: src/selections.c:10319
 msgid "Default city has changed"
 msgstr "Cidade padrão alterada"
 
