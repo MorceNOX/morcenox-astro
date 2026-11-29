@@ -40,6 +40,7 @@ void persistir_no_disco();
 void close_database(sqlite3 *db);
 void terminate_database();
 int reconstruir_indice_cidades(sqlite3 *db);
+void compactar_e_otimizar_banco(sqlite3 *db);
 void recarregar_banco_na_ram();
 int configurar_banco(sqlite3 *db);
 void auto_vacuum(sqlite3 *db);

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 20:48-0300\n"
+"POT-Creation-Date: 2026-11-29 16:18-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -905,46 +905,46 @@ msgstr ""
 msgid " Contrantiscia Aspect Matrix Grid "
 msgstr ""
 
-#: src/db-utils.c:586
+#: src/db-utils.c:646
 msgid "No city found in 50km!"
 msgstr ""
 
-#: src/db-utils.c:586
+#: src/db-utils.c:646
 msgid "Trying 200km."
 msgstr ""
 
-#: src/db-utils.c:591
+#: src/db-utils.c:651
 msgid "No city found in 200km!"
 msgstr ""
 
-#: src/db-utils.c:591
+#: src/db-utils.c:651
 msgid "Trying 1000km."
 msgstr ""
 
-#: src/db-utils.c:596
+#: src/db-utils.c:656
 msgid "No city found in 1000km!"
 msgstr ""
 
-#: src/db-utils.c:619 src/db-utils.c:656
+#: src/db-utils.c:679 src/db-utils.c:716
 #, fuzzy
 msgid "Failed prepare statement!"
 msgstr "Failed to prepare statement:"
 
-#: src/db-utils.c:662 src/db-utils.c:667 src/db-utils.c:672 src/db-utils.c:677
-#: src/db-utils.c:682
+#: src/db-utils.c:722 src/db-utils.c:727 src/db-utils.c:732 src/db-utils.c:737
+#: src/db-utils.c:742
 msgid "Operation canceled by user!"
 msgstr ""
 
-#: src/db-utils.c:706
+#: src/db-utils.c:766
 #, fuzzy
 msgid "Failed saving city! (Country/State not found)"
 msgstr "Failed saving chart!"
 
-#: src/db-utils.c:764
+#: src/db-utils.c:824
 msgid "City saved to RAM and Disk!"
 msgstr ""
 
-#: src/db-utils.c:766
+#: src/db-utils.c:826
 #, fuzzy
 msgid "Failed to persist data correctly!"
 msgstr "Failed to prepare statement:"

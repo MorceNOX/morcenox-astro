@@ -34,6 +34,18 @@
 
 #include "var.h" // Garante o acesso à variável global_db e ao DB_PATH
 
+static int get_db_user_version(sqlite3 *db) {
+    sqlite3_stmt *stmt = NULL;
+    int version = 0;
+    if (sqlite3_prepare_v2(db, "PRAGMA user_version;", -1, &stmt, NULL) == SQLITE_OK) {
+        if (sqlite3_step(stmt) == SQLITE_ROW) {
+            version = sqlite3_column_int(stmt, 0);
+        }
+        sqlite3_finalize(stmt);
+    }
+    return version;
+}
+
 void save_ram_to_disk(sqlite3 *mem_db) {
     sqlite3 *disk_db = NULL;
     if (sqlite3_open(DB_PATH, &disk_db) == SQLITE_OK) {
@@ -94,9 +106,10 @@ sqlite3* open_database() {
     // Note: Custom collations (like ICU) and PRAGMAs must be re-applied 
     // to the new connection because they are connection-specific, not file-specific.
     configurar_banco(global_db);
+    
     activate_foreign_keys(global_db);
     auto_vacuum(global_db);
-    
+        
     if (REINDEX_DB) {
         reconstruir_indice_cidades(global_db);
         save_ram_to_disk(global_db);
@@ -181,6 +194,32 @@ int sincronizar_com_disco(sqlite3 *db, const char *sql_sync, void (*bind_func)(s
 
 
 
+void compactar_e_otimizar_banco(sqlite3 *db) {
+    char *zErrMsg = 0;
+
+    // 1. Atualiza as estatísticas dos índices para o otimizador de consultas escolher os melhores caminhos
+    if (sqlite3_exec(db, "ANALYZE;", NULL, NULL, &zErrMsg) != SQLITE_OK) {
+        fprintf(stderr, "Erro no ANALYZE: %s\n", zErrMsg);
+        sqlite3_free(zErrMsg);
+    }
+
+    // 2. Otimiza automaticamente os índices com base no uso
+    if (sqlite3_exec(db, "PRAGMA optimize;", NULL, NULL, &zErrMsg) != SQLITE_OK) {
+        fprintf(stderr, "Erro no PRAGMA optimize: %s\n", zErrMsg);
+        sqlite3_free(zErrMsg);
+    }
+
+    // 3. Compacta o arquivo, elimina espaços vazios (freelist) e desfragmenta páginas
+    // ATENÇÃO: Não pode estar dentro de uma TRANSACTION (BEGIN...COMMIT)
+    if (sqlite3_exec(db, "VACUUM;", NULL, NULL, &zErrMsg) != SQLITE_OK) {
+        fprintf(stderr, "Erro no VACUUM: %s\n", zErrMsg);
+        sqlite3_free(zErrMsg);
+    } else {
+        printf("Banco compactado e otimizado com sucesso!\n");
+    }
+}
+
+
 
 
 void close_database(sqlite3 *db) {
@@ -189,8 +228,26 @@ void close_database(sqlite3 *db) {
 }
 
 void terminate_database() {
-    // Fecha de verdade no encerramento do programa (chamar na main)
+    // Fecha de verdade no encerramento do programa (chamar na main)    
     if (global_db != NULL) {
+        // 1. Otimização leve e instantânea (< 1 ms) recomendada pelo SQLite
+        sqlite3_exec(global_db, "PRAGMA optimize;", NULL, NULL, NULL);
+
+        // 2. (Opcional) Só compacta e salva se houver mais de 500 páginas vazias (~2 MB desperdiçados)
+        sqlite3_stmt *stmt;
+        int freelist_count = 0;
+        if (sqlite3_prepare_v2(global_db, "PRAGMA freelist_count;", -1, &stmt, NULL) == SQLITE_OK) {
+            if (sqlite3_step(stmt) == SQLITE_ROW) {
+                freelist_count = sqlite3_column_int(stmt, 0);
+            }
+            sqlite3_finalize(stmt);
+        }
+
+        if (freelist_count > 500) {
+            compactar_e_otimizar_banco(global_db);
+            save_ram_to_disk(global_db);
+        }
+
         sqlite3_close(global_db);
         global_db = NULL;
     }
@@ -283,25 +340,27 @@ int configurar_banco(sqlite3 *db) {
         return 0;
     }
 
-    
-    // Executa o comando de criação do índice logo após registrar a colação
-    const char* sql_index = "CREATE INDEX IF NOT EXISTS idx_city_county_search ON cities (country, state COLLATE GLOBAL_SEM_ACENTO, city COLLATE GLOBAL_SEM_ACENTO, COALESCE(county_id, -1));";
-    if (sqlite3_exec(db, sql_index, NULL, NULL, &zErrMsg) != SQLITE_OK) {
-        fprintf(stderr, "Erro ao criar índice: %s\n", zErrMsg);
-        sqlite3_free(zErrMsg);
-        return 0;
+    // Executa os comandos de criação do índice logo após registrar a colação
+
+
+    int current_ver = get_db_user_version(db);
+    if (current_ver >= 3) {        
+        const char* sql_index = "CREATE INDEX IF NOT EXISTS idx_city_county_search ON cities (country, state COLLATE GLOBAL_SEM_ACENTO, city COLLATE GLOBAL_SEM_ACENTO, COALESCE(county_id, -1));";
+        if (sqlite3_exec(db, sql_index, NULL, NULL, &zErrMsg) != SQLITE_OK) {
+            fprintf(stderr, "Erro ao criar índice: %s\n", zErrMsg);
+            sqlite3_free(zErrMsg);
+            return 0;
+        }
+
+        const char* sql_index0 = "CREATE INDEX IF NOT EXISTS idx_counties_id_name ON counties (id, TRIM(LOWER(COALESCE(county, ''))));";
+        if (sqlite3_exec(db, sql_index0, NULL, NULL, &zErrMsg) != SQLITE_OK) {
+            fprintf(stderr, "Erro ao criar índice: %s\n", zErrMsg);
+            sqlite3_free(zErrMsg);
+            return 0;
+        }
     }
-
-
-    const char* sql_index0 = "CREATE INDEX IF NOT EXISTS idx_counties_id_name ON counties (id, TRIM(LOWER(COALESCE(county, ''))));";
-    if (sqlite3_exec(db, sql_index0, NULL, NULL, &zErrMsg) != SQLITE_OK) {
-        fprintf(stderr, "Erro ao criar índice: %s\n", zErrMsg);
-        sqlite3_free(zErrMsg);
-        return 0;
-    }
     
 
-    // Executa o comando de criação do índice logo após registrar a colação
     const char* sql_index1 = "CREATE INDEX IF NOT EXISTS idx_city_search ON cities (country, state COLLATE GLOBAL_SEM_ACENTO, city COLLATE GLOBAL_SEM_ACENTO);";
 
     if (sqlite3_exec(db, sql_index1, NULL, NULL, &zErrMsg) != SQLITE_OK) {

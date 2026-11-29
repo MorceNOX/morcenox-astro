@@ -647,6 +647,8 @@ void run_database_migrations(const char *db_path) {
             break;
         }
 
+        compactar_e_otimizar_banco(global_db);
+        save_ram_to_disk(global_db);
         
         free(sql_buf);
     }

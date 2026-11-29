@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 20:48-0300\n"
+"POT-Creation-Date: 2026-11-29 16:18-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -1108,44 +1108,44 @@ msgstr " Matriz de Aspectos com Antiscia "
 msgid " Contrantiscia Aspect Matrix Grid "
 msgstr " Matriz de Aspectos com Contrantiscia "
 
-#: src/db-utils.c:586
+#: src/db-utils.c:646
 msgid "No city found in 50km!"
 msgstr "Nenhuma cidade encontrada em 50km!"
 
-#: src/db-utils.c:586
+#: src/db-utils.c:646
 msgid "Trying 200km."
 msgstr "Tentando 200km!"
 
-#: src/db-utils.c:591
+#: src/db-utils.c:651
 msgid "No city found in 200km!"
 msgstr "Nenhuma cidade encontrada em 200km!"
 
-#: src/db-utils.c:591
+#: src/db-utils.c:651
 msgid "Trying 1000km."
 msgstr "Tentando 1000km."
 
-#: src/db-utils.c:596
+#: src/db-utils.c:656
 msgid "No city found in 1000km!"
 msgstr "Nenhuma cidade encontrada em 1000km!"
 
-#: src/db-utils.c:619 src/db-utils.c:656
+#: src/db-utils.c:679 src/db-utils.c:716
 msgid "Failed prepare statement!"
 msgstr "Falha ao preparar statement"
 
-#: src/db-utils.c:662 src/db-utils.c:667 src/db-utils.c:672 src/db-utils.c:677
-#: src/db-utils.c:682
+#: src/db-utils.c:722 src/db-utils.c:727 src/db-utils.c:732 src/db-utils.c:737
+#: src/db-utils.c:742
 msgid "Operation canceled by user!"
 msgstr "Operação cancelada pelo usuário!"
 
-#: src/db-utils.c:706
+#: src/db-utils.c:766
 msgid "Failed saving city! (Country/State not found)"
 msgstr "Falha ao salvar cidade! (País/Estado não encontrado)"
 
-#: src/db-utils.c:764
+#: src/db-utils.c:824
 msgid "City saved to RAM and Disk!"
 msgstr "Cidade salva na memória RAM e no Disco!"
 
-#: src/db-utils.c:766
+#: src/db-utils.c:826
 msgid "Failed to persist data correctly!"
 msgstr "Falha ao persistir os dados!"
 
