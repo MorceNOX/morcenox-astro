@@ -12000,56 +12000,7 @@ void open_menu_tables(ContextoMenu *ctx) {
                         }
                     }
                     
-                    // Coluna exata da scrollbar
-                    //int col_scrollbar_absoluta = getbegx(win) + (getmaxx(win) - 2);
-
-                    //========================================================
-                    //PRIORIDADE 1: O clique ocorreu EXATAMENTE na barra?
-                    //========================================================
-                    if (event.x == col_scrollbar_absoluta) {
-                        
-                        // Guardamos a posição relativa atual do item selecionado na tela antes do clique
-                        int posicao_relativa_tela = selected_index - scroll_offset;
-                        if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
-                            posicao_relativa_tela = 0; // Fallback de segurança
-                        }
-
-                        int offset_inicio_barra = 1; 
-                        int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
-
-                        if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {
-                            
-                            int max_scroll_y = total_opcoes - max_display_items;
-                            if (max_scroll_y < 0) max_scroll_y = 0;
-
-                            if (max_display_items > 1 && max_scroll_y > 0) {
-                                int novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);
-                                
-                                if (novo_offset < 0) novo_offset = 0;
-                                if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
-
-                                // 1. Atualiza o offset de rolagem da janela
-                                scroll_offset = novo_offset;
-
-                                // 2. CORREÇÃO: Atualiza a seleção acompanhando a nova página
-                                selected_index = scroll_offset + posicao_relativa_tela;
-
-                                // 3. Proteções para não estourar os limites do vetor de opções
-                                if (selected_index >= total_opcoes) {
-                                    selected_index = total_opcoes - 1;
-                                    
-                                    // Se o ajuste forçado jogar a seleção para fora da tela, recalcula o scroll
-                                    if (selected_index < scroll_offset) {
-                                        scroll_offset = selected_index - max_display_items + 1;
-                                        if (scroll_offset < 0) scroll_offset = 0;
-                                    }
-                                }
-                                if (selected_index < 0) {
-                                    selected_index = 0;
-                                }
-                            }
-                        }
-                    }
+                    
 
                     // ========================================================
                     // PRIORIDADE 2: Se não foi na barra, verifica se foi no texto

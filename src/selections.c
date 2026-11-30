@@ -9341,7 +9341,7 @@ int select_country(char *country_chart) {
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(country_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 2);
+        desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 1);
         wattroff(country_win, COLOR_PAIR(28) | flag);
 
         wnoutrefresh(country_win);
@@ -9608,8 +9608,10 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     mvwprintw(country_win, 0, col_fechar + 1, "✖");
     wattroff(country_win, COLOR_PAIR(22) | A_BOLD);
     
-    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
-    mouseinterval(188);
+    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+    mouseinterval(166);
+
+    drag_and_drop_on();
 
     int country_selected = 0;
     int key;
@@ -9668,8 +9670,11 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(country_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 2);
+        desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 1);
         wattroff(country_win, COLOR_PAIR(28) | flag);
+
+        mvwaddstr(country_win, 1, menu_width - 2, "▲");
+        mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
 
         wnoutrefresh(country_win);
 
@@ -9770,56 +9775,331 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                     int linha_clique_dados = linha_clique_janela - offset_inicio_dados;
 
 
-                    // 2. Verifica se o clique ocorreu exatamente na coluna da barra
-                    if (event.x == col_scrollbar_absoluta) {
-                        
-                        // Guardamos qual era a posição relativa do item selecionado na tela antes do clique
-                        // Exemplo: se o item selecionado era o 3º visível na tela, a posicao_relativa_tela será 2
-                        int posicao_relativa_tela = selected_country_index - country_scroll_offset;
-                        if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
-                            posicao_relativa_tela = 0; // Fallback caso estivesse fora da tela por algum motivo
-                        }
 
-                        // 3. Descobre a linha clicada em relação ao início da janela 'city_win'
-                        int linha_clique_janela = event.y - getbegy(country_win);
-                        
-                        int offset_inicio_barra = 2 + 1; 
-                        
-                        // Calcula qual "degrau" da barra o usuário clicou (0 até max_display_items - 1)
-                        int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
 
-                        // 4. Verifica se o clique ocorreu dentro dos limites verticais da barra
-                        if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {
+
+                    
+                    
+                    // --- CLIQUE NA SETA PARA CIMA (▲) ---
+                    if (event.x == col_scrollbar_absoluta && linha_clique_janela == 1) {
+                        if (event.bstate & BUTTON1_PRESSED) {
+                            // Define temporariamente a janela como não-bloqueante para checar o release
+                            nodelay(country_win, TRUE); 
                             
-                            // Calcula o limite máximo que o country_scroll_offset pode atingir
+                            while (1) {
+                                if (country_scroll_offset > 0) {
+                                    country_scroll_offset--; // Rola 1 por 1 ou 2 por 2 enquanto pressionado
+                                    
+                                    if (selected_country_index > 0) {
+                                        selected_country_index--;
+                                        // Adjust scroll offset if needed
+                                        if (selected_country_index < country_scroll_offset) {
+                                            country_scroll_offset = selected_country_index;
+                                        }
+                                    }
+
+
+                                    werase(country_win);
+                                    wattron(country_win, COLOR_PAIR(22) | A_DIM);
+                                    box(country_win, 0, 0);        
+                                    wattroff(country_win, COLOR_PAIR(22) | A_DIM);
+
+                                    wattron(country_win, A_BOLD);
+
+                                    const char *title1 = _(" Select Country ");
+                                    mvwprintw(country_win, 0, (menu_width - get_visual_width(title1)) / 2, title1);
+                                    mvwprintw(country_win, 1, 2, _("Country"));
+                                    wattroff(country_win, A_BOLD);
+
+                                    wattron(country_win, COLOR_PAIR(22)); // Cor padrão para os colchetes
+                                    mvwprintw(country_win, 0, col_fechar, "[");
+                                    mvwprintw(country_win, 0, col_fechar + 2, "]");
+                                    wattroff(country_win, COLOR_PAIR(22));
+
+                                    wattron(country_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    mvwprintw(country_win, 0, col_fechar + 1, "✖");
+                                    wattroff(country_win, COLOR_PAIR(22) | A_BOLD);
+
+                                    wattron(country_win, COLOR_PAIR(29) | A_DIM);
+                                    wmove(country_win, 2, 2);
+                                    whline(country_win, ACS_HLINE, menu_width - 5);
+                                    wattroff(country_win, COLOR_PAIR(29) | A_DIM);
+                                    
+                                    //wrefresh(country_win);
+                                    
+                                    // Draw country items with proper scrolling
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + country_scroll_offset;
+                                        if (item_index < country_count) {
+                                            int attr = (item_index == selected_country_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(country_win, attr);
+                                            mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index], menu_width - 5 - get_visual_width(countries[item_index]) - 1, "");
+                                            wattroff(country_win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 1);
+
+                                    mvwaddstr(country_win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(country_win);
+                                    doupdate();
+                                }
+                                
+                                // Pausa curta (em microssegundos) para controlar a velocidade da rolagem
+                                napms(125); 
+
+                                // Verifica se há um novo evento de mouse indicando o RELEASE
+                                int ch_check = wgetch(country_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break; // O usuário soltou o botão, para a rolagem!
+                                        }
+                                    }
+                                }
+                            }
+                            nodelay(country_win, FALSE); // Restaura o modo bloqueante original
+                        }
+                    }
+                    
+                    // --- CLIQUE NA SETA PARA BAIXO (▼) ---
+                    else if (event.x == col_scrollbar_absoluta && linha_clique_janela == menu_height - 2) {
+                        if (event.bstate & BUTTON1_PRESSED) {
+                            nodelay(country_win, TRUE);
+                            
+                            while (1) {
+                                if (country_scroll_offset < country_count - max_display_items) {
+                                    country_scroll_offset++;
+
+                                    if (selected_country_index < country_count - 1) {
+                                        selected_country_index++;
+                                        // Adjust scroll offset if needed
+                                        if (selected_country_index >= country_scroll_offset + max_display_items) {
+                                            country_scroll_offset = selected_country_index - max_display_items + 1;
+                                        }
+                                    }
+                                    
+                                    werase(country_win);
+                                    wattron(country_win, COLOR_PAIR(22) | A_DIM);
+                                    box(country_win, 0, 0);        
+                                    wattroff(country_win, COLOR_PAIR(22) | A_DIM);
+
+                                    wattron(country_win, A_BOLD);
+
+                                    const char *title1 = _(" Select Country ");
+                                    mvwprintw(country_win, 0, (menu_width - get_visual_width(title1)) / 2, title1);
+                                    mvwprintw(country_win, 1, 2, _("Country"));
+                                    wattroff(country_win, A_BOLD);
+
+                                    wattron(country_win, COLOR_PAIR(22)); // Cor padrão para os colchetes
+                                    mvwprintw(country_win, 0, col_fechar, "[");
+                                    mvwprintw(country_win, 0, col_fechar + 2, "]");
+                                    wattroff(country_win, COLOR_PAIR(22));
+
+                                    wattron(country_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    mvwprintw(country_win, 0, col_fechar + 1, "✖");
+                                    wattroff(country_win, COLOR_PAIR(22) | A_BOLD);
+
+                                    wattron(country_win, COLOR_PAIR(29) | A_DIM);
+                                    wmove(country_win, 2, 2);
+                                    whline(country_win, ACS_HLINE, menu_width - 5);
+                                    wattroff(country_win, COLOR_PAIR(29) | A_DIM);
+                                    
+                                    //wrefresh(country_win);
+                                    
+                                    // Draw country items with proper scrolling
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + country_scroll_offset;
+                                        if (item_index < country_count) {
+                                            int attr = (item_index == selected_country_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(country_win, attr);
+                                            mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index], menu_width - 5 - get_visual_width(countries[item_index]) - 1, "");
+                                            wattroff(country_win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 1);
+                                    
+                                    mvwaddstr(country_win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(country_win);
+                                    doupdate();
+                                } else {
+                                    break; // Chegou ao fim do arquivo
+                                }
+                                
+                                napms(125); // Velocidade da rolagem (80 milissegundos)
+
+                                int ch_check = wgetch(country_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            nodelay(country_win, FALSE);
+                        }
+                    }
+                  
+                    // 2. Verifica se o clique do mouse ocorreu exatamente na coluna da barra de rolagem
+                    else if (event.x == col_scrollbar_absoluta) {
+                        if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
+                            nodelay(country_win, TRUE);
+
+                            int posicao_relativa_tela = selected_country_index - country_scroll_offset;
+                            if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
+                                posicao_relativa_tela = 0; // Fallback de segurança
+                            }
+
+
+                            
+                            // --- DETECÇÃO DO TRILHO (O SEGREDO PARA EVITAR O SALTO) ---
                             int max_scroll_y = country_count - max_display_items;
                             if (max_scroll_y < 0) max_scroll_y = 0;
 
-                            if (max_display_items > 1 && max_scroll_y > 0) {
-                                // Mapeia proporcionalmente a linha clicada para o novo offset de dados
-                                int novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);
-                                
-                                // Garante que o valor respeite as barreiras de limite do offset
+                            // Calcula exatamente qual é a linha visual atual do trilho na tela
+                            int linha_trilho_atual = 0;
+                            if (max_scroll_y > 0 && max_display_items > 1) {
+                                linha_trilho_atual = (country_scroll_offset * (max_display_items - 1)) / max_scroll_y;
+                            }
+                            // Ajusta para a coordenada interna da janela (considerando o offset inicial 2)
+                            int linha_trilho_janela = linha_trilho_atual + 2;
+
+                            // Se o clique foi EXATAMENTE em cima do trilho, entramos no modo de arrasto relativo
+                            int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
+                            
+                            // Guarda a posição inicial do clique para calcular o deslocamento (delta)
+                            int linha_inicial_mouse = linha_clique_janela;
+                            int scroll_offset_original = country_scroll_offset;
+
+                            while (1) {
+                                int novo_offset = country_scroll_offset;
+
+                                if (modo_arrasto_trilho) {
+                                    // MODO ARRASTO RELATIVO: Move proporcionalmente ao movimento da mão do usuário
+                                    int delta_mouse = linha_clique_janela - linha_inicial_mouse;
+                                    if (max_display_items > 1 && max_scroll_y > 0) {
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_display_items - 1);
+                                        novo_offset = scroll_offset_original + delta_scroll;
+                                    }
+                                } else {
+                                    // MODO CLIQUE ABSOLUTO: Mantém o comportamento de teleportar se clicar fora do trilho
+                                    int offset_inicio_barra = 2; 
+                                    int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
+
+                                    if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {                            
+                                        if (max_display_items > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);                                
+                                        }
+                                    }
+                                }
+
+                                // Limita os valores para não estourar os limites do arquivo
                                 if (novo_offset < 0) novo_offset = 0;
                                 if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
 
-                                // Atualiza o offset de rolagem
-                                country_scroll_offset = novo_offset;
+                                if (country_scroll_offset != novo_offset) {
+                                    country_scroll_offset = novo_offset;
 
-                                // 5. ATUALIZA A SELEÇÃO:
-                                // Nova seleção tenta manter o mesmo elemento relativo na tela
-                                selected_country_index = country_scroll_offset + posicao_relativa_tela;
+                                    selected_country_index = country_scroll_offset + posicao_relativa_tela;
 
-                                // Garante que o índice selecionado não passe do total de cidades cadastrado
-                                if (selected_country_index >= country_count) {
-                                    selected_country_index = country_count - 1;
+                                    // 3. Proteções para não estourar os limites do vetor de opções
+                                    if (selected_country_index >= country_count) {
+                                        selected_country_index = country_count - 1;
+                                        
+                                        // Se o ajuste forçado jogar a seleção para fora da tela, recalcula o scroll
+                                        if (selected_country_index < country_scroll_offset) {
+                                            country_scroll_offset = selected_country_index - max_display_items + 1;
+                                            if (country_scroll_offset < 0) country_scroll_offset = 0;
+                                        }
+                                    }
+                                    if (selected_country_index < 0) {
+                                        selected_country_index = 0;
+                                    }
+
+                                    // Redesenha a interface
+                                    
+                                    werase(country_win);
+                                    wattron(country_win, COLOR_PAIR(22) | A_DIM);
+                                    box(country_win, 0, 0);        
+                                    wattroff(country_win, COLOR_PAIR(22) | A_DIM);
+
+                                    wattron(country_win, A_BOLD);
+
+                                    const char *title1 = _(" Select Country ");
+                                    mvwprintw(country_win, 0, (menu_width - get_visual_width(title1)) / 2, title1);
+                                    mvwprintw(country_win, 1, 2, _("Country"));
+                                    wattroff(country_win, A_BOLD);
+
+                                    wattron(country_win, COLOR_PAIR(22)); // Cor padrão para os colchetes
+                                    mvwprintw(country_win, 0, col_fechar, "[");
+                                    mvwprintw(country_win, 0, col_fechar + 2, "]");
+                                    wattroff(country_win, COLOR_PAIR(22));
+
+                                    wattron(country_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    mvwprintw(country_win, 0, col_fechar + 1, "✖");
+                                    wattroff(country_win, COLOR_PAIR(22) | A_BOLD);
+
+                                    wattron(country_win, COLOR_PAIR(29) | A_DIM);
+                                    wmove(country_win, 2, 2);
+                                    whline(country_win, ACS_HLINE, menu_width - 5);
+                                    wattroff(country_win, COLOR_PAIR(29) | A_DIM);
+                                    
+                                    //wrefresh(country_win);
+                                    
+                                    // Draw country items with proper scrolling
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + country_scroll_offset;
+                                        if (item_index < country_count) {
+                                            int attr = (item_index == selected_country_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(country_win, attr);
+                                            mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index], menu_width - 5 - get_visual_width(countries[item_index]) - 1, "");
+                                            wattroff(country_win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 1);
+                                    
+                                    mvwaddstr(country_win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(country_win);
+                                    doupdate();
+
                                 }
-                                if (selected_country_index < 0) {
-                                    selected_country_index = 0;
+
+                                // Se foi apenas um clique rápido fora do trilho, encerra imediatamente
+                                if ((event.bstate & BUTTON1_CLICKED) && !modo_arrasto_trilho) {
+                                    break;
+                                }
+
+                                napms(10); 
+
+                                int ch_check = wgetch(country_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                        linha_clique_janela = check_event.y - getbegy(country_win);
+                                    }
+                                } else if (ch_check != ERR) {
+                                    ungetch(ch_check);
+                                    break;
                                 }
                             }
+                            nodelay(country_win, FALSE);
                         }
                     }
+                    
                     // ========================================================
                     // CASO B: O clique ocorreu no TEXTO de uma cidade
                     // ========================================================
@@ -9858,11 +10138,15 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                 delwin(country_win);
                 delwin(country_shadow);
                 close_database(db);
+
+                drag_and_drop_off();
+
                 return 0;
                 break;
         
         }
     }
+    drag_and_drop_off();
     
     // Get the selected country
     const char *selected_country_name = countries[selected_country_index];
@@ -9917,8 +10201,10 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     mvwprintw(city_win, 0, col_fechar + 1, "✖");
     //wattroff(city_win, COLOR_PAIR(22) | A_BOLD);
 
-    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
-    mouseinterval(188);
+    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+    mouseinterval(166);
+
+    drag_and_drop_on();
 
     // Clear and draw shadow
     werase(city_shadow);
@@ -9973,7 +10259,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                 int adm_width = get_visual_width(states[item_index]) + get_visual_width(counties[item_index]) + (get_visual_width(counties[item_index]) > 0 ? 3 : 0);
                 int padding = (menu_width - 5) / 2 - city_width;
                 if (padding < 0) padding = 0;
-                int padding2 = (menu_width - 5) / 2 - adm_width;
+                int padding2 = (menu_width - 5) / 2 - adm_width - 1;
                 if (padding2 < 0) padding2 = 0;
                 
                 // Make sure we're handling UTF-8 properly - use mbstowcs for length calculation
@@ -9994,9 +10280,12 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(city_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(city_win, city_scroll_offset, city_count, max_display_items, 2);
+        desenhar_scrollbar(city_win, city_scroll_offset, city_count, max_display_items, 1);
         wattroff(city_win, COLOR_PAIR(28) | flag);
 
+        mvwaddstr(city_win, 1, menu_width - 2, "▲");
+        mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
+                                    
         wnoutrefresh(city_win);
 
         doupdate();
@@ -10089,6 +10378,9 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                             delwin(city_win);
                             delwin(city_shadow);
                             close_database(db);
+
+                            drag_and_drop_off();
+
                             return 0;
                         }
                         break;
@@ -10101,56 +10393,405 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                     int offset_inicio_dados = 2 + 1; 
                     int linha_clique_dados = linha_clique_janela - offset_inicio_dados;
 
-                    // 2. Verifica se o clique ocorreu exatamente na coluna da barra
-                    if (event.x == col_scrollbar_absoluta) {
-                        
-                        // Guardamos qual era a posição relativa do item selecionado na tela antes do clique
-                        // Exemplo: se o item selecionado era o 3º visível na tela, a posicao_relativa_tela será 2
-                        int posicao_relativa_tela = selected_city_index - city_scroll_offset;
-                        if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
-                            posicao_relativa_tela = 0; // Fallback caso estivesse fora da tela por algum motivo
-                        }
-
-                        // 3. Descobre a linha clicada em relação ao início da janela 'city_win'
-                        int linha_clique_janela = event.y - getbegy(city_win);
-                        
-                        int offset_inicio_barra = 2 + 1; 
-                        
-                        // Calcula qual "degrau" da barra o usuário clicou (0 até max_display_items - 1)
-                        int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
-
-                        // 4. Verifica se o clique ocorreu dentro dos limites verticais da barra
-                        if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {
+                    
+                    // --- CLIQUE NA SETA PARA CIMA (▲) ---
+                    if (event.x == col_scrollbar_absoluta && linha_clique_janela == 1) {
+                        if (event.bstate & BUTTON1_PRESSED) {
+                            // Define temporariamente a janela como não-bloqueante para checar o release
+                            nodelay(city_win, TRUE); 
                             
-                            // Calcula o limite máximo que o city_scroll_offset pode atingir
+                            while (1) {
+                                if (city_scroll_offset > 0) {
+                                    city_scroll_offset--; // Rola 1 por 1 ou 2 por 2 enquanto pressionado
+
+                                    if (selected_city_index < city_scroll_offset) {
+                                        city_scroll_offset = selected_city_index;
+                                    }
+                                    
+                                    if (selected_city_index > 0) {
+                                        selected_city_index--;
+                                        // Adjust scroll offset if needed
+                                        if (selected_city_index < city_scroll_offset) {
+                                            city_scroll_offset = selected_city_index;
+                                        }
+                                    }
+
+                                    werase(city_win);
+                                    wattron(city_win, COLOR_PAIR(22) | A_DIM);
+                                    box(city_win, 0, 0);
+                                    wattroff(city_win, COLOR_PAIR(22) | A_DIM);
+
+                                    wattron(city_win, A_BOLD);
+
+                                    const char *title2 = _("Select City in");
+                                    mvwprintw(city_win, 0, (menu_width - get_visual_width(title2) - get_visual_width(selected_country_name)) / 2, " %s %s ", title2, selected_country_name);
+                                    mvwprintw(city_win, 1, 2, _("City")); mvwprintw(city_win, 1, (menu_width) / 2, _("County / State/Region/Province"));
+                                    wattroff(city_win, A_BOLD);
+
+                                    wattron(city_win, COLOR_PAIR(22)); // Cor padrão para os colchetes
+                                    mvwprintw(city_win, 0, col_fechar, "[");
+                                    mvwprintw(city_win, 0, col_fechar + 2, "]");
+                                    wattroff(city_win, COLOR_PAIR(22));
+
+                                    wattron(city_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    mvwprintw(city_win, 0, col_fechar + 1, "✖");
+                                    wattroff(city_win, COLOR_PAIR(22) | A_BOLD);
+                                    
+                                    wattron(city_win, COLOR_PAIR(29) | A_DIM);
+                                    wmove(city_win, 2, 2);
+                                    whline(city_win, ACS_HLINE, menu_width - 4);
+                                    wattroff(city_win, COLOR_PAIR(29) | A_DIM);
+
+                                    //wrefresh(city_win);
+                                    
+                                    
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + city_scroll_offset;
+                                        if (item_index < city_count) {
+                                            int attr = (item_index == selected_city_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(city_win, attr);
+                                            
+                                            // Create a proper formatted string with better UTF-8 handling
+                                            char display_line[256];
+                                            int city_width = get_visual_width(cities[item_index]);                
+                                            int adm_width = get_visual_width(states[item_index]) + get_visual_width(counties[item_index]) + (get_visual_width(counties[item_index]) > 0 ? 3 : 0);
+                                            int padding = (menu_width - 5) / 2 - city_width;
+                                            if (padding < 0) padding = 0;
+                                            int padding2 = (menu_width - 5) / 2 - adm_width - 1;
+                                            if (padding2 < 0) padding2 = 0;
+                                            
+                                            // Make sure we're handling UTF-8 properly - use mbstowcs for length calculation
+                                            snprintf(display_line, sizeof(display_line), " %s%*s%s%s%s%*s ", 
+                                                    cities[item_index], 
+                                                    padding, 
+                                                    "",
+                                                    counties[item_index],
+                                                    get_visual_width(counties[item_index]) > 0 ? " / " : "", 
+                                                    states[item_index],
+                                                    padding2,
+                                                    "");
+                                            
+                                            mvwprintw(city_win, i + 3, 1, "%s", display_line);
+                                            wattroff(city_win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(city_win, city_scroll_offset, city_count, max_display_items, 1);
+
+                                    mvwaddstr(city_win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(city_win);
+                                    doupdate();
+                                }
+                                
+                                // Pausa curta (em microssegundos) para controlar a velocidade da rolagem
+                                napms(125); 
+
+                                // Verifica se há um novo evento de mouse indicando o RELEASE
+                                int ch_check = wgetch(city_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break; // O usuário soltou o botão, para a rolagem!
+                                        }
+                                    }
+                                }
+                                
+                            }
+                            nodelay(city_win, FALSE); // Restaura o modo bloqueante original
+                        }
+                    }
+                    
+                    // --- CLIQUE NA SETA PARA BAIXO (▼) ---
+                    else if (event.x == col_scrollbar_absoluta && linha_clique_janela == menu_height - 2) {
+                        if (event.bstate & BUTTON1_PRESSED) {
+                            nodelay(city_win, TRUE);
+                            
+                            while (1) {
+                                if (city_scroll_offset < city_count - max_display_items) {
+                                    city_scroll_offset++;
+
+                                    if (selected_city_index >= city_scroll_offset + max_display_items) {
+                                        city_scroll_offset = selected_city_index - max_display_items + 1;
+                                    }
+
+                                    if (selected_city_index < city_count - 1) {
+                                        selected_city_index++;
+                                        // Adjust scroll offset if needed
+                                        if (selected_city_index >= city_scroll_offset + max_display_items) {
+                                            city_scroll_offset = selected_city_index - max_display_items + 1;
+                                        }
+                                    }
+                                    
+                                    werase(city_win);
+                                    wattron(city_win, COLOR_PAIR(22) | A_DIM);
+                                    box(city_win, 0, 0);
+                                    wattroff(city_win, COLOR_PAIR(22) | A_DIM);
+
+                                    wattron(city_win, A_BOLD);
+
+                                    const char *title2 = _("Select City in");
+                                    mvwprintw(city_win, 0, (menu_width - get_visual_width(title2) - get_visual_width(selected_country_name)) / 2, " %s %s ", title2, selected_country_name);
+                                    mvwprintw(city_win, 1, 2, _("City")); mvwprintw(city_win, 1, (menu_width) / 2, _("County / State/Region/Province"));
+                                    wattroff(city_win, A_BOLD);
+
+                                    wattron(city_win, COLOR_PAIR(22)); // Cor padrão para os colchetes
+                                    mvwprintw(city_win, 0, col_fechar, "[");
+                                    mvwprintw(city_win, 0, col_fechar + 2, "]");
+                                    wattroff(city_win, COLOR_PAIR(22));
+
+                                    wattron(city_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    mvwprintw(city_win, 0, col_fechar + 1, "✖");
+                                    wattroff(city_win, COLOR_PAIR(22) | A_BOLD);
+                                    
+                                    wattron(city_win, COLOR_PAIR(29) | A_DIM);
+                                    wmove(city_win, 2, 2);
+                                    whline(city_win, ACS_HLINE, menu_width - 4);
+                                    wattroff(city_win, COLOR_PAIR(29) | A_DIM);
+
+                                    //wrefresh(city_win);
+                                    
+                                    
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + city_scroll_offset;
+                                        if (item_index < city_count) {
+                                            int attr = (item_index == selected_city_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(city_win, attr);
+                                            
+                                            // Create a proper formatted string with better UTF-8 handling
+                                            char display_line[256];
+                                            int city_width = get_visual_width(cities[item_index]);                
+                                            int adm_width = get_visual_width(states[item_index]) + get_visual_width(counties[item_index]) + (get_visual_width(counties[item_index]) > 0 ? 3 : 0);
+                                            int padding = (menu_width - 5) / 2 - city_width;
+                                            if (padding < 0) padding = 0;
+                                            int padding2 = (menu_width - 5) / 2 - adm_width - 1;
+                                            if (padding2 < 0) padding2 = 0;
+                                            
+                                            // Make sure we're handling UTF-8 properly - use mbstowcs for length calculation
+                                            snprintf(display_line, sizeof(display_line), " %s%*s%s%s%s%*s ", 
+                                                    cities[item_index], 
+                                                    padding, 
+                                                    "",
+                                                    counties[item_index],
+                                                    get_visual_width(counties[item_index]) > 0 ? " / " : "", 
+                                                    states[item_index],
+                                                    padding2,
+                                                    "");
+                                            
+                                            mvwprintw(city_win, i + 3, 1, "%s", display_line);
+                                            wattroff(city_win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(city_win, city_scroll_offset, city_count, max_display_items, 1);
+                                    
+                                    mvwaddstr(city_win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(city_win);
+                                    doupdate();
+                                } else {
+                                    break; // Chegou ao fim do arquivo
+                                }
+                                
+                                napms(125); // Velocidade da rolagem (80 milissegundos)
+
+                                int ch_check = wgetch(city_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            if (selected_city_index < city_count - 1) {
+                                                selected_city_index++;
+                                                // Adjust scroll offset if needed
+                                                if (selected_city_index >= city_scroll_offset + max_display_items) {
+                                                    city_scroll_offset = selected_city_index - max_display_items + 1;
+                                                }
+                                            }
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            nodelay(city_win, FALSE);
+                        }
+                    }
+                  
+                    // 2. Verifica se o clique do mouse ocorreu exatamente na coluna da barra de rolagem
+                    else if (event.x == col_scrollbar_absoluta) {
+                        if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
+                            nodelay(city_win, TRUE);
+
+                            int posicao_relativa_tela = selected_city_index - city_scroll_offset;
+                            if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
+                                posicao_relativa_tela = 0; // Fallback de segurança
+                            }
+
+
+                            
+                            // --- DETECÇÃO DO TRILHO (O SEGREDO PARA EVITAR O SALTO) ---
                             int max_scroll_y = city_count - max_display_items;
                             if (max_scroll_y < 0) max_scroll_y = 0;
 
-                            if (max_display_items > 1 && max_scroll_y > 0) {
-                                // Mapeia proporcionalmente a linha clicada para o novo offset de dados
-                                int novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);
-                                
-                                // Garante que o valor respeite as barreiras de limite do offset
+                            // Calcula exatamente qual é a linha visual atual do trilho na tela
+                            int linha_trilho_atual = 0;
+                            if (max_scroll_y > 0 && max_display_items > 1) {
+                                linha_trilho_atual = (city_scroll_offset * (max_display_items - 1)) / max_scroll_y;
+                            }
+                            // Ajusta para a coordenada interna da janela (considerando o offset inicial 2)
+                            int linha_trilho_janela = linha_trilho_atual + 2;
+
+                            // Se o clique foi EXATAMENTE em cima do trilho, entramos no modo de arrasto relativo
+                            int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
+                            
+                            // Guarda a posição inicial do clique para calcular o deslocamento (delta)
+                            int linha_inicial_mouse = linha_clique_janela;
+                            int scroll_offset_original = city_scroll_offset;
+
+                            while (1) {
+                                int novo_offset = city_scroll_offset;
+
+                                if (modo_arrasto_trilho) {
+                                    // MODO ARRASTO RELATIVO: Move proporcionalmente ao movimento da mão do usuário
+                                    int delta_mouse = linha_clique_janela - linha_inicial_mouse;
+                                    if (max_display_items > 1 && max_scroll_y > 0) {
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_display_items - 1);
+                                        novo_offset = scroll_offset_original + delta_scroll;
+                                    }
+                                } else {
+                                    // MODO CLIQUE ABSOLUTO: Mantém o comportamento de teleportar se clicar fora do trilho
+                                    int offset_inicio_barra = 2; 
+                                    int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
+
+                                    if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {                            
+                                        if (max_display_items > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);                                
+                                        }
+                                    }
+                                }
+
+                                // Limita os valores para não estourar os limites do arquivo
                                 if (novo_offset < 0) novo_offset = 0;
                                 if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
 
-                                // Atualiza o offset de rolagem
-                                city_scroll_offset = novo_offset;
+                                if (city_scroll_offset != novo_offset) {
+                                    city_scroll_offset = novo_offset;
 
-                                // 5. ATUALIZA A SELEÇÃO:
-                                // Nova seleção tenta manter o mesmo elemento relativo na tela
-                                selected_city_index = city_scroll_offset + posicao_relativa_tela;
+                                    selected_city_index = city_scroll_offset + posicao_relativa_tela;
 
-                                // Garante que o índice selecionado não passe do total de cidades cadastrado
-                                if (selected_city_index >= city_count) {
-                                    selected_city_index = city_count - 1;
+                                    // 3. Proteções para não estourar os limites do vetor de opções
+                                    if (selected_city_index >= city_count) {
+                                        selected_city_index = city_count - 1;
+                                        
+                                        // Se o ajuste forçado jogar a seleção para fora da tela, recalcula o scroll
+                                        if (selected_city_index < city_scroll_offset) {
+                                            city_scroll_offset = selected_city_index - max_display_items + 1;
+                                            if (city_scroll_offset < 0) city_scroll_offset = 0;
+                                        }
+                                    }
+                                    if (selected_city_index < 0) {
+                                        selected_city_index = 0;
+                                    }
+
+                                    // Redesenha a interface
+                                    
+                                    werase(city_win);
+                                    wattron(city_win, COLOR_PAIR(22) | A_DIM);
+                                    box(city_win, 0, 0);
+                                    wattroff(city_win, COLOR_PAIR(22) | A_DIM);
+
+                                    wattron(city_win, A_BOLD);
+
+                                    const char *title2 = _("Select City in");
+                                    mvwprintw(city_win, 0, (menu_width - get_visual_width(title2) - get_visual_width(selected_country_name)) / 2, " %s %s ", title2, selected_country_name);
+                                    mvwprintw(city_win, 1, 2, _("City")); mvwprintw(city_win, 1, (menu_width) / 2, _("County / State/Region/Province"));
+                                    wattroff(city_win, A_BOLD);
+
+                                    wattron(city_win, COLOR_PAIR(22)); // Cor padrão para os colchetes
+                                    mvwprintw(city_win, 0, col_fechar, "[");
+                                    mvwprintw(city_win, 0, col_fechar + 2, "]");
+                                    wattroff(city_win, COLOR_PAIR(22));
+
+                                    wattron(city_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    mvwprintw(city_win, 0, col_fechar + 1, "✖");
+                                    wattroff(city_win, COLOR_PAIR(22) | A_BOLD);
+                                    
+                                    wattron(city_win, COLOR_PAIR(29) | A_DIM);
+                                    wmove(city_win, 2, 2);
+                                    whline(city_win, ACS_HLINE, menu_width - 4);
+                                    wattroff(city_win, COLOR_PAIR(29) | A_DIM);
+
+                                    //wrefresh(city_win);
+                                    
+                                    
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + city_scroll_offset;
+                                        if (item_index < city_count) {
+                                            int attr = (item_index == selected_city_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(city_win, attr);
+                                            
+                                            // Create a proper formatted string with better UTF-8 handling
+                                            char display_line[256];
+                                            int city_width = get_visual_width(cities[item_index]);                
+                                            int adm_width = get_visual_width(states[item_index]) + get_visual_width(counties[item_index]) + (get_visual_width(counties[item_index]) > 0 ? 3 : 0);
+                                            int padding = (menu_width - 5) / 2 - city_width;
+                                            if (padding < 0) padding = 0;
+                                            int padding2 = (menu_width - 5) / 2 - adm_width - 1;
+                                            if (padding2 < 0) padding2 = 0;
+                                            
+                                            // Make sure we're handling UTF-8 properly - use mbstowcs for length calculation
+                                            snprintf(display_line, sizeof(display_line), " %s%*s%s%s%s%*s ", 
+                                                    cities[item_index], 
+                                                    padding, 
+                                                    "",
+                                                    counties[item_index],
+                                                    get_visual_width(counties[item_index]) > 0 ? " / " : "", 
+                                                    states[item_index],
+                                                    padding2,
+                                                    "");
+                                            
+                                            mvwprintw(city_win, i + 3, 1, "%s", display_line);
+                                            wattroff(city_win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(city_win, city_scroll_offset, city_count, max_display_items, 1);
+                                    
+                                    mvwaddstr(city_win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(city_win);
+                                    doupdate();
+
                                 }
-                                if (selected_city_index < 0) {
-                                    selected_city_index = 0;
+
+                                // Se foi apenas um clique rápido fora do trilho, encerra imediatamente
+                                if ((event.bstate & BUTTON1_CLICKED) && !modo_arrasto_trilho) {
+                                    break;
+                                }
+
+                                napms(10); 
+
+                                int ch_check = wgetch(city_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                        linha_clique_janela = check_event.y - getbegy(city_win);
+                                    }
+                                } else if (ch_check != ERR) {
+                                    ungetch(ch_check);
+                                    break;
                                 }
                             }
+                            nodelay(city_win, FALSE);
                         }
                     }
+                                        
                     // ========================================================
                     // CASO B: O clique ocorreu no TEXTO de uma cidade
                     // ========================================================
@@ -10195,6 +10836,9 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                 delwin(city_win);
                 delwin(city_shadow);
                 close_database(db);
+
+                drag_and_drop_off();
+
                 return 0;
         }
     }
@@ -10292,7 +10936,9 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     delwin(country_win);
     delwin(country_shadow);
     delwin(city_win);
-    delwin(city_shadow);   
+    delwin(city_shadow);
+    
+    drag_and_drop_off();
 
     return 1;
 
