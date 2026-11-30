@@ -859,7 +859,7 @@ Pressione Q ou ESC para retornar ao menu principal.
 • Os Módulos, Tabelas e Painéis Disponíveis:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-As teclas de função F1 a F9 e F12, F13 a F21, os numerais de 0 a 9 e as letras i, x, s, v, f, c, t & o carregam os módulos abaixo. Eles calculam e criam tabelas, painéis e relatórios quando a tecla correspondente é pressionada na tela da Roda do Mapa.
+As teclas de função F1 a F9 e F12, F13 a F21, os numerais de 0 a 9 e as letras i, x, s, v, f, c, t, o  & y carregam os módulos abaixo. Eles calculam e criam tabelas, painéis e relatórios quando a tecla correspondente é pressionada na tela da Roda do Mapa.
 
 As teclas são atalhos, mas você também pode acessar os módulos pressionando [M] na tela da Roda do Mapa e escolhendo o desejado com as setas e [ENTER], ou clicando sobre o botão [  MENU  ] na tela da roda astrológica.
 

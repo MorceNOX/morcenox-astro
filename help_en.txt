@@ -857,7 +857,7 @@ Press Q or ESC to return to the main menu.
 • The Available Modules, the Tables and Panels:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Function keys F1 to F9 and F12, F13 to F21, numerals from 0 to 9, and the letters i, x, s, v, f, c, t & o load the following modules that calculate and create tables, panels and reports when the respective key is pressed in the Chart Wheel screen. 
+Function keys F1 to F9 and F12, F13 to F21, numerals from 0 to 9, and the letters i, x, s, v, f, c, t, o & y load the following modules that calculate and create tables, panels and reports when the respective key is pressed in the Chart Wheel screen. 
 
 The keys are shortcuts, but you can also access the modules by pressing [M] in the Chart Wheel screen and choose the desired one with the arrow keys and [ENTER].
 
