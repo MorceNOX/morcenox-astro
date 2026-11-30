@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 23:37-0300\n"
+"POT-Creation-Date: 2026-11-30 03:50-0300\n"
 "PO-Revision-Date: 2026-08-12 22:00-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -3911,168 +3911,170 @@ msgstr ""
 msgid "Failed saving chart to Disk!"
 msgstr ""
 
-#: src/menu-box.c:1166 src/menu-box.c:1612
+#: src/menu-box.c:1166 src/menu-box.c:1864
 msgid "No charts available."
 msgstr ""
 
-#: src/menu-box.c:1246
+#: src/menu-box.c:1248 src/menu-box.c:1382 src/menu-box.c:1459
+#: src/menu-box.c:1597
 msgid " Select Chart to Delete "
 msgstr ""
 
-#: src/menu-box.c:1548
+#: src/menu-box.c:1800
 msgid "Error deleting chart."
 msgstr ""
 
-#: src/menu-box.c:1557
+#: src/menu-box.c:1809
 msgid "Chart deleted successfully."
 msgstr ""
 
-#: src/menu-box.c:1695
+#: src/menu-box.c:1949 src/menu-box.c:2085 src/menu-box.c:2162
+#: src/menu-box.c:2300
 msgid " Select Chart to Load "
 msgstr ""
 
-#: src/menu-box.c:2006
+#: src/menu-box.c:2520
 msgid "Chart not found!"
 msgstr ""
 
-#: src/menu-box.c:2318
+#: src/menu-box.c:2832
 msgid "Location: "
 msgstr ""
 
-#: src/menu-box.c:2326
+#: src/menu-box.c:2840
 msgid "┃ Date/Time: "
 msgstr ""
 
-#: src/menu-box.c:2334
+#: src/menu-box.c:2848
 msgid "┃ Dst: "
 msgstr ""
 
-#: src/menu-box.c:2338 src/selections.c:7570 src/selections.c:7720
+#: src/menu-box.c:2852 src/selections.c:7570 src/selections.c:7720
 msgid "Yes "
 msgstr ""
 
-#: src/menu-box.c:2338 src/selections.c:7569 src/selections.c:7723
+#: src/menu-box.c:2852 src/selections.c:7569 src/selections.c:7723
 msgid "No  "
 msgstr ""
 
-#: src/menu-box.c:2338 src/selections.c:7568
+#: src/menu-box.c:2852 src/selections.c:7568
 msgid "Auto"
 msgstr ""
 
-#: src/menu-box.c:2342
+#: src/menu-box.c:2856
 msgid "┃ Gen: "
 msgstr ""
 
-#: src/menu-box.c:2554
+#: src/menu-box.c:3068
 #, c-format
 msgid "Here And Now"
 msgstr ""
 
-#: src/menu-box.c:2915
+#: src/menu-box.c:3429
 msgid "Are you sure you want to OPEN this link?"
 msgstr ""
 
-#: src/menu-box.c:3181
+#: src/menu-box.c:3695
 msgid "Help file could not be loaded!"
 msgstr ""
 
-#: src/menu-box.c:3185 src/menu-box.c:3404
+#: src/menu-box.c:3699 src/menu-box.c:3918
 msgid "Help"
 msgstr ""
 
-#: src/menu-box.c:3203
+#: src/menu-box.c:3717
 msgid "Topics file could not be loaded!"
 msgstr ""
 
-#: src/menu-box.c:3207 src/menu-box.c:3405
+#: src/menu-box.c:3721 src/menu-box.c:3919
 msgid "Technical Topics"
 msgstr ""
 
-#: src/menu-box.c:3218
+#: src/menu-box.c:3732
 msgid "Settings unchanged!"
 msgstr ""
 
-#: src/menu-box.c:3254
+#: src/menu-box.c:3768
 msgid "Settings updated!"
 msgstr ""
 
-#: src/menu-box.c:3396
+#: src/menu-box.c:3910
 msgid "Quick Chart"
 msgstr ""
 
-#: src/menu-box.c:3396
+#: src/menu-box.c:3910
 msgid "View the chart for the current moment in the default city."
 msgstr ""
 
-#: src/menu-box.c:3397
+#: src/menu-box.c:3911
 msgid "New Chart"
 msgstr ""
 
-#: src/menu-box.c:3397
+#: src/menu-box.c:3911
 msgid "Set the data to load a new chart."
 msgstr ""
 
-#: src/menu-box.c:3398
+#: src/menu-box.c:3912
 msgid "Load Chart"
 msgstr ""
 
-#: src/menu-box.c:3398
+#: src/menu-box.c:3912
 msgid "Load a previously saved chart."
 msgstr ""
 
-#: src/menu-box.c:3399
+#: src/menu-box.c:3913
 msgid "Save the Chart"
 msgstr ""
 
-#: src/menu-box.c:3399
+#: src/menu-box.c:3913
 msgid "Save the current chart."
 msgstr ""
 
-#: src/menu-box.c:3400
+#: src/menu-box.c:3914
 msgid "Delete Chart"
 msgstr ""
 
-#: src/menu-box.c:3400
+#: src/menu-box.c:3914
 msgid "Delete a previously saved chart."
 msgstr ""
 
-#: src/menu-box.c:3401
+#: src/menu-box.c:3915
 msgid "Display Chart"
 msgstr ""
 
-#: src/menu-box.c:3401
+#: src/menu-box.c:3915
 msgid "Display the current chart."
 msgstr ""
 
-#: src/menu-box.c:3402
+#: src/menu-box.c:3916
 msgid "Change the Default Location"
 msgstr ""
 
-#: src/menu-box.c:3402
+#: src/menu-box.c:3916
 msgid "Select a new city as default for the Quick Chart."
 msgstr ""
 
-#: src/menu-box.c:3403
+#: src/menu-box.c:3917
 msgid "Settings"
 msgstr ""
 
-#: src/menu-box.c:3403
+#: src/menu-box.c:3917
 msgid "Modify the default settings."
 msgstr ""
 
-#: src/menu-box.c:3404
+#: src/menu-box.c:3918
 msgid "See the help window for this application."
 msgstr ""
 
-#: src/menu-box.c:3405
+#: src/menu-box.c:3919
 msgid "Some technical topics used in this program."
 msgstr ""
 
-#: src/menu-box.c:3406
+#: src/menu-box.c:3920
 msgid "Exit"
 msgstr ""
 
-#: src/menu-box.c:3406
+#: src/menu-box.c:3920
 msgid "Exit the program."
 msgstr ""
 

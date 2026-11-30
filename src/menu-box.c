@@ -1221,8 +1221,10 @@ void del_chart() {
     mvwprintw(chart_win, 0, col_fechar + 1, "✖");
     wattroff(chart_win, A_BOLD);
 
-    mousemask(BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
-    mouseinterval(175);
+    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+    mouseinterval(166);
+
+    drag_and_drop_on();
 
     int chart_selected = 0;
     int key;
@@ -1269,10 +1271,15 @@ void del_chart() {
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(chart_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items, 0);
+        desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
         wattroff(chart_win, COLOR_PAIR(28) | flag);
 
+        mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+        mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
+        wattroff(chart_win, COLOR_PAIR(28) | flag);
+        
         wnoutrefresh(chart_win);
+
         doupdate();
         
         key = wgetch(chart_win);
@@ -1311,10 +1318,10 @@ void del_chart() {
                     }
                 }
                 break;
-
             case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
+                   
                     int linha_clique_janela = event.y - getbegy(chart_win);
                     int offset_inicio_dados = 0; // As opções começam na linha 1 devido à borda superior
                     int linha_clique_dados = linha_clique_janela - offset_inicio_dados;
@@ -1337,69 +1344,323 @@ void del_chart() {
                         delwin(chart_win);
                         delwin(chart_shadow);
                         close_database(db);
+
+                        drag_and_drop_off();
                         return;
                     }
                     // 1. Descobre os limites da barra de rolagem
                     int col_scrollbar_absoluta = getbegx(chart_win) + (getmaxx(chart_win) - 2);
                     
-
-                    // 2. Verifica se o clique ocorreu exatamente na coluna da barra
-                    if (event.x == col_scrollbar_absoluta) {
-                        
-                        // Guardamos qual era a posição relativa do item selecionado na tela antes do clique
-                        // Exemplo: se o item selecionado era o 3º visível na tela, a posicao_relativa_tela será 2
-                        int posicao_relativa_tela = selected_chart_index - chart_scroll_offset;
-                        if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
-                            posicao_relativa_tela = 0; // Fallback caso estivesse fora da tela por algum motivo
-                        }
-
-                        // 3. Descobre a linha clicada em relação ao início da janela 'city_win'
-                        int linha_clique_janela = event.y - getbegy(chart_win);
-                        
-                        int offset_inicio_barra = 1; 
-                        
-                        // Calcula qual "degrau" da barra o usuário clicou (0 até max_display_items - 1)
-                        int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
-
-                        // 4. Verifica se o clique ocorreu dentro dos limites verticais da barra
-                        if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {
+                                        
+                    // --- CLIQUE NA SETA PARA CIMA (▲) ---
+                    if (event.x == col_scrollbar_absoluta && linha_clique_janela == 1) {
+                        if (event.bstate & BUTTON1_PRESSED) {
+                            // Define temporariamente a janela como não-bloqueante para checar o release
+                            nodelay(chart_win, TRUE); 
                             
-                            // Calcula o limite máximo que o chart_scroll_offset pode atingir
+                            while (1) {
+                                if (chart_scroll_offset > 0) {
+                                    chart_scroll_offset--; // Rola 1 por 1 ou 2 por 2 enquanto pressionado
+                                    
+                                    if (selected_chart_index > 0) {
+                                        selected_chart_index--;
+                                        // Adjust scroll offset if needed
+                                        if (selected_chart_index < chart_scroll_offset) {
+                                            chart_scroll_offset = selected_chart_index;
+                                        }
+                                    }
+
+
+                                    werase(chart_win);
+                                    wattron(chart_win, COLOR_PAIR(22) | A_DIM);
+                                    box(chart_win, 0, 0);
+                                    
+                                    wattroff(chart_win, COLOR_PAIR(22) | A_DIM);
+                                    //wrefresh(chart_win);
+
+                                    wattron(chart_win, A_BOLD);
+                                    const char *title = _(" Select Chart to Delete ");
+                                    
+                                    mvwprintw(chart_win, 0, (menu_width - get_visual_width(title)) / 2, title);
+                                    wattroff(chart_win, A_BOLD);
+
+                                    mvwprintw(chart_win, 0, col_fechar, "[");
+                                    mvwprintw(chart_win, 0, col_fechar + 2, "]");
+                                
+                                    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    mvwprintw(chart_win, 0, col_fechar + 1, "✖");
+                                    wattroff(chart_win, A_BOLD);
+
+                                    
+                                    // Draw chart items with proper scrolling
+                                    int display_count = (row_count < max_display_items) ? row_count : max_display_items;
+                                    for (int i = 0; i < display_count; i++) {
+                                        int item_index = i + chart_scroll_offset;
+                                        if (item_index < row_count) {
+                                            int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(chart_win, attr);
+                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                            wattroff(chart_win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+
+                                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(chart_win);
+                                    doupdate();
+                                }
+                                
+                                // Pausa curta (em microssegundos) para controlar a velocidade da rolagem
+                                napms(125); 
+
+                                // Verifica se há um novo evento de mouse indicando o RELEASE
+                                int ch_check = wgetch(chart_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break; // O usuário soltou o botão, para a rolagem!
+                                        }
+                                    }
+                                }
+                            }
+                            nodelay(chart_win, FALSE); // Restaura o modo bloqueante original
+                        }
+                    }
+                    
+                    // --- CLIQUE NA SETA PARA BAIXO (▼) ---
+                    else if (event.x == col_scrollbar_absoluta && linha_clique_janela == menu_height - 2) {
+                        if (event.bstate & BUTTON1_PRESSED) {
+                            nodelay(chart_win, TRUE);
+                            
+                            while (1) {
+                                if (chart_scroll_offset < row_count - max_display_items) {
+                                    chart_scroll_offset++;
+
+                                    if (selected_chart_index < row_count - 1) {
+                                        selected_chart_index++;
+                                        // Adjust scroll offset if needed
+                                        if (selected_chart_index >= chart_scroll_offset + max_display_items) {
+                                            chart_scroll_offset = selected_chart_index - max_display_items + 1;
+                                        }
+                                    }
+                                    
+                                    werase(chart_win);
+                                    wattron(chart_win, COLOR_PAIR(22) | A_DIM);
+                                    box(chart_win, 0, 0);
+                                    
+                                    wattroff(chart_win, COLOR_PAIR(22) | A_DIM);
+                                    //wrefresh(chart_win);
+
+                                    wattron(chart_win, A_BOLD);
+                                    const char *title = _(" Select Chart to Delete ");
+                                    
+                                    mvwprintw(chart_win, 0, (menu_width - get_visual_width(title)) / 2, title);
+                                    wattroff(chart_win, A_BOLD);
+
+                                    mvwprintw(chart_win, 0, col_fechar, "[");
+                                    mvwprintw(chart_win, 0, col_fechar + 2, "]");
+                                
+                                    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    mvwprintw(chart_win, 0, col_fechar + 1, "✖");
+                                    wattroff(chart_win, A_BOLD);
+
+                                    
+                                    // Draw chart items with proper scrolling
+                                    int display_count = (row_count < max_display_items) ? row_count : max_display_items;
+                                    for (int i = 0; i < display_count; i++) {
+                                        int item_index = i + chart_scroll_offset;
+                                        if (item_index < row_count) {
+                                            int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(chart_win, attr);
+                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                            wattroff(chart_win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+                                    
+                                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(chart_win);
+                                    doupdate();
+                                } else {
+                                    break; // Chegou ao fim do arquivo
+                                }
+                                
+                                napms(125); // Velocidade da rolagem (80 milissegundos)
+
+                                int ch_check = wgetch(chart_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            nodelay(chart_win, FALSE);
+                        }
+                    }
+                  
+                    // 2. Verifica se o clique do mouse ocorreu exatamente na coluna da barra de rolagem
+                    else if (event.x == col_scrollbar_absoluta) {
+                        if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
+                            nodelay(chart_win, TRUE);
+
+                            int posicao_relativa_tela = selected_chart_index - chart_scroll_offset;
+                            if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
+                                posicao_relativa_tela = 0; // Fallback de segurança
+                            }
+
+
+                            
+                            // --- DETECÇÃO DO TRILHO (O SEGREDO PARA EVITAR O SALTO) ---
                             int max_scroll_y = row_count - max_display_items;
                             if (max_scroll_y < 0) max_scroll_y = 0;
 
-                            if (max_display_items > 1 && max_scroll_y > 0) {
-                                // Mapeia proporcionalmente a linha clicada para o novo offset de dados
-                                int novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);
-                                
-                                // Garante que o valor respeite as barreiras de limite do offset
+                            // Calcula exatamente qual é a linha visual atual do trilho na tela
+                            int linha_trilho_atual = 0;
+                            if (max_scroll_y > 0 && max_display_items > 1) {
+                                linha_trilho_atual = (chart_scroll_offset * (max_display_items - 1)) / max_scroll_y;
+                            }
+                            // Ajusta para a coordenada interna da janela (considerando o offset inicial 2)
+                            int linha_trilho_janela = linha_trilho_atual + 2;
+
+                            // Se o clique foi EXATAMENTE em cima do trilho, entramos no modo de arrasto relativo
+                            int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
+                            
+                            // Guarda a posição inicial do clique para calcular o deslocamento (delta)
+                            int linha_inicial_mouse = linha_clique_janela;
+                            int scroll_offset_original = chart_scroll_offset;
+
+                            while (1) {
+                                int novo_offset = chart_scroll_offset;
+
+                                if (modo_arrasto_trilho) {
+                                    // MODO ARRASTO RELATIVO: Move proporcionalmente ao movimento da mão do usuário
+                                    int delta_mouse = linha_clique_janela - linha_inicial_mouse;
+                                    if (max_display_items > 1 && max_scroll_y > 0) {
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_display_items - 1);
+                                        novo_offset = scroll_offset_original + delta_scroll;
+                                    }
+                                } else {
+                                    // MODO CLIQUE ABSOLUTO: Mantém o comportamento de teleportar se clicar fora do trilho
+                                    int offset_inicio_barra = 2; 
+                                    int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
+
+                                    if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {                            
+                                        if (max_display_items > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);                                
+                                        }
+                                    }
+                                }
+
+                                // Limita os valores para não estourar os limites do arquivo
                                 if (novo_offset < 0) novo_offset = 0;
                                 if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
 
-                                // Atualiza o offset de rolagem
-                                chart_scroll_offset = novo_offset;
+                                if (chart_scroll_offset != novo_offset) {
+                                    chart_scroll_offset = novo_offset;
 
-                                // 5. ATUALIZA A SELEÇÃO:
-                                // Nova seleção tenta manter o mesmo elemento relativo na tela
-                                selected_chart_index = chart_scroll_offset + posicao_relativa_tela;
+                                    selected_chart_index = chart_scroll_offset + posicao_relativa_tela;
 
-                                if (selected_chart_index >= row_count) {
-                                    selected_chart_index = row_count - 1;
+                                    // 3. Proteções para não estourar os limites do vetor de opções
+                                    if (selected_chart_index >= row_count) {
+                                        selected_chart_index = row_count - 1;
+                                        
+                                        // Se o ajuste forçado jogar a seleção para fora da tela, recalcula o scroll
+                                        if (selected_chart_index < chart_scroll_offset) {
+                                            chart_scroll_offset = selected_chart_index - max_display_items + 1;
+                                            if (chart_scroll_offset < 0) chart_scroll_offset = 0;
+                                        }
+                                    }
+                                    if (selected_chart_index < 0) {
+                                        selected_chart_index = 0;
+                                    }
+
+                                    // Redesenha a interface
+                                    
+                                    werase(chart_win);
+                                    wattron(chart_win, COLOR_PAIR(22) | A_DIM);
+                                    box(chart_win, 0, 0);
+                                    
+                                    wattroff(chart_win, COLOR_PAIR(22) | A_DIM);
+                                    //wrefresh(chart_win);
+
+                                    wattron(chart_win, A_BOLD);
+                                    const char *title = _(" Select Chart to Delete ");
+                                    
+                                    mvwprintw(chart_win, 0, (menu_width - get_visual_width(title)) / 2, title);
+                                    wattroff(chart_win, A_BOLD);
+
+                                    mvwprintw(chart_win, 0, col_fechar, "[");
+                                    mvwprintw(chart_win, 0, col_fechar + 2, "]");
+                                
+                                    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    mvwprintw(chart_win, 0, col_fechar + 1, "✖");
+                                    wattroff(chart_win, A_BOLD);
+
+                                    
+                                    // Draw chart items with proper scrolling
+                                    int display_count = (row_count < max_display_items) ? row_count : max_display_items;
+                                    for (int i = 0; i < display_count; i++) {
+                                        int item_index = i + chart_scroll_offset;
+                                        if (item_index < row_count) {
+                                            int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(chart_win, attr);
+                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                            wattroff(chart_win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+                                    
+                                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(chart_win);
+                                    doupdate();
+
                                 }
-                                if (selected_chart_index < 0) {
-                                    selected_chart_index = 0;
+
+                                // Se foi apenas um clique rápido fora do trilho, encerra imediatamente
+                                if ((event.bstate & BUTTON1_CLICKED) && !modo_arrasto_trilho) {
+                                    break;
+                                }
+
+                                napms(10); 
+
+                                int ch_check = wgetch(chart_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                        linha_clique_janela = check_event.y - getbegy(chart_win);
+                                    }
+                                } else if (ch_check != ERR) {
+                                    ungetch(ch_check);
+                                    break;
                                 }
                             }
+                            nodelay(chart_win, FALSE);
                         }
                     }
                     // ========================================================
-                    // CASO B: O clique ocorreu no TEXTO de uma cidade
+                    // CASO B: O clique ocorreu no TEXTO
                     // ========================================================
                     else {
                         int start_x_absoluto = getbegx(chart_win);
                         if (event.x >= start_x_absoluto && event.x < col_scrollbar_absoluta) {
                             
-                            if (linha_clique_dados >= 0 && linha_clique_dados <= max_display_items) {
+                            if (linha_clique_dados >= 1 && linha_clique_dados <= max_display_items) {
                                 int indice_clicado = chart_scroll_offset + linha_clique_dados - 1;
                                 
                                 if (indice_clicado < row_count) {
@@ -1433,25 +1694,13 @@ void del_chart() {
                                         int flag = 0;
                                         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
                                         wattron(chart_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items, 0);
+                                        desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
                                         wattroff(chart_win, COLOR_PAIR(28) | flag);
         
                                         wnoutrefresh(chart_win);
                                         doupdate(); // Agora o item clicado já brilha na tela física!
 
-                                        // 3. Agora sim, abre o pop-up com o fundo visualmente atualizado
-                                        if (show_confirm_delete_popup(chart_names[selected_chart_index])) {
-                                            chart_selected = 1; // Se confirmou, sai do loop e vai deletar
-                                        } else {
-                                            // Se cancelou, dá um "touch" nas janelas para garantir que o sumiço do pop-up exija repintura
-                                            touchwin(chart_shadow);
-                                            touchwin(chart_win);
-                                            wnoutrefresh(chart_shadow);
-                                            wnoutrefresh(chart_win);
-                                            doupdate();
-
-                                            return;
-                                        }
+                                        chart_selected = 1;
                                         
                                         break; 
                                     }
@@ -1459,7 +1708,6 @@ void del_chart() {
                             }
                         }
                     }
-
 
                 }
                 break;
@@ -1488,9 +1736,13 @@ void del_chart() {
                 delwin(chart_win);
                 delwin(chart_shadow);
                 close_database(db);
+
+                drag_and_drop_off();
+
                 return;
         }
     }
+    drag_and_drop_off();
     
     // Get the selected chart name
     const char *selected_chart_name = chart_names[selected_chart_index];
@@ -1666,8 +1918,10 @@ void load_chart() {
     mvwprintw(chart_win, 0, col_fechar + 1, "✖");
     wattroff(chart_win, A_BOLD);
 
-    mousemask(BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
-    mouseinterval(175);
+    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+    mouseinterval(166);
+
+    drag_and_drop_on();
 
     int chart_selected = 0;
     int key;
@@ -1720,7 +1974,11 @@ void load_chart() {
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(chart_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items, 0);
+        desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+        wattroff(chart_win, COLOR_PAIR(28) | flag);
+
+        mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+        mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
         wattroff(chart_win, COLOR_PAIR(28) | flag);
         
         wnoutrefresh(chart_win);
@@ -1789,60 +2047,313 @@ void load_chart() {
                         delwin(chart_win);
                         delwin(chart_shadow);
                         close_database(db);
+
+                        drag_and_drop_off();
                         return;
                     }
                     // 1. Descobre os limites da barra de rolagem
                     int col_scrollbar_absoluta = getbegx(chart_win) + (getmaxx(chart_win) - 2);
                     
-                    // O offset_y passado na função foi 2. A área de dados começa na linha seguinte (3)
-
-                    // 2. Verifica se o clique ocorreu exatamente na coluna da barra
-                    if (event.x == col_scrollbar_absoluta) {
-                        
-                        // Guardamos qual era a posição relativa do item selecionado na tela antes do clique
-                        // Exemplo: se o item selecionado era o 3º visível na tela, a posicao_relativa_tela será 2
-                        int posicao_relativa_tela = selected_chart_index - chart_scroll_offset;
-                        if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
-                            posicao_relativa_tela = 0; // Fallback caso estivesse fora da tela por algum motivo
-                        }
-
-                        // 3. Descobre a linha clicada em relação ao início da janela 'city_win'
-                        int linha_clique_janela = event.y - getbegy(chart_win);
-                        
-                        int offset_inicio_barra = 1; 
-                        
-                        // Calcula qual "degrau" da barra o usuário clicou (0 até max_display_items - 1)
-                        int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
-
-                        // 4. Verifica se o clique ocorreu dentro dos limites verticais da barra
-                        if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {
+                                        
+                    // --- CLIQUE NA SETA PARA CIMA (▲) ---
+                    if (event.x == col_scrollbar_absoluta && linha_clique_janela == 1) {
+                        if (event.bstate & BUTTON1_PRESSED) {
+                            // Define temporariamente a janela como não-bloqueante para checar o release
+                            nodelay(chart_win, TRUE); 
                             
-                            // Calcula o limite máximo que o chart_scroll_offset pode atingir
+                            while (1) {
+                                if (chart_scroll_offset > 0) {
+                                    chart_scroll_offset--; // Rola 1 por 1 ou 2 por 2 enquanto pressionado
+                                    
+                                    if (selected_chart_index > 0) {
+                                        selected_chart_index--;
+                                        // Adjust scroll offset if needed
+                                        if (selected_chart_index < chart_scroll_offset) {
+                                            chart_scroll_offset = selected_chart_index;
+                                        }
+                                    }
+
+
+                                    werase(chart_win);
+                                    wattron(chart_win, COLOR_PAIR(22) | A_DIM);
+                                    box(chart_win, 0, 0);
+                                    
+                                    wattroff(chart_win, COLOR_PAIR(22) | A_DIM);
+                                    //wrefresh(chart_win);
+
+                                    wattron(chart_win, A_BOLD);
+                                    const char *title = _(" Select Chart to Load ");
+                                    
+                                    mvwprintw(chart_win, 0, (menu_width - get_visual_width(title)) / 2, title);
+                                    wattroff(chart_win, A_BOLD);
+
+                                    mvwprintw(chart_win, 0, col_fechar, "[");
+                                    mvwprintw(chart_win, 0, col_fechar + 2, "]");
+                                
+                                    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    mvwprintw(chart_win, 0, col_fechar + 1, "✖");
+                                    wattroff(chart_win, A_BOLD);
+
+                                    
+                                    // Draw chart items with proper scrolling
+                                    int display_count = (row_count < max_display_items) ? row_count : max_display_items;
+                                    for (int i = 0; i < display_count; i++) {
+                                        int item_index = i + chart_scroll_offset;
+                                        if (item_index < row_count) {
+                                            int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(chart_win, attr);
+                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                            wattroff(chart_win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+
+                                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(chart_win);
+                                    doupdate();
+                                }
+                                
+                                // Pausa curta (em microssegundos) para controlar a velocidade da rolagem
+                                napms(125); 
+
+                                // Verifica se há um novo evento de mouse indicando o RELEASE
+                                int ch_check = wgetch(chart_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break; // O usuário soltou o botão, para a rolagem!
+                                        }
+                                    }
+                                }
+                            }
+                            nodelay(chart_win, FALSE); // Restaura o modo bloqueante original
+                        }
+                    }
+                    
+                    // --- CLIQUE NA SETA PARA BAIXO (▼) ---
+                    else if (event.x == col_scrollbar_absoluta && linha_clique_janela == menu_height - 2) {
+                        if (event.bstate & BUTTON1_PRESSED) {
+                            nodelay(chart_win, TRUE);
+                            
+                            while (1) {
+                                if (chart_scroll_offset < row_count - max_display_items) {
+                                    chart_scroll_offset++;
+
+                                    if (selected_chart_index < row_count - 1) {
+                                        selected_chart_index++;
+                                        // Adjust scroll offset if needed
+                                        if (selected_chart_index >= chart_scroll_offset + max_display_items) {
+                                            chart_scroll_offset = selected_chart_index - max_display_items + 1;
+                                        }
+                                    }
+                                    
+                                    werase(chart_win);
+                                    wattron(chart_win, COLOR_PAIR(22) | A_DIM);
+                                    box(chart_win, 0, 0);
+                                    
+                                    wattroff(chart_win, COLOR_PAIR(22) | A_DIM);
+                                    //wrefresh(chart_win);
+
+                                    wattron(chart_win, A_BOLD);
+                                    const char *title = _(" Select Chart to Load ");
+                                    
+                                    mvwprintw(chart_win, 0, (menu_width - get_visual_width(title)) / 2, title);
+                                    wattroff(chart_win, A_BOLD);
+
+                                    mvwprintw(chart_win, 0, col_fechar, "[");
+                                    mvwprintw(chart_win, 0, col_fechar + 2, "]");
+                                
+                                    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    mvwprintw(chart_win, 0, col_fechar + 1, "✖");
+                                    wattroff(chart_win, A_BOLD);
+
+                                    
+                                    // Draw chart items with proper scrolling
+                                    int display_count = (row_count < max_display_items) ? row_count : max_display_items;
+                                    for (int i = 0; i < display_count; i++) {
+                                        int item_index = i + chart_scroll_offset;
+                                        if (item_index < row_count) {
+                                            int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(chart_win, attr);
+                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                            wattroff(chart_win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+                                    
+                                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(chart_win);
+                                    doupdate();
+                                } else {
+                                    break; // Chegou ao fim do arquivo
+                                }
+                                
+                                napms(125); // Velocidade da rolagem (80 milissegundos)
+
+                                int ch_check = wgetch(chart_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            nodelay(chart_win, FALSE);
+                        }
+                    }
+                  
+                    // 2. Verifica se o clique do mouse ocorreu exatamente na coluna da barra de rolagem
+                    else if (event.x == col_scrollbar_absoluta) {
+                        if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
+                            nodelay(chart_win, TRUE);
+
+                            int posicao_relativa_tela = selected_chart_index - chart_scroll_offset;
+                            if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
+                                posicao_relativa_tela = 0; // Fallback de segurança
+                            }
+
+
+                            
+                            // --- DETECÇÃO DO TRILHO (O SEGREDO PARA EVITAR O SALTO) ---
                             int max_scroll_y = row_count - max_display_items;
                             if (max_scroll_y < 0) max_scroll_y = 0;
 
-                            if (max_display_items > 1 && max_scroll_y > 0) {
-                                // Mapeia proporcionalmente a linha clicada para o novo offset de dados
-                                int novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);
-                                
-                                // Garante que o valor respeite as barreiras de limite do offset
+                            // Calcula exatamente qual é a linha visual atual do trilho na tela
+                            int linha_trilho_atual = 0;
+                            if (max_scroll_y > 0 && max_display_items > 1) {
+                                linha_trilho_atual = (chart_scroll_offset * (max_display_items - 1)) / max_scroll_y;
+                            }
+                            // Ajusta para a coordenada interna da janela (considerando o offset inicial 2)
+                            int linha_trilho_janela = linha_trilho_atual + 2;
+
+                            // Se o clique foi EXATAMENTE em cima do trilho, entramos no modo de arrasto relativo
+                            int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
+                            
+                            // Guarda a posição inicial do clique para calcular o deslocamento (delta)
+                            int linha_inicial_mouse = linha_clique_janela;
+                            int scroll_offset_original = chart_scroll_offset;
+
+                            while (1) {
+                                int novo_offset = chart_scroll_offset;
+
+                                if (modo_arrasto_trilho) {
+                                    // MODO ARRASTO RELATIVO: Move proporcionalmente ao movimento da mão do usuário
+                                    int delta_mouse = linha_clique_janela - linha_inicial_mouse;
+                                    if (max_display_items > 1 && max_scroll_y > 0) {
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_display_items - 1);
+                                        novo_offset = scroll_offset_original + delta_scroll;
+                                    }
+                                } else {
+                                    // MODO CLIQUE ABSOLUTO: Mantém o comportamento de teleportar se clicar fora do trilho
+                                    int offset_inicio_barra = 2; 
+                                    int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
+
+                                    if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {                            
+                                        if (max_display_items > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);                                
+                                        }
+                                    }
+                                }
+
+                                // Limita os valores para não estourar os limites do arquivo
                                 if (novo_offset < 0) novo_offset = 0;
                                 if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
 
-                                // Atualiza o offset de rolagem
-                                chart_scroll_offset = novo_offset;
+                                if (chart_scroll_offset != novo_offset) {
+                                    chart_scroll_offset = novo_offset;
 
-                                // 5. ATUALIZA A SELEÇÃO:
-                                // Nova seleção tenta manter o mesmo elemento relativo na tela
-                                selected_chart_index = chart_scroll_offset + posicao_relativa_tela;
+                                    selected_chart_index = chart_scroll_offset + posicao_relativa_tela;
 
-                                if (selected_chart_index >= row_count) {
-                                    selected_chart_index = row_count - 1;
+                                    // 3. Proteções para não estourar os limites do vetor de opções
+                                    if (selected_chart_index >= row_count) {
+                                        selected_chart_index = row_count - 1;
+                                        
+                                        // Se o ajuste forçado jogar a seleção para fora da tela, recalcula o scroll
+                                        if (selected_chart_index < chart_scroll_offset) {
+                                            chart_scroll_offset = selected_chart_index - max_display_items + 1;
+                                            if (chart_scroll_offset < 0) chart_scroll_offset = 0;
+                                        }
+                                    }
+                                    if (selected_chart_index < 0) {
+                                        selected_chart_index = 0;
+                                    }
+
+                                    // Redesenha a interface
+                                    
+                                    werase(chart_win);
+                                    wattron(chart_win, COLOR_PAIR(22) | A_DIM);
+                                    box(chart_win, 0, 0);
+                                    
+                                    wattroff(chart_win, COLOR_PAIR(22) | A_DIM);
+                                    //wrefresh(chart_win);
+
+                                    wattron(chart_win, A_BOLD);
+                                    const char *title = _(" Select Chart to Load ");
+                                    
+                                    mvwprintw(chart_win, 0, (menu_width - get_visual_width(title)) / 2, title);
+                                    wattroff(chart_win, A_BOLD);
+
+                                    mvwprintw(chart_win, 0, col_fechar, "[");
+                                    mvwprintw(chart_win, 0, col_fechar + 2, "]");
+                                
+                                    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    mvwprintw(chart_win, 0, col_fechar + 1, "✖");
+                                    wattroff(chart_win, A_BOLD);
+
+                                    
+                                    // Draw chart items with proper scrolling
+                                    int display_count = (row_count < max_display_items) ? row_count : max_display_items;
+                                    for (int i = 0; i < display_count; i++) {
+                                        int item_index = i + chart_scroll_offset;
+                                        if (item_index < row_count) {
+                                            int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(chart_win, attr);
+                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                            wattroff(chart_win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+                                    
+                                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(chart_win);
+                                    doupdate();
+
                                 }
-                                if (selected_chart_index < 0) {
-                                    selected_chart_index = 0;
+
+                                // Se foi apenas um clique rápido fora do trilho, encerra imediatamente
+                                if ((event.bstate & BUTTON1_CLICKED) && !modo_arrasto_trilho) {
+                                    break;
+                                }
+
+                                napms(10); 
+
+                                int ch_check = wgetch(chart_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                        linha_clique_janela = check_event.y - getbegy(chart_win);
+                                    }
+                                } else if (ch_check != ERR) {
+                                    ungetch(ch_check);
+                                    break;
                                 }
                             }
+                            nodelay(chart_win, FALSE);
                         }
                     }
                     // ========================================================
@@ -1886,7 +2397,7 @@ void load_chart() {
                                         int flag = 0;
                                         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
                                         wattron(chart_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items, 0);
+                                        desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
                                         wattroff(chart_win, COLOR_PAIR(28) | flag);
         
                                         wnoutrefresh(chart_win);
@@ -1918,9 +2429,12 @@ void load_chart() {
                 delwin(chart_win);
                 delwin(chart_shadow);
                 close_database(db);
+
+                drag_and_drop_off();
                 return;
         }
     }
+    drag_and_drop_off();
     
     // Get the selected chart name
     const char *selected_chart_name = chart_names[selected_chart_index];

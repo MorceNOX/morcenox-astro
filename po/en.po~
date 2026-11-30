@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 23:37-0300\n"
+"POT-Creation-Date: 2026-11-30 03:50-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -4045,155 +4045,156 @@ msgstr "Error deleting chart."
 msgid "Chart deleted successfully."
 msgstr "Chart deleted successfully."
 
-#: src/menu-box.c:1695
+#: src/menu-box.c:1697 src/menu-box.c:1833 src/menu-box.c:1910
+#: src/menu-box.c:2048
 #, fuzzy
 msgid " Select Chart to Load "
 msgstr "Select Chart to Load"
 
-#: src/menu-box.c:2006
+#: src/menu-box.c:2268
 msgid "Chart not found!"
 msgstr "Chart not found!"
 
-#: src/menu-box.c:2318
+#: src/menu-box.c:2580
 msgid "Location: "
 msgstr "Location: "
 
-#: src/menu-box.c:2326
+#: src/menu-box.c:2588
 msgid "┃ Date/Time: "
 msgstr "┃ Date/Time: "
 
-#: src/menu-box.c:2334
+#: src/menu-box.c:2596
 msgid "┃ Dst: "
 msgstr "┃ Dst: "
 
-#: src/menu-box.c:2338 src/selections.c:7570 src/selections.c:7720
+#: src/menu-box.c:2600 src/selections.c:7570 src/selections.c:7720
 msgid "Yes "
 msgstr "Yes "
 
-#: src/menu-box.c:2338 src/selections.c:7569 src/selections.c:7723
+#: src/menu-box.c:2600 src/selections.c:7569 src/selections.c:7723
 msgid "No  "
 msgstr "No  "
 
-#: src/menu-box.c:2338 src/selections.c:7568
+#: src/menu-box.c:2600 src/selections.c:7568
 msgid "Auto"
 msgstr "Auto"
 
-#: src/menu-box.c:2342
+#: src/menu-box.c:2604
 msgid "┃ Gen: "
 msgstr "┃ Gen: "
 
-#: src/menu-box.c:2554
+#: src/menu-box.c:2816
 #, c-format
 msgid "Here And Now"
 msgstr ""
 
-#: src/menu-box.c:2915
+#: src/menu-box.c:3177
 #, fuzzy
 msgid "Are you sure you want to OPEN this link?"
 msgstr "Are you sure you want to SAVE the chart"
 
-#: src/menu-box.c:3181
+#: src/menu-box.c:3443
 msgid "Help file could not be loaded!"
 msgstr "Help file could not be loaded."
 
-#: src/menu-box.c:3185 src/menu-box.c:3404
+#: src/menu-box.c:3447 src/menu-box.c:3666
 msgid "Help"
 msgstr "Help"
 
-#: src/menu-box.c:3203
+#: src/menu-box.c:3465
 msgid "Topics file could not be loaded!"
 msgstr "Topics file could not be loaded."
 
-#: src/menu-box.c:3207 src/menu-box.c:3405
+#: src/menu-box.c:3469 src/menu-box.c:3667
 msgid "Technical Topics"
 msgstr "Technical Topics"
 
-#: src/menu-box.c:3218
+#: src/menu-box.c:3480
 msgid "Settings unchanged!"
 msgstr "Settings unchanged!"
 
-#: src/menu-box.c:3254
+#: src/menu-box.c:3516
 msgid "Settings updated!"
 msgstr "Settings updated!"
 
-#: src/menu-box.c:3396
+#: src/menu-box.c:3658
 msgid "Quick Chart"
 msgstr "Quick Chart"
 
-#: src/menu-box.c:3396
+#: src/menu-box.c:3658
 msgid "View the chart for the current moment in the default city."
 msgstr "View the chart for the current moment in the default city."
 
-#: src/menu-box.c:3397
+#: src/menu-box.c:3659
 msgid "New Chart"
 msgstr "New Chart"
 
-#: src/menu-box.c:3397
+#: src/menu-box.c:3659
 msgid "Set the data to load a new chart."
 msgstr "Set the data to load a new chart."
 
-#: src/menu-box.c:3398
+#: src/menu-box.c:3660
 msgid "Load Chart"
 msgstr "Load Chart"
 
-#: src/menu-box.c:3398
+#: src/menu-box.c:3660
 msgid "Load a previously saved chart."
 msgstr "Load a previously saved chart."
 
-#: src/menu-box.c:3399
+#: src/menu-box.c:3661
 msgid "Save the Chart"
 msgstr "Save the Chart"
 
-#: src/menu-box.c:3399
+#: src/menu-box.c:3661
 msgid "Save the current chart."
 msgstr "Save the current chart."
 
-#: src/menu-box.c:3400
+#: src/menu-box.c:3662
 msgid "Delete Chart"
 msgstr "Delete Chart"
 
-#: src/menu-box.c:3400
+#: src/menu-box.c:3662
 msgid "Delete a previously saved chart."
 msgstr "Delete a previously saved chart."
 
-#: src/menu-box.c:3401
+#: src/menu-box.c:3663
 msgid "Display Chart"
 msgstr "Display Chart"
 
-#: src/menu-box.c:3401
+#: src/menu-box.c:3663
 msgid "Display the current chart."
 msgstr "Display the current chart."
 
-#: src/menu-box.c:3402
+#: src/menu-box.c:3664
 msgid "Change the Default Location"
 msgstr "Change the Default Location"
 
-#: src/menu-box.c:3402
+#: src/menu-box.c:3664
 msgid "Select a new city as default for the Quick Chart."
 msgstr "Select a new city as default for the Quick Chart."
 
-#: src/menu-box.c:3403
+#: src/menu-box.c:3665
 msgid "Settings"
 msgstr "Settings"
 
-#: src/menu-box.c:3403
+#: src/menu-box.c:3665
 msgid "Modify the default settings."
 msgstr "Modify the default settings."
 
-#: src/menu-box.c:3404
+#: src/menu-box.c:3666
 msgid "See the help window for this application."
 msgstr "See the help window for this application."
 
-#: src/menu-box.c:3405
+#: src/menu-box.c:3667
 #, fuzzy
 msgid "Some technical topics used in this program."
 msgstr "Technical topics used in this program."
 
-#: src/menu-box.c:3406
+#: src/menu-box.c:3668
 msgid "Exit"
 msgstr "Exit"
 
-#: src/menu-box.c:3406
+#: src/menu-box.c:3668
 msgid "Exit the program."
 msgstr "Exit the program."
 
@@ -5515,34 +5516,34 @@ msgstr "Select Country"
 msgid "Country"
 msgstr "Country"
 
-#: src/selections.c:10277 src/selections.c:10475 src/selections.c:10584
-#: src/selections.c:10756
+#: src/selections.c:10228 src/selections.c:10426 src/selections.c:10535
+#: src/selections.c:10707
 msgid "Select City in"
 msgstr "Select City in"
 
-#: src/selections.c:10279 src/selections.c:10477 src/selections.c:10586
-#: src/selections.c:10758
+#: src/selections.c:10230 src/selections.c:10428 src/selections.c:10537
+#: src/selections.c:10709
 msgid "City"
 msgstr ""
 
-#: src/selections.c:10279 src/selections.c:10477 src/selections.c:10586
-#: src/selections.c:10758
+#: src/selections.c:10230 src/selections.c:10428 src/selections.c:10537
+#: src/selections.c:10709
 msgid "County / State/Region/Province"
 msgstr ""
 
-#: src/selections.c:10965
+#: src/selections.c:10864
 msgid "Failed to prepare statement:"
 msgstr "Failed to prepare statement:"
 
-#: src/selections.c:11017
+#: src/selections.c:10916
 msgid "Warning: City not found in database."
 msgstr "Warning: City not found in database."
 
-#: src/selections.c:11065
+#: src/selections.c:10964
 msgid "Default city has not changed"
 msgstr "Default city has not changed"
 
-#: src/selections.c:11130
+#: src/selections.c:11029
 msgid "Default city has changed"
 msgstr "Default city has changed"
 
