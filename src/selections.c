@@ -8721,8 +8721,10 @@ int select_topic(char *file, int max_width) {
     mvwprintw(win, 0, col_fechar + 1, "✖");
     wattroff(win, A_BOLD);
 
-    mousemask(BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
-    mouseinterval(100);
+    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+    mouseinterval(166);
+
+    drag_and_drop_on();
         
     while (!topic_selected) {
 
@@ -8749,7 +8751,7 @@ int select_topic(char *file, int max_width) {
             if (item_index < topic_count) {
                 int attr = (item_index == selected_topic_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                 wattron(win, attr);
-                mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 6) - get_visual_width(topics[item_index]), " ");
+                mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 7) - get_visual_width(topics[item_index]) - 1, " ");
                 wattroff(win, attr);
             }
         }
@@ -8757,8 +8759,11 @@ int select_topic(char *file, int max_width) {
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(win, topic_scroll_offset, topic_count, max_display_items, 0);
+        desenhar_scrollbar(win, topic_scroll_offset, topic_count, max_display_items - 1, 1);
         wattroff(win, COLOR_PAIR(28) | flag);
+
+        mvwaddstr(win, 1, menu_width - 2, "▲");
+        mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
 
         wnoutrefresh(win);
 
@@ -8808,13 +8813,13 @@ int select_topic(char *file, int max_width) {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     int start_x_absoluto = getbegx(win);
-                    int end_x_absoluto = start_x_absoluto + getmaxx(win);
+                    int end_x_absoluto = start_x_absoluto + getmaxx(win) - 1;
                     
                     int linha_clique_janela = event.y - getbegy(win);
                     int offset_inicio_dados = 0; // As opções começam na linha 1 devido à borda superior
                     int linha_clique_dados = linha_clique_janela - offset_inicio_dados;
 
-                    int col_clique_janela = event.x - getbegx(win);
+                    int col_clique_janela = event.x - getbegx(win) - 1;
                     
                     // Define matematicamente a caixa de clique do botão fechar
                     int col_inicio_fechar = getmaxx(win) - 4;
@@ -8824,75 +8829,334 @@ int select_topic(char *file, int max_width) {
                     // NOVO ROTEAMENTO: O clique acertou o botão [X]?
                     // ========================================================
                     if (linha_clique_janela == 0 && col_clique_janela >= col_inicio_fechar && col_clique_janela < col_fim_fechar) {
-                        if (topic_count > 0) {
-                            for (int i = 0; i < topic_count; i++) {
-                                free(topics[i]);
+                        if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
+                            if (topic_count > 0) {
+                                for (int i = 0; i < topic_count; i++) {
+                                    free(topics[i]);
+                                }
+                                free(topics);                    
+                                free(indices);
                             }
-                            free(topics);                    
-                            free(indices);
+                            
+                            delwin(win);
+                            delwin(shadow);
+                            return 0;
                         }
                         
-                        delwin(win);
-                        delwin(shadow);
-                        return 0;
                     }
-                    // 1. Descobre os limites da barra de rolagem
+                    
+                              
+                    
+                    
+
+                    // 1. Descobre a coluna onde a barra é desenhada
                     int col_scrollbar_absoluta = getbegx(win) + (getmaxx(win) - 2);
                     
-                    // O offset_y passado na função foi 2. A área de dados começa na linha seguinte (3)
-                    offset_inicio_dados = 0; 
-                    linha_clique_dados = linha_clique_janela - offset_inicio_dados;
-
-                    // 2. Verifica se o clique ocorreu exatamente na coluna da barra
-                    if (event.x == col_scrollbar_absoluta) {
-                        
-                        // Guardamos qual era a posição relativa do item selecionado na tela antes do clique
-                        // Exemplo: se o item selecionado era o 3º visível na tela, a posicao_relativa_tela será 2
-                        int posicao_relativa_tela = selected_topic_index - topic_scroll_offset;
-                        if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
-                            posicao_relativa_tela = 0; // Fallback caso estivesse fora da tela por algum motivo
-                        }
-
-                        // 3. Descobre a linha clicada em relação ao início da janela 'win'
-                        int linha_clique_janela = event.y - getbegy(win);
-                        
-                        int offset_inicio_barra = 1; 
-                        
-                        // Calcula qual "degrau" da barra o usuário clicou (0 até max_display_items - 1)
-                        int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
-
-                        // 4. Verifica se o clique ocorreu dentro dos limites verticais da barra
-                        if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {
+                    // --- CLIQUE NA SETA PARA CIMA (▲) ---
+                    if (event.x == col_scrollbar_absoluta && linha_clique_janela == 1) {
+                        if (event.bstate & BUTTON1_PRESSED) {
+                            // Define temporariamente a janela como não-bloqueante para checar o release
+                            nodelay(win, TRUE); 
                             
-                            // Calcula o limite máximo que o city_scroll_offset pode atingir
+                            while (1) {
+                                if (topic_scroll_offset > 0) {
+                                    topic_scroll_offset--; // Rola 1 por 1 ou 2 por 2 enquanto pressionado
+                                    
+                                    werase(win);
+                                    wattron(win, COLOR_PAIR(22) | A_DIM);
+                                    box(win, 0, 0);        
+                                    
+                                    wattroff(win, COLOR_PAIR(22) | A_DIM);
+                                    
+                                    wattron(win, A_BOLD);
+                                    const char *title = _(" Select a Topic ");
+                                    mvwprintw(win, 0, (menu_width - get_visual_width(title)) / 2, title);
+                                    wattroff(win, A_BOLD);
+                                    
+                                    mvwprintw(win, 0, col_fechar, "[");
+                                    mvwprintw(win, 0, col_fechar + 2, "]");
+                                
+                                    wattron(win, A_BOLD);
+                                    mvwprintw(win, 0, col_fechar + 1, "✖");
+                                    wattroff(win, A_BOLD);
+                                    
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + topic_scroll_offset;
+                                        if (item_index < topic_count) {
+                                            int attr = (item_index == selected_topic_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(win, attr);
+                                            mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 7) - get_visual_width(topics[item_index]) - 1, " ");
+                                            wattroff(win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(win, topic_scroll_offset, topic_count, max_display_items - 1, 1);
+                                    
+                                    mvwaddstr(win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(win);
+                                    doupdate();
+                                }
+                                
+                                // Pausa curta (em microssegundos) para controlar a velocidade da rolagem
+                                napms(125); 
+
+                                // Verifica se há um novo evento de mouse indicando o RELEASE
+                                int ch_check = wgetch(win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break; // O usuário soltou o botão, para a rolagem!
+                                        }
+                                    }
+                                }
+                            }
+                            nodelay(win, FALSE); // Restaura o modo bloqueante original
+                        }
+                    }
+                    
+                    // --- CLIQUE NA SETA PARA BAIXO (▼) ---
+                    else if (event.x == col_scrollbar_absoluta && linha_clique_janela == menu_height - 2) {
+                        if (event.bstate & BUTTON1_PRESSED) {
+                            nodelay(win, TRUE);
+                            
+                            while (1) {
+                                if (topic_scroll_offset < topic_count - max_display_items) {
+                                    topic_scroll_offset++;
+                                    
+                                    werase(win);
+                                    wattron(win, COLOR_PAIR(22) | A_DIM);
+                                    box(win, 0, 0);        
+                                    
+                                    wattroff(win, COLOR_PAIR(22) | A_DIM);
+                                    
+                                    wattron(win, A_BOLD);
+                                    const char *title = _(" Select a Topic ");
+                                    mvwprintw(win, 0, (menu_width - get_visual_width(title)) / 2, title);
+                                    wattroff(win, A_BOLD);
+                                    
+                                    mvwprintw(win, 0, col_fechar, "[");
+                                    mvwprintw(win, 0, col_fechar + 2, "]");
+                                
+                                    wattron(win, A_BOLD);
+                                    mvwprintw(win, 0, col_fechar + 1, "✖");
+                                    wattroff(win, A_BOLD);
+                                    
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + topic_scroll_offset;
+                                        if (item_index < topic_count) {
+                                            int attr = (item_index == selected_topic_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(win, attr);
+                                            mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 7) - get_visual_width(topics[item_index]) - 1, " ");
+                                            wattroff(win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(win, topic_scroll_offset, topic_count, max_display_items - 1, 1);
+                                    
+                                    mvwaddstr(win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(win);
+                                    doupdate();
+                                } else {
+                                    break; // Chegou ao fim do arquivo
+                                }
+                                
+                                napms(125); // Velocidade da rolagem (80 milissegundos)
+
+                                int ch_check = wgetch(win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            nodelay(win, FALSE);
+                        }
+                    }
+                  
+                    // 2. Verifica se o clique do mouse ocorreu exatamente na coluna da barra de rolagem
+                    else if (event.x == col_scrollbar_absoluta) {
+                        if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
+                            nodelay(win, TRUE);
+                            
+                            // --- DETECÇÃO DO TRILHO (O SEGREDO PARA EVITAR O SALTO) ---
                             int max_scroll_y = topic_count - max_display_items;
                             if (max_scroll_y < 0) max_scroll_y = 0;
 
-                            if (max_display_items > 1 && max_scroll_y > 0) {
-                                // Mapeia proporcionalmente a linha clicada para o novo offset de dados
-                                int novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);
-                                
-                                // Garante que o valor respeite as barreiras de limite do offset
+                            // Calcula exatamente qual é a linha visual atual do trilho na tela
+                            int linha_trilho_atual = 0;
+                            if (max_scroll_y > 0 && max_display_items > 1) {
+                                linha_trilho_atual = (topic_scroll_offset * (max_display_items - 1)) / max_scroll_y;
+                            }
+                            // Ajusta para a coordenada interna da janela (considerando o offset inicial 2)
+                            int linha_trilho_janela = linha_trilho_atual + 2;
+
+                            // Se o clique foi EXATAMENTE em cima do trilho, entramos no modo de arrasto relativo
+                            int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
+                            
+                            // Guarda a posição inicial do clique para calcular o deslocamento (delta)
+                            int linha_inicial_mouse = linha_clique_janela;
+                            int topic_scroll_offset_original = topic_scroll_offset;
+
+                            while (1) {
+                                int novo_offset = topic_scroll_offset;
+
+                                if (modo_arrasto_trilho) {
+                                    // MODO ARRASTO RELATIVO: Move proporcionalmente ao movimento da mão do usuário
+                                    int delta_mouse = linha_clique_janela - linha_inicial_mouse;
+                                    if (max_display_items > 1 && max_scroll_y > 0) {
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_display_items - 1);
+                                        novo_offset = topic_scroll_offset_original + delta_scroll;
+                                    }
+                                } else {
+                                    // MODO CLIQUE ABSOLUTO: Mantém o comportamento de teleportar se clicar fora do trilho
+                                    int offset_inicio_barra = 2; 
+                                    int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
+
+                                    if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {                            
+                                        if (max_display_items > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);                                
+                                        }
+                                    }
+                                }
+
+                                // Limita os valores para não estourar os limites do arquivo
                                 if (novo_offset < 0) novo_offset = 0;
                                 if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
 
-                                // Atualiza o offset de rolagem
-                                topic_scroll_offset = novo_offset;
+                                if (topic_scroll_offset != novo_offset) {
+                                    topic_scroll_offset = novo_offset;
 
-                                // 5. ATUALIZA A SELEÇÃO:
-                                // Nova seleção tenta manter o mesmo elemento relativo na tela
-                                selected_topic_index = topic_scroll_offset + posicao_relativa_tela;
+                                    // Redesenha a interface
+                                    
+                                    werase(win);
+                                    wattron(win, COLOR_PAIR(22) | A_DIM);
+                                    box(win, 0, 0);        
+                                    
+                                    wattroff(win, COLOR_PAIR(22) | A_DIM);
+                                    
+                                    wattron(win, A_BOLD);
+                                    const char *title = _(" Select a Topic ");
+                                    mvwprintw(win, 0, (menu_width - get_visual_width(title)) / 2, title);
+                                    wattroff(win, A_BOLD);
+                                    
+                                    mvwprintw(win, 0, col_fechar, "[");
+                                    mvwprintw(win, 0, col_fechar + 2, "]");
+                                
+                                    wattron(win, A_BOLD);
+                                    mvwprintw(win, 0, col_fechar + 1, "✖");
+                                    wattroff(win, A_BOLD);
+                                    
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + topic_scroll_offset;
+                                        if (item_index < topic_count) {
+                                            int attr = (item_index == selected_topic_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                            wattron(win, attr);
+                                            mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 7) - get_visual_width(topics[item_index]) - 1, " ");
+                                            wattroff(win, attr);
+                                        }
+                                    }
 
-                                // Garante que o índice selecionado não passe do total de cidades cadastrado
-                                if (selected_topic_index >= topic_count) {
-                                    selected_topic_index = topic_count - 1;
+                                    desenhar_scrollbar(win, topic_scroll_offset, topic_count, max_display_items - 1, 1);
+                                    
+                                    mvwaddstr(win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(win);
+                                    doupdate();
                                 }
-                                if (selected_topic_index < 0) {
-                                    selected_topic_index = 0;
+
+                                // Se foi apenas um clique rápido fora do trilho, encerra imediatamente
+                                if ((event.bstate & BUTTON1_CLICKED) && !modo_arrasto_trilho) {
+                                    break;
+                                }
+
+                                napms(10); 
+
+                                int ch_check = wgetch(win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                        linha_clique_janela = check_event.y - getbegy(win);
+                                    }
+                                } else if (ch_check != ERR) {
+                                    ungetch(ch_check);
+                                    break;
                                 }
                             }
+                            nodelay(win, FALSE);
                         }
                     }
+                    
+                                       
+                    
+                    // // 1. Descobre os limites da barra de rolagem
+                    // int col_scrollbar_absoluta = getbegx(win) + (getmaxx(win) - 2);
+                    
+                    // // O offset_y passado na função foi 2. A área de dados começa na linha seguinte (3)
+                    // offset_inicio_dados = 0; 
+                    // linha_clique_dados = linha_clique_janela - offset_inicio_dados;
+
+                    // // 2. Verifica se o clique ocorreu exatamente na coluna da barra
+                    // if (event.x == col_scrollbar_absoluta) {
+                        
+                    //     // Guardamos qual era a posição relativa do item selecionado na tela antes do clique
+                    //     // Exemplo: se o item selecionado era o 3º visível na tela, a posicao_relativa_tela será 2
+                    //     int posicao_relativa_tela = selected_topic_index - topic_scroll_offset;
+                    //     if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
+                    //         posicao_relativa_tela = 0; // Fallback caso estivesse fora da tela por algum motivo
+                    //     }
+
+                    //     // 3. Descobre a linha clicada em relação ao início da janela 'win'
+                    //     int linha_clique_janela = event.y - getbegy(win);
+                        
+                    //     int offset_inicio_barra = 1; 
+                        
+                    //     // Calcula qual "degrau" da barra o usuário clicou (0 até max_display_items - 1)
+                    //     int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
+
+                    //     // 4. Verifica se o clique ocorreu dentro dos limites verticais da barra
+                    //     if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {
+                            
+                    //         // Calcula o limite máximo que o city_scroll_offset pode atingir
+                    //         int max_scroll_y = topic_count - max_display_items;
+                    //         if (max_scroll_y < 0) max_scroll_y = 0;
+
+                    //         if (max_display_items > 1 && max_scroll_y > 0) {
+                    //             // Mapeia proporcionalmente a linha clicada para o novo offset de dados
+                    //             int novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);
+                                
+                    //             // Garante que o valor respeite as barreiras de limite do offset
+                    //             if (novo_offset < 0) novo_offset = 0;
+                    //             if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
+
+                    //             // Atualiza o offset de rolagem
+                    //             topic_scroll_offset = novo_offset;
+
+                    //             // 5. ATUALIZA A SELEÇÃO:
+                    //             // Nova seleção tenta manter o mesmo elemento relativo na tela
+                    //             selected_topic_index = topic_scroll_offset + posicao_relativa_tela;
+
+                    //             // Garante que o índice selecionado não passe do total de cidades cadastrado
+                    //             if (selected_topic_index >= topic_count) {
+                    //                 selected_topic_index = topic_count - 1;
+                    //             }
+                    //             if (selected_topic_index < 0) {
+                    //                 selected_topic_index = 0;
+                    //             }
+                    //         }
+                    //     }
+                    // }
 
 
                     // 1. Verifica se o clique ocorreu dentro dos limites horizontais do menu
@@ -8950,6 +9214,11 @@ int select_topic(char *file, int max_width) {
     
     delwin(win);
     delwin(shadow);
+
+    touchwin(stdscr);
+    refresh();
+    
+    drag_and_drop_off();
 
     return resultado_linha; 
 }

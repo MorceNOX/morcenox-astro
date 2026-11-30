@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 19:29-0300\n"
+"POT-Creation-Date: 2026-11-29 20:39-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2644,14 +2644,14 @@ msgid "Cusp %d"
 msgstr ""
 
 #: src/draw-chart.c:10775 src/draw-chart.c:10842 src/draw-chart.c:11176
-#: src/draw-chart.c:11207 src/draw-chart.c:11927 src/draw-chart.c:11942
-#: src/draw-chart.c:11976 src/fixed_stars.c:241 src/fixed_stars.c:430
+#: src/draw-chart.c:11207 src/draw-chart.c:12225 src/draw-chart.c:12240
+#: src/draw-chart.c:12274 src/fixed_stars.c:241 src/fixed_stars.c:430
 msgid "Check if 'sefstars.txt' is inside your ephe folder."
 msgstr ""
 
 #: src/draw-chart.c:10776 src/draw-chart.c:10843 src/draw-chart.c:11177
-#: src/draw-chart.c:11208 src/draw-chart.c:11928 src/draw-chart.c:11943
-#: src/draw-chart.c:11977 src/fixed_stars.c:242 src/fixed_stars.c:431
+#: src/draw-chart.c:11208 src/draw-chart.c:12226 src/draw-chart.c:12241
+#: src/draw-chart.c:12275 src/fixed_stars.c:242 src/fixed_stars.c:431
 msgid "Fixed Stars catalog not loaded!"
 msgstr ""
 
@@ -2823,7 +2823,8 @@ msgstr ""
 msgid "26. Aspects to House Cusps"
 msgstr ""
 
-#: src/draw-chart.c:11597
+#: src/draw-chart.c:11599 src/draw-chart.c:11733 src/draw-chart.c:11807
+#: src/draw-chart.c:11943
 msgid " Select a Module or Action "
 msgstr ""
 
@@ -5343,43 +5344,44 @@ msgstr ""
 msgid "Unnamed Chart"
 msgstr ""
 
-#: src/selections.c:8736
+#: src/selections.c:8738 src/selections.c:8872 src/selections.c:8936
+#: src/selections.c:9046
 msgid " Select a Topic "
 msgstr ""
 
-#: src/selections.c:9041 src/selections.c:9367
+#: src/selections.c:9310 src/selections.c:9636
 msgid " Select Country "
 msgstr ""
 
-#: src/selections.c:9043 src/selections.c:9369
+#: src/selections.c:9312 src/selections.c:9638
 msgid "Country"
 msgstr ""
 
-#: src/selections.c:9673
+#: src/selections.c:9942
 msgid "Select City in"
 msgstr ""
 
-#: src/selections.c:9675
+#: src/selections.c:9944
 msgid "City"
 msgstr ""
 
-#: src/selections.c:9675
+#: src/selections.c:9944
 msgid "County / State/Region/Province"
 msgstr ""
 
-#: src/selections.c:9951
+#: src/selections.c:10220
 msgid "Failed to prepare statement:"
 msgstr ""
 
-#: src/selections.c:10003
+#: src/selections.c:10272
 msgid "Warning: City not found in database."
 msgstr ""
 
-#: src/selections.c:10049
+#: src/selections.c:10318
 msgid "Default city has not changed"
 msgstr ""
 
-#: src/selections.c:10114
+#: src/selections.c:10383
 msgid "Default city has changed"
 msgstr ""
 

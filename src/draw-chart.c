@@ -11581,8 +11581,10 @@ void open_menu_tables(ContextoMenu *ctx) {
     wnoutrefresh(win);
 
 
-    mousemask(BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
-    mouseinterval(188);
+    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+    mouseinterval(166);
+
+    drag_and_drop_on();
 
       
     bool saiu_retorno = false;
@@ -11615,7 +11617,7 @@ void open_menu_tables(ContextoMenu *ctx) {
             if (item_index < total_opcoes) {
                 int attr = (item_index == selected_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(color_pair);
                 wattron(win, attr);
-                mvwprintw(win, i + 1, 1, " %s%*s ", opcoes[item_index], (menu_width - 1 - 4) - get_visual_width(opcoes[item_index]), " ");
+                mvwprintw(win, i + 1, 1, " %s%*s ", opcoes[item_index], (menu_width - 1 - 4) - get_visual_width(opcoes[item_index]) - 1, " ");
                 wattroff(win, attr);
             }
         }
@@ -11623,8 +11625,11 @@ void open_menu_tables(ContextoMenu *ctx) {
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(win, scroll_offset, total_opcoes, max_display_items, 0);
+        desenhar_scrollbar(win, scroll_offset, total_opcoes, max_display_items - 1, 1);
         wattroff(win, COLOR_PAIR(28) | flag);
+
+        mvwaddstr(win, 1, menu_width - 2, "▲");
+        mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
 
         wnoutrefresh(win);
         
@@ -11699,12 +11704,308 @@ void open_menu_tables(ContextoMenu *ctx) {
                         }
                         break;
                     }
-                    // Coluna exata da scrollbar
+                    
+                    
+                    // 1. Descobre a coluna onde a barra é desenhada
                     int col_scrollbar_absoluta = getbegx(win) + (getmaxx(win) - 2);
+                    
+                    // --- CLIQUE NA SETA PARA CIMA (▲) ---
+                    if (event.x == col_scrollbar_absoluta && linha_clique_janela == 1) {
+                        if (event.bstate & BUTTON1_PRESSED) {
+                            // Define temporariamente a janela como não-bloqueante para checar o release
+                            nodelay(win, TRUE); 
+                            
+                            while (1) {
+                                if (scroll_offset > 0) {
+                                    scroll_offset--; // Rola 1 por 1 ou 2 por 2 enquanto pressionado
 
-                    // ========================================================
-                    // PRIORIDADE 1: O clique ocorreu EXATAMENTE na barra?
-                    // ========================================================
+                                    if (selected_index > 0) {
+                                        selected_index--;
+                                        if (selected_index < scroll_offset) {
+                                            scroll_offset = selected_index;
+                                        }
+                                    }
+                                    
+                                    werase(win);
+                                    wattron(win, COLOR_PAIR(color_pair) | A_DIM);
+                                    box(win, 0, 0);
+                                    
+                                    char *title = _(" Select a Module or Action ");
+                                    wattron(win, A_BOLD);
+                                    mvwprintw(win, 0, (menu_width - get_visual_width(title)) / 2, title);
+                                    wattroff(win, A_BOLD);
+                                    wattroff(win, COLOR_PAIR(color_pair) | A_DIM);
+
+                                    wattron(win, COLOR_PAIR(color_pair));
+                                    mvwprintw(win, 0, col_fechar, "[");
+                                    mvwprintw(win, 0, col_fechar + 2, "]");
+                                    wattroff(win, COLOR_PAIR(color_pair));
+
+                                    wattron(win, COLOR_PAIR(color_pair) | A_BOLD);
+                                    mvwprintw(win, 0, col_fechar + 1, "✖");
+                                    wattroff(win, COLOR_PAIR(color_pair) | A_BOLD);
+                                    
+                                    // Draw options items with proper scrolling (idêntico ao seu loop do chart)
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + scroll_offset;
+                                        if (item_index < total_opcoes) {
+                                            int attr = (item_index == selected_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(color_pair);
+                                            wattron(win, attr);
+                                            mvwprintw(win, i + 1, 1, " %s%*s ", opcoes[item_index], (menu_width - 1 - 4) - get_visual_width(opcoes[item_index]) - 1, " ");
+                                            wattroff(win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(win, scroll_offset, total_opcoes, max_display_items - 1, 1);
+
+                                    mvwaddstr(win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(win);
+                                    doupdate();
+                                }
+                                
+                                // Pausa curta (em microssegundos) para controlar a velocidade da rolagem
+                                napms(125); 
+
+                                // Verifica se há um novo evento de mouse indicando o RELEASE
+                                int ch_check = wgetch(win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break; // O usuário soltou o botão, para a rolagem!
+                                        }
+                                    }
+                                }
+                            }
+                            nodelay(win, FALSE); // Restaura o modo bloqueante original
+                        }
+                    }
+                    
+                    // --- CLIQUE NA SETA PARA BAIXO (▼) ---
+                    else if (event.x == col_scrollbar_absoluta && linha_clique_janela == menu_height - 2) {
+                        if (event.bstate & BUTTON1_PRESSED) {
+                            nodelay(win, TRUE);
+                            
+                            while (1) {
+                                if (scroll_offset < total_opcoes - max_display_items) {
+                                    scroll_offset++;
+
+                                    if (selected_index < total_opcoes - 1) {
+                                        selected_index++;
+                                        if (selected_index >= scroll_offset + max_display_items) {
+                                            scroll_offset = selected_index - max_display_items + 1;
+                                        }
+                                    }
+                                    
+                                    werase(win);
+                                    
+                                    wattron(win, COLOR_PAIR(color_pair) | A_DIM);
+                                    box(win, 0, 0);
+                                    
+                                    char *title = _(" Select a Module or Action ");
+                                    wattron(win, A_BOLD);
+                                    mvwprintw(win, 0, (menu_width - get_visual_width(title)) / 2, title);
+                                    wattroff(win, A_BOLD);
+                                    wattroff(win, COLOR_PAIR(color_pair) | A_DIM);
+
+                                    wattron(win, COLOR_PAIR(color_pair));
+                                    mvwprintw(win, 0, col_fechar, "[");
+                                    mvwprintw(win, 0, col_fechar + 2, "]");
+                                    wattroff(win, COLOR_PAIR(color_pair));
+
+                                    wattron(win, COLOR_PAIR(color_pair) | A_BOLD);
+                                    mvwprintw(win, 0, col_fechar + 1, "✖");
+                                    wattroff(win, COLOR_PAIR(color_pair) | A_BOLD);
+                                    
+                                    // Draw options items with proper scrolling (idêntico ao loop do chart)
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + scroll_offset;
+                                        if (item_index < total_opcoes) {
+                                            int attr = (item_index == selected_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(color_pair);
+                                            wattron(win, attr);
+                                            mvwprintw(win, i + 1, 1, " %s%*s ", opcoes[item_index], (menu_width - 1 - 4) - get_visual_width(opcoes[item_index]) - 1, " ");
+                                            wattroff(win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(win, scroll_offset, total_opcoes, max_display_items - 1, 1);
+                                    
+                                    mvwaddstr(win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(win);
+                                    doupdate();
+                                } else {
+                                    break; // Chegou ao fim do arquivo
+                                }
+                                
+                                napms(125); // Velocidade da rolagem (80 milissegundos)
+
+                                int ch_check = wgetch(win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            nodelay(win, FALSE);
+                        }
+                    }
+                  
+                    // 2. Verifica se o clique do mouse ocorreu exatamente na coluna da barra de rolagem
+                    else if (event.x == col_scrollbar_absoluta) {
+                        if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
+                            nodelay(win, TRUE);
+
+                            int posicao_relativa_tela = selected_index - scroll_offset;
+                            if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
+                                posicao_relativa_tela = 0; // Fallback de segurança
+                            }
+
+
+                            
+                            // --- DETECÇÃO DO TRILHO (O SEGREDO PARA EVITAR O SALTO) ---
+                            int max_scroll_y = total_opcoes - max_display_items;
+                            if (max_scroll_y < 0) max_scroll_y = 0;
+
+                            // Calcula exatamente qual é a linha visual atual do trilho na tela
+                            int linha_trilho_atual = 0;
+                            if (max_scroll_y > 0 && max_display_items > 1) {
+                                linha_trilho_atual = (scroll_offset * (max_display_items - 1)) / max_scroll_y;
+                            }
+                            // Ajusta para a coordenada interna da janela (considerando o offset inicial 2)
+                            int linha_trilho_janela = linha_trilho_atual + 2;
+
+                            // Se o clique foi EXATAMENTE em cima do trilho, entramos no modo de arrasto relativo
+                            int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
+                            
+                            // Guarda a posição inicial do clique para calcular o deslocamento (delta)
+                            int linha_inicial_mouse = linha_clique_janela;
+                            int scroll_offset_original = scroll_offset;
+
+                            while (1) {
+                                int novo_offset = scroll_offset;
+
+                                if (modo_arrasto_trilho) {
+                                    // MODO ARRASTO RELATIVO: Move proporcionalmente ao movimento da mão do usuário
+                                    int delta_mouse = linha_clique_janela - linha_inicial_mouse;
+                                    if (max_display_items > 1 && max_scroll_y > 0) {
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_display_items - 1);
+                                        novo_offset = scroll_offset_original + delta_scroll;
+                                    }
+                                } else {
+                                    // MODO CLIQUE ABSOLUTO: Mantém o comportamento de teleportar se clicar fora do trilho
+                                    int offset_inicio_barra = 2; 
+                                    int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
+
+                                    if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {                            
+                                        if (max_display_items > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);                                
+                                        }
+                                    }
+                                }
+
+                                // Limita os valores para não estourar os limites do arquivo
+                                if (novo_offset < 0) novo_offset = 0;
+                                if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
+
+                                if (scroll_offset != novo_offset) {
+                                    scroll_offset = novo_offset;
+
+                                    selected_index = scroll_offset + posicao_relativa_tela;
+
+                                    // 3. Proteções para não estourar os limites do vetor de opções
+                                    if (selected_index >= total_opcoes) {
+                                        selected_index = total_opcoes - 1;
+                                        
+                                        // Se o ajuste forçado jogar a seleção para fora da tela, recalcula o scroll
+                                        if (selected_index < scroll_offset) {
+                                            scroll_offset = selected_index - max_display_items + 1;
+                                            if (scroll_offset < 0) scroll_offset = 0;
+                                        }
+                                    }
+                                    if (selected_index < 0) {
+                                        selected_index = 0;
+                                    }
+
+                                    // Redesenha a interface
+                                    
+                                    werase(win);
+                                    
+                                    wattron(win, COLOR_PAIR(color_pair) | A_DIM);
+                                    box(win, 0, 0);
+                                    
+                                    char *title = _(" Select a Module or Action ");
+                                    wattron(win, A_BOLD);
+                                    mvwprintw(win, 0, (menu_width - get_visual_width(title)) / 2, title);
+                                    wattroff(win, A_BOLD);
+                                    wattroff(win, COLOR_PAIR(color_pair) | A_DIM);
+
+                                    wattron(win, COLOR_PAIR(color_pair));
+                                    mvwprintw(win, 0, col_fechar, "[");
+                                    mvwprintw(win, 0, col_fechar + 2, "]");
+                                    wattroff(win, COLOR_PAIR(color_pair));
+
+                                    wattron(win, COLOR_PAIR(color_pair) | A_BOLD);
+                                    mvwprintw(win, 0, col_fechar + 1, "✖");
+                                    wattroff(win, COLOR_PAIR(color_pair) | A_BOLD);
+                                    
+                                    // Draw options items with proper scrolling (idêntico ao seu loop do chart)
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + scroll_offset;
+                                        if (item_index < total_opcoes) {
+                                            int attr = (item_index == selected_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(color_pair);
+                                            wattron(win, attr);
+                                            mvwprintw(win, i + 1, 1, " %s%*s ", opcoes[item_index], (menu_width - 1 - 4) - get_visual_width(opcoes[item_index]) - 1, " ");
+                                            wattroff(win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar(win, scroll_offset, total_opcoes, max_display_items - 1, 1);
+                                    
+                                    mvwaddstr(win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(win);
+                                    doupdate();
+                                }
+
+                                // Se foi apenas um clique rápido fora do trilho, encerra imediatamente
+                                if ((event.bstate & BUTTON1_CLICKED) && !modo_arrasto_trilho) {
+                                    break;
+                                }
+
+                                napms(10); 
+
+                                int ch_check = wgetch(win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                        linha_clique_janela = check_event.y - getbegy(win);
+                                    }
+                                } else if (ch_check != ERR) {
+                                    ungetch(ch_check);
+                                    break;
+                                }
+                            }
+                            nodelay(win, FALSE);
+                        }
+                    }
+                    
+                    // Coluna exata da scrollbar
+                    //int col_scrollbar_absoluta = getbegx(win) + (getmaxx(win) - 2);
+
+                    //========================================================
+                    //PRIORIDADE 1: O clique ocorreu EXATAMENTE na barra?
+                    //========================================================
                     if (event.x == col_scrollbar_absoluta) {
                         
                         // Guardamos a posição relativa atual do item selecionado na tela antes do clique
@@ -11771,10 +12072,7 @@ void open_menu_tables(ContextoMenu *ctx) {
                 }
                 break;
             }
-    
-
-
-
+            
             case 10: // Enter
                 menu_selected = 1;
                 break;
@@ -12194,4 +12492,6 @@ void open_menu_tables(ContextoMenu *ctx) {
 
     delwin(win);
     delwin(shadow);
+
+    drag_and_drop_off();
 }
