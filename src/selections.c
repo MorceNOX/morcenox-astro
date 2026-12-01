@@ -5537,7 +5537,7 @@ GrausEdition set_lat() {
 }
 
 
-int set_location_filter(char *name, size_t max_length) {
+int set_location_filter(char *name, size_t max_length, const char *country) {
     
     unsigned short term_w = 80, term_h = 24;
     getmaxyx(stdscr, term_h, term_w);
@@ -5588,8 +5588,9 @@ int set_location_filter(char *name, size_t max_length) {
         box(win, 0, 0);
         
         wattron(win, A_BOLD);
-        const char *title = _(" Text to Search For ");
-        mvwprintw(win, 0, (w_width - get_visual_width(title)) / 2, title);
+        const char *title = _("Search For City in");
+        mvwprintw(win, 0, (w_width - get_visual_width(title) - get_visual_width(country)) / 2, " %s %s ", title, country);
+
         wattroff(win, A_BOLD);
 
         int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
@@ -8825,11 +8826,14 @@ int select_topic(char *file, int max_width) {
                     int col_inicio_fechar = getmaxx(win) - 4;
                     int col_fim_fechar = col_inicio_fechar + 3; // Abrange '[X]'
 
+                    // 1. Descobre a coluna onde a barra é desenhada
+                    int col_scrollbar_absoluta = getbegx(win) + (getmaxx(win) - 2);
+                    
                     // ========================================================
                     // NOVO ROTEAMENTO: O clique acertou o botão [X]?
                     // ========================================================
                     if (linha_clique_janela == 0 && col_clique_janela >= col_inicio_fechar && col_clique_janela < col_fim_fechar) {
-                        if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
+                        if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
                             if (topic_count > 0) {
                                 for (int i = 0; i < topic_count; i++) {
                                     free(topics[i]);
@@ -8840,20 +8844,21 @@ int select_topic(char *file, int max_width) {
                             
                             delwin(win);
                             delwin(shadow);
+
+                            drag_and_drop_off();
                             return 0;
                         }
                         
                     }
-                    
-                              
+                    else if (linha_clique_janela == 0 && col_clique_janela < col_inicio_fechar) {
+
+                    }           
                     
                     
 
-                    // 1. Descobre a coluna onde a barra é desenhada
-                    int col_scrollbar_absoluta = getbegx(win) + (getmaxx(win) - 2);
                     
                     // --- CLIQUE NA SETA PARA CIMA (▲) ---
-                    if (event.x == col_scrollbar_absoluta && linha_clique_janela == 1) {
+                    else if (event.x == col_scrollbar_absoluta && linha_clique_janela == 1) {
                         if (event.bstate & BUTTON1_PRESSED) {
                             // Define temporariamente a janela como não-bloqueante para checar o release
                             nodelay(win, TRUE); 
@@ -8861,6 +8866,14 @@ int select_topic(char *file, int max_width) {
                             while (1) {
                                 if (topic_scroll_offset > 0) {
                                     topic_scroll_offset--; // Rola 1 por 1 ou 2 por 2 enquanto pressionado
+
+                                    if (selected_topic_index > 0) {
+                                        selected_topic_index--;
+                                        // Adjust scroll offset if needed
+                                        if (selected_topic_index < topic_scroll_offset) {
+                                            topic_scroll_offset = selected_topic_index;
+                                        }
+                                    }
                                     
                                     werase(win);
                                     wattron(win, COLOR_PAIR(22) | A_DIM);
@@ -8925,6 +8938,14 @@ int select_topic(char *file, int max_width) {
                             while (1) {
                                 if (topic_scroll_offset < topic_count - max_display_items) {
                                     topic_scroll_offset++;
+
+                                    if (selected_topic_index < topic_count - 1) {
+                                        selected_topic_index++;
+                                        // Adjust scroll offset if needed
+                                        if (selected_topic_index >= topic_scroll_offset + max_display_items) {
+                                            topic_scroll_offset = selected_topic_index - max_display_items + 1;
+                                        }
+                                    }
                                     
                                     werase(win);
                                     wattron(win, COLOR_PAIR(22) | A_DIM);
@@ -8985,6 +9006,13 @@ int select_topic(char *file, int max_width) {
                     else if (event.x == col_scrollbar_absoluta) {
                         if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
                             nodelay(win, TRUE);
+
+                            int posicao_relativa_tela = selected_topic_index - topic_scroll_offset;
+                            if (posicao_relativa_tela < 0 || posicao_relativa_tela >= max_display_items) {
+                                posicao_relativa_tela = 0; // Fallback de segurança
+                            }
+
+
                             
                             // --- DETECÇÃO DO TRILHO (O SEGREDO PARA EVITAR O SALTO) ---
                             int max_scroll_y = topic_count - max_display_items;
@@ -8996,14 +9024,14 @@ int select_topic(char *file, int max_width) {
                                 linha_trilho_atual = (topic_scroll_offset * (max_display_items - 1)) / max_scroll_y;
                             }
                             // Ajusta para a coordenada interna da janela (considerando o offset inicial 2)
-                            int linha_trilho_janela = linha_trilho_atual + 2;
+                            int linha_trilho_janela = linha_trilho_atual + 1;
 
                             // Se o clique foi EXATAMENTE em cima do trilho, entramos no modo de arrasto relativo
                             int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
                             
                             // Guarda a posição inicial do clique para calcular o deslocamento (delta)
                             int linha_inicial_mouse = linha_clique_janela;
-                            int topic_scroll_offset_original = topic_scroll_offset;
+                            int scroll_offset_original = topic_scroll_offset;
 
                             while (1) {
                                 int novo_offset = topic_scroll_offset;
@@ -9013,11 +9041,11 @@ int select_topic(char *file, int max_width) {
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if (max_display_items > 1 && max_scroll_y > 0) {
                                         int delta_scroll = (delta_mouse * max_scroll_y) / (max_display_items - 1);
-                                        novo_offset = topic_scroll_offset_original + delta_scroll;
+                                        novo_offset = scroll_offset_original + delta_scroll;
                                     }
                                 } else {
                                     // MODO CLIQUE ABSOLUTO: Mantém o comportamento de teleportar se clicar fora do trilho
-                                    int offset_inicio_barra = 2; 
+                                    int offset_inicio_barra = 0; 
                                     int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
 
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {                            
@@ -9033,6 +9061,22 @@ int select_topic(char *file, int max_width) {
 
                                 if (topic_scroll_offset != novo_offset) {
                                     topic_scroll_offset = novo_offset;
+
+                                    selected_topic_index = topic_scroll_offset + posicao_relativa_tela;
+
+                                    // 3. Proteções para não estourar os limites do vetor de opções
+                                    if (selected_topic_index >= topic_count) {
+                                        selected_topic_index = topic_count - 1;
+                                        
+                                        // Se o ajuste forçado jogar a seleção para fora da tela, recalcula o scroll
+                                        if (selected_topic_index < topic_scroll_offset) {
+                                            topic_scroll_offset = selected_topic_index - max_display_items + 1;
+                                            if (topic_scroll_offset < 0) topic_scroll_offset = 0;
+                                        }
+                                    }
+                                    if (selected_topic_index < 0) {
+                                        selected_topic_index = 0;
+                                    }
 
                                     // Redesenha a interface
                                     
@@ -9160,7 +9204,7 @@ int select_topic(char *file, int max_width) {
 
 
                     // 1. Verifica se o clique ocorreu dentro dos limites horizontais do menu
-                    if (event.x >= start_x_absoluto && event.x < end_x_absoluto) {
+                    else if (event.x >= start_x_absoluto && event.x < end_x_absoluto) {
                         
                         // 2. CORREÇÃO: Verifica se a linha clicada está dentro da área VISÍVEL da tela
                         if (linha_clique_dados >= 0 && linha_clique_dados <= max_display_items) {
@@ -9180,6 +9224,9 @@ int select_topic(char *file, int max_width) {
                             }
                         }
                     }
+                    else {
+
+                    }
                 }
                 break;
             }
@@ -9195,6 +9242,8 @@ int select_topic(char *file, int max_width) {
                 
                 delwin(win);
                 delwin(shadow);
+
+                drag_and_drop_off();
                 return 0;
         }
     }
@@ -9662,7 +9711,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
             if (item_index < country_count) {
                 int attr = (item_index == selected_country_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                 wattron(country_win, attr);
-                mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index], menu_width - 5 - get_visual_width(countries[item_index]), "");
+                mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index], menu_width - 5 - get_visual_width(countries[item_index]) - 1, "");
                 wattroff(country_win, attr);
             }
         }
@@ -10160,7 +10209,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     int city_count = 0;
 
     char location[100];
-    set_location_filter(location, 100);
+    set_location_filter(location, 100, selected_country_name);
     get_cities_from_db_filter(selected_country_name, &cities, &counties, &states, &city_count, location);
     
     if (city_count == 0) {
@@ -10603,13 +10652,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                     MEVENT check_event;
                                     if (getmouse(&check_event) == OK) {
                                         if (check_event.bstate & BUTTON1_RELEASED) {
-                                            if (selected_city_index < city_count - 1) {
-                                                selected_city_index++;
-                                                // Adjust scroll offset if needed
-                                                if (selected_city_index >= city_scroll_offset + max_display_items) {
-                                                    city_scroll_offset = selected_city_index - max_display_items + 1;
-                                                }
-                                            }
+                                            
                                             break;
                                         }
                                     }
@@ -10857,7 +10900,9 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                 "WHERE a.country = ? "
                 "AND a.state = ? COLLATE GLOBAL_SEM_ACENTO "
                 "AND COALESCE(c.county, '') = ? "
-                "AND a.city = ? COLLATE GLOBAL_SEM_ACENTO;";    rc = sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL);
+                "AND a.city = ? COLLATE GLOBAL_SEM_ACENTO;"; 
+
+    rc = sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL);
     
     if (rc != SQLITE_OK) {
         //fprintf(stderr, "Failed to prepare statement: %s\n", sqlite3_errmsg(db));
@@ -10873,6 +10918,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         delwin(city_win);
         delwin(city_shadow);
         
+        drag_and_drop_off();
         return 0;
     }
     
@@ -10923,6 +10969,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         delwin(city_win);
         delwin(city_shadow);
         sqlite3_finalize(stmt);
+
+        drag_and_drop_off();
         return 0;
     }
     

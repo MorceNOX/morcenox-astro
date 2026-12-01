@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 03:50-0300\n"
+"POT-Creation-Date: 2026-11-30 04:34-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -3700,31 +3700,31 @@ msgid ""
 "  [FIXED STARS END] - Press 'Q' or ESC to return to the Chart interface.\n"
 msgstr ""
 
-#: src/helper.c:462
+#: src/helper.c:466
 msgid "Sunday"
 msgstr ""
 
-#: src/helper.c:463
+#: src/helper.c:467
 msgid "Monday"
 msgstr ""
 
-#: src/helper.c:464
+#: src/helper.c:468
 msgid "Tuesday"
 msgstr ""
 
-#: src/helper.c:465
+#: src/helper.c:469
 msgid "Wednesday"
 msgstr ""
 
-#: src/helper.c:466
+#: src/helper.c:470
 msgid "Thursday"
 msgstr ""
 
-#: src/helper.c:467
+#: src/helper.c:471
 msgid "Friday"
 msgstr ""
 
-#: src/helper.c:468
+#: src/helper.c:472
 #, fuzzy
 msgid "Saturday"
 msgstr "Saturn orb"
@@ -4028,173 +4028,174 @@ msgstr "Chart not saved!"
 msgid "Failed saving chart to Disk!"
 msgstr "Failed saving chart!"
 
-#: src/menu-box.c:1166 src/menu-box.c:1612
+#: src/menu-box.c:1166 src/menu-box.c:1864
 msgid "No charts available."
 msgstr "No charts available."
 
-#: src/menu-box.c:1246
+#: src/menu-box.c:1248 src/menu-box.c:1382 src/menu-box.c:1459
+#: src/menu-box.c:1597
 #, fuzzy
 msgid " Select Chart to Delete "
 msgstr "Select Chart to Delete"
 
-#: src/menu-box.c:1548
+#: src/menu-box.c:1800
 msgid "Error deleting chart."
 msgstr "Error deleting chart."
 
-#: src/menu-box.c:1557
+#: src/menu-box.c:1809
 msgid "Chart deleted successfully."
 msgstr "Chart deleted successfully."
 
-#: src/menu-box.c:1697 src/menu-box.c:1833 src/menu-box.c:1910
-#: src/menu-box.c:2048
+#: src/menu-box.c:1949 src/menu-box.c:2085 src/menu-box.c:2162
+#: src/menu-box.c:2300
 #, fuzzy
 msgid " Select Chart to Load "
 msgstr "Select Chart to Load"
 
-#: src/menu-box.c:2268
+#: src/menu-box.c:2520
 msgid "Chart not found!"
 msgstr "Chart not found!"
 
-#: src/menu-box.c:2580
+#: src/menu-box.c:2832
 msgid "Location: "
 msgstr "Location: "
 
-#: src/menu-box.c:2588
+#: src/menu-box.c:2840
 msgid "┃ Date/Time: "
 msgstr "┃ Date/Time: "
 
-#: src/menu-box.c:2596
+#: src/menu-box.c:2848
 msgid "┃ Dst: "
 msgstr "┃ Dst: "
 
-#: src/menu-box.c:2600 src/selections.c:7570 src/selections.c:7720
+#: src/menu-box.c:2852 src/selections.c:7571 src/selections.c:7721
 msgid "Yes "
 msgstr "Yes "
 
-#: src/menu-box.c:2600 src/selections.c:7569 src/selections.c:7723
+#: src/menu-box.c:2852 src/selections.c:7570 src/selections.c:7724
 msgid "No  "
 msgstr "No  "
 
-#: src/menu-box.c:2600 src/selections.c:7568
+#: src/menu-box.c:2852 src/selections.c:7569
 msgid "Auto"
 msgstr "Auto"
 
-#: src/menu-box.c:2604
+#: src/menu-box.c:2856
 msgid "┃ Gen: "
 msgstr "┃ Gen: "
 
-#: src/menu-box.c:2816
+#: src/menu-box.c:3068
 #, c-format
 msgid "Here And Now"
 msgstr ""
 
-#: src/menu-box.c:3177
+#: src/menu-box.c:3429
 #, fuzzy
 msgid "Are you sure you want to OPEN this link?"
 msgstr "Are you sure you want to SAVE the chart"
 
-#: src/menu-box.c:3443
+#: src/menu-box.c:3695
 msgid "Help file could not be loaded!"
 msgstr "Help file could not be loaded."
 
-#: src/menu-box.c:3447 src/menu-box.c:3666
+#: src/menu-box.c:3699 src/menu-box.c:3918
 msgid "Help"
 msgstr "Help"
 
-#: src/menu-box.c:3465
+#: src/menu-box.c:3717
 msgid "Topics file could not be loaded!"
 msgstr "Topics file could not be loaded."
 
-#: src/menu-box.c:3469 src/menu-box.c:3667
+#: src/menu-box.c:3721 src/menu-box.c:3919
 msgid "Technical Topics"
 msgstr "Technical Topics"
 
-#: src/menu-box.c:3480
+#: src/menu-box.c:3732
 msgid "Settings unchanged!"
 msgstr "Settings unchanged!"
 
-#: src/menu-box.c:3516
+#: src/menu-box.c:3768
 msgid "Settings updated!"
 msgstr "Settings updated!"
 
-#: src/menu-box.c:3658
+#: src/menu-box.c:3910
 msgid "Quick Chart"
 msgstr "Quick Chart"
 
-#: src/menu-box.c:3658
+#: src/menu-box.c:3910
 msgid "View the chart for the current moment in the default city."
 msgstr "View the chart for the current moment in the default city."
 
-#: src/menu-box.c:3659
+#: src/menu-box.c:3911
 msgid "New Chart"
 msgstr "New Chart"
 
-#: src/menu-box.c:3659
+#: src/menu-box.c:3911
 msgid "Set the data to load a new chart."
 msgstr "Set the data to load a new chart."
 
-#: src/menu-box.c:3660
+#: src/menu-box.c:3912
 msgid "Load Chart"
 msgstr "Load Chart"
 
-#: src/menu-box.c:3660
+#: src/menu-box.c:3912
 msgid "Load a previously saved chart."
 msgstr "Load a previously saved chart."
 
-#: src/menu-box.c:3661
+#: src/menu-box.c:3913
 msgid "Save the Chart"
 msgstr "Save the Chart"
 
-#: src/menu-box.c:3661
+#: src/menu-box.c:3913
 msgid "Save the current chart."
 msgstr "Save the current chart."
 
-#: src/menu-box.c:3662
+#: src/menu-box.c:3914
 msgid "Delete Chart"
 msgstr "Delete Chart"
 
-#: src/menu-box.c:3662
+#: src/menu-box.c:3914
 msgid "Delete a previously saved chart."
 msgstr "Delete a previously saved chart."
 
-#: src/menu-box.c:3663
+#: src/menu-box.c:3915
 msgid "Display Chart"
 msgstr "Display Chart"
 
-#: src/menu-box.c:3663
+#: src/menu-box.c:3915
 msgid "Display the current chart."
 msgstr "Display the current chart."
 
-#: src/menu-box.c:3664
+#: src/menu-box.c:3916
 msgid "Change the Default Location"
 msgstr "Change the Default Location"
 
-#: src/menu-box.c:3664
+#: src/menu-box.c:3916
 msgid "Select a new city as default for the Quick Chart."
 msgstr "Select a new city as default for the Quick Chart."
 
-#: src/menu-box.c:3665
+#: src/menu-box.c:3917
 msgid "Settings"
 msgstr "Settings"
 
-#: src/menu-box.c:3665
+#: src/menu-box.c:3917
 msgid "Modify the default settings."
 msgstr "Modify the default settings."
 
-#: src/menu-box.c:3666
+#: src/menu-box.c:3918
 msgid "See the help window for this application."
 msgstr "See the help window for this application."
 
-#: src/menu-box.c:3667
+#: src/menu-box.c:3919
 #, fuzzy
 msgid "Some technical topics used in this program."
 msgstr "Technical topics used in this program."
 
-#: src/menu-box.c:3668
+#: src/menu-box.c:3920
 msgid "Exit"
 msgstr "Exit"
 
-#: src/menu-box.c:3668
+#: src/menu-box.c:3920
 msgid "Exit the program."
 msgstr "Exit the program."
 
@@ -5052,20 +5053,20 @@ msgstr "  CONFIRM  "
 #: src/selections.c:5168 src/selections.c:5178 src/selections.c:5294
 #: src/selections.c:5379 src/selections.c:5388 src/selections.c:5412
 #: src/selections.c:5421 src/selections.c:5497 src/selections.c:5507
-#: src/selections.c:5608 src/selections.c:5751 src/selections.c:5761
-#: src/selections.c:5821 src/selections.c:5830 src/selections.c:5854
-#: src/selections.c:5863 src/selections.c:5994 src/selections.c:6137
-#: src/selections.c:6147 src/selections.c:6214 src/selections.c:6223
-#: src/selections.c:6254 src/selections.c:6263 src/selections.c:6400
-#: src/selections.c:6543 src/selections.c:6553 src/selections.c:6619
-#: src/selections.c:6628 src/selections.c:6658 src/selections.c:6667
-#: src/selections.c:6803 src/selections.c:6946 src/selections.c:6956
-#: src/selections.c:7022 src/selections.c:7031 src/selections.c:7061
-#: src/selections.c:7070 src/selections.c:7806 src/selections.c:7949
-#: src/selections.c:7959 src/selections.c:8019 src/selections.c:8028
-#: src/selections.c:8052 src/selections.c:8061 src/selections.c:8193
-#: src/selections.c:8336 src/selections.c:8346 src/selections.c:8406
-#: src/selections.c:8415 src/selections.c:8439 src/selections.c:8448
+#: src/selections.c:5609 src/selections.c:5752 src/selections.c:5762
+#: src/selections.c:5822 src/selections.c:5831 src/selections.c:5855
+#: src/selections.c:5864 src/selections.c:5995 src/selections.c:6138
+#: src/selections.c:6148 src/selections.c:6215 src/selections.c:6224
+#: src/selections.c:6255 src/selections.c:6264 src/selections.c:6401
+#: src/selections.c:6544 src/selections.c:6554 src/selections.c:6620
+#: src/selections.c:6629 src/selections.c:6659 src/selections.c:6668
+#: src/selections.c:6804 src/selections.c:6947 src/selections.c:6957
+#: src/selections.c:7023 src/selections.c:7032 src/selections.c:7062
+#: src/selections.c:7071 src/selections.c:7807 src/selections.c:7950
+#: src/selections.c:7960 src/selections.c:8020 src/selections.c:8029
+#: src/selections.c:8053 src/selections.c:8062 src/selections.c:8194
+#: src/selections.c:8337 src/selections.c:8347 src/selections.c:8407
+#: src/selections.c:8416 src/selections.c:8440 src/selections.c:8449
 #, fuzzy
 msgid "[  CANCEL  ]"
 msgstr "  CANCEL  "
@@ -5231,13 +5232,13 @@ msgid "Use [↑/↓] to adjust. [Enter] to confirm."
 msgstr "Use [↑/↓] to adjust. [Enter] to confirm."
 
 #: src/selections.c:3017 src/selections.c:3324 src/selections.c:3694
-#: src/selections.c:4014 src/selections.c:5617 src/selections.c:6003
-#: src/selections.c:6409 src/selections.c:6812 src/selections.c:7815
-#: src/selections.c:8202
+#: src/selections.c:4014 src/selections.c:5618 src/selections.c:6004
+#: src/selections.c:6410 src/selections.c:6813 src/selections.c:7816
+#: src/selections.c:8203
 msgid "[ESC] to cancel."
 msgstr "[ESC] to cancel."
 
-#: src/selections.c:3298 src/selections.c:7193
+#: src/selections.c:3298 src/selections.c:7194
 msgid " Elevation "
 msgstr ""
 
@@ -5252,17 +5253,17 @@ msgstr ""
 #: src/selections.c:4811 src/selections.c:4954 src/selections.c:5020
 #: src/selections.c:5029 src/selections.c:5134 src/selections.c:5143
 #: src/selections.c:5283 src/selections.c:5349 src/selections.c:5358
-#: src/selections.c:5463 src/selections.c:5472 src/selections.c:5597
-#: src/selections.c:5719 src/selections.c:5728 src/selections.c:5793
-#: src/selections.c:5802 src/selections.c:5983 src/selections.c:6105
-#: src/selections.c:6114 src/selections.c:6186 src/selections.c:6195
-#: src/selections.c:6389 src/selections.c:6511 src/selections.c:6520
-#: src/selections.c:6591 src/selections.c:6600 src/selections.c:6792
-#: src/selections.c:6914 src/selections.c:6923 src/selections.c:6994
-#: src/selections.c:7003 src/selections.c:7795 src/selections.c:7917
-#: src/selections.c:7926 src/selections.c:7991 src/selections.c:8000
-#: src/selections.c:8182 src/selections.c:8304 src/selections.c:8313
-#: src/selections.c:8378 src/selections.c:8387
+#: src/selections.c:5463 src/selections.c:5472 src/selections.c:5598
+#: src/selections.c:5720 src/selections.c:5729 src/selections.c:5794
+#: src/selections.c:5803 src/selections.c:5984 src/selections.c:6106
+#: src/selections.c:6115 src/selections.c:6187 src/selections.c:6196
+#: src/selections.c:6390 src/selections.c:6512 src/selections.c:6521
+#: src/selections.c:6592 src/selections.c:6601 src/selections.c:6793
+#: src/selections.c:6915 src/selections.c:6924 src/selections.c:6995
+#: src/selections.c:7004 src/selections.c:7796 src/selections.c:7918
+#: src/selections.c:7927 src/selections.c:7992 src/selections.c:8001
+#: src/selections.c:8183 src/selections.c:8305 src/selections.c:8314
+#: src/selections.c:8379 src/selections.c:8388
 #, fuzzy
 msgid "[  CONFIRM  ]"
 msgstr "  CONFIRM  "
@@ -5399,151 +5400,152 @@ msgid " Latitude "
 msgstr ""
 
 #: src/selections.c:5591
-msgid " Text to Search For "
-msgstr ""
+#, fuzzy
+msgid "Search For City in"
+msgstr "Select City in"
 
-#: src/selections.c:5620
+#: src/selections.c:5621
 msgid "Enter location's name or a fragment to search for:"
 msgstr ""
 
-#: src/selections.c:5977
+#: src/selections.c:5978
 #, fuzzy
 msgid " Location Name "
 msgstr " Chart's Name "
 
-#: src/selections.c:6006
+#: src/selections.c:6007
 #, fuzzy
 msgid "Enter the Name of the Location"
 msgstr "Enter a name for your chart (max"
 
-#: src/selections.c:6321
+#: src/selections.c:6322
 msgid "Somewhere"
 msgstr ""
 
-#: src/selections.c:6383
+#: src/selections.c:6384
 #, fuzzy
 msgid " State Name "
 msgstr " Chart's Name "
 
-#: src/selections.c:6412
+#: src/selections.c:6413
 #, fuzzy
 msgid "Enter the Name of the State"
 msgstr "Enter a name for your chart (max"
 
-#: src/selections.c:6724
+#: src/selections.c:6725
 msgid "Some State"
 msgstr ""
 
-#: src/selections.c:6786
+#: src/selections.c:6787
 #, fuzzy
 msgid " Country Name "
 msgstr "Country"
 
-#: src/selections.c:6815
+#: src/selections.c:6816
 #, fuzzy
 msgid "Enter the Name of the Country"
 msgstr "Enter a name for your chart (max"
 
-#: src/selections.c:7128
+#: src/selections.c:7129
 #, fuzzy
 msgid "Some Country"
 msgstr "Select Country"
 
-#: src/selections.c:7204 src/selections.c:7418 src/selections.c:7420
+#: src/selections.c:7205 src/selections.c:7419 src/selections.c:7421
 msgid "Press [Enter] to save"
 msgstr "Press [Enter] to save"
 
-#: src/selections.c:7206 src/selections.c:7423
+#: src/selections.c:7207 src/selections.c:7424
 msgid "Press [ESC] to cancel"
 msgstr "Press [ESC] to cancel"
 
-#: src/selections.c:7207 src/selections.c:7424
+#: src/selections.c:7208 src/selections.c:7425
 msgid "Value: "
 msgstr "Value: "
 
-#: src/selections.c:7402
+#: src/selections.c:7403
 msgid " Enter TZ Offset "
 msgstr " Enter TZ Offset "
 
-#: src/selections.c:7416
+#: src/selections.c:7417
 msgid "Error: Max -12 to +14"
 msgstr "Error: Max -12 to +14"
 
-#: src/selections.c:7621
+#: src/selections.c:7622
 msgid " Select DST "
 msgstr " Select DST "
 
-#: src/selections.c:7789
+#: src/selections.c:7790
 msgid " Exporting To .csv File "
 msgstr ""
 
-#: src/selections.c:7818
+#: src/selections.c:7819
 #, fuzzy
 msgid "Enter the File Name"
 msgstr "Enter a name for your chart (max"
 
-#: src/selections.c:8112
+#: src/selections.c:8113
 #, fuzzy
 msgid "primary_directions"
 msgstr "Location: "
 
-#: src/selections.c:8176
+#: src/selections.c:8177
 msgid " Chart's Name "
 msgstr " Chart's Name "
 
-#: src/selections.c:8205
+#: src/selections.c:8206
 #, fuzzy
 msgid "Enter the Name for your Chart"
 msgstr "Enter a name for your chart (max"
 
-#: src/selections.c:8499
+#: src/selections.c:8500
 msgid "Unnamed Chart"
 msgstr "Unnamed Chart"
 
-#: src/selections.c:8738 src/selections.c:8872 src/selections.c:8936
-#: src/selections.c:9046
+#: src/selections.c:8739 src/selections.c:8885 src/selections.c:8957
+#: src/selections.c:9090
 msgid " Select a Topic "
 msgstr " Select a Topic "
 
-#: src/selections.c:9310 src/selections.c:9638 src/selections.c:9809
-#: src/selections.c:9892 src/selections.c:10036
+#: src/selections.c:9359 src/selections.c:9687 src/selections.c:9858
+#: src/selections.c:9941 src/selections.c:10085
 #, fuzzy
 msgid " Select Country "
 msgstr "Select Country"
 
-#: src/selections.c:9312 src/selections.c:9640 src/selections.c:9811
-#: src/selections.c:9894 src/selections.c:10038
+#: src/selections.c:9361 src/selections.c:9689 src/selections.c:9860
+#: src/selections.c:9943 src/selections.c:10087
 msgid "Country"
 msgstr "Country"
 
-#: src/selections.c:10228 src/selections.c:10426 src/selections.c:10535
-#: src/selections.c:10707
+#: src/selections.c:10277 src/selections.c:10475 src/selections.c:10584
+#: src/selections.c:10750
 msgid "Select City in"
 msgstr "Select City in"
 
-#: src/selections.c:10230 src/selections.c:10428 src/selections.c:10537
-#: src/selections.c:10709
+#: src/selections.c:10279 src/selections.c:10477 src/selections.c:10586
+#: src/selections.c:10752
 msgid "City"
 msgstr ""
 
-#: src/selections.c:10230 src/selections.c:10428 src/selections.c:10537
-#: src/selections.c:10709
+#: src/selections.c:10279 src/selections.c:10477 src/selections.c:10586
+#: src/selections.c:10752
 msgid "County / State/Region/Province"
 msgstr ""
 
-#: src/selections.c:10864
+#: src/selections.c:10909
 msgid "Failed to prepare statement:"
 msgstr "Failed to prepare statement:"
 
-#: src/selections.c:10916
+#: src/selections.c:10962
 msgid "Warning: City not found in database."
 msgstr "Warning: City not found in database."
 
-#: src/selections.c:10964
+#: src/selections.c:11012
 msgid "Default city has not changed"
 msgstr "Default city has not changed"
 
-#: src/selections.c:11029
+#: src/selections.c:11077
 msgid "Default city has changed"
 msgstr "Default city has changed"
 
