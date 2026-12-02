@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 13:11-0300\n"
+"POT-Creation-Date: 2026-12-02 16:38-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -4046,12 +4046,12 @@ msgstr ""
 msgid "[CRITICAL MONITOR] FIXED STARS CONJUNCT NATAL HYLEG (%s %s)\n"
 msgstr "[MONITOR CRÍTICO] ESTRELAS FIXAS CONJUNTAS AO HYLEG NATAL (%s %s)\n"
 
-#: src/fixed_stars.c:2046
+#: src/fixed_stars.c:2049
 #, c-format
 msgid "[*] %s (%s) IS CONJUNCT YOUR NATAL HYLEG (Orb: %.2f°)\n"
 msgstr "[*] %s (%s) ESTÁ CONJUNTA AO SEU HYLEG NATAL (Orbe: %.2f°)\n"
 
-#: src/fixed_stars.c:2062
+#: src/fixed_stars.c:2065
 msgid ""
 "No fixed stars from the classical catalog fall in direct bodily conjunction "
 "with your Natal Hyleg.\n"
@@ -4061,90 +4061,106 @@ msgstr ""
 "com o seu Hyleg Natal.\n"
 "\n"
 
-#: src/fixed_stars.c:2090
+#: src/fixed_stars.c:2093
 msgid "CLASSICAL"
 msgstr "CLÁSSICA"
 
-#: src/fixed_stars.c:2093
+#: src/fixed_stars.c:2096
 msgid "ROYAL STAR"
 msgstr "ESTRELA REAL"
 
-#: src/fixed_stars.c:2097
-msgid "CRITICAL / NEBULA"
-msgstr "CRÍTICA / NEBULOSA"
+#: src/fixed_stars.c:2100
+msgid "NEBULA"
+msgstr "NEBULOSA"
 
-#: src/fixed_stars.c:2099
+#: src/fixed_stars.c:2105
+msgid "CRITICAL"
+msgstr "CRÍTICA"
+
+#: src/fixed_stars.c:2108
 msgid "BEHENIAN"
 msgstr "BEHENIANA"
 
-#: src/fixed_stars.c:2105
+#: src/fixed_stars.c:2114
 #, c-format
-msgid "    ★  %s (%s) — %s | Nature: %s | Mag: %.2f"
-msgstr "    ★  %s (%s) — %s | Natureza: %s | Mag: %.2f"
+msgid "    ★  %s (%s) — %s | Nature: %s | %s | Mag: %.2f"
+msgstr "    ★  %s (%s) — %s | Natureza: %s | %s | Mag: %.2f"
 
-#: src/fixed_stars.c:2117
+#: src/fixed_stars.c:2119
+msgid "MALEFIC"
+msgstr "MALÉFICA"
+
+#: src/fixed_stars.c:2119
+msgid "BENEFIC"
+msgstr "BENÉFICA"
+
+#: src/fixed_stars.c:2119
+msgid "MIXED"
+msgstr "MISTA"
+
+#: src/fixed_stars.c:2127
 msgid "Visible in Sky (Direct, public, and manifest expression)"
 msgstr "Visível no Céu (Expressão direta, pública e manifesta)"
 
-#: src/fixed_stars.c:2119
+#: src/fixed_stars.c:2129
 msgid "Under the Sun's Beams (Latent, private, or internal expression)"
 msgstr "Sob os Raios do Sol (Expressão latente, reservada ou interna)"
 
-#: src/fixed_stars.c:2121
+#: src/fixed_stars.c:2131
 msgid "Circumpolar (Continuously above the local horizon)"
 msgstr "Circumpolar (Continuamente acima do horizonte local)"
 
-#: src/fixed_stars.c:2125
+#: src/fixed_stars.c:2135
 #, c-format
 msgid " • Heliacal Condition: %s\n"
 msgstr " • Condição Helíaca: %s\n"
 
-#: src/fixed_stars.c:2132
+#: src/fixed_stars.c:2142
 msgid " • Active Solar Return Connections:\n"
 msgstr " • Conexões Ativas no Retorno Solar:\n"
 
-#: src/fixed_stars.c:2132
+#: src/fixed_stars.c:2142
 msgid " • Active Radical Connections:\n"
 msgstr " • Conexões Radicais Ativas:\n"
 
-#: src/fixed_stars.c:2140
+#: src/fixed_stars.c:2150
 #, c-format
 msgid "   [*] BODILY CONJUNCTION WITH %s %s (Orb: %.2f°)\n"
 msgstr "   [*] CONJUNÇÃO CORPORAL COM %s %s (Orbe: %.2f°)\n"
 
-#: src/fixed_stars.c:2149
+#: src/fixed_stars.c:2159
 #, c-format
 msgid "   [*] PARALLEL OF DECLINATION WITH %s %s (Orb: %.2f°)\n"
 msgstr "   [*] PARALELO DE DECLINAÇÃO COM %s %s (Orbe: %.2f°)\n"
 
-#: src/fixed_stars.c:2153
+#: src/fixed_stars.c:2163
 #, c-format
 msgid "   [*] CONTRA-PARALLEL OF DECLINATION WITH %s %s (Orb: %.2f°)\n"
 msgstr "   [*] CONTRAPARALELO DE DECLINAÇÃO COM %s %s (Orbe: %.2f°)\n"
 
-#: src/fixed_stars.c:2162
+#: src/fixed_stars.c:2172
 msgid "SOLAR RETURN PARAN"
 msgstr "PARAN DO RETORNO SOLAR"
 
-#: src/fixed_stars.c:2162
+#: src/fixed_stars.c:2172
 msgid "NATAL PARAN"
 msgstr "NATAL PARAN"
 
-#: src/fixed_stars.c:2163
+#: src/fixed_stars.c:2173
 #, c-format
 msgid "   [*] %s: Star %s while %s %s is %s (Orb: %.1f min)\n"
 msgstr "   [*] %s: Estrela %s enquanto %s %s está %s (Orbe: %.1f min)\n"
 
-#: src/fixed_stars.c:2180
+#: src/fixed_stars.c:2190
 #, c-format
 msgid " • Planetary Temperament (%s):\n"
 msgstr " • Temperamento Planetário (%s):\n"
 
-#: src/fixed_stars.c:2190
+#: src/fixed_stars.c:2200
 msgid " • Traditional Delineation:\n"
 msgstr " • Delineamento Tradicional:\n"
 
-#: src/fixed_stars.c:2203
+#: src/fixed_stars.c:2213
 #, c-format
 msgid ""
 "   [★ RADIX REINFORCEMENT] This star is also anchored in your Natal Chart!\n"
@@ -4152,7 +4168,7 @@ msgstr ""
 "   [★ [REFORÇO NO RADIX] Esta estrela também está ancorada no seu Mapa "
 "Natal!\n"
 
-#: src/fixed_stars.c:2213
+#: src/fixed_stars.c:2223
 msgid ""
 "No fixed stars form tight conjunctions, parallels, or narrow-orb parans in "
 "this natal chart.\n"
@@ -4162,7 +4178,7 @@ msgstr ""
 "neste mapa natal.\n"
 "\n"
 
-#: src/fixed_stars.c:2220
+#: src/fixed_stars.c:2230
 msgid ""
 "  [FIXED STARS END] - Press 'Q' or ESC to return to the Chart interface.\n"
 msgstr ""
@@ -5546,6 +5562,15 @@ msgstr " Pressione ESC para retornar ─ [P] Exportar tabela para arquivo CSV "
 #: src/profections.c:695
 msgid " Annual Profections Panel "
 msgstr " Painel de Profecções Anuais "
+
+#: src/profections.c:730
+msgid "Target Age Analyzed: "
+msgstr "Idade Alvo Analizada: "
+
+#: src/profections.c:732
+#, c-format
+msgid "%d years old"
+msgstr "%d anos de idade"
 
 #: src/profections.c:738
 msgid "  [CRITICAL ALCOCHODEN RETURN YEAR!]"
