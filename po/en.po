@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 00:18-0300\n"
+"POT-Creation-Date: 2026-12-02 05:30-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -5511,49 +5511,53 @@ msgstr "Unnamed Chart"
 msgid " Select a Topic "
 msgstr " Select a Topic "
 
-#: src/selections.c:9832 src/selections.c:10160 src/selections.c:10331
-#: src/selections.c:10414 src/selections.c:10558
+#: src/selections.c:9832 src/selections.c:10160 src/selections.c:10333
+#: src/selections.c:10418 src/selections.c:10564
 #, fuzzy
 msgid " Select Country "
 msgstr "Select Country"
 
-#: src/selections.c:9834 src/selections.c:10162 src/selections.c:10333
-#: src/selections.c:10416 src/selections.c:10560
+#: src/selections.c:9834 src/selections.c:10162 src/selections.c:10335
+#: src/selections.c:10420 src/selections.c:10566
 msgid "Country"
 msgstr "Country"
 
-#: src/selections.c:10752 src/selections.c:10950 src/selections.c:11059
-#: src/selections.c:11225
+#: src/selections.c:10700
+msgid "No city found for this search criterion:"
+msgstr ""
+
+#: src/selections.c:10763 src/selections.c:10962 src/selections.c:11073
+#: src/selections.c:11241
 msgid "Select City in"
 msgstr "Select City in"
 
-#: src/selections.c:10754 src/selections.c:10952 src/selections.c:11061
-#: src/selections.c:11227
+#: src/selections.c:10765 src/selections.c:10964 src/selections.c:11075
+#: src/selections.c:11243
 msgid "City"
 msgstr ""
 
-#: src/selections.c:10754 src/selections.c:10952 src/selections.c:11061
-#: src/selections.c:11227
+#: src/selections.c:10765 src/selections.c:10964 src/selections.c:11075
+#: src/selections.c:11243
 msgid "County / State/Region/Province"
 msgstr ""
 
-#: src/selections.c:11384
+#: src/selections.c:11402
 msgid "Failed to prepare statement:"
 msgstr "Failed to prepare statement:"
 
-#: src/selections.c:11437
+#: src/selections.c:11455
 msgid "Warning: City not found in database."
 msgstr "Warning: City not found in database."
 
-#: src/selections.c:11487
+#: src/selections.c:11505
 msgid "Default city has not changed"
 msgstr "Default city has not changed"
 
-#: src/selections.c:11578
+#: src/selections.c:11596
 msgid "Default city has changed"
 msgstr "Default city has changed"
 
-#: src/selections.c:11581
+#: src/selections.c:11599
 #, fuzzy
 msgid "City not found! Default city has not changed."
 msgstr "Default city has not changed"
