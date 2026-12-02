@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 08:04-0300\n"
+"POT-Creation-Date: 2026-12-02 08:49-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -676,7 +676,7 @@ msgstr ""
 
 #: src/arabic_parts.c:529 src/arabic_parts.c:1104 src/draw-chart.c:2546
 #: src/draw-chart.c:3708 src/draw-chart.c:4568 src/profections.c:292
-#: src/profections.c:748
+#: src/profections.c:750
 msgid "House"
 msgstr ""
 
@@ -1066,7 +1066,7 @@ msgid "TSArcRA-Birth"
 msgstr ""
 
 #: src/directions.c:3425 src/fixed_stars.c:597 src/fixed_stars.c:636
-#: src/fixed_stars.c:648 src/fixed_stars.c:682 src/profections.c:785
+#: src/fixed_stars.c:648 src/fixed_stars.c:682
 msgid "Planet"
 msgstr ""
 
@@ -1095,7 +1095,7 @@ msgstr ""
 msgid "Angle"
 msgstr ""
 
-#: src/directions.c:3432 src/profections.c:815
+#: src/directions.c:3432
 msgid "Part"
 msgstr ""
 
@@ -4802,59 +4802,59 @@ msgstr ""
 msgid " Annual Profections Panel "
 msgstr ""
 
-#: src/profections.c:737
+#: src/profections.c:738
 msgid "  [CRITICAL ALCOCHODEN RETURN YEAR!]"
 msgstr ""
 
-#: src/profections.c:747
+#: src/profections.c:749
 msgid "ACTIVATED NATAL HOUSE: "
 msgstr ""
 
-#: src/profections.c:750
+#: src/profections.c:752
 msgid " (Focusing your natal experiences into this specific area of life)"
 msgstr ""
 
-#: src/profections.c:753
+#: src/profections.c:755
 msgid "PROFECTED ZODIAC SIGN: "
 msgstr ""
 
-#: src/profections.c:764
+#: src/profections.c:767
 msgid "LORD OF THE YEAR (Chronocrator): "
 msgstr ""
 
-#: src/profections.c:768
+#: src/profections.c:771
 msgid "This planet rules your entire year and all transits to it"
 msgstr ""
 
-#: src/profections.c:776
-msgid "NATAL PLANETS WOKEN UP IN THIS HOUSE:"
+#: src/profections.c:796
+msgid "NATAL PLANETS AND ARABIC PARTS WOKEN UP IN THIS HOUSE:"
 msgstr ""
 
-#: src/profections.c:793
+#: src/profections.c:819
 msgid "is natally placed here and is now triggered."
 msgstr ""
 
-#: src/profections.c:802
+#: src/profections.c:828
 msgid "No natal planets placed in House"
 msgstr ""
 
-#: src/profections.c:802
+#: src/profections.c:828
 msgid "The Lord of the Year acts alone."
 msgstr ""
 
-#: src/profections.c:821
+#: src/profections.c:843
 msgid "is placed here in your natal chart and is now triggered."
 msgstr ""
 
-#: src/profections.c:830
+#: src/profections.c:852
 msgid "No natal parts placed in House"
 msgstr ""
 
-#: src/profections.c:834
+#: src/profections.c:861
 msgid "        Press [F2] to Open The Profections Table"
 msgstr ""
 
-#: src/profections.c:835
+#: src/profections.c:862
 msgid "Press ESC to return to chart ─ F2 to Profections Table"
 msgstr ""
 
