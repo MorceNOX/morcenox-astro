@@ -608,7 +608,13 @@ You can set:
      Specific orb values can be set for Aspects with Antiscia & Contrantiscia.
     
    • Modern Planet Exaltation: 
-     Although based on Classical Astrology, you can choose whether to include the exaltation rulerships of the outer planets. (Note: We do not consider modern planets for domicile rulership).
+     Although based on Classical Astrology, you can choose whether to include the exaltation rulerships of the outer planets. (Note: We do not consider modern planets for domicile rulership). If you enable this option, the application will consider the following exaltations:
+     
+     - Uranus in Leo
+     - Neptune in Aquarius
+     - Pluto in Scorpio
+     
+     This way all the signs will have a planet in exaltation.
      
    • Show Modern Planets: 
      You can choose if the 3 modern planets will be part or not of your charts. But remember that we do not include dignities by domicile for these planets.

@@ -605,7 +605,13 @@ Obs.2: Os números das casas no círculo menor da roda do
   Valores de orbe específicos podem ser definidos para aspectos com Antíscia e Contrantíscia. (nestes aspectos não se aplicam os orbes planetários).
 
 • Exaltação dos Planetas Modernos: 
-  Embora baseado na Astrologia Clássica, você pode escolher incluir ou não a regência por exaltação dos planetas modernos. (Nota: Não consideramos a regência por domicílio dos planetas modernos).
+  Embora baseado na Astrologia Clássica, você pode escolher incluir ou não a regência por exaltação dos planetas modernos. (Nota: Não consideramos a regência por domicílio dos planetas modernos). Se esta opção for habilitada, o programa considerará as seguintes exaltações:
+  
+      - Urano em Leão
+      - Netuno em Aquário
+      - Plutão em Escorpião
+      
+  Desta forma todos os signos passarão a ter um planeta em exaltação.
 
 • Mostrar Planetas Modernos: 
   Você pode escolher se os 3 planetas modernos farão parte ou não dos seus mapas. Mas lembre-se que não incluímos dignidades por domicílio para esses planetas.
