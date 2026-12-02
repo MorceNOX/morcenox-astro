@@ -376,7 +376,7 @@ int show_confirm_delete_popup(const char *name) {
     wattroff(pop_win, COLOR_PAIR(27) | A_BOLD);
 
     mvwprintw(pop_win, 2, 4, _("Are you sure you want to permanently delete:"));
-    mvwprintw(pop_win, 3, 4, "\"%.46s\" ?", name);
+    mvwprintw(pop_win, 3, 4, "\"%s\" ?", name);
 
     int botao_focado = 0; // 0 = Confirmar, 1 = Cancelar
     int confirmado = 0;
@@ -670,8 +670,8 @@ void show_alert_popup(const char *txt_line1, const char *txt_line2) {
     mvwprintw(pop_win, 0, (pop_w - get_visual_width(title)) / 2, title);
     wattroff(pop_win, COLOR_PAIR(27) | A_BOLD);
 
-    mvwprintw(pop_win, 2, 4, "%.46s", txt_line1);
-    mvwprintw(pop_win, 3, 4, "%.46s", txt_line2);
+    mvwprintw(pop_win, 2, 4, "%s", txt_line1);
+    mvwprintw(pop_win, 3, 4, "%s", txt_line2);
 
     int ch;
 
@@ -10192,12 +10192,14 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(country_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 1);
+        ScrollbarStatus bar = desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 1);
         wattroff(country_win, COLOR_PAIR(28) | flag);
-
-        mvwaddstr(country_win, 1, menu_width - 2, "▲");
-        mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
-
+        
+        if (bar == SCROLLBAR_YES) {
+            mvwaddstr(country_win, 1, menu_width - 2, "▲");
+            mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
+        }
+        
         wnoutrefresh(country_win);
 
         doupdate();
@@ -10362,8 +10364,10 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
 
                                     desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 1);
 
-                                    mvwaddstr(country_win, 1, menu_width - 2, "▲");
-                                    mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
+                                    if (bar == SCROLLBAR_YES) {
+                                        mvwaddstr(country_win, 1, menu_width - 2, "▲");
+                                        mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
+                                    }
                                     
                                     wnoutrefresh(country_win);
                                     doupdate();
@@ -10445,8 +10449,10 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
 
                                     desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 1);
                                     
-                                    mvwaddstr(country_win, 1, menu_width - 2, "▲");
-                                    mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
+                                    if (bar == SCROLLBAR_YES) {
+                                        mvwaddstr(country_win, 1, menu_width - 2, "▲");
+                                        mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
+                                    }
                                     
                                     wnoutrefresh(country_win);
                                     doupdate();
@@ -10589,8 +10595,10 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
 
                                     desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 1);
                                     
-                                    mvwaddstr(country_win, 1, menu_width - 2, "▲");
-                                    mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
+                                    if (bar == SCROLLBAR_YES) {
+                                        mvwaddstr(country_win, 1, menu_width - 2, "▲");
+                                        mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
+                                    }
                                     
                                     wnoutrefresh(country_win);
                                     doupdate();
@@ -10688,6 +10696,9 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     get_cities_from_db_filter(selected_country_name, &cities, &counties, &states, &city_count, location);
     
     if (city_count == 0) {
+
+        show_alert_popup(_("No city found for this search criterion:"), location);
+
         free_string_array(countries, country_count);
         free_string_array(cities, city_count);
         free_string_array(states, city_count);
@@ -10804,12 +10815,13 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(city_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(city_win, city_scroll_offset, city_count, max_display_items, 1);
+        ScrollbarStatus bar1 = desenhar_scrollbar(city_win, city_scroll_offset, city_count, max_display_items, 1);
         wattroff(city_win, COLOR_PAIR(28) | flag);
 
-        mvwaddstr(city_win, 1, menu_width - 2, "▲");
-        mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
-                                    
+        if (bar1 == SCROLLBAR_YES) {
+            mvwaddstr(city_win, 1, menu_width - 2, "▲");
+            mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
+        }                            
         wnoutrefresh(city_win);
 
         doupdate();
@@ -11002,8 +11014,10 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
 
                                     desenhar_scrollbar(city_win, city_scroll_offset, city_count, max_display_items, 1);
 
-                                    mvwaddstr(city_win, 1, menu_width - 2, "▲");
-                                    mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
+                                    if (bar1 == SCROLLBAR_YES) {
+                                        mvwaddstr(city_win, 1, menu_width - 2, "▲");
+                                        mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
+                                    } 
                                     
                                     wnoutrefresh(city_win);
                                     doupdate();
@@ -11111,8 +11125,10 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
 
                                     desenhar_scrollbar(city_win, city_scroll_offset, city_count, max_display_items, 1);
                                     
-                                    mvwaddstr(city_win, 1, menu_width - 2, "▲");
-                                    mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
+                                    if (bar1 == SCROLLBAR_YES) {
+                                        mvwaddstr(city_win, 1, menu_width - 2, "▲");
+                                        mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
+                                    } 
                                     
                                     wnoutrefresh(city_win);
                                     doupdate();
@@ -11277,8 +11293,10 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
 
                                     desenhar_scrollbar(city_win, city_scroll_offset, city_count, max_display_items, 1);
                                     
-                                    mvwaddstr(city_win, 1, menu_width - 2, "▲");
-                                    mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
+                                    if (bar1 == SCROLLBAR_YES) {
+                                        mvwaddstr(city_win, 1, menu_width - 2, "▲");
+                                        mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
+                                    } 
                                     
                                     wnoutrefresh(city_win);
                                     doupdate();
