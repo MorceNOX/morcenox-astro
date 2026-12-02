@@ -1115,6 +1115,7 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
                 prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
 
                 doupdate();
+                drag_and_drop_on();
                 break;
             }
             
