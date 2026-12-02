@@ -26,7 +26,7 @@ Possui uma interface rica em arte ASCII, animação celestial em tempo real e ca
 
 <hr>
 
-![01-chart-wheel-pres-pt](https://github.com/user-attachments/assets/7652045b-9baf-4068-ae31-edcb7a2c5653)
+![01a-chart-wheel-pres-pt](https://github.com/user-attachments/assets/b870d782-d304-494d-8e29-92ebaf78e526)
 
 <hr>
 
@@ -221,11 +221,11 @@ Aqui estão algumas capturas de tela. Você pode ter uma ideia do que esperar de
 ### A Roda do Mapa (Chart Wheel)
 <hr>
 
-![01-chart-wheel-pt](https://github.com/user-attachments/assets/cbc8815a-3943-434b-b646-295078dcbbb6)
+![01a-chart-wheel-pt](https://github.com/user-attachments/assets/1ac484bf-08d1-4121-8bc6-a78e47adfe03)
 
-![01-chart-zoom-pt](https://github.com/user-attachments/assets/65f7682d-0548-4dcb-971f-c7203f8eede8)
+![01a-chart-zoom-pt](https://github.com/user-attachments/assets/618e9758-3368-4172-afb5-eae0a1014649)
 
-![01-chart-zoom-house-div-pt](https://github.com/user-attachments/assets/cddcb583-53d2-4362-ab7a-cd1c3eb0d81e)
+![01a-chart-zoom-house-div-pt](https://github.com/user-attachments/assets/17a28a6d-8de3-4f23-9220-babae8f263af)
 
 ![01-chart-menu-actions-pt](https://github.com/user-attachments/assets/bd80d6a2-12d7-415e-8318-7ca53cdff2de)
 
@@ -282,7 +282,7 @@ Aqui estão algumas capturas de tela. Você pode ter uma ideia do que esperar de
 ### Retorno Solar
 <hr>
 
-![03-solar-return-chart-pt](https://github.com/user-attachments/assets/d2532083-0994-4ab5-9165-bea4209f0782)
+![03a-solar-return-chart-pt](https://github.com/user-attachments/assets/a1c30a68-ccbc-4ad2-8323-4146fbc83d70)
 
 <hr>
 
