@@ -1191,7 +1191,7 @@ void del_chart() {
     getmaxyx(stdscr, term_h, term_w);
     
     // Calculate window size for chart menu
-    int menu_width = 70;
+    int menu_width = 75;
     int menu_height = 20;
     int menu_start_x = (term_w - menu_width) / 2;
     int menu_start_y = (term_h - menu_height) / 2;
@@ -1757,6 +1757,19 @@ void del_chart() {
     // Get the selected chart name
     const char *selected_chart_name = chart_names[selected_chart_index];
 
+
+    int confirm = show_confirm_delete_popup(selected_chart_name);
+    if (!confirm) {
+        snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("No chart deleted!"));
+        for (int i = 0; i < row_count; i++) free(chart_names[i]);
+        free(chart_names);
+        delwin(chart_win);
+        delwin(chart_shadow);
+        close_database(db);
+        return;
+    }
+
+
     // A. Conecta ao arquivo físico em disco
     char *sql_attach = sqlite3_mprintf("ATTACH DATABASE %Q AS disco;", DB_PATH);
     sqlite3_exec(db, sql_attach, NULL, NULL, NULL);
@@ -1899,7 +1912,7 @@ void load_chart() {
     unsigned short term_h = get_terminal_height();
     
     // Calculate window size for chart menu
-    int menu_width = 71;
+    int menu_width = 75;
     int menu_height = 20;
     int menu_start_x = (term_w - menu_width) / 2;
     int menu_start_y = (term_h - menu_height) / 2;
@@ -2449,7 +2462,6 @@ void load_chart() {
                 delwin(chart_win);
                 delwin(chart_shadow);
                 close_database(db);
-
                 drag_and_drop_off();
                 return;
         }
@@ -2460,7 +2472,7 @@ void load_chart() {
     const char *selected_chart_name = chart_names[selected_chart_index];
     
     // Now load the full chart data
-    const char *sql_load = "SELECT c.year, c.month, c.day, c.hour, c.min, c.sec, c.dst, i.gmt_offset_secs, c.country, c.state, c.city, c.dst_offset, i.timezone, c.gender, c.city_id, i.lat, i.lon, i.elev FROM charts c INNER JOIN cities i ON c.country = i.country AND c.state = i.state AND c.city = i.city WHERE c.chart_name = ? COLLATE GLOBAL_SEM_ACENTO;";
+    const char *sql_load = "SELECT c.year, c.month, c.day, c.hour, c.min, c.sec, c.dst, i.gmt_offset_secs, c.country, c.state, c.city, c.dst_offset, i.timezone, c.gender, c.city_id, i.lat, i.lon, i.elev FROM charts c INNER JOIN cities i ON c.city_id = i.id WHERE c.chart_name = ? COLLATE GLOBAL_SEM_ACENTO;";
     rc = sqlite3_prepare_v2(db, sql_load, -1, &stmt, NULL);
     
     if (rc != SQLITE_OK) {
@@ -3019,7 +3031,7 @@ void call_chart_now() {
         return;
     }
 
-    const char *sql_select = "SELECT lat, lon, elev, country, gmt_offset_secs, timezone FROM cities WHERE country = ? AND state = ? COLLATE GLOBAL_SEM_ACENTO AND city = ? COLLATE GLOBAL_SEM_ACENTO;";
+    const char *sql_select = "SELECT a.lat, a.lon, a.elev, a.country, a.gmt_offset_secs, a.timezone FROM cities a LEFT JOIN counties c ON a.county_id = c.id WHERE a.country = ? AND a.state = ? COLLATE GLOBAL_SEM_ACENTO AND COALESCE(c.county, '') = ? AND a.city = ? COLLATE GLOBAL_SEM_ACENTO;";
     sqlite3_stmt *stmt;
     if (sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL) != SQLITE_OK) {
         fprintf(stderr, "Failed to prepare statement in call_chart_now: %s\n", sqlite3_errmsg(db));
@@ -3032,7 +3044,8 @@ void call_chart_now() {
 
     sqlite3_bind_text(stmt, 1, DEFAULT_COUNTRY, -1, SQLITE_STATIC);
     sqlite3_bind_text(stmt, 2, DEFAULT_STATE, -1, SQLITE_STATIC);
-    sqlite3_bind_text(stmt, 3, city, -1, SQLITE_STATIC);
+    sqlite3_bind_text(stmt, 3, DEFAULT_COUNTY, -1, SQLITE_STATIC);
+    sqlite3_bind_text(stmt, 4, city, -1, SQLITE_STATIC);
 
     int found = 0;
     while (sqlite3_step(stmt) == SQLITE_ROW) {

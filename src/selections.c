@@ -345,7 +345,10 @@ int show_confirm_delete_popup(const char *name) {
     int term_w, term_h;
     getmaxyx(stdscr, term_h, term_w);
 
-    int pop_w = 54;
+    int w1 = get_visual_width(name);
+    int width = w1 + 4;
+
+    int pop_w = width + 4 > 54 ? width + 4 : 54;
     int pop_h = 8;
     int pop_x = (term_w - pop_w) / 2;
     int pop_y = (term_h - pop_h) / 2;
@@ -385,26 +388,26 @@ int show_confirm_delete_popup(const char *name) {
     while (1) {
         // Redesenha os botões dinamicamente com base no foco
         // Botão CONFIRM
-        int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+        int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
         wattron(pop_win, attr_confirm);
         mvwprintw(pop_win, 5, 8, _("  CONFIRM  "));
         wattroff(pop_win, attr_confirm);
 
-        wattron(pop_win, COLOR_PAIR(59));
+        wattron(pop_win, COLOR_PAIR(26));
         mvwprintw(pop_win, 5, 19, "▖");
         mvwprintw(pop_win, 6, 9,    "▀▀▀▀▀▀▀▀▀▀▘");
-        wattroff(pop_win, COLOR_PAIR(59));
+        wattroff(pop_win, COLOR_PAIR(26));
 
         // Botão CANCEL
-        int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+        int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
         wattron(pop_win, attr_cancel);
         mvwprintw(pop_win, 5, 32, _("  CANCEL  "));
         wattroff(pop_win, attr_cancel);
 
-        wattron(pop_win, COLOR_PAIR(59));
+        wattron(pop_win, COLOR_PAIR(26));
         mvwprintw(pop_win, 5, 42, "▖");
         mvwprintw(pop_win, 6, 33,    "▀▀▀▀▀▀▀▀▀▘");
-        wattroff(pop_win, COLOR_PAIR(59));
+        wattroff(pop_win, COLOR_PAIR(26));
 
         wnoutrefresh(pop_win);
         doupdate();
@@ -422,7 +425,7 @@ int show_confirm_delete_popup(const char *name) {
             if (confirmado) {
                 mvwprintw(pop_win, 5, 8, "              ");
 
-                int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                 wattron(pop_win, attr_confirm);
                 mvwprintw(pop_win, 6, 9, _("  CONFIRM  "));
                 wattroff(pop_win, attr_confirm);
@@ -431,15 +434,15 @@ int show_confirm_delete_popup(const char *name) {
                 doupdate();
                 napms(125);
 
-                attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                 wattron(pop_win, attr_confirm);
                 mvwprintw(pop_win, 5, 8, _("  CONFIRM  "));
                 wattroff(pop_win, attr_confirm);
 
-                wattron(pop_win, COLOR_PAIR(59));
+                wattron(pop_win, COLOR_PAIR(26));
                 mvwprintw(pop_win, 5, 19, "▖");
                 mvwprintw(pop_win, 6, 9,    "▀▀▀▀▀▀▀▀▀▀▘ ");
-                wattroff(pop_win, COLOR_PAIR(59));
+                wattroff(pop_win, COLOR_PAIR(26));
 
                 wnoutrefresh(pop_win);
                 doupdate();
@@ -448,7 +451,7 @@ int show_confirm_delete_popup(const char *name) {
             else {
                 mvwprintw(pop_win, 5, 32, "             ");
 
-                int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                 wattron(pop_win, attr_cancel);
                 mvwprintw(pop_win, 6, 33, _("  CANCEL  "));
                 wattroff(pop_win, attr_cancel);
@@ -457,15 +460,15 @@ int show_confirm_delete_popup(const char *name) {
                 doupdate();
                 napms(125);
 
-                attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                 wattron(pop_win, attr_cancel);
                 mvwprintw(pop_win, 5, 32, _("  CANCEL  "));
                 wattroff(pop_win, attr_cancel);
         
-                wattron(pop_win, COLOR_PAIR(59));
+                wattron(pop_win, COLOR_PAIR(26));
                 mvwprintw(pop_win, 5, 42, "▖");
                 mvwprintw(pop_win, 6, 33,    "▀▀▀▀▀▀▀▀▀▘ ");
-                wattroff(pop_win, COLOR_PAIR(59));
+                wattroff(pop_win, COLOR_PAIR(26));
         
                 wnoutrefresh(pop_win);
                 doupdate();
@@ -477,7 +480,7 @@ int show_confirm_delete_popup(const char *name) {
 
             mvwprintw(pop_win, 5, 32, "             ");
 
-            int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+            int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
             wattron(pop_win, attr_cancel);
             mvwprintw(pop_win, 6, 33, _("  CANCEL  "));
             wattroff(pop_win, attr_cancel);
@@ -486,15 +489,15 @@ int show_confirm_delete_popup(const char *name) {
             doupdate();
             napms(125);
 
-            attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+            attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
             wattron(pop_win, attr_cancel);
             mvwprintw(pop_win, 5, 32, _("  CANCEL  "));
             wattroff(pop_win, attr_cancel);
     
-            wattron(pop_win, COLOR_PAIR(59));
+            wattron(pop_win, COLOR_PAIR(26));
             mvwprintw(pop_win, 5, 42, "▖");
             mvwprintw(pop_win, 6, 33,    "▀▀▀▀▀▀▀▀▀▘ ");
-            wattroff(pop_win, COLOR_PAIR(59));
+            wattroff(pop_win, COLOR_PAIR(26));
     
             wnoutrefresh(pop_win);
             doupdate();
@@ -506,7 +509,7 @@ int show_confirm_delete_popup(const char *name) {
         else if (ch == 'y' || ch == 'Y') { // Atalho para confirmar direto
             mvwprintw(pop_win, 5, 8, "              ");
 
-            int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+            int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
             wattron(pop_win, attr_confirm);
             mvwprintw(pop_win, 6, 9, _("  CONFIRM  "));
             wattroff(pop_win, attr_confirm);
@@ -515,15 +518,15 @@ int show_confirm_delete_popup(const char *name) {
             doupdate();
             napms(125);
 
-            attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+            attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
             wattron(pop_win, attr_confirm);
             mvwprintw(pop_win, 5, 8, _("  CONFIRM  "));
             wattroff(pop_win, attr_confirm);
 
-            wattron(pop_win, COLOR_PAIR(59));
+            wattron(pop_win, COLOR_PAIR(26));
             mvwprintw(pop_win, 5, 19, "▖");
             mvwprintw(pop_win, 6, 9,    "▀▀▀▀▀▀▀▀▀▀▘ ");
-            wattroff(pop_win, COLOR_PAIR(59));
+            wattroff(pop_win, COLOR_PAIR(26));
 
             wnoutrefresh(pop_win);
             doupdate();
@@ -556,7 +559,7 @@ int show_confirm_delete_popup(const char *name) {
                         if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
                             mvwprintw(pop_win, 5, 8, "              ");
 
-                            int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                            int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                             wattron(pop_win, attr_confirm);
                             mvwprintw(pop_win, 6, 9, _("  CONFIRM  "));
                             wattroff(pop_win, attr_confirm);
@@ -565,15 +568,15 @@ int show_confirm_delete_popup(const char *name) {
                             doupdate();
                             napms(125);
 
-                            attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                            attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                             wattron(pop_win, attr_confirm);
                             mvwprintw(pop_win, 5, 8, _("  CONFIRM  "));
                             wattroff(pop_win, attr_confirm);
 
-                            wattron(pop_win, COLOR_PAIR(59));
+                            wattron(pop_win, COLOR_PAIR(26));
                             mvwprintw(pop_win, 5, 19, "▖");
                             mvwprintw(pop_win, 6, 9,    "▀▀▀▀▀▀▀▀▀▀▘ ");
-                            wattroff(pop_win, COLOR_PAIR(59));
+                            wattroff(pop_win, COLOR_PAIR(26));
 
                             wnoutrefresh(pop_win);
                             doupdate();
@@ -589,7 +592,7 @@ int show_confirm_delete_popup(const char *name) {
                         if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
                             mvwprintw(pop_win, 5, 32, "             ");
 
-                            int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                            int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                             wattron(pop_win, attr_cancel);
                             mvwprintw(pop_win, 6, 33, _("  CANCEL  "));
                             wattroff(pop_win, attr_cancel);
@@ -598,15 +601,15 @@ int show_confirm_delete_popup(const char *name) {
                             doupdate();
                             napms(125);
 
-                            attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                            attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                             wattron(pop_win, attr_cancel);
                             mvwprintw(pop_win, 5, 32, _("  CANCEL  "));
                             wattroff(pop_win, attr_cancel);
                     
-                            wattron(pop_win, COLOR_PAIR(59));
+                            wattron(pop_win, COLOR_PAIR(26));
                             mvwprintw(pop_win, 5, 42, "▖");
                             mvwprintw(pop_win, 6, 33,    "▀▀▀▀▀▀▀▀▀▘ ");
-                            wattroff(pop_win, COLOR_PAIR(59));
+                            wattroff(pop_win, COLOR_PAIR(26));
                     
                             wnoutrefresh(pop_win);
                             doupdate();
@@ -976,7 +979,7 @@ OptionsEdition select_options() {
     unsigned short term_w = 80, term_h = 24;
     getmaxyx(stdscr, term_h, term_w); // Captura o tamanho do terminal atual
     
-    int w_width = 95, w_height = 35;
+    int w_width = 95, w_height = 36;
     WINDOW *win = newwin(w_height, w_width, (term_h - w_height)/2, (term_w - w_width)/2);
     WINDOW *shadow = newwin(w_height, w_width, (term_h - w_height)/2 + 1, (term_w - w_width)/2 + 1);
     keypad(win, TRUE);
@@ -1355,6 +1358,11 @@ OptionsEdition select_options() {
     mousemask(BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
     mouseinterval(100);
 
+    int total_options = 27;
+
+    // option:         0  1  2  3  4  5  6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25  26
+    int opt_lines[] = {2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 25, 26, 27, 28, 30, 31, 32};
+
     int botao_focado = 0; // 0 = Confirmar, 1 = Cancelar
 
     while (!options_confirmed) {
@@ -1402,7 +1410,7 @@ OptionsEdition select_options() {
         wattroff(win, COLOR_PAIR(22));     
 
         // Renderização dos campos com destaque no selecionado
-        for (int i = 0; i < 27; i++) {
+        for (int i = 0; i < total_options; i++) {
             if (i == campo_atual) wattron(win, COLOR_PAIR(23) | A_BOLD | A_REVERSE);
             else wattron(win, COLOR_PAIR(22));
             
@@ -1421,7 +1429,7 @@ OptionsEdition select_options() {
                     }
                 }
                 const char *house_system_text = _("House System");
-                mvwprintw(win, 2, 2, " ◦ %s: %s ", house_system_text, house_system_name);
+                mvwprintw(win, 2, 2, " ◀◦▶ %s: %s ", house_system_text, house_system_name);
             }
             else if (i == 1) {
                 // Show the name of the triplicity system instead of just the number
@@ -1439,7 +1447,7 @@ OptionsEdition select_options() {
                 }
                 const char *trip_text = _("Triplicity System");
 
-                mvwprintw(win, 3, 2, " ◦ %s: %s ", trip_text, triplicity_system_name);
+                mvwprintw(win, 3, 2, " ◀◦▶ %s: %s ", trip_text, triplicity_system_name);
             }
             else if (i == 2) {
                 // Show the name of the terms system instead of just the number
@@ -1457,7 +1465,7 @@ OptionsEdition select_options() {
                 }
 
                 const char *terms_text = _("Terms (bounds) System");
-                mvwprintw(win, 4, 2, " ◦ %s: %s ", terms_text, terms_system_name);
+                mvwprintw(win, 4, 2, " ◀◦▶ %s: %s ", terms_text, terms_system_name);
             }
             else if (i == 3) {
                 char star_classes_name[128];
@@ -1473,75 +1481,75 @@ OptionsEdition select_options() {
                 }
 
                 const char *star_classes_text = _("Calculated Stars Classes");
-                mvwprintw(win, 5, 2, " ◦ %s: %s ", star_classes_text, star_classes_name);
+                mvwprintw(win, 5, 2, " ◀◦▶ %s: %s ", star_classes_text, star_classes_name);
             }
             
             
             else if (i == 4) {
                 const char *orb1 = _("Sun orb");
-                mvwprintw(win, 7, 2, " ◦ %s: %.1f° ", orb1, planet_orbis[0]);
+                mvwprintw(win, 7, 2, " ◀◦▶ %s: %.1f° ", orb1, planet_orbis[0]);
             }
             else if (i == 5) {
                 const char *orb2 = _("Moon orb");
-                mvwprintw(win, 8, 2, " ◦ %s: %.1f° ", orb2, planet_orbis[1]);
+                mvwprintw(win, 8, 2, " ◀◦▶ %s: %.1f° ", orb2, planet_orbis[1]);
             }
             else if (i == 6) {
                 const char *orb3 = _("Mercury orb");
-                mvwprintw(win, 9, 2, " ◦ %s: %.1f° ", orb3, planet_orbis[2]);
+                mvwprintw(win, 9, 2, " ◀◦▶ %s: %.1f° ", orb3, planet_orbis[2]);
             }
             else if (i == 7) {
                 const char *orb4 = _("Venus orb");
-                mvwprintw(win, 10, 2, " ◦ %s: %.1f° ", orb4, planet_orbis[3]);
+                mvwprintw(win, 10, 2, " ◀◦▶ %s: %.1f° ", orb4, planet_orbis[3]);
             }
             else if (i == 8) {
                 const char *orb5 = _("Mars orb");
-                mvwprintw(win, 11, 2, " ◦ %s: %.1f° ", orb5, planet_orbis[4]);
+                mvwprintw(win, 11, 2, " ◀◦▶ %s: %.1f° ", orb5, planet_orbis[4]);
             }
             else if (i == 9) {
                 const char *orb6 = _("Jupiter orb");
-                mvwprintw(win, 12, 2, " ◦ %s: %.1f° ", orb6, planet_orbis[5]);
+                mvwprintw(win, 12, 2, " ◀◦▶ %s: %.1f° ", orb6, planet_orbis[5]);
             }
             else if (i == 10) {
                 const char *orb7 = _("Saturn orb");
-                mvwprintw(win, 13, 2, " ◦ %s: %.1f° ", orb7, planet_orbis[6]);
+                mvwprintw(win, 13, 2, " ◀◦▶ %s: %.1f° ", orb7, planet_orbis[6]);
             }
             else if (i == 11) {
                 const char *orb8 = _("Uranus orb");
-                mvwprintw(win, 14, 2, " ◦ %s: %.1f° ", orb8, planet_orbis[7]);
+                mvwprintw(win, 14, 2, " ◀◦▶ %s: %.1f° ", orb8, planet_orbis[7]);
             }
             else if (i == 12) {
                 const char *orb9 = _("Neptune orb");
-                mvwprintw(win, 15, 2, " ◦ %s: %.1f° ", orb9, planet_orbis[8]);
+                mvwprintw(win, 15, 2, " ◀◦▶ %s: %.1f° ", orb9, planet_orbis[8]);
             }
             else if (i == 13) {
                 const char *orb10 = _("Pluto orb");
-                mvwprintw(win, 16, 2, " ◦ %s: %.1f° ", orb10, planet_orbis[9]);
+                mvwprintw(win, 16, 2, " ◀◦▶ %s: %.1f° ", orb10, planet_orbis[9]);
             }
             else if (i == 14) {
                 const char *orb11 = _("Lunar Nodes orb");
-                mvwprintw(win, 17, 2, " ◦ %s: %.1f° ", orb11, planet_orbis[10]);
+                mvwprintw(win, 17, 2, " ◀◦▶ %s: %.1f° ", orb11, planet_orbis[10]);
             }
 
             else if (i == 15) {
                 const char *orb12 = _("Parallel / Contra-parallel orb");
-                mvwprintw(win, 18, 2, " ◦ %s: %.1f° ", orb12, parallel_orbis);
+                mvwprintw(win, 18, 2, " ◀◦▶ %s: %.1f° ", orb12, parallel_orbis);
             }
 
             else if (i == 16) {
                 const char *orb13 = _("Antiscia / Contrantiscia orb");
-                mvwprintw(win, 19, 2, " ◦ %s: %.1f° ", orb13, antissia_orbis);
+                mvwprintw(win, 19, 2, " ◀◦▶ %s: %.1f° ", orb13, antissia_orbis);
             }
 
             else if (i == 17) {
                 const char *orb14 = _("Paran orb (time in minutes)");
-                mvwprintw(win, 20, 2, " ◦ %s: %.1f min ", orb14, paran_orbis);
+                mvwprintw(win, 20, 2, " ◀◦▶ %s: %.1f min ", orb14, paran_orbis);
             }
 
             else if (i == 18) {
                 // Show 'yes' or 'no' instead of 0 or 1
                 const char *consider_modern_planets_str = options.modern_planets_rulling ? _("yes") : _("no");
                 const char *consider_text = _("Consider Modern Planets Rulling by Exaltation?");
-                mvwprintw(win, 22, 2, " ◦ %s %s ", consider_text, consider_modern_planets_str);
+                mvwprintw(win, 22, 2, " ◀◦▶ %s %s ", consider_text, consider_modern_planets_str);
             }
 
             else if (i == 19) {
@@ -1549,7 +1557,7 @@ OptionsEdition select_options() {
                 const char *show_modern_planets_str = options.show_modern_planets ? _("yes") : _("no");
                 const char *use_text = _("Use Modern Planets?");
 
-                mvwprintw(win, 23, 2, " ◦ %s %s ", use_text, show_modern_planets_str);
+                mvwprintw(win, 23, 2, " ◀◦▶ %s %s ", use_text, show_modern_planets_str);
             }
             else if (i == 20) {
                 // Show the name of the time key instead of just the number
@@ -1576,21 +1584,21 @@ OptionsEdition select_options() {
                 }
 
                 const char *key_text = _("Time Key (Prim. Directions)");
-                mvwprintw(win, 25, 2, " ◦ %s: %s ", key_text, time_key_name);
+                mvwprintw(win, 25, 2, " ◀◦▶ %s: %s ", key_text, time_key_name);
             }
             else if (i == 21) {
                 // Show 'yes' or 'no' instead of 0 or 1
                 const char *ant_prom_str = options.ant_prom ? _("yes") : _("no");
 
                 const char *ant_prom_text = _("Antiscia/Contrantiscia as Promissors in Primary Directions?");
-                mvwprintw(win, 26, 2, " ◦ %s %s ", ant_prom_text, ant_prom_str);
+                mvwprintw(win, 26, 2, " ◀◦▶ %s %s ", ant_prom_text, ant_prom_str);
             }
             else if (i == 22) {
                 // Show 'yes' or 'no' instead of 0 or 1
                 const char *star_prom_str = options.star_prom ? _("yes") : _("no");
 
                 const char *star_prom_text = _("Fixed Stars as Promissors in Primary Directions?");
-                mvwprintw(win, 27, 2, " ◦ %s %s ", star_prom_text, star_prom_str);
+                mvwprintw(win, 27, 2, " ◀◦▶ %s %s ", star_prom_text, star_prom_str);
             }
 
             // else if (i == 20) {
@@ -1607,7 +1615,7 @@ OptionsEdition select_options() {
             //     }
             //     const char *pd_zod_lat_text = _("Zodiacal Prim Dir with Latitude for");
 
-            //     mvwprintw(win, 24, 2, " ◦ %s: %s ", pd_zod_lat_text, pd_zod_lat_name);
+            //     mvwprintw(win, 24, 2, " ◀◦▶ %s: %s ", pd_zod_lat_text, pd_zod_lat_name);
             // }
             else if (i == 23) {
                 char pd_arc_calc_name[128];
@@ -1623,7 +1631,7 @@ OptionsEdition select_options() {
                 }
                 const char *pd_arc_calc_text = _("Prim Dir Arc Calculation Method");
 
-                mvwprintw(win, 28, 2, " ◦ %s: %s ", pd_arc_calc_text, pd_arc_calc_name);
+                mvwprintw(win, 28, 2, " ◀◦▶ %s: %s ", pd_arc_calc_text, pd_arc_calc_name);
             }
             else if (i == 24) {
                 char language_name[128];
@@ -1639,23 +1647,22 @@ OptionsEdition select_options() {
                 }
                 const char *lang_text = _("Interface Language");
 
-                mvwprintw(win, 30, 2, " ◦ %s: %s ", lang_text, language_name);
+                mvwprintw(win, 30, 2, " ◀◦▶ %s: %s ", lang_text, language_name);
             }
             else if (i == 25) {
                 // Show 'yes' or 'no' instead of 0 or 1
                 const char *dark_mode_str = options.dark_mode ? _("yes") : _("no");
 
                 const char *dark_mode_text = _("Dark Mode");
-                mvwprintw(win, 31, 2, " ◦ %s: %s ", dark_mode_text, dark_mode_str);
+                mvwprintw(win, 31, 2, " ◀◦▶ %s: %s ", dark_mode_text, dark_mode_str);
             }
             else if (i == 26) {
                 const char *gender_str = options.gender == 1 ? _("Male") : (options.gender == 2 ? _("Female") : _("Neuter"));
                 const char *gen_text = _("Default Gender");
 
-                mvwprintw(win, 32, 2, " ◦ %s: %s ", gen_text, gender_str);
+                mvwprintw(win, 32, 2, " ◀◦▶ %s: %s ", gen_text, gender_str);
             }
-
-
+            
             if (i == campo_atual) wattroff(win, COLOR_PAIR(23) | A_BOLD | A_REVERSE);
             else wattroff(win, COLOR_PAIR(22));
         }
@@ -2155,6 +2162,471 @@ OptionsEdition select_options() {
                     
                     int col_inicio_botao_cancel = w_width - 14;
                     int col_fim_botao_cancel = col_inicio_botao_cancel + 12;
+
+                    int col_prev = 3;
+                    int col_next = 5;
+
+
+                    int win_beg_x = getbegx(win);
+                    int win_beg_y = getbegy(win);
+                    int win_max_x = getmaxx(win);
+                    int win_max_y = getmaxy(win);
+
+                    // Verifica se o clique ocorreu dentro dos limites da janela de opções (win)
+                    if (event.y >= win_beg_y && event.y < win_beg_y + win_max_y &&
+                        event.x >= win_beg_x && event.x < win_beg_x + win_max_x) {
+                        
+                        if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
+                            int linha_relativa_janela = event.y - win_beg_y;
+                            int col_clique_janela = event.x - win_beg_x;
+
+                            int opt = -1;
+                            for (int i = 0; i < total_options; i++) {
+                                if (linha_relativa_janela == opt_lines[i]) {
+                                    opt = i;
+                                    break;
+                                }
+                            }
+
+                            if (opt >= 0 && opt < total_options) {
+                                campo_atual = opt;
+
+                                if (col_clique_janela == col_prev) {
+
+                                    if (campo_atual == 0) { 
+                                        // Cycle backwards through house systems
+                                        if (house_system_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < house_system_count; j++) {
+                                                if (house_systems[j][0] == options.house_system) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            // Move to previous system
+                                            if (current_pos >= 0) {
+                                                int prev_pos = (current_pos - 1 + house_system_count) % house_system_count;
+                                                options.house_system = house_systems[prev_pos][0];
+                                            } else {
+                                                // If not found, start with first
+                                                options.house_system = house_systems[0][0];
+                                            }
+                                        }
+                                    }
+                                    else if (campo_atual == 1) {
+                                        // Cycle backwards through triplicity systems
+                                        if (triplicity_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < triplicity_count; j++) {
+                                                if (triplicity_ids[j] == options.triplicity_system) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            // Move to previous system
+                                            if (current_pos >= 0) {
+                                                int prev_pos = (current_pos - 1 + triplicity_count) % triplicity_count;
+                                                options.triplicity_system = triplicity_ids[prev_pos];
+                                            } else {
+                                                // If not found, start with first
+                                                options.triplicity_system = triplicity_ids[0];
+                                            }
+                                        }
+                                    }
+                                    else if (campo_atual == 2) {
+                                        // Cycle backwards through terms systems
+                                        if (terms_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < terms_count; j++) {
+                                                if (terms_ids[j] == options.terms_system) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            // Move to previous system
+                                            if (current_pos >= 0) {
+                                                int prev_pos = (current_pos - 1 + terms_count) % terms_count;
+                                                options.terms_system = terms_ids[prev_pos];
+                                            } else {
+                                                // If not found, start with first
+                                                options.terms_system = terms_ids[0];
+                                            }
+                                        }
+                                    }
+                                    else if (campo_atual == 3) {
+                                        if (star_classes_count > 0) {
+                                            int current_pos = -1;
+                                            for (int j = 0; j < star_classes_count; j++) {
+                                                if (star_classes_ids[j] == options.star_classes) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            if (current_pos >= 0) {
+                                                int prev_pos = (current_pos - 1 + star_classes_count) % star_classes_count;
+                                                options.star_classes = star_classes_ids[prev_pos];
+                                            } else {
+                                                options.star_classes = star_classes_ids[0];
+                                            }
+                                        }
+                                    }
+                                    else if (campo_atual >= 4 && campo_atual <= 14) {
+                                        // Decrement planet orbis value
+                                        int planet_index = campo_atual - 4;
+                                        if (planet_orbis[planet_index] > 2.0) {
+                                            planet_orbis[planet_index] -= 0.5;
+                                        }
+                                    }
+                                    else if (campo_atual == 15) {
+                                        if (parallel_orbis > 1.0) {
+                                            parallel_orbis -= 0.5;
+                                        }
+                                    }
+                                    else if (campo_atual == 16) {
+                                        if (antissia_orbis > 1.0) {
+                                            antissia_orbis -= 0.5;
+                                        }
+                                    }
+                                    else if (campo_atual == 17) {
+                                        if (paran_orbis > ORB_PARAN_EXACT) {
+                                            paran_orbis -= 0.5;
+                                        }
+                                    }
+                                    else if (campo_atual == 18) {
+                                        options.modern_planets_rulling = !options.modern_planets_rulling;
+                                    }
+                                    else if (campo_atual == 19) {
+                                        options.show_modern_planets = !options.show_modern_planets;
+                                    }
+                                    else if (campo_atual == 20) {
+                                        if (key_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < key_count; j++) {
+                                                if (key_ids[j] == options.time_key) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            // Move to previous system
+                                            if (current_pos >= 0) {
+                                                int prev_pos = (current_pos - 1 + key_count) % key_count;
+                                                options.time_key = key_ids[prev_pos];
+                                            } else {
+                                                // If not found, start with first
+                                                options.time_key = key_ids[0];
+                                            }
+                                        }
+                    
+                                    }
+                                    else  if (campo_atual == 21) {
+                                        // Toggle antiscia / c.antiscia as promissor
+                                        options.ant_prom = !options.ant_prom;
+                                    }
+                                    else  if (campo_atual == 22) {
+                                        options.star_prom = !options.star_prom;
+                                    }
+                                    // else if (campo_atual == 20) {
+                                    //     // Cycle backwards through triplicity systems
+                                    //     if (pd_zod_lat_count > 0) {
+                                    //         // Find current position
+                                    //         int current_pos = -1;
+                                    //         for (int j = 0; j < pd_zod_lat_count; j++) {
+                                    //             if (pd_zod_lat_ids[j] == (int)options.zod_pd_with_lat) {
+                                    //                 current_pos = j;
+                                    //                 break;
+                                    //             }
+                                    //         }
+                                            
+                                    //         // Move to previous system
+                                    //         if (current_pos >= 0) {
+                                    //             int prev_pos = (current_pos - 1 + pd_zod_lat_count) % pd_zod_lat_count;
+                                    //             options.zod_pd_with_lat = pd_zod_lat_ids[prev_pos];
+                                    //         } else {
+                                    //             // If not found, start with first
+                                    //             options.zod_pd_with_lat = pd_zod_lat_ids[0];
+                                    //         }
+                                    //     }
+                                    // }
+                                    else if (campo_atual == 23) {
+                                        if (pd_arc_calc_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < pd_arc_calc_count; j++) {
+                                                if (pd_arc_calc_ids[j] == (int)options.pd_arc_calc) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            // Move to previous system
+                                            if (current_pos >= 0) {
+                                                int prev_pos = (current_pos - 1 + pd_arc_calc_count) % pd_arc_calc_count;
+                                                options.pd_arc_calc = pd_arc_calc_ids[prev_pos];
+                                            } else {
+                                                // If not found, start with first
+                                                options.pd_arc_calc = pd_arc_calc_ids[0];
+                                            }
+                                        }
+                                    }
+                                    else if (campo_atual == 24) {
+                                        if (lang_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < lang_count; j++) {
+                                                if (strcmp(lang_cods[j], options.language) == 0) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            // Move to previous system
+                                            if (current_pos >= 0) {
+                                                int prev_pos = (current_pos - 1 + lang_count) % lang_count;
+                                                snprintf(options.language, 10, "%s", lang_cods[prev_pos]);
+                                            } else {
+                                                snprintf(options.language, 10, "%s", lang_cods[0]);
+                                            }
+                                        }
+                                    }
+                                    else  if (campo_atual == 25) {
+                                        // Toggle dark mode
+                                        options.dark_mode = !options.dark_mode;
+                                    }
+                                    else if (campo_atual == 26) {
+                                        if (options.gender > 0) options.gender--;
+                                        if (options.gender == 0) options.gender = 3;
+                                    }
+
+                                } else if (col_clique_janela == col_next) {
+
+                                    if (campo_atual == 0) { 
+                                        // Cycle through house systems
+                                        if (house_system_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < house_system_count; j++) {
+                                                if (house_systems[j][0] == options.house_system) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            // Move to next system
+                                            if (current_pos >= 0) {
+                                                int next_pos = (current_pos + 1) % house_system_count;
+                                                options.house_system = house_systems[next_pos][0];
+                                            } else {
+                                                // If not found, start with first
+                                                options.house_system = house_systems[0][0];
+                                            }
+                                        }
+                                    }
+                                    else if (campo_atual == 1) {
+                                        // Cycle through triplicity systems
+                                        if (triplicity_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < triplicity_count; j++) {
+                                                if (triplicity_ids[j] == options.triplicity_system) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            // Move to next system
+                                            if (current_pos >= 0) {
+                                                int next_pos = (current_pos + 1) % triplicity_count;
+                                                options.triplicity_system = triplicity_ids[next_pos];
+                                            } else {
+                                                // If not found, start with first
+                                                options.triplicity_system = triplicity_ids[0];
+                                            }
+                                        }
+                                    }
+                                    else if (campo_atual == 2) {
+                                        // Cycle through terms systems
+                                        if (terms_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < terms_count; j++) {
+                                                if (terms_ids[j] == options.terms_system) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            // Move to next system
+                                            if (current_pos >= 0) {
+                                                int next_pos = (current_pos + 1) % terms_count;
+                                                options.terms_system = terms_ids[next_pos];
+                                            } else {
+                                                // If not found, start with first
+                                                options.terms_system = terms_ids[0];
+                                            }
+                                        }
+                                    }
+                                    else if (campo_atual == 3) {
+                                        if (star_classes_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < star_classes_count; j++) {
+                                                if (star_classes_ids[j] == options.star_classes) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            // Move to next system
+                                            if (current_pos >= 0) {
+                                                int next_pos = (current_pos + 1) % star_classes_count;
+                                                options.star_classes = star_classes_ids[next_pos];
+                                            } else {
+                                                // If not found, start with first
+                                                options.star_classes = star_classes_ids[0];
+                                            }
+                                        }
+                                    }
+                                    else if (campo_atual >= 4 && campo_atual <= 14) {
+                                        // Increment planet orbis value
+                                        int planet_index = campo_atual - 4;
+                                        if (planet_orbis[planet_index] < 30.0) {
+                                            planet_orbis[planet_index] += 0.5;
+                                        }
+                                    }
+                                    else if (campo_atual == 15) {
+                                        if (parallel_orbis < 5.0) {
+                                            parallel_orbis += 0.5;
+                                        }
+                                    }
+                                    else if (campo_atual == 16) {
+                                        if (antissia_orbis < 5.0) {
+                                            antissia_orbis += 0.5;
+                                        }
+                                    }
+                                    else if (campo_atual == 17) {
+                                        if (paran_orbis < MAX_ORB_PARAN) {
+                                            paran_orbis += 0.5;
+                                        }
+                                    }
+                                    else if (campo_atual == 18) {
+                                        options.modern_planets_rulling = !options.modern_planets_rulling;
+                                    }
+                                    else if (campo_atual == 19) {
+                                        options.show_modern_planets = !options.show_modern_planets;
+                                    }
+                                    else if (campo_atual == 20) {
+                                        if (key_count > 0) {
+                                            int current_pos = -1;
+                                            for (int j = 0; j < key_count; j++) {
+                                                if (key_ids[j] == options.time_key) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            // Move to next system
+                                            if (current_pos >= 0) {
+                                                int next_pos = (current_pos + 1) % key_count;
+                                                options.time_key = key_ids[next_pos];
+                                            } else {
+                                                // If not found, start with first
+                                                options.time_key = key_ids[0];
+                                            }
+                                        }
+                                    }
+                                    else if (campo_atual == 21) {
+                                        // Toggle antiscia as promissor
+                                        options.ant_prom = !options.ant_prom;
+                                    }
+                                    else if (campo_atual == 22) {
+                                        options.star_prom = !options.star_prom;
+                                    }
+                                    // else if (campo_atual == 20) {
+                                    //     if (pd_zod_lat_count > 0) {
+                                    //         // Find current position
+                                    //         int current_pos = -1;
+                                    //         for (int j = 0; j < pd_zod_lat_count; j++) {
+                                    //             if (pd_zod_lat_ids[j] == (int)options.zod_pd_with_lat) {
+                                    //                 current_pos = j;
+                                    //                 break;
+                                    //             }
+                                    //         }
+                                            
+                                    //         // Move to next system
+                                    //         if (current_pos >= 0) {
+                                    //             int next_pos = (current_pos + 1) % pd_zod_lat_count;
+                                    //             options.zod_pd_with_lat = pd_zod_lat_ids[next_pos];
+                                    //         } else {
+                                    //             // If not found, start with first
+                                    //             options.zod_pd_with_lat = pd_zod_lat_ids[0];
+                                    //         }
+                                    //     }
+                                    // }
+                                    else if (campo_atual == 23) {
+                                        if (pd_arc_calc_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < pd_arc_calc_count; j++) {
+                                                if (pd_arc_calc_ids[j] == (int)options.pd_arc_calc) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            // Move to next system
+                                            if (current_pos >= 0) {
+                                                int next_pos = (current_pos + 1) % pd_arc_calc_count;
+                                                options.pd_arc_calc = (int)pd_arc_calc_ids[next_pos];
+                                            } else {
+                                                // If not found, start with first
+                                                options.pd_arc_calc = (int)pd_arc_calc_ids[0];
+                                            }
+                                        }
+                                    }
+                                    else if (campo_atual == 24) {
+                                        if (lang_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < lang_count; j++) {
+                                                if (strcmp(lang_cods[j], options.language) == 0) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            if (current_pos >= 0) {
+                                                int next_pos = (current_pos + 1) % lang_count;
+                                                snprintf(options.language, 10, "%s", lang_cods[next_pos]);
+                                            } else {
+                                                snprintf(options.language, 10, "%s", lang_cods[0]);
+                                            }
+                                        }
+                                    }
+                                    else if (campo_atual == 25) {
+                                        // Toggle dark mode
+                                        options.dark_mode = !options.dark_mode;
+                                    }
+                                    else if (campo_atual == 25) {
+                                        if (options.gender < 4) options.gender++;
+                                        if (options.gender == 4) options.gender = 1;            
+                                    }
+
+                                }
+
+                                break;
+                            }
+                        }
+                    }
+
 
                     // ========================================================
                     // NOVO ROTEAMENTO: O clique acertou o botão [X]?
@@ -8686,7 +9158,7 @@ int select_topic(char *file, int max_width) {
     unsigned short term_h = get_terminal_height();
     
     // Calculate window size for country menu
-    int menu_width = 75;
+    int menu_width = 77;
     int menu_height = 15;
     int menu_start_x = (term_w - menu_width) / 2;
     int menu_start_y = (term_h - menu_height) / 2;
@@ -8752,7 +9224,7 @@ int select_topic(char *file, int max_width) {
             if (item_index < topic_count) {
                 int attr = (item_index == selected_topic_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                 wattron(win, attr);
-                mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 7) - get_visual_width(topics[item_index]) - 1, " ");
+                mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 7) - get_visual_width(topics[item_index]), " ");
                 wattroff(win, attr);
             }
         }
@@ -8818,7 +9290,7 @@ int select_topic(char *file, int max_width) {
                     int end_x_absoluto = start_x_absoluto + getmaxx(win) - 1;
                     
                     int linha_clique_janela = event.y - getbegy(win);
-                    int offset_inicio_dados = 0; // As opções começam na linha 1 devido à borda superior
+                    int offset_inicio_dados = 1; // As opções começam na linha 1 devido à borda superior
                     int linha_clique_dados = linha_clique_janela - offset_inicio_dados;
 
                     int col_clique_janela = event.x - getbegx(win) - 1;
@@ -8899,7 +9371,7 @@ int select_topic(char *file, int max_width) {
                                         if (item_index < topic_count) {
                                             int attr = (item_index == selected_topic_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                             wattron(win, attr);
-                                            mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 7) - get_visual_width(topics[item_index]) - 1, " ");
+                                            mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 7) - get_visual_width(topics[item_index]), " ");
                                             wattroff(win, attr);
                                         }
                                     }
@@ -8971,7 +9443,7 @@ int select_topic(char *file, int max_width) {
                                         if (item_index < topic_count) {
                                             int attr = (item_index == selected_topic_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                             wattron(win, attr);
-                                            mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 7) - get_visual_width(topics[item_index]) - 1, " ");
+                                            mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 7) - get_visual_width(topics[item_index]), " ");
                                             wattroff(win, attr);
                                         }
                                     }
@@ -9104,7 +9576,7 @@ int select_topic(char *file, int max_width) {
                                         if (item_index < topic_count) {
                                             int attr = (item_index == selected_topic_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                             wattron(win, attr);
-                                            mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 7) - get_visual_width(topics[item_index]) - 1, " ");
+                                            mvwprintw(win, i + 1, 1, " %s%*s ", topics[item_index], (menu_width - 7) - get_visual_width(topics[item_index]), " ");
                                             wattroff(win, attr);
                                         }
                                     }
@@ -10210,6 +10682,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     int city_count = 0;
 
     char location[100];
+    memset(location, 0, 100);
+
     set_location_filter(location, 100, selected_country_name);
     get_cities_from_db_filter(selected_country_name, &cities, &counties, &states, &city_count, location);
     
@@ -10935,7 +11409,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     char tz_iana[100];
     int found = 0;
     
-    while (sqlite3_step(stmt) == SQLITE_ROW) {
+    if (sqlite3_step(stmt) == SQLITE_ROW) {
         *lat = sqlite3_column_double(stmt, 0);
         *lon = sqlite3_column_double(stmt, 1);
         *elev = sqlite3_column_double(stmt, 2);
@@ -10946,9 +11420,9 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         snprintf(tz_iana, sizeof(tz_iana), "%s", sqlite3_column_text(stmt, 7));
 
         snprintf(city_chart, 100, "%s", selected_city_name);
-        snprintf(country_chart, 100, "%s", selected_country_name);
-        snprintf(state_chart, 100, "%s", selected_state);
-        snprintf(county_chart, 100, "%s", selected_county);
+        snprintf(country_chart, 100, "%s", country);
+        snprintf(state_chart, 100, "%s", state);
+        snprintf(county_chart, 100, "%s", county);
         snprintf(tz_iana_chart, 100, "%s", tz_iana);
 
         double tz_offset = -1;
@@ -10995,17 +11469,17 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
 
 
 void set_default_city() {
-    char city_bkp[100] = "";
-    char country_bkp[100] = "";
-    char state_bkp[100] = "";
-    char county_bkp[100] = "";
-    char tz_iana_bkp[100] = "";
-    double tz_offset_bkp = TZ_OFFSET;
-    snprintf(city_bkp, 100, "%s", CITY);
-    snprintf(country_bkp, 100, "%s", COUNTRY);
-    snprintf(county_bkp, 100, "%s", COUNTY);
-    snprintf(state_bkp, 100, "%s", STATE);
-    snprintf(tz_iana_bkp, 100, "%s", TZ_IANA);
+    // char city_bkp[100] = "";
+    // char country_bkp[100] = "";
+    // char state_bkp[100] = "";
+    // char county_bkp[100] = "";
+    // char tz_iana_bkp[100] = "";
+    // double tz_offset_bkp = TZ_OFFSET;
+    // snprintf(city_bkp, 100, "%s", CITY);
+    // snprintf(country_bkp, 100, "%s", COUNTRY);
+    // snprintf(county_bkp, 100, "%s", COUNTY);
+    // snprintf(state_bkp, 100, "%s", STATE);
+    // snprintf(tz_iana_bkp, 100, "%s", TZ_IANA);
 
     double lat = 0.0, lon = 0.0, elev = 0.0;
 
@@ -11014,17 +11488,17 @@ void set_default_city() {
 
         return;
     }
-    snprintf(DEFAULT_CITY, sizeof(DEFAULT_CITY), "%s", CITY);
-    snprintf(DEFAULT_STATE, sizeof(DEFAULT_STATE), "%s", STATE);
-    snprintf(DEFAULT_COUNTRY, sizeof(DEFAULT_COUNTRY), "%s", COUNTRY);
-    snprintf(DEFAULT_COUNTY, sizeof(DEFAULT_COUNTY), "%s", COUNTY);
+    // snprintf(DEFAULT_CITY, sizeof(DEFAULT_CITY), "%s", CITY);
+    // snprintf(DEFAULT_STATE, sizeof(DEFAULT_STATE), "%s", STATE);
+    // snprintf(DEFAULT_COUNTRY, sizeof(DEFAULT_COUNTRY), "%s", COUNTRY);
+    // snprintf(DEFAULT_COUNTY, sizeof(DEFAULT_COUNTY), "%s", COUNTY);
 
-    snprintf(CITY, 100, "%s", city_bkp);
-    snprintf(COUNTRY, 100, "%s", country_bkp);
-    snprintf(STATE, 100, "%s", state_bkp);
-    snprintf(COUNTY, 100, "%s", county_bkp);
-    snprintf(TZ_IANA, 100, "%s", tz_iana_bkp);
-    TZ_OFFSET = tz_offset_bkp;
+    // snprintf(CITY, 100, "%s", city_bkp);
+    // snprintf(COUNTRY, 100, "%s", country_bkp);
+    // snprintf(STATE, 100, "%s", state_bkp);
+    // snprintf(COUNTY, 100, "%s", county_bkp);
+    // snprintf(TZ_IANA, 100, "%s", tz_iana_bkp);
+    // TZ_OFFSET = tz_offset_bkp;
 
     sqlite3 *db;
     sqlite3_stmt *stmt;
@@ -11036,7 +11510,7 @@ void set_default_city() {
         return;
     }
 
-    const char *sql_select_city = "SELECT a.id FROM cities a INNER JOIN counties c ON a.county_id = c.id WHERE a.country = ? AND a.state = ? COLLATE GLOBAL_SEM_ACENTO AND c.county = ? AND a.city = ? COLLATE GLOBAL_SEM_ACENTO;";
+    const char *sql_select_city = "SELECT a.id FROM cities a LEFT JOIN counties c ON a.county_id = c.id WHERE a.country = ? AND a.state = ? COLLATE GLOBAL_SEM_ACENTO AND COALESCE(c.county, '') = ? AND a.city = ? COLLATE GLOBAL_SEM_ACENTO;";
     rc = sqlite3_prepare_v2(db, sql_select_city, -1, &stmt, NULL);
     if (rc != SQLITE_OK) {
         fprintf(stderr, "Failed to prepare statement: %s\n", sqlite3_errmsg(db));
@@ -11052,34 +11526,67 @@ void set_default_city() {
     int city_id = 0;
     while (sqlite3_step(stmt) == SQLITE_ROW) {
         city_id = sqlite3_column_int(stmt, 0);
+        // char c_id[10];
+        // snprintf(c_id, 10, "%d", city_id); 
+        // show_alert_popup(c_id, "City ID:");
         found = 1;
     }
     
+    sqlite3_stmt *stmt_ram = NULL;
+    sqlite3_stmt *stmt_disc = NULL;
+
+    char *sql_attach = sqlite3_mprintf("ATTACH DATABASE %Q AS disco;", DB_PATH);
+    sqlite3_exec(db, sql_attach, NULL, NULL, NULL);
+    sqlite3_free(sql_attach); 
+
     if (found) {
-        const char *sql_select;
-        sql_select = "UPDATE profiles SET city_id = ? WHERE profile = ?;";
+        const char *sql_update_ram  = "UPDATE main.profiles SET city_id = ? WHERE profile = 'default';";
+        const char *sql_update_disc = "UPDATE disco.profiles SET city_id = ? WHERE profile = 'default';";
 
-        rc = sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL);
+        if (sqlite3_prepare_v2(db, sql_update_ram, -1, &stmt_ram, NULL) != SQLITE_OK ||
+            sqlite3_prepare_v2(db, sql_update_disc, -1, &stmt_disc, NULL) != SQLITE_OK) {
+            
+            show_alert_popup(sqlite3_errmsg(db), "Failed saving default location:");
+            sqlite3_finalize(stmt);
 
-        if (rc != SQLITE_OK) {
-            fprintf(stderr, "Failed to prepare statement: %s\n", sqlite3_errmsg(db));
-            close_database(db);
+            if (stmt_ram) sqlite3_finalize(stmt_ram);
+            if (stmt_disc) sqlite3_finalize(stmt_disc);
+            sqlite3_exec(db, "DETACH DATABASE disco;", NULL, NULL, NULL);
             return;
         }
 
-        sqlite3_bind_int(stmt, 1, city_id);
-        sqlite3_bind_text(stmt, 2, "default", -1, SQLITE_STATIC);
+        sqlite3_stmt *statements[2] = {stmt_ram, stmt_disc};
 
-        rc = sqlite3_step(stmt);
-        if (rc != SQLITE_DONE) {
-            fprintf(stderr, "Failed saving default location: %s\n", sqlite3_errmsg(db));
-            return;
+        for (int i = 0; i < 2; i++) {
+            if (!statements[i]) continue;
+
+            sqlite3_bind_int(statements[i], 1, city_id);
+            //sqlite3_bind_text(statements[i], 2, "default", -1, SQLITE_STATIC);
+
+            rc = sqlite3_step(statements[i]);
+            if (rc != SQLITE_DONE) {
+                show_alert_popup(sqlite3_errmsg(db), "Failed saving default location:");
+                sqlite3_finalize(stmt);
+                sqlite3_finalize(stmt_ram);
+                sqlite3_finalize(stmt_disc);
+
+                sqlite3_exec(db, "DETACH DATABASE disco;", NULL, NULL, NULL);
+                return;
+            }
+            
         }
         snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Default city has changed"));
+        
+    } else {
+        snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("City not found! Default city has not changed."));
     }
     
     sqlite3_finalize(stmt);
-    close_database(db);
+    sqlite3_finalize(stmt_ram);
+    sqlite3_finalize(stmt_disc);
 
+    // 5. CORREÇÃO: Desconecta o arquivo físico liberando o arquivo em disco
+    sqlite3_exec(db, "DETACH DATABASE disco;", NULL, NULL, NULL);
+    close_database(db);
 
 }
