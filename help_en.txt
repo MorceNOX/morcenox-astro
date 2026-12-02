@@ -641,8 +641,17 @@ You can set:
    • The Default Gender: 
      Male, Female or Neuter.
      
-   
-All settings are persistent and saved in the application database.
+
+To select an option to modify, click on the corresponding row or use the up or down arrow keys.
+
+To modify an option, use the left or right arrow keys, or click one of the arrow buttons (◀ or ▶) next to the desired option.
+
+To confirm your changes, press [ENTER] or click the [CONFIRM] button.
+
+To discard your changes, press the [ESC] key or click the [CANCEL] button.
+
+
+All settings are persistent—they are saved in the application's database and take effect immediately.
 
 
 • Change Default Location: 

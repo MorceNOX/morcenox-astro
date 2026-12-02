@@ -636,9 +636,18 @@ Obs.2: Os números das casas no círculo menor da roda do
  
 • O Gênero Padrão: 
   Masculino, Feminino ou Neutro.
+  
+
+Para selecionar a opção a ser modificada, clique sobre a linha correspondente ou selecione com as teclas de seta para cima ou para baixo.
+
+Para modificar uma opção, use as teclas de seta à esquerda ou à direita, ou clique em um dos botões de seta (◀ ou ▶) no início da opção desejada.
+
+Para confirmar as modificações, aperte [ENTER] ou clique sobre o botão [CONFIRMA].
+
+Para descartar as modificações, aperte a tecla [ESC] ou clique sobre o botão [CANCELA].
 
  
-Todas as configurações são persistentes e salvas no banco de dados do aplicativo.
+Todas as configurações são persistentes e salvas no banco de dados do aplicativo e começam a valer imediatamente.
 
 
 • Alterar Localização Padrão:
