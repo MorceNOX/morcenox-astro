@@ -34,7 +34,7 @@
 typedef enum {
     MALEFIC = 1,
     BENEFIC = 2,
-    NEUTER  = 3
+    MIXED   = 3
 } Nature;
 
 

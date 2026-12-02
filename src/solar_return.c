@@ -1171,11 +1171,8 @@ void abrir_janela_confronto_natal_revolucao(
                                         pad_line_pos--;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(border_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                        wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(border_win);
                                         prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
@@ -1207,11 +1204,8 @@ void abrir_janela_confronto_natal_revolucao(
                                         pad_line_pos++;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(border_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                        wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(border_win);
                                         prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
@@ -1279,11 +1273,8 @@ void abrir_janela_confronto_natal_revolucao(
                                     pad_line_pos = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(border_win, COLOR_PAIR(28) | flag);
+                                    
                                     desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                    wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                     wnoutrefresh(border_win);
                                     prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
@@ -1873,11 +1864,8 @@ void abrir_janela_transitos_revolucao(
                                         pad_line_pos--;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(border_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                        wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(border_win);
                                         prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
@@ -1909,11 +1897,8 @@ void abrir_janela_transitos_revolucao(
                                         pad_line_pos++;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(border_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                        wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(border_win);
                                         prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
@@ -1981,11 +1966,8 @@ void abrir_janela_transitos_revolucao(
                                     pad_line_pos = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(border_win, COLOR_PAIR(28) | flag);
+                                    
                                     desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                    wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                     wnoutrefresh(border_win);
                                     prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
@@ -2266,13 +2248,14 @@ void display_sr_fixed_stars_table(SRFixedStarHit *hits, int hit_count) {
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(table_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 3);
+        ScrollbarStatus bar = desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 3);
         wattroff(table_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(table_win);
 
-        mvwaddstr(table_win, 3, table_width - 2, "▲");
-        mvwaddstr(table_win, 4 + max_linhas_dados_visiveis, table_width - 2, "▼");
-        
+        if (bar == SCROLLBAR_YES) {
+            mvwaddstr(table_win, 3, table_width - 2, "▲");
+            mvwaddstr(table_win, 4 + max_linhas_dados_visiveis, table_width - 2, "▼");
+        }
         int itens_visiveis = max_linhas_dados_visiveis / 2;
 
         draw_sr_stars_footer(table_win, table_height, table_width, offset_y, itens_visiveis, hit_count);
@@ -2361,12 +2344,9 @@ void display_sr_fixed_stars_table(SRFixedStarHit *hits, int hit_count) {
                                         if (offset_y > 1) {
                                             offset_y -= 2;
 
-                                            int flag = 0;
-                                            if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                            wattron(table_win, COLOR_PAIR(28) | flag);
+                                            
                                             desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 3);
-                                            wattroff(table_win, COLOR_PAIR(28) | flag);
-                                            mvwaddstr(table_win, 4 + max_linhas_dados_visiveis, table_width - 2, "▼");
+                                            //mvwaddstr(table_win, 4 + max_linhas_dados_visiveis, table_width - 2, "▼");
                                             draw_sr_stars_footer(table_win, table_height, table_width, offset_y, itens_visiveis, hit_count);
                                         
                                             wnoutrefresh(table_win);
@@ -2398,18 +2378,13 @@ void display_sr_fixed_stars_table(SRFixedStarHit *hits, int hit_count) {
                                         if (offset_y < max_scroll_y - 1) {
 
                                             offset_y += 2;
-                                            int flag = 0;
-
-                                            if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-
+                                            
                                             draw_sr_stars_footer(table_win, table_height, table_width, offset_y, itens_visiveis, hit_count);
                                         
                                             wnoutrefresh(table_win);
 
-                                            wattron(table_win, COLOR_PAIR(28) | flag);
                                             desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 3);
-                                            mvwaddstr(table_win, 4 + max_linhas_dados_visiveis, table_width - 2, "▼");
-                                            wattroff(table_win, COLOR_PAIR(28) | flag);
+                                            //mvwaddstr(table_win, 4 + max_linhas_dados_visiveis, table_width - 2, "▼");
                                             wnoutrefresh(table_win);
                                             prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                             doupdate();
@@ -2458,12 +2433,9 @@ void display_sr_fixed_stars_table(SRFixedStarHit *hits, int hit_count) {
                                     if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
                                     if (offset_y != novo_offset) {
                                         offset_y = novo_offset;
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 3);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
-                                        mvwaddstr(table_win, 4 + max_linhas_dados_visiveis, table_width - 2, "▼");
+                                        //mvwaddstr(table_win, 4 + max_linhas_dados_visiveis, table_width - 2, "▼");
 
                                         draw_sr_stars_footer(table_win, table_height, table_width, offset_y, itens_visiveis, hit_count);
                                     
@@ -2502,7 +2474,7 @@ void display_sr_fixed_stars_table(SRFixedStarHit *hits, int hit_count) {
                 wattron(table_win, COLOR_PAIR(28) | flag);
                 desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 3);
                 wattroff(table_win, COLOR_PAIR(28) | flag);
-                mvwaddstr(table_win, 4 + max_linhas_dados_visiveis, table_width - 2, "▼");
+                //mvwaddstr(table_win, 4 + max_linhas_dados_visiveis, table_width - 2, "▼");
                 wnoutrefresh(table_win);
                 prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                 doupdate();

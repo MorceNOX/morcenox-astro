@@ -10145,7 +10145,7 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
             } else if (i == 3 || i == 5 || i == 10 - object_diff) {
                 prom[i].nature = BENEFIC;
             } else {
-                prom[i].nature = NEUTER;
+                prom[i].nature = MIXED;
             }
             prom_id++;
         }
@@ -10270,7 +10270,7 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
             } else if (i == 4 || i == 6 || i == 11 - object_diff) {
                 prom[prom_id].nature = MALEFIC;
             } else {
-                prom[prom_id].nature = NEUTER;
+                prom[prom_id].nature = MIXED;
             }
 
             if (strcmp(plots[i].object_name, _("Ascendant")) == 0 || strcmp(plots[i].object_name, _("Descendant")) == 0 ||
@@ -10361,7 +10361,7 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
             } else if (i == 4 || i == 6 || i == 11 - object_diff) {
                 prom[prom_id].nature = MALEFIC;
             } else {
-                prom[prom_id].nature = NEUTER;
+                prom[prom_id].nature = MIXED;
             }
             
             index_cant++;
@@ -10383,12 +10383,12 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
             x_sn[1] = prom[prom_id].latitude;
             prom[prom_id].house_pos = swe_house_pos(armc, lat, true_obliquity, house_system_pd, x_sn, serr);
             
-            if (strcmp(stars[i].meta->nature, "Mar") == 0 || strcmp(stars[i].meta->nature, "Sat") == 0 || strcmp(stars[i].meta->nature, "Mar/Sat") == 0 || strcmp(stars[i].meta->nature, "Sat/Mar") == 0) {
+            if (stars[i].meta->polarity == POL_MALEFIC) {
                 prom[prom_id].nature = MALEFIC;
-            } else if (strcmp(stars[i].meta->nature, "Jup") == 0 || strcmp(stars[i].meta->nature, "Ven") == 0 || strcmp(stars[i].meta->nature, "Jup/Ven") == 0 || strcmp(stars[i].meta->nature, "Ven/Jup") == 0) {
+            } else if (stars[i].meta->polarity == POL_BENEFIC) {
                 prom[prom_id].nature = BENEFIC;
             } else {
-                prom[prom_id].nature = NEUTER;
+                prom[prom_id].nature = MIXED;
             }
 
             prom_id++;

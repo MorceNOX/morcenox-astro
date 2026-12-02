@@ -96,129 +96,129 @@
 
 const TraditionalStar TRADITIONAL_STARS[] = {
     // ÁRIES
-    {"ALB", "Algenib",       "Algenib",            "gaPeg", "Mar/Mer", 1.5, CAT_PTOLEMAIC,
+    {"ALB", "Algenib",       "Algenib",            "gaPeg", "Mar/Mer", 1.5, CAT_PTOLEMAIC,                                POL_MIXED,
      N_("Wing of Pegasus. Bestows keen intellect, eloquence, ambition, and quick perception, though warning against impulsiveness or sharp disputes.")},
-    {"ALF", "Alpheratz",     "Alpheratz",          "alAnd", "Jup/Ven", 1.5, CAT_PTOLEMAIC,
+    {"ALF", "Alpheratz",     "Alpheratz",          "alAnd", "Jup/Ven", 1.5, CAT_PTOLEMAIC,                                POL_BENEFIC,
      N_("Head of Andromeda. Confers independence, grace, honor, freedom of action, and harmony in public or social relationships.")},
-    {"BKA", "Baten Kaitos",  "Baten Kaitos",       "zeCet", "Sat",     1.0, CAT_PTOLEMAIC,
+    {"BKA", "Baten Kaitos",  "Baten Kaitos",       "zeCet", "Sat",     1.0, CAT_PTOLEMAIC,                                POL_MALEFIC,
      N_("Belly of the Sea Monster. Brings isolation, forced changes of residence, or trials through travel and sudden obstacles.")},
-    {"MIR", "Mirach",        "Mirach",             "beAnd", "Ven",     1.5, CAT_PTOLEMAIC,
+    {"MIR", "Mirach",        "Mirach",             "beAnd", "Ven",     1.5, CAT_PTOLEMAIC,                                POL_BENEFIC,             
      N_("Girdle of Andromeda. Grants personal charm, artistic talent, devotion, marital happiness, and reconciliation.")},
-    {"HAM", "Hamal",         "Hamal",              "alAri", "Mar/Sat", 1.5, CAT_PTOLEMAIC,
+    {"HAM", "Hamal",         "Hamal",              "alAri", "Mar/Sat", 1.5, CAT_PTOLEMAIC,                                POL_MALEFIC,
      N_("Head of the Ram. Confers fierce independence, pioneering courage, and leadership, but requires restraint against headstrong behavior.")},
-    {"SCH", "Schedar",       "Schedar",            "alCas", "Sat/Ven", 1.5, CAT_PTOLEMAIC,
+    {"SCH", "Schedar",       "Schedar",            "alCas", "Sat/Ven", 1.5, CAT_PTOLEMAIC,                                POL_MIXED,
      N_("Breast of Cassiopeia. Bestows dignity, royal poise, quiet authority, and honor earned through gravitas and self-command.")},
-    {"ALM", "Almach",        "Almach",             "gaAnd", "Ven",     1.5, CAT_PTOLEMAIC,
+    {"ALM", "Almach",        "Almach",             "gaAnd", "Ven",     1.5, CAT_PTOLEMAIC,                                POL_BENEFIC,
      N_("Foot of Andromeda. Brings artistic distinction, popularity, elegance, and favorable support from influential allies.")},
 
     // TOURO
-    {"MKR", "Menkar",        "Menkar",             "alCet", "Sat",     1.5, CAT_PTOLEMAIC,
+    {"MKR", "Menkar",        "Menkar",             "alCet", "Sat",     1.5, CAT_PTOLEMAIC,                                POL_MALEFIC,
      N_("Jaw of the Whale. Indicates deep collective currents, endurance through trials, and sudden reversals if acting without foresight.")},
-    {"CPU", "Capulus",       "Capulus (M34)",      "M34",   "Mar/Mer", 1.0, CAT_NEBULA,
+    {"CPU", "Capulus",       "Capulus (M34)",      "M34",   "Mar/Mer", 1.0, CAT_NEBULA,                                   POL_MALEFIC,
      N_("Sword Hilt of Perseus. Concentrates sharp, penetrating action and decisiveness; traditionally linked to eye strain or acute physical risks.")},
-    {"ALG", "Algol",         "Algol",              "bePer", "Sat/Jup", 2.0, CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"ALG", "Algol",         "Algol",              "bePer", "Sat/Jup", 2.0, CAT_BEHENIAN | CAT_PTOLEMAIC,                 POL_MALEFIC,
      N_("Head of Medusa (Caput Algol). The most intense star in classical astrology; channels raw, uncompromising power and fierce protection when mastered, or sudden crises if unchecked.")},
-    {"ALC", "Alcyone",       "Alcyone (Plêiades)", "etTau", "Moo/Mar", 1.5, CAT_BEHENIAN | CAT_PTOLEMAIC | CAT_NEBULA,
+    {"ALC", "Alcyone",       "Alcyone (Plêiades)", "etTau", "Moo/Mar", 1.5, CAT_BEHENIAN | CAT_PTOLEMAIC | CAT_NEBULA,    POL_MALEFIC,
      N_("Central star of the Pleiades. Confers mystical insight, deep emotional sensitivity, and inner vision, traditionally associated with ocular sensitivity or sorrow.")},
-    {"ALD", "Aldebaran",     "Aldebaran",          "alTau", "Mar",     2.0, CAT_ROYAL | CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"ALD", "Aldebaran",     "Aldebaran",          "alTau", "Mar",     2.0, CAT_ROYAL | CAT_BEHENIAN | CAT_PTOLEMAIC,     POL_MIXED,
      N_("Royal Star of the Bull (Watcher of the East). Grants high honor, courage, and public elevation, provided strict integrity is maintained without compromise.")},
 
     // GÊMEOS
-    {"RIG", "Rigel",         "Rigel",              "beOri", "Jup/Mar", 2.0, CAT_PTOLEMAIC,
+    {"RIG", "Rigel",         "Rigel",              "beOri", "Jup/Mar", 2.0, CAT_PTOLEMAIC,                                POL_BENEFIC,
      N_("Foot of Orion. Bestows technical mastery, teaching ability, inventive brilliance, and lasting achievement through disciplined effort.")},
-    {"BEL", "Bellatrix",     "Bellatrix",          "gaOri", "Mar/Mer", 1.5, CAT_PTOLEMAIC,
+    {"BEL", "Bellatrix",     "Bellatrix",          "gaOri", "Mar/Mer", 1.5, CAT_PTOLEMAIC,                                POL_MIXED,
      N_("Left Shoulder of Orion. Confers rapid decision-making, strategic courage, and eloquence, though cautioning against recklessness after early victories.")},
-    {"CAP", "Capella",       "Capella",            "alAur", "Mar/Mer", 2.0, CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"CAP", "Capella",       "Capella",            "alAur", "Mar/Mer", 2.0, CAT_BEHENIAN | CAT_PTOLEMAIC,                 POL_MIXED,
      N_("The Little She-Goat. Grants intellectual curiosity, love of learning, independence, and unconventional honors in scholarly or inventive fields.")},
-    {"ALN", "Alnilam",       "Alnilam",            "epOri", "Jup/Sat", 1.5, CAT_PTOLEMAIC,
+    {"ALN", "Alnilam",       "Alnilam",            "epOri", "Jup/Sat", 1.5, CAT_PTOLEMAIC,                                POL_BENEFIC,
      N_("Belt of Orion. Brings fleeting public honors, organizational command, and strong ideals that require solid grounding to endure.")},
-    {"BTL", "Betelgeuse",    "Betelgeuse",         "alOri", "Mar/Mer", 2.0, CAT_PTOLEMAIC,
+    {"BTL", "Betelgeuse",    "Betelgeuse",         "alOri", "Mar/Mer", 2.0, CAT_PTOLEMAIC,                                POL_MIXED,
      N_("Right Shoulder of Orion. One of the most fortunate martial stars, conferring unblocked advancement, executive command, and military or civic honors.")},
-    {"MEN", "Menkalinan",    "Menkalinan",         "beAur", "Mar/Mer", 1.5, CAT_PTOLEMAIC,
+    {"MEN", "Menkalinan",    "Menkalinan",         "beAur", "Mar/Mer", 1.5, CAT_PTOLEMAIC,                                POL_MIXED,
      N_("Shoulder of the Charioteer. Gives dexterity, adaptability, and skill in managing complex systems, requiring balance to avoid overextension.")},
 
     // CÂNCER
-    {"SIR", "Sirius",        "Sirius",             "alCMa", "Jup/Mar", 2.5, CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"SIR", "Sirius",        "Sirius",             "alCMa", "Jup/Mar", 2.5, CAT_BEHENIAN | CAT_PTOLEMAIC,                 POL_BENEFIC,
      N_("The Dog Star, brightest in the heavens. Magnifies all it touches, bestowing brilliance, guardianship, renown, and extraordinary achievement through devotion.")},
-    {"CAN", "Canopus",       "Canopus",            "alCar", "Sat/Jup", 2.0, CAT_PTOLEMAIC,
+    {"CAN", "Canopus",       "Canopus",            "alCar", "Sat/Jup", 2.0, CAT_PTOLEMAIC,                                POL_BENEFIC,
      N_("Helmsman of the Ship Argo. Grants broad philosophical vision, mastery over long journeys or complex enterprises, and conservative wisdom.")},
-    {"CAS", "Castor",        "Castor",             "alGem", "Mer",     1.5, CAT_PTOLEMAIC,
+    {"CAS", "Castor",        "Castor",             "alGem", "Mer",     1.5, CAT_PTOLEMAIC,                                POL_BENEFIC,
      N_("The Mortal Twin. Bestows sharp wit, literary or intellectual distinction, and communicative skill, though marked by sudden shifts of fortune.")},
-    {"POL", "Pollux",        "Pollux",             "beGem", "Mar",     2.0, CAT_PTOLEMAIC,
+    {"POL", "Pollux",        "Pollux",             "beGem", "Mar",     2.0, CAT_PTOLEMAIC,                                POL_MALEFIC,
      N_("The Immortal Twin. Confers fearless tenacity, athletic or strategic strength, and the resilience to prevail after hard struggles.")},
-    {"PRO", "Procyon",       "Procyon",            "alCMi", "Mer/Mar", 2.0, CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"PRO", "Procyon",       "Procyon",            "alCMi", "Mer/Mar", 2.0, CAT_BEHENIAN | CAT_PTOLEMAIC,                 POL_MIXED,
      N_("The Lesser Dog. Brings quick wit, rapid rise, and decisive action, with the classical warning against haste and carelessness once success is reached.")},
 
     // LEÃO
-    {"PRA", "Praesepe",      "Praesepe (M44)",     "M44",   "Mar/Moo", 1.0, CAT_NEBULA | CAT_PTOLEMAIC,
+    {"PRA", "Praesepe",      "Praesepe (M44)",     "M44",   "Mar/Moo", 1.0, CAT_NEBULA | CAT_PTOLEMAIC,                   POL_MALEFIC,
      N_("The Beehive Cluster in Cancer. Indicates inner retreat, sensitivity, and protective instincts; traditionally associated with eye strain or hidden vulnerabilities.")},
-    {"ALP", "Alphard",       "Alphard",            "alHya", "Sat/Ven", 1.5, CAT_PTOLEMAIC,
+    {"ALP", "Alphard",       "Alphard",            "alHya", "Sat/Ven", 1.5, CAT_PTOLEMAIC,                                POL_MALEFIC,
      N_("Heart of the Hydra. Grants deep artistic passion, wisdom in human nature, and self-reliance, requiring moderation to avoid emotional excess.")},
-    {"REG", "Regulus",       "Regulus",            "alLeo", "Mar/Jup", 2.0, CAT_ROYAL | CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"REG", "Regulus",       "Regulus",            "alLeo", "Mar/Jup", 2.0, CAT_ROYAL | CAT_BEHENIAN | CAT_PTOLEMAIC,     POL_BENEFIC,
      N_("Royal Star of the Lion (Watcher of the North). Confers nobility, leadership, and high preferment, provided one avoids vindictiveness or thirst for revenge.")},
 
     // VIRGEM
-    {"ZOS", "Zosma",         "Zosma",              "deLeo", "Sat/Ven", 1.5, CAT_PTOLEMAIC,
+    {"ZOS", "Zosma",         "Zosma",              "deLeo", "Sat/Ven", 1.5, CAT_PTOLEMAIC,                                POL_MALEFIC,
      N_("Back of the Lion. Gives keen discernment, prophetic sensitivity, and service to others, though occasionally carrying burdens on behalf of the collective.")},
-    {"DEN", "Denebola",      "Denebola",           "beLeo", "Sat/Ven", 1.5, CAT_PTOLEMAIC,
+    {"DEN", "Denebola",      "Denebola",           "beLeo", "Sat/Ven", 1.5, CAT_PTOLEMAIC,                                POL_MALEFIC,
      N_("Tail of the Lion. Bestows independent judgment, unconventional insight, and swift turns of fortune that reward swimming against the tide.")},
-    {"ALK", "Alkaid",        "Alkaid (Benetnasch)","etUMa", "Moo/Sat", 1.5, CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"ALK", "Alkaid",        "Alkaid (Benetnasch)","etUMa", "Moo/Sat", 1.5, CAT_BEHENIAN | CAT_PTOLEMAIC,                 POL_MALEFIC,
      N_("End of the Great Bear's Tail. Confers solemnity, endurance, and deep ancestral awareness; traditionally linked to mourning or profound life transitions.")},
-    {"VIX", "Vindemiatrix",  "Vindemiatrix",       "epVir", "Sat/Mer", 1.5, CAT_PTOLEMAIC,
+    {"VIX", "Vindemiatrix",  "Vindemiatrix",       "epVir", "Sat/Mer", 1.5, CAT_PTOLEMAIC,                                POL_MALEFIC,
      N_("The Grape Gatherer. Grants analytical precision and gathering of resources, though traditionally connected to separations or widowhood in close bonds.")},
 
     // LIBRA
-    {"AGO", "Algorab",       "Algorab",            "deCrv", "Mar/Sat", 1.5, CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"AGO", "Algorab",       "Algorab",            "deCrv", "Mar/Sat", 1.5, CAT_BEHENIAN | CAT_PTOLEMAIC,                 POL_MALEFIC,
      N_("Wing of the Raven. Confers shrewdness, realism, and strategic scavenging in difficult environments, requiring ethical clarity.")},
-    {"SPI", "Spica",         "Spica",              "alVir", "Ven/Mar", 2.0, CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"SPI", "Spica",         "Spica",              "alVir", "Ven/Mar", 2.0, CAT_BEHENIAN | CAT_PTOLEMAIC,                 POL_BENEFIC,
      N_("Ear of Wheat of the Virgin. One of the premier fortunate stars, bestowing artistic or scientific brilliance, protection, and enduring honors.")},
-    {"ARC", "Arcturus",      "Arcturus",           "alBoo", "Jup/Mar", 2.0, CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"ARC", "Arcturus",      "Arcturus",           "alBoo", "Jup/Mar", 2.0, CAT_BEHENIAN | CAT_PTOLEMAIC,                 POL_BENEFIC,
      N_("The Bear Guardian. Grants pioneering leadership, justice, pathfinding ability, and prosperity earned through self-determined action.")},
 
     // ESCORPIÃO
-    {"ACA", "Alphecca",      "Alphecca (Gemma)",   "alCrB", "Ven/Mer", 1.5, CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"ACA", "Alphecca",      "Alphecca (Gemma)",   "alCrB", "Ven/Mer", 1.5, CAT_BEHENIAN | CAT_PTOLEMAIC,                 POL_BENEFIC,
      N_("The Northern Crown. Bestows poetic gifts, grace, social distinction, and quiet dignity earned through artistic or intellectual merit.")},
-    {"ZBI", "Zubenelgenubi", "Zubenelgenubi",      "alLib", "Sat/Mar", 1.5, CAT_PTOLEMAIC,
+    {"ZBI", "Zubenelgenubi", "Zubenelgenubi",      "alLib", "Sat/Mar", 1.5, CAT_PTOLEMAIC,                                POL_MALEFIC,
      N_("Southern Scale. Calls for rigorous fairness and social responsibility; warns against exacting penalties that rebound upon oneself.")},
-    {"ZLI", "Zubeneschamali","Zubeneschamali",     "beLib", "Jup/Mer", 1.5, CAT_PTOLEMAIC,
+    {"ZLI", "Zubeneschamali","Zubeneschamali",     "beLib", "Jup/Mer", 1.5, CAT_PTOLEMAIC,                                POL_BENEFIC,
      N_("Northern Scale. Confers civic honor, intellectual breadth, eloquence, and lasting advancement through constructive alliances.")},
-    {"UNU", "Unukalhai",     "Unukalhai",          "alSer", "Sat/Mar", 1.5, CAT_PTOLEMAIC,
+    {"UNU", "Unukalhai",     "Unukalhai",          "alSer", "Sat/Mar", 1.5, CAT_PTOLEMAIC,                                POL_MALEFIC,
      N_("Neck of the Serpent. Grants deep psychological insight and healing wisdom, though testing emotional self-control in crises.")},
 
     // SAGITÁRIO
-    {"ANT", "Antares",       "Antares",            "alSco", "Mar/Jup", 2.0, CAT_ROYAL | CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"ANT", "Antares",       "Antares",            "alSco", "Mar/Jup", 2.0, CAT_ROYAL | CAT_BEHENIAN | CAT_PTOLEMAIC,     POL_MIXED,
      N_("Royal Star of the Scorpion (Watcher of the West). Bestows intensity, courage, and strategic brilliance, warning against obsession and extremism.")},
-    {"RAS", "Rasalhague",    "Rasalhague",         "alOph", "Sat/Ven", 1.5, CAT_PTOLEMAIC,
+    {"RAS", "Rasalhague",    "Rasalhague",         "alOph", "Sat/Ven", 1.5, CAT_PTOLEMAIC,                                POL_MIXED,
      N_("Head of the Serpent Bearer. Confers therapeutic skill, diagnostic insight, and mastery over poisons, remedies, and hidden ailments.")},
-    {"LES", "Lesath",        "Lesath",             "upSco", "Mer/Mar", 1.5, CAT_PTOLEMAIC,
+    {"LES", "Lesath",        "Lesath",             "upSco", "Mer/Mar", 1.5, CAT_PTOLEMAIC,                                POL_MALEFIC,
      N_("Sting of the Scorpion. Grants razor-sharp mental penetration and boldness, requiring caution against corrosive speech or rashness.")},
-    {"ACS", "Aculeus",       "Aculeus (M6)",       "M6",    "Mar/Moo", 1.0, CAT_NEBULA,
+    {"ACS", "Aculeus",       "Aculeus (M6)",       "M6",    "Mar/Moo", 1.0, CAT_NEBULA,                                   POL_MALEFIC,
      N_("Upper Sting Cluster. Sharpens perception and resilience under verbal or mental attacks; traditionally linked to visual sensitivity.")},
-    {"ACU", "Acumen",        "Acumen (M7)",        "M7",    "Mar/Moo", 1.0, CAT_NEBULA,
+    {"ACU", "Acumen",        "Acumen (M7)",        "M7",    "Mar/Moo", 1.0, CAT_NEBULA,                                   POL_MALEFIC,
      N_("Lower Sting Cluster. Gives tenacity and endurance through adversity, though requiring vigilance regarding eyesight and nervous strain.")},
 
     // CAPRICÓRNIO
-    {"FAC", "Facies",        "Facies (M22)",       "M22",   "Sun/Mar", 1.0, CAT_NEBULA | CAT_PTOLEMAIC,
+    {"FAC", "Facies",        "Facies (M22)",       "M22",   "Sun/Mar", 1.0, CAT_NEBULA | CAT_PTOLEMAIC,                   POL_MALEFIC,
      N_("Eye of the Archer. Projects intense, focused willpower and piercing vision, demanding discipline to avoid harshness or ocular strain.")},
-    {"VEG", "Vega",          "Vega",               "alLyr", "Ven/Mer", 2.0, CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"VEG", "Vega",          "Vega",               "alLyr", "Ven/Mer", 2.0, CAT_BEHENIAN | CAT_PTOLEMAIC,                 POL_BENEFIC,
      N_("Star of the Lyre. Bestows artistic charisma, musical or poetic refinement, idealism, and quiet magnetic authority.")},
 
     // AQUÁRIO
-    {"ALT", "Altair",        "Altair",             "alAql", "Mar/Jup", 2.0, CAT_PTOLEMAIC,
+    {"ALT", "Altair",        "Altair",             "alAql", "Mar/Jup", 2.0, CAT_PTOLEMAIC,                                POL_BENEFIC,
      N_("The Flying Eagle. Confers boldness, swift ascent, generosity, and fearless action in moments demanding decisive leadership.")},
-    {"DBA", "Deneb Algedi",  "Deneb Algedi",       "deCap", "Sat/Jup", 1.5, CAT_BEHENIAN | CAT_PTOLEMAIC,
+    {"DBA", "Deneb Algedi",  "Deneb Algedi",       "deCap", "Sat/Jup", 1.5, CAT_BEHENIAN | CAT_PTOLEMAIC,                 POL_MIXED,
      N_("Tail of the Sea-Goat. Grants judicial wisdom, integrity, and the ability to bring order, law, and fair counsel to communities.")},
 
     // PEIXES
-    {"FOM", "Fomalhaut",     "Fomalhaut",          "alPsA", "Ven/Mer", 2.0, CAT_ROYAL | CAT_PTOLEMAIC,
+    {"FOM", "Fomalhaut",     "Fomalhaut",          "alPsA", "Ven/Mer", 2.0, CAT_ROYAL | CAT_PTOLEMAIC,                    POL_BENEFIC,
      N_("Royal Star of the Southern Fish (Watcher of the South). Brings charisma, artistic or spiritual eminence, and high ideals requiring purity of motive.")},
-    {"DBD", "Deneb Adige",   "Deneb Adige",        "alCyg", "Ven/Mer", 2.0, CAT_PTOLEMAIC,
+    {"DBD", "Deneb Adige",   "Deneb Adige",        "alCyg", "Ven/Mer", 2.0, CAT_PTOLEMAIC,                                POL_BENEFIC,
      N_("Tail of the Swan. Bestows quick comprehension, artistic grace, idealism, and elevation through intellect or creative mastery.")},
-    {"ACH", "Achernar",      "Achernar",           "alEri", "Jup",     2.0, CAT_PTOLEMAIC,
+    {"ACH", "Achernar",      "Achernar",           "alEri", "Jup",     2.0, CAT_PTOLEMAIC,                                POL_BENEFIC,
      N_("End of the River. Confers philosophical dignity, moral authority, public honor, and success in high office or spiritual leadership.")},
-    {"MKB", "Markab",        "Markab",             "alPeg", "Mar/Mer", 1.5, CAT_PTOLEMAIC,
+    {"MKB", "Markab",        "Markab",             "alPeg", "Mar/Mer", 1.5, CAT_PTOLEMAIC,                                POL_MIXED,
      N_("Saddle of Pegasus. Grants mental vigor, ambition, and literary or practical drive, though advising prudence against avoidable hazards.")},
-    {"SCT", "Scheat",        "Scheat",             "bePeg", "Mar/Mer", 1.5, CAT_PTOLEMAIC,
+    {"SCT", "Scheat",        "Scheat",             "bePeg", "Mar/Mer", 1.5, CAT_PTOLEMAIC,                                POL_MALEFIC,
      N_("Leg of Pegasus. Bestows original, avant-garde intellect and deep poetic or philosophical insight, warning against extreme risks.")}
 };
 
@@ -2036,17 +2036,20 @@ void abrir_janela_interpretacao_estrelas(
                     hyleg_star_found = true;
 
                     if ((stars[s].meta->categories & CAT_NEBULA) ||
-                        strcmp(stars[s].meta->swe_name, "Algol") == 0 ||
-                        strcmp(stars[s].meta->swe_name, "Scheat") == 0) {
+                        (stars[s].meta->polarity == POL_MALEFIC)) {
+                        //strcmp(stars[s].meta->swe_name, "Algol") == 0 ||
+                        //strcmp(stars[s].meta->swe_name, "Scheat") == 0) {
                         wattron(pad, A_BOLD | COLOR_PAIR(11));
-                    } else {
+                    } else if ((stars[s].meta->polarity == POL_BENEFIC)) {
                         wattron(pad, A_BOLD | COLOR_PAIR(32));
+                    } else {
+                        wattron(pad, A_BOLD | COLOR_PAIR(30));
                     }
 
                     snprintf(str, sizeof(str), _("[*] %s (%s) IS CONJUNCT YOUR NATAL HYLEG (Orb: %.2f°)\n"),
                             stars[s].meta->display_name, stars[s].meta->nature, diff);
                     line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-                    wattroff(pad, A_BOLD | COLOR_PAIR(11) | COLOR_PAIR(32));
+                    wattroff(pad, A_BOLD | COLOR_PAIR(11) | COLOR_PAIR(32) | COLOR_PAIR(30));
 
                     if (stars[s].meta->delineation != NULL) {
                         line_count += print_split_lines(pad, _(stars[s].meta->delineation), MAX_LINE_WIDTH);
@@ -2091,10 +2094,16 @@ void abrir_janela_interpretacao_estrelas(
         if (stars[s].meta->categories & CAT_ROYAL) {
             header_color = COLOR_PAIR(25);
             badge = _("ROYAL STAR");
-        } else if (strcmp(stars[s].meta->swe_name, "Algol") == 0 || 
-                   (stars[s].meta->categories & CAT_NEBULA)) {
+
+        } else if (stars[s].meta->categories & CAT_NEBULA) {
             header_color = COLOR_PAIR(11);
-            badge = _("CRITICAL / NEBULA");
+            badge = _("NEBULA");
+        
+        } else if (strcmp(stars[s].meta->swe_name, "Algol") == 0 || 
+                   (stars[s].meta->polarity == POL_MALEFIC)) {        
+            header_color = COLOR_PAIR(11);
+            badge = _("CRITICAL");
+        
         } else if (stars[s].meta->categories & CAT_BEHENIAN) {
             badge = _("BEHENIAN");
         }
@@ -2102,11 +2111,12 @@ void abrir_janela_interpretacao_estrelas(
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
         wattron(pad, A_BOLD | header_color | A_REVERSE);
         char str_aux[128];
-        snprintf(str_aux, sizeof(str_aux), _("    ★  %s (%s) — %s | Nature: %s | Mag: %.2f"),
+        snprintf(str_aux, sizeof(str_aux), _("    ★  %s (%s) — %s | Nature: %s | %s | Mag: %.2f"),
                  stars[s].meta->display_name,
                  stars[s].meta->object,
                  badge,
                  stars[s].meta->nature,
+                 (stars[s].meta->polarity == POL_MALEFIC ? _("MALEFIC") : (stars[s].meta->polarity == POL_BENEFIC ? _("BENEFIC") : _("MIXED"))),
                  stars[s].magnitude);
         wprintw(pad, "%s%*.s\n", str_aux, pad_cols - get_visual_width(str_aux) - 1, " ");
         wattroff(pad, A_BOLD | header_color | A_REVERSE);
@@ -2299,11 +2309,8 @@ void abrir_janela_interpretacao_estrelas(
                                 while (1) {
                                     if (pad_line_pos > 0) {
                                         pad_line_pos--;
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(border_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                        wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(border_win);
                                         prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
@@ -2328,11 +2335,8 @@ void abrir_janela_interpretacao_estrelas(
                                 while (1) {
                                     if (pad_line_pos < max_scroll_y) {
                                         pad_line_pos++;
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(border_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                        wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(border_win);
                                         prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
@@ -2385,11 +2389,8 @@ void abrir_janela_interpretacao_estrelas(
 
                                 if (pad_line_pos != novo_offset) {
                                     pad_line_pos = novo_offset;
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(border_win, COLOR_PAIR(28) | flag);
+                                    
                                     desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                    wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                     wnoutrefresh(border_win);
                                     prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);

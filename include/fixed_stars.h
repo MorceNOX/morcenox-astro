@@ -8,6 +8,11 @@
 #include "planet_table.h"
 
 
+typedef enum {
+    POL_BENEFIC,
+    POL_MALEFIC,
+    POL_MIXED
+} StarPolarity;
 
 typedef enum {
     HELIACAL_VISIBLE = 0,      // Estrela visível no céu noturno/crepuscular
@@ -38,6 +43,7 @@ typedef struct {
     const char *nature;
     double default_orb;
     unsigned int categories;
+    StarPolarity polarity;
     const char *delineation; // Texto interpretativo tradicional
 } TraditionalStar;
 
