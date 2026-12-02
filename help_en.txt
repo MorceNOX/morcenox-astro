@@ -1818,7 +1818,7 @@ directions and a period of alert.
     
     • Antiscion and Contrantiscion as promissor, the direction will be displayed dimmed and italic.
     
-    • For the Fixed Stars as promissors, all their directions will be displayed in italic and in a light shade of purple.
+    • For the Fixed Stars as promissors, all their directions will be displayed in italic, with the color red for malefics, green for benefics and purple for the others.
     
 The same color coding is applied to both, Direct and Converse directions.
 
@@ -2241,6 +2241,8 @@ Rather than displaying hundreds of faint stars that create "noise" in the readin
 • Stars from Ptolemy and the Anonymous of 379: Stars of the 1st and 2nd magnitude with an extensive history of interpretation.
 
 • Classic Nebulae and Clusters: Praesepe (M44), Facies (M22), Capulus (M34), Aculeus (M6), and Acumen (M7).
+
+You can select in the Settings which of these categories will be present in the calculations and tables.
 
 Module Features and Displays
 
