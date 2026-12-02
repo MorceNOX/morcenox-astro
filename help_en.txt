@@ -227,7 +227,7 @@ Press Q or ESC to return to the main menu.
         
         - F5 - Planetary Energy Profile
         
-    • F3 - Aspects
+    • F3 or x - Aspects
     
         - F3 - Parallel & Contra-parallel Aspects
         
@@ -750,7 +750,9 @@ Type [H] to show the houses boundaries in the chart.
 
 You can toggle the animation mode by pressing [A] or the space bar. Use ] and [ to adjust the animation speed in 60-second increments (faster or slower), or } and { for 1-second increments (faster or slower). Positive values ​​show future events; negative values ​​simulate traveling back in time.
 
-The wheel's aspect ratio will be set automatically when it starts and when the terminal is resized. It is set according to the dimensions of the monospaced font set for your terminal. The program has been tested with the terminal configured with the fonts Adwaita Mono, Bitstream Vera Sans Mono, Noto Sans Mono,  Monospace, Source Cod Pro, Astronomic Mono, DejaVu LGC Sans Mono, DejaVu Sans Mono, Droid Sans Mono, but any monospaced font can be used and will work nicely. Depending on the font set for your terminal, the wheel's circles may appear slightly elongated or oval-shaped. If this happens, use the [/] and [*] keys to adjust the aspect ratio. 
+The wheel's aspect ratio will be set automatically when it starts and when the terminal is resized. It is set according to the dimensions of the monospaced font set for your terminal. 
+
+The program has been tested with the terminal configured with the fonts Adwaita Mono, Bitstream Vera Sans Mono, Noto Sans Mono,  Monospace, Source Cod Pro, Astronomic Mono, DejaVu LGC Sans Mono, DejaVu Sans Mono, Droid Sans Mono, but any monospaced font can be used and will work nicely. Depending on the font set for your terminal, the wheel's circles may appear slightly elongated or oval-shaped. If this happens, use the [/] and [*] keys to adjust the aspect ratio. 
 
 The information displayed at the wheel's side might be covered by it when the terminal window is near to a geometrical square, because the program calculates the wheel's aspect ratio to make it, in its normal size without zoom, the largest possible inscribed circle that fits within the terminal window. 
 
@@ -764,7 +766,7 @@ At the bottom, on both the left and right sides, there are labels indicating mos
 
 In the bottom right corner, you can see whether animation mode is enabled and the animation speed in seconds—that is, the speed of the animation at each update, or rather, how many seconds the map time advances per second.
 
-Also on the right, below the planet table and above the legends, there is a button labeled "Menu." This button opens the Action Menu. It is a scrollable menu providing access to all the program's modules that calculate data and generate tables or panels containing relevant information about the open astrological chart. This menu serves as the gateway to all actions that can be performed within this astrological wheel screen; it can also be accessed by pressing the [M] key.
+Also on the right, below the planet table and above the legends, there is a button labeled [  MENU  ]. This button opens the Actions Menu. It is a scrollable menu providing access to all the program's modules that calculate data and generate tables or panels containing relevant information about the open astrological chart. This menu serves as the gateway to all actions that can be performed within this astrological wheel screen; it can also be accessed by pressing the [M] key.
 
 Some actions do not appear in the Actions Menu but become available once a specific module is invoked and its screen is open—for example, the interpretive text regarding the calculated Temperament; this can only be accessed after the temperament calculation is performed and when its panel is being displayed, therefore, in this example, you can acces it by selecting the "Temperament Analysis" option from the Actions Menu or by pressing the [F8] shortcut key and then pressing [i] for relative information.
 
@@ -895,13 +897,23 @@ Here you can see the basic information of your chart.
 
 • Chart location and time;
 
+• Julian Day;
+
+• Sidereal Time;
+
+• Obliquity of the Ecliptic;
+
 • The sect and the gender of the chart;
 
 • Sunrise, sunset, and Local Apparent Solar Time;
 
 • Syzygy Ante Nativitatem, Moon phase and her temperament;
 
-• Season, according to the Sun's position.
+• Season, according to the Sun's position;
+
+• Vertex;
+
+• East Point.
 
 
 
