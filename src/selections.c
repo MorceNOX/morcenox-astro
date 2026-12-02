@@ -9683,7 +9683,7 @@ int select_topic(char *file, int max_width) {
                         if (linha_clique_dados >= 0 && linha_clique_dados <= max_display_items) {
                             
                             // 3. CORREÇÃO: O índice real é a linha da tela + o deslocamento do scroll
-                            int indice_clicado = topic_scroll_offset + linha_clique_dados - 1;
+                            int indice_clicado = topic_scroll_offset + linha_clique_dados;
 
                             // Garante que o usuário não clicou em uma linha em branco no fim da lista
                             if (indice_clicado < topic_count) {
