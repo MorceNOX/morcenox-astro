@@ -26,7 +26,7 @@ Features a rich ASCII-art interface, real-motion celestial animation, and offlin
 
 <hr>
 
-![01-chart-wheel-pres-en](https://github.com/user-attachments/assets/7cba1e55-06ab-4388-897a-650f84a2cd2b)
+![01a-chart-wheel-pres-en](https://github.com/user-attachments/assets/453c06d4-fa62-422c-b1e8-e9c933dd7b46)
 
 <hr>
 
@@ -220,15 +220,15 @@ Here are some screenshots of the application. You can have an idea of what you e
 ### The Chart Wheel
 <hr>
 
-![01-chart-wheel-en](https://github.com/user-attachments/assets/972de35e-63a7-4a76-953f-8f15d6fa0f00)
+![01a-chart-wheel-en](https://github.com/user-attachments/assets/334f4e39-1ca7-466d-9b05-d5f2ebe47aa0)
 
-![01-chart-zoom-en](https://github.com/user-attachments/assets/e16ab238-4b77-40a4-bae7-d204d172cda9)
+![01a-chart-zoom-en](https://github.com/user-attachments/assets/7f962aee-b2fa-4873-af42-61c27763370c)
 
-![01-chart-zoom-house-div-en](https://github.com/user-attachments/assets/8cf21e65-39a1-4cde-8749-985e0d73aa05)
+![01a-chart-zoom-house-div-en](https://github.com/user-attachments/assets/a0b72c5a-3480-4979-bda4-145524b191ae)
 
 <hr>
 
-### Aspects Table
+### Aspects Tables
 <hr>
 
 ![10-aspects-en](https://github.com/user-attachments/assets/f57e087c-a478-49bb-ba23-9712ed9422c4)
@@ -277,7 +277,7 @@ Here are some screenshots of the application. You can have an idea of what you e
 ### Solar Return Chart
 <hr>
 
-![03-solar-return-chart-en](https://github.com/user-attachments/assets/32f08cc4-c36c-4943-8c09-2bc3bed9d365)
+![03a-solar-return-chart-en](https://github.com/user-attachments/assets/d1051e50-2b61-4e19-8c09-7d91534536e6)
 
 <hr>
 
