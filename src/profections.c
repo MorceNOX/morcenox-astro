@@ -674,7 +674,7 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
     // ────────────────────────────────────────────────────────────────────────
     // JANELA 2: EXIBIÇÃO DO RELATÓRIO DE PROFEÇÃO ANUAL
     // ────────────────────────────────────────────────────────────────────────
-    int table_height = 30;
+    int table_height = 28;
     int table_width = max_x - 10;
     int start_y = (max_y - table_height) / 2;
     int start_x = (max_x - table_width) / 2;;
@@ -707,9 +707,10 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 
-    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED, NULL);
-    mouseinterval(100);
+    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+    mouseinterval(200);
 
+    drag_and_drop_on();
 
     // Encontra a longitude do Ascendente Natal varrendo o array plots
     double asc_lon = 0;
@@ -739,7 +740,8 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
     }
 
     wattron(table_win, COLOR_PAIR(10) | A_DIM);
-    mvwprintw(table_win, 4, 2, "─────────────────────────────────────────────────────────────────────────────────────────────────────────────"); 
+    wmove(table_win, 4, 2);
+    whline(table_win, ACS_HLINE, table_width - 5);
     wattroff(table_win, COLOR_PAIR(10) | A_DIM);
 
     // Exibe a Casa e o Signo Natal Ativados
@@ -756,7 +758,8 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
     wattroff(table_win, A_BOLD | COLOR_PAIR(8));
 
     wattron(table_win, COLOR_PAIR(10) | A_DIM);
-    mvwprintw(table_win, 9, 2, "─────────────────────────────────────────────────────────────────────────────────────────────────────────────"); 
+    wmove(table_win, 9, 2);
+    whline(table_win, ACS_HLINE, table_width - 5);
     wattroff(table_win, COLOR_PAIR(10) | A_DIM);
 
     // Exibe o Senhor do Ano (Lord of the Year)
@@ -768,117 +771,366 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
     wprintw(table_win, " (%s - %s)", prof.nome_senhor, _("This planet rules your entire year and all transits to it"));
 
     wattron(table_win, COLOR_PAIR(10) | A_DIM);
-    mvwprintw(table_win, 13, 2, "─────────────────────────────────────────────────────────────────────────────────────────────────────────────"); 
+    wmove(table_win, 13, 2);
+    whline(table_win, ACS_HLINE, table_width - 5);
     wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+
+    
+    //int row_p = 17;
+    
+
+    ArabicPartCalculada lista[MAX_PARTS];
+    memset(lista, 0, sizeof(lista));
+
+    int qtd_partes = load_and_calculate_arabic_parts(obj, num_objects, cusps, lista);    
+    int partes_encontradas = 0;
+
+
+
+    int max_linhas_dados_visiveis = table_height - 17 - 4; 
+    WINDOW *pad = newpad(100, table_width - 4);
+    wbkgd(pad, COLOR_PAIR(13) | FLAGS);
 
     // --- BLOCO INFERIOR: PLANETAS NATAIS QUE FORAM ACORDADOS NESSA CASA ---
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 15, 4, _("NATAL PLANETS WOKEN UP IN THIS HOUSE:"));
+    mvwprintw(table_win, 15, 4, _("NATAL PLANETS AND ARABIC PARTS WOKEN UP IN THIS HOUSE:"));
     wattroff(table_win, A_BOLD);
-    int row_p = 17;
+
+    wattron(table_win, COLOR_PAIR(6));
+    wmove(table_win, 16, 2);
+    whline(table_win, ACS_HLINE, table_width - 5);
+    wattroff(table_win, COLOR_PAIR(6));
+
+    int row_pad = 0;
     int planetas_encontrados = 0;
 
     for (int i = 0; i < NUM_OBJECTS - object_diff; i++) {
         // Ignora pontos extras vazios e checa se a casa do planeta bate com a casa acordada
         if (romanToInt(plots[i].house) == prof.casa_ativada && i < P_ASC - object_diff) { 
-            if (i < 10 - object_diff) {
-                mvwprintw(table_win, row_p, 6, "• %s ", _("Planet"));
-            }
-            else {
-                mvwprintw(table_win, row_p, 6, "• ");
-            }
-            wattron(table_win, COLOR_PAIR(8) | A_BOLD);
-            wprintw(table_win, "%s (%s) ", plots[i].object, plots[i].object_name); // Imprime o glifo direto (.object)
-            wattroff(table_win, COLOR_PAIR(8) | A_BOLD);
-            wprintw(table_win, "%s", _("is natally placed here and is now triggered.")); // Imprime o nome (.name)
+            // if (i < 10 - object_diff) {
+            //     mvwprintw(pad, row_pad, 6, "• %s ", _("Planet"));
+            // }
+            // else {
+                mvwprintw(pad, row_pad, 6, "• ");
+            //}
+            wattron(pad, COLOR_PAIR(8) | A_BOLD);
+            wprintw(pad, "%s (%s) ", plots[i].object, plots[i].object_name); // Imprime o glifo direto (.object)
+            wattroff(pad, COLOR_PAIR(8) | A_BOLD);
+            wprintw(pad, "%s", _("is natally placed here and is now triggered.")); // Imprime o nome (.name)
             
-            row_p++;
+            row_pad++;
             planetas_encontrados++;
         }
     }
 
     if (planetas_encontrados == 0) {
-        wattron(table_win, A_DIM);
-        mvwprintw(table_win, row_p++, 6, "%s %d. %s", _("No natal planets placed in House"), prof.casa_ativada, _("The Lord of the Year acts alone."));
-        wattroff(table_win, A_DIM);
+        wattron(pad, A_DIM);
+        mvwprintw(pad, row_pad, 6, "%s %d. %s", _("No natal planets placed in House"), prof.casa_ativada, _("The Lord of the Year acts alone."));
+        wattroff(pad, A_DIM);
+
+        row_pad++;
     }
-
-    ArabicPartCalculada lista[MAX_PARTS];
-    memset(lista, 0, sizeof(lista));
-
-    int qtd_partes = load_and_calculate_arabic_parts(obj, num_objects, cusps, lista);
-    
-    int partes_encontradas = 0;
 
     for (int i = 0; i < qtd_partes; i++) {
         if (romanToInt(lista[i].house) == prof.casa_ativada) { 
-            mvwprintw(table_win, row_p, 6, "• %s ", _("Part"));
+            //mvwprintw(pad, row_pad, 6, "• %s ", _("Part"));
+            mvwprintw(pad, row_pad, 6, "• ");
             
-            wattron(table_win, COLOR_PAIR(8) | A_BOLD);
-            wprintw(table_win, "%s ", lista[i].name);
-            wattroff(table_win, COLOR_PAIR(8) | A_BOLD);
+            wattron(pad, COLOR_PAIR(8) | A_BOLD);
+            wprintw(pad, "%s ", lista[i].name);
+            wattroff(pad, COLOR_PAIR(8) | A_BOLD);
 
-            wprintw(table_win, "%s", _("is placed here in your natal chart and is now triggered.")); // Imprime o nome (.name)
+            wprintw(pad, "%s", _("is placed here in your natal chart and is now triggered.")); // Imprime o nome (.name)
                         
-            row_p++;
+            row_pad++;
             partes_encontradas++;
         }
     }
 
     if (partes_encontradas == 0) {
-        wattron(table_win, A_DIM);
-        mvwprintw(table_win, row_p, 6, "%s %d.", _("No natal parts placed in House"), prof.casa_ativada);
-        wattroff(table_win, A_DIM);
+        wattron(pad, A_DIM);
+        mvwprintw(pad, row_pad, 6, "%s %d.", _("No natal parts placed in House"), prof.casa_ativada);
+        wattroff(pad, A_DIM);
     }
+
+    wattron(table_win, COLOR_PAIR(6));
+    wmove(table_win, table_height - 3, 2);
+    whline(table_win, ACS_HLINE, table_width - 5);
+    wattroff(table_win, COLOR_PAIR(6));
 
     mvwprintw(table_win, table_height - 2, table_width - 50, _("        Press [F2] to Open The Profections Table"));
     mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart ─ F2 to Profections Table"));
+    
+    
+    // 5. MOTOR DE CONTROLE E TRAVAMENTO DE SCROLL AUTOMÁTICO
+    int offset_y = 0;
+    int max_scroll_y = row_pad - max_linhas_dados_visiveis;
+    if (max_scroll_y < 0) max_scroll_y = 0;
+
+    int altura_barra = max_linhas_dados_visiveis - 1;
+
+    int flag = 0;
+    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
+    wattron(table_win, COLOR_PAIR(28) | flag);
+    ScrollbarStatus bar = desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 17);
+    wattroff(table_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(table_win);
 
-    doupdate();
+    if (bar == SCROLLBAR_YES) {
+        mvwaddstr(table_win, 17, table_width - 2, "▲");
+        mvwaddstr(table_win, 17 + altura_barra + 1, table_width - 2, "▼");
+    }    
+    
+    prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
+    doupdate();
+       
     keypad(table_win, TRUE);
     nodelay(table_win, FALSE);
     int ch;
-    do {
-        ch = wgetch(table_win);
-        if (ch == KEY_MOUSE) {
-            MEVENT event;
-            if (getmouse(&event) == OK) {
-                // Coordenadas do clique convertidas para o plano local da janela
-                int linha_clique_janela = event.y - getbegy(table_win);
-                int col_clique_janela = event.x - getbegx(table_win);
+    int running = 1;
+
+    while ((ch = wgetch(table_win)) != 27 && ch != 'q' && ch != 'Q' && running) {
+        
+        switch (ch) {
+            case KEY_UP: 
+            case 'k': 
+            case 'K':
+                if (offset_y > 0) offset_y--;
+                break;
                 
-                // Define matematicamente a caixa de clique do botão fechar
-                int col_inicio_fechar = getmaxx(table_win) - 4;
-                int col_fim_fechar = col_inicio_fechar + 3; // Abrange '[X]'
+            case KEY_DOWN: 
+            case 'j': 
+            case 'J':
+                if (offset_y < max_scroll_y) offset_y++;
+                break;
 
-                // ========================================================
-                // NOVO ROTEAMENTO: O clique acertou o botão [X]?
-                // ========================================================
-                if (linha_clique_janela == 0 && col_clique_janela >= col_inicio_fechar && col_clique_janela < col_fim_fechar) {
-                    if (event.bstate & (BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_DOUBLE_CLICKED)) {
-                        break;
+            case KEY_MOUSE: {
+                MEVENT event;
+                if (getmouse(&event) == OK) {
+                    // Coordenadas do clique convertidas para o plano local da janela
+                    int linha_clique_janela = event.y - getbegy(table_win);
+                    int col_clique_janela = event.x - getbegx(table_win);
+                    
+                    // Define matematicamente a caixa de clique do botão fechar
+                    int col_inicio_fechar = getmaxx(table_win) - 4;
+                    int col_fim_fechar = col_inicio_fechar + 3; // Abrange '[X]'
+
+                    // ========================================================
+                    // NOVO ROTEAMENTO: O clique acertou o botão [X]?
+                    // ========================================================
+                    if (linha_clique_janela == 0 && col_clique_janela >= col_inicio_fechar && col_clique_janela < col_fim_fechar) {
+                        if (event.bstate & (BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_DOUBLE_CLICKED)) {
+                            running = 0;
+                            break; // Sai do switch do mouse e fecha a janela
+                        }
                     }
-                }                                
+
+                    // 1. Descobre a coluna onde a barra é desenhada
+                    int col_scrollbar_absoluta = getbegx(table_win) + (getmaxx(table_win) - 2);
+
+                    // 2. Verifica se o clique do mouse ocorreu exatamente na coluna da barra de rolagem
+                    if (event.x == col_scrollbar_absoluta) {
+                        
+                        // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
+                        int linha_seta_cima = 17;
+                        int offset_inicio_barra = 17; 
+                        int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
+
+                        int max_scroll_y = row_pad - max_linhas_dados_visiveis;
+                        if (max_scroll_y < 0) max_scroll_y = 0;
+
+                        // ========================================================
+                        // A: CLIQUE NA SETA PARA CIMA (▲) - ROLAGEM CONTÍNUA
+                        // ========================================================
+                        if (linha_clique_janela == linha_seta_cima) {
+                            if (event.bstate & BUTTON1_PRESSED) {
+                                nodelay(table_win, TRUE);
+                                while (1) {
+                                    if (offset_y > 0) {
+                                        offset_y--;
+
+                                        // Redesenho imediato do Pad e da Scrollbar
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 17);
+
+                                        wnoutrefresh(table_win);
+                                        prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+
+                                        doupdate();
+                                    }
+
+                                    napms(80); // Velocidade confortável das setas
+
+                                    int ch_check = wgetch(table_win);
+                                    if (ch_check == KEY_MOUSE) {
+                                        MEVENT check_event;
+                                        if (getmouse(&check_event) == OK && (check_event.bstate & BUTTON1_RELEASED)) {
+                                            break;
+                                        }
+                                    }
+                                }
+                                nodelay(table_win, FALSE);
+                            }
+                        }
+
+                        // ========================================================
+                        // B: CLIQUE NA SETA PARA BAIXO (▼) - ROLAGEM CONTÍNUA
+                        // ========================================================
+                        else if (linha_clique_janela == linha_seta_baixo) {
+                            if (event.bstate & BUTTON1_PRESSED) {
+                                nodelay(table_win, TRUE);
+                                while (1) {
+                                    if (offset_y < max_scroll_y) {
+                                        offset_y++;
+
+                                        // Redesenho imediato do Pad e da Scrollbar
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 17);
+
+                                        wnoutrefresh(table_win);
+                                        prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+
+                                        doupdate();
+                                    } else {
+                                        break;
+                                    }
+
+                                    napms(80);
+
+                                    int ch_check = wgetch(table_win);
+                                    if (ch_check == KEY_MOUSE) {
+                                        MEVENT check_event;
+                                        if (getmouse(&check_event) == OK && (check_event.bstate & BUTTON1_RELEASED)) {
+                                            break;
+                                        }
+                                    }
+                                }
+                                nodelay(table_win, FALSE);
+                            }
+                        }
+
+                        // ========================================================
+                        // C: TRILHO DO PAD (CLIQUE E ARRASTO SEM SALTO)
+                        // ========================================================
+                        else if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
+                            nodelay(table_win, TRUE);
+
+                            // Calcula de forma reversa a posição visual exata do indicador do trilho
+                            int linha_trilho_atual = 0;
+                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
+                            }
+                            int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
+
+                            // Se clicou sobre o trilho existente, ativa o modo de arrasto relativo
+                            int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
+                            int linha_inicial_mouse = linha_clique_janela;
+                            int pad_line_pos_original = offset_y;
+
+                            while (1) {
+                                int novo_offset = offset_y;
+                                int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
+
+                                if (modo_arrasto_trilho) {
+                                    // Arrasto relativo baseado na movimentação da mão
+                                    int delta_mouse = linha_clique_janela - linha_inicial_mouse;
+                                    if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
+                                        novo_offset = pad_line_pos_original + delta_scroll;
+                                    }
+                                } else {
+                                    // Clique absoluto fora do trilho (teleporte de página)
+                                    if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
+                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
+                                        }
+                                    }
+                                }
+
+                                //novo_offset = (novo_offset / 2) * 2;
+
+                                if (novo_offset < 0) novo_offset = 0;
+                                if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
+
+                                if (offset_y != novo_offset) {
+                                    offset_y = novo_offset;
+                                    
+                                    // Redesenho imediato
+                                    desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 17);
+
+                                    wnoutrefresh(table_win);
+                                    prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+
+                                    doupdate();
+                                }
+    
+    
+                                // Se for um clique estático fora do trilho, encerra o loop na hora
+                                if ((event.bstate & BUTTON1_CLICKED) && !modo_arrasto_trilho) {
+                                    break;
+                                }
+                                napms(10); // Rastreamento fino de arrasto
+                                int ch_check = wgetch(table_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                        linha_clique_janela = check_event.y - getbegy(table_win);
+                                    }
+                                } else if (ch_check != ERR) {
+                                    ungetch(ch_check);
+                                    break;
+                                }
+                            }
+                            nodelay(table_win, FALSE);
+                        }
+                    }
+                }
+                if (DARK_MODE) flag |= A_DIM | A_REVERSE;
+                wattron(table_win, COLOR_PAIR(28) | flag);
+                desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 17);
+                wattroff(table_win, COLOR_PAIR(28) | flag);
+                wnoutrefresh(table_win);
+
+                prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+
+                doupdate();
+                break;
             }
+            
+            case KEY_F(2): {
+                LinhaProfecao tabela[121];
+                gerar_tabela_profecoes_anuais(tabela, 121, cusps[1], jd, anos_alcochoden);
+                exibir_janela_tabela_profecoes(tabela, 121, idade, prof.glifo_senhor, prof.nome_senhor);
 
-        }
-        else if (ch == KEY_F(2)) {
-            LinhaProfecao tabela[121];
-            gerar_tabela_profecoes_anuais(tabela, 121, cusps[1], jd, anos_alcochoden);
-            exibir_janela_tabela_profecoes(tabela, 121, idade, prof.glifo_senhor, prof.nome_senhor);
+                touchwin(shadow_win);
+                touchwin(table_win);
+                wnoutrefresh(shadow_win);
+                wnoutrefresh(table_win);
+                prefresh(pad, offset_y + 2, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
-            touchwin(shadow_win);
-            touchwin(table_win);
-            wnoutrefresh(shadow_win);
-            wnoutrefresh(table_win);
-            doupdate();
+                doupdate();
+                break;
+            }
+            
         }
-    } while (ch != 27 && ch != 'q');
+        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
+        wattron(table_win, COLOR_PAIR(28) | flag);
+        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 17);
+        wattroff(table_win, COLOR_PAIR(28) | flag);
+        wnoutrefresh(table_win);
+
+        prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+
+        doupdate();
+    }
     
     delwin(shadow_win);
     delwin(table_win);
+    delwin(pad);
     touchwin(stdscr);
     refresh();
+
+    drag_and_drop_off();
 }
