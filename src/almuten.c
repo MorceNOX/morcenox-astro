@@ -1147,11 +1147,8 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores)
                                         pad_line_pos--;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(border_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                        wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(border_win);
                                         prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
@@ -1183,11 +1180,8 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores)
                                         pad_line_pos++;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(border_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                        wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(border_win);
                                         prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
@@ -1255,11 +1249,8 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores)
                                     pad_line_pos = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(border_win, COLOR_PAIR(28) | flag);
+                                    
                                     desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                    wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                     wnoutrefresh(border_win);
                                     prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
@@ -1657,11 +1648,8 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
                                         pad_line_pos--;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(border_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                        wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(border_win);
                                         prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
@@ -1693,11 +1681,8 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
                                         pad_line_pos++;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(border_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                        wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(border_win);
                                         prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
@@ -1765,11 +1750,8 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
                                     pad_line_pos = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(border_win, COLOR_PAIR(28) | flag);
+                                    
                                     desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
-                                    wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                     wnoutrefresh(border_win);
                                     prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
