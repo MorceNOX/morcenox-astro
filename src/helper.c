@@ -216,10 +216,44 @@ char* extrair_url_da_posicao(const char *linha_texto, int col_clique) {
 
 
 
+ScrollbarStatus desenhar_scrollbar3(WINDOW *win, int scroll_atual, int total_linhas, int linhas_visiveis, int altura_barra, int offset_y) {
+    int col_scrollbar = getmaxx(win) - 2; // Última coluna da janela
+
+    // Se tudo couber na tela, não precisa de barra de rolagem
+    if (total_linhas <= linhas_visiveis) {
+        for (int i = 0; i < altura_barra; i++) {
+            mvwaddwstr(win, offset_y + i, col_scrollbar, L"");
+        }
+        return NO_SCROLLBAR;
+    }
+
+    // Calcula a posição do slider (indicador)
+    int max_scroll = total_linhas - linhas_visiveis;
+    int posicao_slider = (scroll_atual * (altura_barra - 1)) / max_scroll;
+
+    if (posicao_slider < 0) posicao_slider = 0;
+    if (posicao_slider >= altura_barra) posicao_slider = altura_barra - 1;
+
+    // Desenha o fundo da barra e o indicador
+    for (int i = 0; i < altura_barra; i++) {
+        if (i == posicao_slider) {
+            mvwaddch(win, offset_y + i + 1, col_scrollbar, ACS_BLOCK | A_REVERSE | A_DIM); 
+        } else {
+            // Fundo da calha da scrollbar
+            //mvwaddch(win, offset_y + i, col_scrollbar, ACS_VLINE | A_DIM);
+            mvwaddwstr(win, offset_y + i + 1, col_scrollbar, L"░");
+        }
+    }
+
+    return SCROLLBAR_YES;
+}
 
 
 
-void desenhar_scrollbar(WINDOW *win, int scroll_atual, int total_linhas, int linhas_visiveis, int offset_y) {
+
+
+
+ScrollbarStatus desenhar_scrollbar(WINDOW *win, int scroll_atual, int total_linhas, int linhas_visiveis, int offset_y) {
     int altura_barra = linhas_visiveis;
     int col_scrollbar = getmaxx(win) - 2; // Última coluna da janela
 
@@ -228,7 +262,7 @@ void desenhar_scrollbar(WINDOW *win, int scroll_atual, int total_linhas, int lin
         for (int i = 0; i < altura_barra; i++) {
             mvwaddwstr(win, offset_y + i, col_scrollbar, L"");
         }
-        return;
+        return NO_SCROLLBAR;
     }
 
     // Calcula a posição do slider (indicador)
@@ -248,6 +282,7 @@ void desenhar_scrollbar(WINDOW *win, int scroll_atual, int total_linhas, int lin
             mvwaddwstr(win, offset_y + i + 1, col_scrollbar, L"░");
         }
     }
+    return SCROLLBAR_YES;
 }
 
 

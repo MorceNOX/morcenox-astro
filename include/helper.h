@@ -22,6 +22,13 @@
 #ifndef HELPER_H
 #define HELPER_H
 
+
+typedef enum {
+    SCROLLBAR_YES,
+    NO_SCROLLBAR
+} ScrollbarStatus;
+
+
 typedef struct {
     int index_original;
     double dist_relativa;
@@ -50,7 +57,8 @@ bool path_exists(const char *caminho);
 void abrir_no_navegador(const char *url);
 int converter_coluna_para_indice_byte(const char *str, int col_alvo);
 char* extrair_url_da_posicao(const char *linha_texto, int col_clique);
-void desenhar_scrollbar(WINDOW *win, int scroll_atual, int total_linhas, int linhas_visiveis, int offset_y);
+ScrollbarStatus desenhar_scrollbar3(WINDOW *win, int scroll_atual, int total_linhas, int linhas_visiveis, int altura_barra, int offset_y);
+ScrollbarStatus desenhar_scrollbar(WINDOW *win, int scroll_atual, int total_linhas, int linhas_visiveis, int offset_y);
 void desenhar_scrollbar2(WINDOW *win, int scroll_atual, int total_linhas, int linhas_visiveis, int offset_y);
 void ativar_arrasto_e_scroll_mouse();
 void desativar_mouse();

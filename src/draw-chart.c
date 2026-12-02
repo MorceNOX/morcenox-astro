@@ -2960,7 +2960,7 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
     wnoutrefresh(table_win);
 
     // 2. CRIAÇÃO DA PAD VIRTUAL DE ROLAGEM
-    int max_linhas_dados_visiveis = table_height - 8; // Espaço útil físico na tela para as barras
+    int max_linhas_dados_visiveis = table_height - 6; // Espaço útil físico na tela para as barras
     WINDOW *pad = newpad(40, table_width - 4); // Buffer abundante de 40 linhas verticais
     wbkgd(pad, COLOR_PAIR(13) | FLAGS);
 
@@ -3026,15 +3026,17 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
     int max_scroll_y = row_pad - max_linhas_dados_visiveis;
     if (max_scroll_y < 0) max_scroll_y = 0;
 
+    int altura_barra = max_linhas_dados_visiveis - 1;
+
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(table_win, COLOR_PAIR(28) | flag);
-    desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+    desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
     wattroff(table_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(table_win);
 
-    mvwaddstr(table_win, 4, table_width - 2, "▲");
-    mvwaddstr(table_win, 4 + max_linhas_dados_visiveis + 1, table_width - 2, "▼");
+    mvwaddstr(table_win, 3, table_width - 2, "▲");
+    mvwaddstr(table_win, 4 + altura_barra, table_width - 2, "▼");
     
     prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
 
@@ -3080,9 +3082,9 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
                     if (event.x == col_scrollbar_absoluta) {
                         
                         // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                        int linha_seta_cima = 4;
-                        int offset_inicio_barra = 4; 
-                        int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis + 1; // Linha logo após o canal
+                        int linha_seta_cima = 3;
+                        int offset_inicio_barra = 3; 
+                        int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
 
                         int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                         if (max_scroll_y < 0) max_scroll_y = 0;
@@ -3098,11 +3100,8 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
                                         offset_y -= 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
+                                        
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(table_win);
                                         prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
@@ -3134,11 +3133,8 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
                                         offset_y += 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
+                                        
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(table_win);
                                         prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
@@ -3166,11 +3162,11 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
                         // ========================================================
                         else if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
                             nodelay(table_win, TRUE);
-
+                                                       
                             // Calcula de forma reversa a posição visual exata do indicador do trilho
                             int linha_trilho_atual = 0;
-                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                             }
                             int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
 
@@ -3187,14 +3183,14 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
                                     // Arrasto relativo baseado na movimentação da mão
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = pad_line_pos_original + delta_scroll;
                                     }
                                 } else {
                                     // Clique absoluto fora do trilho (teleporte de página)
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
-                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                         }
                                     }
                                 }
@@ -3208,11 +3204,8 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
                                     offset_y = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(table_win, COLOR_PAIR(28) | flag);
-                                    desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                    wattroff(table_win, COLOR_PAIR(28) | flag);
+                                    
+                                    desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(table_win);
                                     prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
@@ -3249,7 +3242,7 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
         }
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(table_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
         wattroff(table_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(table_win);
     
@@ -3326,7 +3319,7 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
     double weights[100];
     get_weights(weights, show_modern_planets);
 
-    int max_linhas_dados_visiveis = table_height - 8;
+    int max_linhas_dados_visiveis = table_height - 6;
     WINDOW *pad = newpad(40, table_width - 5);
     wbkgd(pad, COLOR_PAIR(13) | FLAGS);
 
@@ -3386,15 +3379,17 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
     int max_scroll_y = row_pad - max_linhas_dados_visiveis;
     if (max_scroll_y < 0) max_scroll_y = 0;
 
+    int altura_barra = max_linhas_dados_visiveis - 1;
+
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(table_win, COLOR_PAIR(28) | flag);
-    desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+    desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
     wattroff(table_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(table_win);
 
-    mvwaddstr(table_win, 4, table_width - 2, "▲");
-    mvwaddstr(table_win, 4 + max_linhas_dados_visiveis + 1, table_width - 2, "▼");
+    mvwaddstr(table_win, 3, table_width - 2, "▲");
+    mvwaddstr(table_win, 4 + altura_barra, table_width - 2, "▼");
     
     prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
 
@@ -3440,9 +3435,9 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
                     if (event.x == col_scrollbar_absoluta) {
                         
                         // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                        int linha_seta_cima = 4;
-                        int offset_inicio_barra = 4; 
-                        int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis + 1; // Linha logo após o canal
+                        int linha_seta_cima = 3;
+                        int offset_inicio_barra = 3; 
+                        int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
 
                         int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                         if (max_scroll_y < 0) max_scroll_y = 0;
@@ -3458,11 +3453,8 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
                                         offset_y -= 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
+                                        
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(table_win);
                                         prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
@@ -3494,11 +3486,8 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
                                         offset_y += 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
+                                        
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(table_win);
                                         prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
@@ -3526,11 +3515,11 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
                         // ========================================================
                         else if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
                             nodelay(table_win, TRUE);
-
+                                                       
                             // Calcula de forma reversa a posição visual exata do indicador do trilho
                             int linha_trilho_atual = 0;
-                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                             }
                             int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
 
@@ -3547,14 +3536,14 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
                                     // Arrasto relativo baseado na movimentação da mão
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = pad_line_pos_original + delta_scroll;
                                     }
                                 } else {
                                     // Clique absoluto fora do trilho (teleporte de página)
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
-                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                         }
                                     }
                                 }
@@ -3568,11 +3557,8 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
                                     offset_y = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(table_win, COLOR_PAIR(28) | flag);
-                                    desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                    wattroff(table_win, COLOR_PAIR(28) | flag);
+                                    
+                                    desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(table_win);
                                     prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
@@ -3609,7 +3595,7 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
         }
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(table_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
         wattroff(table_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(table_win);
     
@@ -3701,7 +3687,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
 
     wattron(table_win, COLOR_PAIR(13));
     wmove(table_win, 3, 2);
-    whline(table_win, ACS_HLINE, table_width - 4);
+    whline(table_win, ACS_HLINE, table_width - 5);
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(table_win);
 
@@ -3710,7 +3696,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
 
     // 1. CRIAÇÃO DA PAD VIRTUAL DE ROLAGEM
     // Definimos uma largura horizontal abundante (145 colunas) para acomodar os dados na horizontal
-    int max_linhas_dados_visiveis = table_height - 8; 
+    int max_linhas_dados_visiveis = table_height - 6; 
     WINDOW *scroll_pad = newpad(40, 145); 
     wbkgd(scroll_pad, COLOR_PAIR(13) | FLAGS);
 
@@ -3971,22 +3957,24 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
     int max_scroll_y = row_pad - max_linhas_dados_visiveis;
     if (max_scroll_y < 0) max_scroll_y = 0;
 
-    keypad(table_win, TRUE);
-    nodelay(table_win, FALSE);
+    int altura_barra = max_linhas_dados_visiveis - 1;
 
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(table_win, COLOR_PAIR(28) | flag);
-    desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+    desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
     wattroff(table_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(table_win);
 
-    mvwaddstr(table_win, 4, table_width - 2, "▲");
-    mvwaddstr(table_win, 4 + max_linhas_dados_visiveis + 1, table_width - 2, "▼");
+    mvwaddstr(table_win, 3, table_width - 2, "▲");
+    mvwaddstr(table_win, 4 + altura_barra, table_width - 2, "▼");
     
     prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
 
     doupdate();
+
+    keypad(table_win, TRUE);
+    nodelay(table_win, FALSE);
 
     int ch;
     int running = 1;
@@ -4067,9 +4055,9 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
                         if (event.x == col_scrollbar_absoluta) {
                             
                             // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                            int linha_seta_cima = 4;
-                            int offset_inicio_barra = 4; 
-                            int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis + 1; // Linha logo após o canal
+                            int linha_seta_cima = 3;
+                            int offset_inicio_barra = 3; 
+                            int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
 
                             int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                             if (max_scroll_y < 0) max_scroll_y = 0;
@@ -4085,11 +4073,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
                                             offset_y -= 2;
 
                                             // Redesenho imediato do Pad e da Scrollbar
-                                            int flag = 0;
-                                            if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                            wattron(table_win, COLOR_PAIR(28) | flag);
-                                            desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                            wattroff(table_win, COLOR_PAIR(28) | flag);
+                                            desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                             wnoutrefresh(table_win);
                                             prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
@@ -4121,12 +4105,8 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
                                             offset_y += 2;
 
                                             // Redesenho imediato do Pad e da Scrollbar
-                                            int flag = 0;
-                                            if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                            wattron(table_win, COLOR_PAIR(28) | flag);
-                                            desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                            wattroff(table_win, COLOR_PAIR(28) | flag);
-
+                                            desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
+                                            
                                             wnoutrefresh(table_win);
                                             prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                             doupdate();
@@ -4156,8 +4136,8 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
 
                                 // Calcula de forma reversa a posição visual exata do indicador do trilho
                                 int linha_trilho_atual = 0;
-                                if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                    linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                                if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                    linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                                 }
                                 int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
 
@@ -4173,15 +4153,15 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
                                     if (modo_arrasto_trilho) {
                                         // Arrasto relativo baseado na movimentação da mão
                                         int delta_mouse = linha_clique_janela - linha_inicial_mouse;
-                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                            int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                             novo_offset = pad_line_pos_original + delta_scroll;
                                         }
                                     } else {
                                         // Clique absoluto fora do trilho (teleporte de página)
                                         if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
                                             if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                                novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                                novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                             }
                                         }
                                     }
@@ -4195,12 +4175,8 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
                                         offset_y = novo_offset;
                                         
                                         // Redesenho imediato
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
-
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
+                                            
                                         wnoutrefresh(table_win);
                                         prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                         doupdate();
@@ -4237,11 +4213,13 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
             int flag = 0;
             if (DARK_MODE) flag |= A_DIM | A_REVERSE;
             wattron(table_win, COLOR_PAIR(28) | flag);
-            desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+            desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
+                                            
             wattroff(table_win, COLOR_PAIR(28) | flag);
             wnoutrefresh(table_win);
-            doupdate();
+            
             prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+            doupdate();
         }
     }
     delwin(scroll_pad);
@@ -4588,13 +4566,13 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
 
     wattron(table_win, COLOR_PAIR(13));
     wmove(table_win, 3, 2);
-    whline(table_win, ACS_HLINE, table_width - 4);
+    whline(table_win, ACS_HLINE, table_width - 5);
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(table_win);
 
     // 1. CRIAÇÃO DA PAD VIRTUAL DE ROLAGEM
     // Definimos uma largura horizontal abundante (145 colunas) para acomodar os dados na horizontal
-    int max_linhas_dados_visiveis = table_height - 8; 
+    int max_linhas_dados_visiveis = table_height - 6; 
     WINDOW *scroll_pad = newpad(40, 145); 
     wbkgd(scroll_pad, COLOR_PAIR(13) | FLAGS);
 
@@ -4731,23 +4709,24 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
     int max_scroll_y = row_pad - max_linhas_dados_visiveis;
     if (max_scroll_y < 0) max_scroll_y = 0;
 
-    // Vincula o teclado à PAD virtual
-    keypad(table_win, TRUE);
-    nodelay(table_win, FALSE);
+    int altura_barra = max_linhas_dados_visiveis - 1;
 
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(table_win, COLOR_PAIR(28) | flag);
-    desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+    desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
     wattroff(table_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(table_win);
 
-    mvwaddstr(table_win, 4, table_width - 2, "▲");
-    mvwaddstr(table_win, 4 + max_linhas_dados_visiveis + 1, table_width - 2, "▼");
+    mvwaddstr(table_win, 3, table_width - 2, "▲");
+    mvwaddstr(table_win, 4 + altura_barra, table_width - 2, "▼");
     
     prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
 
     doupdate();
+
+    keypad(table_win, TRUE);
+    nodelay(table_win, FALSE);
 
     int ch;
     int running = 1;
@@ -4839,7 +4818,7 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
                         // Define matematicamente a caixa de clique do botão fechar
                         int col_inicio_fechar = getmaxx(table_win) - 4;
                         int col_fim_fechar = col_inicio_fechar + 3; // Abrange '[X]'
-    
+
                         // ========================================================
                         // NOVO ROTEAMENTO: O clique acertou o botão [X]?
                         // ========================================================
@@ -4849,21 +4828,21 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
                                 break; // Sai do switch do mouse e fecha a janela
                             }
                         }
-    
+
                         // 1. Descobre a coluna onde a barra é desenhada
                         int col_scrollbar_absoluta = getbegx(table_win) + (getmaxx(table_win) - 2);
-    
+
                         // 2. Verifica se o clique do mouse ocorreu exatamente na coluna da barra de rolagem
                         if (event.x == col_scrollbar_absoluta) {
                             
                             // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                            int linha_seta_cima = 4;
-                            int offset_inicio_barra = 4; 
-                            int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis + 1; // Linha logo após o canal
-    
+                            int linha_seta_cima = 3;
+                            int offset_inicio_barra = 3; 
+                            int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
+
                             int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                             if (max_scroll_y < 0) max_scroll_y = 0;
-    
+
                             // ========================================================
                             // A: CLIQUE NA SETA PARA CIMA (▲) - ROLAGEM CONTÍNUA
                             // ========================================================
@@ -4873,21 +4852,17 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
                                     while (1) {
                                         if (offset_y > 1) {
                                             offset_y -= 2;
-    
+
                                             // Redesenho imediato do Pad e da Scrollbar
-                                            int flag = 0;
-                                            if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                            wattron(table_win, COLOR_PAIR(28) | flag);
-                                            desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                            wattroff(table_win, COLOR_PAIR(28) | flag);
-    
+                                            desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
+
                                             wnoutrefresh(table_win);
                                             prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                             doupdate();
                                         }
-    
+
                                         napms(80); // Velocidade confortável das setas
-    
+
                                         int ch_check = wgetch(table_win);
                                         if (ch_check == KEY_MOUSE) {
                                             MEVENT check_event;
@@ -4899,7 +4874,7 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
                                     nodelay(table_win, FALSE);
                                 }
                             }
-    
+
                             // ========================================================
                             // B: CLIQUE NA SETA PARA BAIXO (▼) - ROLAGEM CONTÍNUA
                             // ========================================================
@@ -4909,23 +4884,19 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
                                     while (1) {
                                         if (offset_y < max_scroll_y - 1) {
                                             offset_y += 2;
-    
+
                                             // Redesenho imediato do Pad e da Scrollbar
-                                            int flag = 0;
-                                            if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                            wattron(table_win, COLOR_PAIR(28) | flag);
-                                            desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                            wattroff(table_win, COLOR_PAIR(28) | flag);
-    
+                                            desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
+                                            
                                             wnoutrefresh(table_win);
                                             prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                             doupdate();
                                         } else {
                                             break;
                                         }
-    
+
                                         napms(80);
-    
+
                                         int ch_check = wgetch(table_win);
                                         if (ch_check == KEY_MOUSE) {
                                             MEVENT check_event;
@@ -4937,60 +4908,56 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
                                     nodelay(table_win, FALSE);
                                 }
                             }
-    
+
                             // ========================================================
                             // C: TRILHO DO PAD (CLIQUE E ARRASTO SEM SALTO)
                             // ========================================================
                             else if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
                                 nodelay(table_win, TRUE);
-    
+
                                 // Calcula de forma reversa a posição visual exata do indicador do trilho
                                 int linha_trilho_atual = 0;
-                                if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                    linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                                if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                    linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                                 }
                                 int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
-    
+
                                 // Se clicou sobre o trilho existente, ativa o modo de arrasto relativo
                                 int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
                                 int linha_inicial_mouse = linha_clique_janela;
                                 int pad_line_pos_original = offset_y;
-    
+
                                 while (1) {
                                     int novo_offset = offset_y;
                                     int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
-    
+
                                     if (modo_arrasto_trilho) {
                                         // Arrasto relativo baseado na movimentação da mão
                                         int delta_mouse = linha_clique_janela - linha_inicial_mouse;
-                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                            int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                             novo_offset = pad_line_pos_original + delta_scroll;
                                         }
                                     } else {
                                         // Clique absoluto fora do trilho (teleporte de página)
                                         if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
                                             if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                                novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                                novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                             }
                                         }
                                     }
-    
+
                                     novo_offset = (novo_offset / 2) * 2;
 
                                     if (novo_offset < 0) novo_offset = 0;
                                     if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
-    
+
                                     if (offset_y != novo_offset) {
                                         offset_y = novo_offset;
                                         
                                         // Redesenho imediato
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
-    
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
+                                            
                                         wnoutrefresh(table_win);
                                         prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                         doupdate();
@@ -5024,12 +4991,13 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
                 }
                 break;
             }
+            int flag = 0;
             if (DARK_MODE) flag |= A_DIM | A_REVERSE;
             wattron(table_win, COLOR_PAIR(28) | flag);
-            desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+            desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
             wattroff(table_win, COLOR_PAIR(28) | flag);
             wnoutrefresh(table_win);
-        
+                    
             // Atualiza os frames da PAD na tela após o movimento de subida/descida
             prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
             doupdate();
@@ -5116,13 +5084,13 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
            
     wattron(table_win, COLOR_PAIR(13));
     wmove(table_win, 3, 2);
-    whline(table_win, ACS_HLINE, table_width - 4);
+    whline(table_win, ACS_HLINE, table_width - 5);
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(table_win);
 
     // 1. CRIAÇÃO DA PAD VIRTUAL DE ROLAGEM
     // Definimos uma largura horizontal abundante (145 colunas) para acomodar os dados na horizontal
-    int max_linhas_dados_visiveis = table_height - 10; 
+    int max_linhas_dados_visiveis = table_height - 8; 
     WINDOW *scroll_pad = newpad(40, 145); 
     wbkgd(scroll_pad, COLOR_PAIR(13) | FLAGS);
 
@@ -5370,23 +5338,24 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
     int max_scroll_y = row_pad - max_linhas_dados_visiveis;
     if (max_scroll_y < 0) max_scroll_y = 0;
 
-    keypad(table_win, TRUE);
-    nodelay(table_win, FALSE);
+    int altura_barra = max_linhas_dados_visiveis - 1;
 
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(table_win, COLOR_PAIR(28) | flag);
-    desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+    desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
     wattroff(table_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(table_win);
 
-    mvwaddstr(table_win, 4, table_width - 2, "▲");
-    mvwaddstr(table_win, 4 + max_linhas_dados_visiveis + 1, table_width - 2, "▼");
+    mvwaddstr(table_win, 3, table_width - 2, "▲");
+    mvwaddstr(table_win, 4 + altura_barra, table_width - 2, "▼");
     
     prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
 
     doupdate();
 
+    keypad(table_win, TRUE);
+    nodelay(table_win, FALSE);
 
     int ch;
     int running = 1;
@@ -5431,9 +5400,9 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
                     if (event.x == col_scrollbar_absoluta) {
                         
                         // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                        int linha_seta_cima = 4;
-                        int offset_inicio_barra = 4; 
-                        int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis + 1; // Linha logo após o canal
+                        int linha_seta_cima = 3;
+                        int offset_inicio_barra = 3; 
+                        int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
 
                         int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                         if (max_scroll_y < 0) max_scroll_y = 0;
@@ -5449,11 +5418,7 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
                                         offset_y -= 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(table_win);
                                         prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
@@ -5485,12 +5450,8 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
                                         offset_y += 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
-
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
+                                        
                                         wnoutrefresh(table_win);
                                         prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                         doupdate();
@@ -5520,8 +5481,8 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
 
                             // Calcula de forma reversa a posição visual exata do indicador do trilho
                             int linha_trilho_atual = 0;
-                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                             }
                             int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
 
@@ -5537,15 +5498,15 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
                                 if (modo_arrasto_trilho) {
                                     // Arrasto relativo baseado na movimentação da mão
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
-                                    if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                    if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = pad_line_pos_original + delta_scroll;
                                     }
                                 } else {
                                     // Clique absoluto fora do trilho (teleporte de página)
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
                                         if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                         }
                                     }
                                 }
@@ -5559,12 +5520,8 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
                                     offset_y = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(table_win, COLOR_PAIR(28) | flag);
-                                    desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                    wattroff(table_win, COLOR_PAIR(28) | flag);
-
+                                    desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
+                                        
                                     wnoutrefresh(table_win);
                                     prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                     doupdate();
@@ -5601,11 +5558,12 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(table_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
         wattroff(table_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(table_win);
-        doupdate();
+
         prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+        doupdate();
     }
     
     delwin(scroll_pad);
@@ -11621,11 +11579,12 @@ void open_menu_tables(ContextoMenu *ctx) {
                 wattroff(win, attr);
             }
         }
+        int altura_barra = max_display_items - 2;
 
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(win, scroll_offset, total_opcoes, max_display_items - 1, 1);
+        desenhar_scrollbar3(win, scroll_offset, total_opcoes, max_display_items, altura_barra, 1);
         wattroff(win, COLOR_PAIR(28) | flag);
 
         mvwaddstr(win, 1, menu_width - 2, "▲");
@@ -11756,7 +11715,7 @@ void open_menu_tables(ContextoMenu *ctx) {
                                         }
                                     }
 
-                                    desenhar_scrollbar(win, scroll_offset, total_opcoes, max_display_items - 1, 1);
+                                    desenhar_scrollbar3(win, scroll_offset, total_opcoes, max_display_items, altura_barra, 1);
 
                                     mvwaddstr(win, 1, menu_width - 2, "▲");
                                     mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
@@ -11830,7 +11789,7 @@ void open_menu_tables(ContextoMenu *ctx) {
                                         }
                                     }
 
-                                    desenhar_scrollbar(win, scroll_offset, total_opcoes, max_display_items - 1, 1);
+                                    desenhar_scrollbar3(win, scroll_offset, total_opcoes, max_display_items, altura_barra, 1);
                                     
                                     mvwaddstr(win, 1, menu_width - 2, "▲");
                                     mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
@@ -11876,10 +11835,10 @@ void open_menu_tables(ContextoMenu *ctx) {
                             // Calcula exatamente qual é a linha visual atual do trilho na tela
                             int linha_trilho_atual = 0;
                             if (max_scroll_y > 0 && max_display_items > 1) {
-                                linha_trilho_atual = (scroll_offset * (max_display_items - 1)) / max_scroll_y;
+                                linha_trilho_atual = (scroll_offset * (altura_barra)) / max_scroll_y;
                             }
                             // Ajusta para a coordenada interna da janela (considerando o offset inicial 2)
-                            int linha_trilho_janela = linha_trilho_atual + 2;
+                            int linha_trilho_janela = linha_trilho_atual + 1;
 
                             // Se o clique foi EXATAMENTE em cima do trilho, entramos no modo de arrasto relativo
                             int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
@@ -11895,17 +11854,17 @@ void open_menu_tables(ContextoMenu *ctx) {
                                     // MODO ARRASTO RELATIVO: Move proporcionalmente ao movimento da mão do usuário
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if (max_display_items > 1 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_display_items - 1);
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = scroll_offset_original + delta_scroll;
                                     }
                                 } else {
                                     // MODO CLIQUE ABSOLUTO: Mantém o comportamento de teleportar se clicar fora do trilho
-                                    int offset_inicio_barra = 2; 
+                                    int offset_inicio_barra = 1; 
                                     int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
 
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {                            
                                         if (max_display_items > 1 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);                                
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);                                
                                         }
                                     }
                                 }
@@ -11966,7 +11925,7 @@ void open_menu_tables(ContextoMenu *ctx) {
                                         }
                                     }
 
-                                    desenhar_scrollbar(win, scroll_offset, total_opcoes, max_display_items - 1, 1);
+                                    desenhar_scrollbar3(win, scroll_offset, total_opcoes, max_display_items, altura_barra, 1);
                                     
                                     mvwaddstr(win, 1, menu_width - 2, "▲");
                                     mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");

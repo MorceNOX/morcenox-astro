@@ -632,11 +632,8 @@ void display_motivation(PlotObject *plots, int *house_rulers, AspectMatrix *matr
                                         pad_line_pos--;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(table_win, pad_line_pos, row_pad, visible_height, 1);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(table_win);
                                         prefresh(pad, pad_line_pos, 0, start_y + 1, start_x + 3, start_y + table_height - 3, start_x + table_width - 4);
@@ -668,11 +665,8 @@ void display_motivation(PlotObject *plots, int *house_rulers, AspectMatrix *matr
                                         pad_line_pos++;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
+                                        
                                         desenhar_scrollbar(table_win, pad_line_pos, row_pad, visible_height, 1);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(table_win);
                                         prefresh(pad, pad_line_pos, 0, start_y + 1, start_x + 3, start_y + table_height - 3, start_x + table_width - 4);
@@ -740,11 +734,8 @@ void display_motivation(PlotObject *plots, int *house_rulers, AspectMatrix *matr
                                     pad_line_pos = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(table_win, COLOR_PAIR(28) | flag);
+                                    
                                     desenhar_scrollbar(table_win, pad_line_pos, row_pad, visible_height, 1);
-                                    wattroff(table_win, COLOR_PAIR(28) | flag);
 
                                     wnoutrefresh(table_win);
                                     prefresh(pad, pad_line_pos, 0, start_y + 1, start_x + 3, start_y + table_height - 3, start_x + table_width - 4);

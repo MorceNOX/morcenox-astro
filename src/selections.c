@@ -8756,11 +8756,12 @@ int select_topic(char *file, int max_width) {
                 wattroff(win, attr);
             }
         }
+        int altura_barra = max_display_items - 2;
 
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(win, topic_scroll_offset, topic_count, max_display_items - 1, 1);
+        desenhar_scrollbar3(win, topic_scroll_offset, topic_count, max_display_items, altura_barra, 1);
         wattroff(win, COLOR_PAIR(28) | flag);
 
         mvwaddstr(win, 1, menu_width - 2, "▲");
@@ -8903,7 +8904,7 @@ int select_topic(char *file, int max_width) {
                                         }
                                     }
 
-                                    desenhar_scrollbar(win, topic_scroll_offset, topic_count, max_display_items - 1, 1);
+                                    desenhar_scrollbar3(win, topic_scroll_offset, topic_count, max_display_items, altura_barra, 1);
                                     
                                     mvwaddstr(win, 1, menu_width - 2, "▲");
                                     mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
@@ -8975,7 +8976,7 @@ int select_topic(char *file, int max_width) {
                                         }
                                     }
 
-                                    desenhar_scrollbar(win, topic_scroll_offset, topic_count, max_display_items - 1, 1);
+                                    desenhar_scrollbar3(win, topic_scroll_offset, topic_count, max_display_items, altura_barra, 1);
                                     
                                     mvwaddstr(win, 1, menu_width - 2, "▲");
                                     mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
@@ -9021,7 +9022,7 @@ int select_topic(char *file, int max_width) {
                             // Calcula exatamente qual é a linha visual atual do trilho na tela
                             int linha_trilho_atual = 0;
                             if (max_scroll_y > 0 && max_display_items > 1) {
-                                linha_trilho_atual = (topic_scroll_offset * (max_display_items - 1)) / max_scroll_y;
+                                linha_trilho_atual = (topic_scroll_offset * (altura_barra)) / max_scroll_y;
                             }
                             // Ajusta para a coordenada interna da janela (considerando o offset inicial 2)
                             int linha_trilho_janela = linha_trilho_atual + 1;
@@ -9040,17 +9041,17 @@ int select_topic(char *file, int max_width) {
                                     // MODO ARRASTO RELATIVO: Move proporcionalmente ao movimento da mão do usuário
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if (max_display_items > 1 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_display_items - 1);
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = scroll_offset_original + delta_scroll;
                                     }
                                 } else {
                                     // MODO CLIQUE ABSOLUTO: Mantém o comportamento de teleportar se clicar fora do trilho
-                                    int offset_inicio_barra = 0; 
+                                    int offset_inicio_barra = 1; 
                                     int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
 
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {                            
                                         if (max_display_items > 1 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);                                
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);                                
                                         }
                                     }
                                 }
@@ -9108,8 +9109,8 @@ int select_topic(char *file, int max_width) {
                                         }
                                     }
 
-                                    desenhar_scrollbar(win, topic_scroll_offset, topic_count, max_display_items - 1, 1);
-                                    
+                                    desenhar_scrollbar3(win, topic_scroll_offset, topic_count, max_display_items, altura_barra, 1);
+
                                     mvwaddstr(win, 1, menu_width - 2, "▲");
                                     mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
                                     

@@ -618,15 +618,19 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
     int max_scroll_y = row_pad - max_linhas_dados_visiveis;
     if (max_scroll_y < 0) max_scroll_y = 0;
 
+    int altura_barra = max_linhas_dados_visiveis - 1;
+
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(aspects_win, COLOR_PAIR(28) | flag);
-    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+    ScrollbarStatus bar = desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
     wattroff(aspects_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(aspects_win);
 
-    mvwaddstr(aspects_win, 4, table_width - 2, "▲");
-    mvwaddstr(aspects_win, 4 + max_linhas_dados_visiveis + 1, table_width - 2, "▼");
+    if (bar == SCROLLBAR_YES) {
+        mvwaddstr(aspects_win, 3, table_width - 2, "▲");
+        mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
+    }
     
     prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
@@ -672,9 +676,9 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
                     if (event.x == col_scrollbar_absoluta) {
                         
                         // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                        int linha_seta_cima = 4;
-                        int offset_inicio_barra = 4; 
-                        int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis + 1; // Linha logo após o canal
+                        int linha_seta_cima = 3;
+                        int offset_inicio_barra = 3; 
+                        int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
 
                         int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                         if (max_scroll_y < 0) max_scroll_y = 0;
@@ -690,11 +694,7 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
                                         offset_y -= 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -726,11 +726,7 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
                                         offset_y += 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -761,8 +757,8 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
 
                             // Calcula de forma reversa a posição visual exata do indicador do trilho
                             int linha_trilho_atual = 0;
-                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                             }
                             int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
 
@@ -779,14 +775,14 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
                                     // Arrasto relativo baseado na movimentação da mão
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = pad_line_pos_original + delta_scroll;
                                     }
                                 } else {
                                     // Clique absoluto fora do trilho (teleporte de página)
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
-                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                         }
                                     }
                                 }
@@ -800,11 +796,7 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
                                     offset_y = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                    wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                    desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(aspects_win);
                                     prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -841,7 +833,7 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
         }
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(aspects_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
         wattroff(aspects_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(aspects_win);
     
@@ -1034,15 +1026,17 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
     int max_scroll_y = row_pad - max_linhas_dados_visiveis;
     if (max_scroll_y < 0) max_scroll_y = 0;
 
+    int altura_barra = max_linhas_dados_visiveis - 1;
+
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(aspects_win, COLOR_PAIR(28) | flag);
-    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+    desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
     wattroff(aspects_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(aspects_win);
 
-    mvwaddstr(aspects_win, 4, table_width - 2, "▲");
-    mvwaddstr(aspects_win, 4 + max_linhas_dados_visiveis + 1, table_width - 2, "▼");
+    mvwaddstr(aspects_win, 3, table_width - 2, "▲");
+    mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
     
     prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
@@ -1088,9 +1082,9 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
                     if (event.x == col_scrollbar_absoluta) {
                         
                         // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                        int linha_seta_cima = 4;
-                        int offset_inicio_barra = 4; 
-                        int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis + 1; // Linha logo após o canal
+                        int linha_seta_cima = 3;
+                        int offset_inicio_barra = 3; 
+                        int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
 
                         int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                         if (max_scroll_y < 0) max_scroll_y = 0;
@@ -1106,11 +1100,7 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
                                         offset_y -= 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -1142,11 +1132,7 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
                                         offset_y += 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -1177,8 +1163,8 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
 
                             // Calcula de forma reversa a posição visual exata do indicador do trilho
                             int linha_trilho_atual = 0;
-                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                             }
                             int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
 
@@ -1195,14 +1181,14 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
                                     // Arrasto relativo baseado na movimentação da mão
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = pad_line_pos_original + delta_scroll;
                                     }
                                 } else {
                                     // Clique absoluto fora do trilho (teleporte de página)
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
-                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                         }
                                     }
                                 }
@@ -1216,11 +1202,7 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
                                     offset_y = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                    wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                    desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(aspects_win);
                                     prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -1257,7 +1239,7 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
         }
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(aspects_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
         wattroff(aspects_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(aspects_win);
     
@@ -1464,16 +1446,20 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
     int max_scroll_y = row_pad - max_linhas_dados_visiveis;
     if (max_scroll_y < 0) max_scroll_y = 0;
 
+    int altura_barra = max_linhas_dados_visiveis - 1;
+
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(aspects_win, COLOR_PAIR(28) | flag);
-    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+    ScrollbarStatus bar = desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
     wattroff(aspects_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(aspects_win);
 
-    mvwaddstr(aspects_win, 4, table_width - 2, "▲");
-    mvwaddstr(aspects_win, 4 + max_linhas_dados_visiveis + 1, table_width - 2, "▼");
-    
+    if (bar == SCROLLBAR_YES) {
+        mvwaddstr(aspects_win, 3, table_width - 2, "▲");
+        mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
+    }
+
     prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
     doupdate();
@@ -1486,10 +1472,13 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
             display_declination_aspects(plots, matrix_decl);
             
             touchwin(aspects_shadow); // Marca a janela de sombra para atualização total
-            wrefresh(aspects_shadow);
+            wnoutrefresh(aspects_shadow);
             touchwin(aspects_win);  // Marca a janela da tabela para atualização total
-            wrefresh(aspects_win);
+            wnoutrefresh(aspects_win);
             prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+            
+            doupdate();
+
             drag_and_drop_on();
         }
         else if (ch == KEY_F(4)) {
@@ -1499,10 +1488,12 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
             display_aspects_by_sign(plots, &matrix_sign);
             
             touchwin(aspects_shadow);
-            wrefresh(aspects_shadow);
+            wnoutrefresh(aspects_shadow);
             touchwin(aspects_win);
-            wrefresh(aspects_win);
+            wnoutrefresh(aspects_win);
             prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+            doupdate();
+
             drag_and_drop_on();
         }
         else if (ch == KEY_F(5)) {
@@ -1512,10 +1503,14 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
             display_aspects_antissium(plots, &ants[0], num_ants / 2, &matrix_ants, ANTISSIUM);
             
             touchwin(aspects_shadow);
-            wrefresh(aspects_shadow);
+            wnoutrefresh(aspects_shadow);
             touchwin(aspects_win);
-            wrefresh(aspects_win);
+            wnoutrefresh(aspects_win);
+
             prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+            
+            doupdate();
+
             drag_and_drop_on();
         }
         else if (ch == KEY_F(6)) {
@@ -1525,10 +1520,13 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
             display_aspects_antissium(plots, &ants[num_ants / 2], num_ants / 2, &matrix_ants, CONTRANTISSIUM);
             
             touchwin(aspects_shadow);
-            wrefresh(aspects_shadow);
+            wnoutrefresh(aspects_shadow);
             touchwin(aspects_win);
-            wrefresh(aspects_win);
+            wnoutrefresh(aspects_win);
             prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+            
+            doupdate();
+
             drag_and_drop_on();
         }
         else {
@@ -1568,9 +1566,9 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
                         if (event.x == col_scrollbar_absoluta) {
                             
                             // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                            int linha_seta_cima = 4;
-                            int offset_inicio_barra = 4; 
-                            int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis + 1; // Linha logo após o canal
+                            int linha_seta_cima = 3;
+                            int offset_inicio_barra = 3; 
+                            int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
 
                             int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                             if (max_scroll_y < 0) max_scroll_y = 0;
@@ -1586,11 +1584,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
                                             offset_y -= 2;
 
                                             // Redesenho imediato do Pad e da Scrollbar
-                                            int flag = 0;
-                                            if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                            wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                            desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                            wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                            desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                             wnoutrefresh(aspects_win);
                                             prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -1622,11 +1616,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
                                             offset_y += 2;
 
                                             // Redesenho imediato do Pad e da Scrollbar
-                                            int flag = 0;
-                                            if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                            wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                            desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                            wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                            desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                             wnoutrefresh(aspects_win);
                                             prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -1657,8 +1647,8 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
 
                                 // Calcula de forma reversa a posição visual exata do indicador do trilho
                                 int linha_trilho_atual = 0;
-                                if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                    linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                                if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                    linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                                 }
                                 int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
 
@@ -1675,14 +1665,14 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
                                         // Arrasto relativo baseado na movimentação da mão
                                         int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                         if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                            int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                             novo_offset = pad_line_pos_original + delta_scroll;
                                         }
                                     } else {
                                         // Clique absoluto fora do trilho (teleporte de página)
                                         if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
-                                            if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                                novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                            if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                                novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                             }
                                         }
                                     }
@@ -1696,11 +1686,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
                                         offset_y = novo_offset;
                                         
                                         // Redesenho imediato
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -1737,7 +1723,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
             }
             if (DARK_MODE) flag |= A_DIM | A_REVERSE;
             wattron(aspects_win, COLOR_PAIR(28) | flag);
-            desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+            desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
             wattroff(aspects_win, COLOR_PAIR(28) | flag);
             wnoutrefresh(aspects_win);
         
@@ -2111,15 +2097,17 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
     int max_scroll_y = row_pad - max_linhas_dados_visiveis;
     if (max_scroll_y < 0) max_scroll_y = 0;
 
+    int altura_barra = max_linhas_dados_visiveis - 1;
+
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(aspects_win, COLOR_PAIR(28) | flag);
-    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+    desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
     wattroff(aspects_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(aspects_win);
 
-    mvwaddstr(aspects_win, 4, table_width - 2, "▲");
-    mvwaddstr(aspects_win, 4 + max_linhas_dados_visiveis + 1, table_width - 2, "▼");
+    mvwaddstr(aspects_win, 3, table_width - 2, "▲");
+    mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
     
     prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
@@ -2165,9 +2153,9 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
                     if (event.x == col_scrollbar_absoluta) {
                         
                         // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                        int linha_seta_cima = 4;
-                        int offset_inicio_barra = 4; 
-                        int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis + 1; // Linha logo após o canal
+                        int linha_seta_cima = 3;
+                        int offset_inicio_barra = 3; 
+                        int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
 
                         int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                         if (max_scroll_y < 0) max_scroll_y = 0;
@@ -2183,11 +2171,7 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
                                         offset_y -= 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -2219,11 +2203,7 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
                                         offset_y += 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -2254,8 +2234,8 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
 
                             // Calcula de forma reversa a posição visual exata do indicador do trilho
                             int linha_trilho_atual = 0;
-                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                             }
                             int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
 
@@ -2272,14 +2252,14 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
                                     // Arrasto relativo baseado na movimentação da mão
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = pad_line_pos_original + delta_scroll;
                                     }
                                 } else {
                                     // Clique absoluto fora do trilho (teleporte de página)
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
-                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                         }
                                     }
                                 }
@@ -2293,11 +2273,7 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
                                     offset_y = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                    wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                    desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(aspects_win);
                                     prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -2334,7 +2310,7 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
         }
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(aspects_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
         wattroff(aspects_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(aspects_win);
     
@@ -2534,15 +2510,19 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
     int max_scroll_y = row_pad - max_linhas_dados_visiveis;
     if (max_scroll_y < 0) max_scroll_y = 0;
 
+    int altura_barra = max_linhas_dados_visiveis - 1;
+
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(aspects_win, COLOR_PAIR(28) | flag);
-    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+    ScrollbarStatus bar = desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
     wattroff(aspects_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(aspects_win);
 
-    mvwaddstr(aspects_win, 4, table_width - 2, "▲");
-    mvwaddstr(aspects_win, 4 + max_linhas_dados_visiveis + 1, table_width - 2, "▼");
+    if (bar == SCROLLBAR_YES) {
+        mvwaddstr(aspects_win, 3, table_width - 2, "▲");
+        mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
+    }
     
     prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
@@ -2588,9 +2568,9 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
                     if (event.x == col_scrollbar_absoluta) {
                         
                         // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                        int linha_seta_cima = 4;
-                        int offset_inicio_barra = 4; 
-                        int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis + 1; // Linha logo após o canal
+                        int linha_seta_cima = 3;
+                        int offset_inicio_barra = 3; 
+                        int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
 
                         int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                         if (max_scroll_y < 0) max_scroll_y = 0;
@@ -2606,11 +2586,7 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
                                         offset_y -= 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -2642,11 +2618,7 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
                                         offset_y += 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -2677,8 +2649,8 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
 
                             // Calcula de forma reversa a posição visual exata do indicador do trilho
                             int linha_trilho_atual = 0;
-                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                             }
                             int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
 
@@ -2695,14 +2667,14 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
                                     // Arrasto relativo baseado na movimentação da mão
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = pad_line_pos_original + delta_scroll;
                                     }
                                 } else {
                                     // Clique absoluto fora do trilho (teleporte de página)
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
-                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                         }
                                     }
                                 }
@@ -2716,11 +2688,7 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
                                     offset_y = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                    wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                    desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(aspects_win);
                                     prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -2757,7 +2725,7 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
         }
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(aspects_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
         wattroff(aspects_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(aspects_win);
     
@@ -2970,7 +2938,7 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
 
     drag_and_drop_on();
 
-    int max_linhas_dados_visiveis = table_height - 8; 
+    int max_linhas_dados_visiveis = table_height - 6; 
     WINDOW *pad = newpad(40, table_width - 4);
     wbkgd(pad, COLOR_PAIR(13) | FLAGS);
 
@@ -3106,15 +3074,19 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
     int max_scroll_y = row_pad - max_linhas_dados_visiveis;
     if (max_scroll_y < 0) max_scroll_y = 0;
 
+    int altura_barra = max_linhas_dados_visiveis - 1;
+
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(aspects_win, COLOR_PAIR(28) | flag);
-    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+    ScrollbarStatus bar = desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
     wattroff(aspects_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(aspects_win);
 
-    mvwaddstr(aspects_win, 4, table_width - 2, "▲");
-    mvwaddstr(aspects_win, 4 + max_linhas_dados_visiveis + 1, table_width - 2, "▼");
+    if (bar == SCROLLBAR_YES) {
+        mvwaddstr(aspects_win, 3, table_width - 2, "▲");
+        mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
+    }
     
     prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
@@ -3160,9 +3132,9 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
                     if (event.x == col_scrollbar_absoluta) {
                         
                         // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                        int linha_seta_cima = 4;
-                        int offset_inicio_barra = 4; 
-                        int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis + 1; // Linha logo após o canal
+                        int linha_seta_cima = 3;
+                        int offset_inicio_barra = 3; 
+                        int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
 
                         int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                         if (max_scroll_y < 0) max_scroll_y = 0;
@@ -3178,11 +3150,7 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
                                         offset_y -= 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -3214,11 +3182,7 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
                                         offset_y += 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -3249,8 +3213,8 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
 
                             // Calcula de forma reversa a posição visual exata do indicador do trilho
                             int linha_trilho_atual = 0;
-                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                             }
                             int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
 
@@ -3267,14 +3231,14 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
                                     // Arrasto relativo baseado na movimentação da mão
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = pad_line_pos_original + delta_scroll;
                                     }
                                 } else {
                                     // Clique absoluto fora do trilho (teleporte de página)
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
-                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                         }
                                     }
                                 }
@@ -3288,11 +3252,7 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
                                     offset_y = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                    wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                    desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(aspects_win);
                                     prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -3329,7 +3289,7 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
         }
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(aspects_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
         wattroff(aspects_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(aspects_win);
     
@@ -3400,7 +3360,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
 
     drag_and_drop_on();
 
-    int max_linhas_dados_visiveis = table_height - 8; 
+    int max_linhas_dados_visiveis = table_height - 6; 
     WINDOW *pad = newpad(40, table_width - 4);
     wbkgd(pad, COLOR_PAIR(13) | FLAGS);
 
@@ -3548,15 +3508,20 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
     int max_scroll_y = row_pad - max_linhas_dados_visiveis;
     if (max_scroll_y < 0) max_scroll_y = 0;
 
+    int altura_barra = max_linhas_dados_visiveis - 1;
+
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(aspects_win, COLOR_PAIR(28) | flag);
-    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+    ScrollbarStatus bar = desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
     wattroff(aspects_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(aspects_win);
 
-    mvwaddstr(aspects_win, 4, table_width - 2, "▲");
-    mvwaddstr(aspects_win, 4 + max_linhas_dados_visiveis + 1, table_width - 2, "▼");
+    if (bar == SCROLLBAR_YES) {
+        mvwaddstr(aspects_win, 3, table_width - 2, "▲");
+        mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
+    }
+    
     
     prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
@@ -3602,9 +3567,9 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
                     if (event.x == col_scrollbar_absoluta) {
                         
                         // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                        int linha_seta_cima = 4;
-                        int offset_inicio_barra = 4; 
-                        int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis + 1; // Linha logo após o canal
+                        int linha_seta_cima = 3;
+                        int offset_inicio_barra = 3; 
+                        int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
 
                         int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                         if (max_scroll_y < 0) max_scroll_y = 0;
@@ -3620,11 +3585,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
                                         offset_y -= 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -3656,11 +3617,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
                                         offset_y += 2;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
                                         prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -3691,8 +3648,8 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
 
                             // Calcula de forma reversa a posição visual exata do indicador do trilho
                             int linha_trilho_atual = 0;
-                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                            if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                             }
                             int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
 
@@ -3709,14 +3666,14 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
                                     // Arrasto relativo baseado na movimentação da mão
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = pad_line_pos_original + delta_scroll;
                                     }
                                 } else {
                                     // Clique absoluto fora do trilho (teleporte de página)
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
-                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                         }
                                     }
                                 }
@@ -3730,11 +3687,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
                                     offset_y = novo_offset;
                                     
                                     // Redesenho imediato
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(aspects_win, COLOR_PAIR(28) | flag);
-                                    desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
-                                    wattroff(aspects_win, COLOR_PAIR(28) | flag);
+                                    desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(aspects_win);
                                     prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
@@ -3771,7 +3724,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
         }
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(aspects_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, 4);
+        desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
         wattroff(aspects_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(aspects_win);
     

@@ -2701,12 +2701,13 @@ void display_part_aspects(ChartObject *obj, int num_objects, ArabicPartCalculada
         wattron(aspects_win, COLOR_PAIR(28) | flag);
         
         // Chamada limpa: a função agora sabe que total_planetas_validos deve ser multiplicado por 2 internamente
-        desenhar_scrollbar(aspects_win, row_offset * 2, total_planetas_validos * 2, altura_fisica_barra, 3);        
+        ScrollbarStatus bar = desenhar_scrollbar(aspects_win, row_offset * 2, total_planetas_validos * 2, altura_fisica_barra, 3);        
         wattroff(aspects_win, COLOR_PAIR(28) | flag);
 
-        mvwaddstr(aspects_win, 3, table_width - 2, "▲");
-        mvwaddstr(aspects_win, 4 + altura_fisica_barra, table_width - 2, "▼");
-    
+        if (bar == SCROLLBAR_YES) {
+            mvwaddstr(aspects_win, 3, table_width - 2, "▲");
+            mvwaddstr(aspects_win, 4 + altura_fisica_barra, table_width - 2, "▼");
+        }
         wrefresh(aspects_win);
       
         int ch = wgetch(aspects_win);
@@ -2795,11 +2796,8 @@ void display_part_aspects(ChartObject *obj, int num_objects, ArabicPartCalculada
                                     row_offset--;
 
                                     // Redesenho imediato do Pad e da Scrollbar
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(aspects_win, COLOR_PAIR(28) | flag);
+                                    
                                     desenhar_scrollbar(aspects_win, row_offset * 2, total_planetas_validos * 2, altura_fisica_barra, 3);
-                                    wattroff(aspects_win, COLOR_PAIR(28) | flag);
 
                                     display_part_aspects_data(aspects_win, linhas_nesta_tela, row_offset, obj, partes_nesta_pagina, lista, m_part, mapeamento_planetas, pagina_offset, deve_fazer_wipe);
 
@@ -2831,11 +2829,8 @@ void display_part_aspects(ChartObject *obj, int num_objects, ArabicPartCalculada
                                     row_offset++;
 
                                     // Redesenho imediato do Pad e da Scrollbar
-                                    int flag = 0;
-                                    if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                    wattron(aspects_win, COLOR_PAIR(28) | flag);
+                                    
                                     desenhar_scrollbar(aspects_win, row_offset * 2, total_planetas_validos * 2, altura_fisica_barra, 3);
-                                    wattroff(aspects_win, COLOR_PAIR(28) | flag);
 
                                     display_part_aspects_data(aspects_win, linhas_nesta_tela, row_offset, obj, partes_nesta_pagina, lista, m_part, mapeamento_planetas, pagina_offset, deve_fazer_wipe);                  
                                     
@@ -2907,12 +2902,8 @@ void display_part_aspects(ChartObject *obj, int num_objects, ArabicPartCalculada
                                 row_offset = novo_offset / 2;
                                 
                                 // Redesenho imediato
-                                int flag = 0;
-                                if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                wattron(aspects_win, COLOR_PAIR(28) | flag);
+                                
                                 desenhar_scrollbar(aspects_win, row_offset * 2, total_planetas_validos * 2, altura_fisica_barra, 3);
-                                wattroff(aspects_win, COLOR_PAIR(28) | flag);
-
 
                                 display_part_aspects_data(aspects_win, linhas_nesta_tela, row_offset, obj, partes_nesta_pagina, lista, m_part, mapeamento_planetas, pagina_offset, deve_fazer_wipe);
 
@@ -3008,6 +2999,18 @@ void display_part_aspects(ChartObject *obj, int num_objects, ArabicPartCalculada
             // }
            
         }
+        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
+        wattron(aspects_win, COLOR_PAIR(28) | flag);
+        
+        desenhar_scrollbar(aspects_win, row_offset * 2, total_planetas_validos * 2, altura_fisica_barra, 3);        
+        wattroff(aspects_win, COLOR_PAIR(28) | flag);
+
+        if (bar == SCROLLBAR_YES) {
+            mvwaddstr(aspects_win, 3, table_width - 2, "▲");
+            mvwaddstr(aspects_win, 4 + altura_fisica_barra, table_width - 2, "▼");
+        }
+    
+        wrefresh(aspects_win);
         
     }
     

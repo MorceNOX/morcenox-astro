@@ -754,19 +754,19 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
         int max_scroll_y = row_pad - max_linhas_dados_visiveis;
         if (max_scroll_y < 0) max_scroll_y = 0;
 
-        keypad(table_win, TRUE);
-        nodelay(table_win, FALSE);
+        int altura_barra = max_linhas_dados_visiveis - 1;
 
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(table_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis - 1, 4);
+        ScrollbarStatus bar = desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
         wattroff(table_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(table_win);
 
-        mvwaddstr(table_win, 4, table_width - 2, "▲");
-        mvwaddstr(table_win, 4 + max_linhas_dados_visiveis - 1, table_width - 2, "▼");
-        
+        if (bar == SCROLLBAR_YES) {
+            mvwaddstr(table_win, 3, table_width - 2, "▲");
+            mvwaddstr(table_win, 4 + altura_barra, table_width - 2, "▼");
+        }    
         int itens_visiveis = max_linhas_dados_visiveis / 2;
 
         if (paran_count > itens_visiveis) {
@@ -777,7 +777,7 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
             }
 
             // Limpa a linha da borda inferior antes de reescrever (evita sobras de dígitos antigos)
-            mvwhline(table_win, table_height - 1, 1, ACS_HLINE, table_width - 2);
+            mvwhline(table_win, table_height - 1, 1, ACS_HLINE, table_width - 4);
             mvwprintw(table_win, table_height - 1, 2,
                     _("ESC: Return | ↓/↑: Scroll | [S] Toggle Sort by Planet/Orb (%d-%d of %d)"),
                     primeiro_item, ultimo_item, paran_count);
@@ -788,6 +788,8 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
         wnoutrefresh(table_win);
         prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
         doupdate();
+
+        keypad(table_win, TRUE);
 
         int ch;
         int need_resort = 0; // Flag para sair do loop interno e reordenar
@@ -915,9 +917,9 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                         int col_scrollbar_absoluta = getbegx(table_win) + (getmaxx(table_win) - 2);
 
                         if (event.x == col_scrollbar_absoluta) {
-                            int linha_seta_cima = 4;
-                            int offset_inicio_barra = 4;
-                            int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis - 1;
+                            int linha_seta_cima = 3;
+                            int offset_inicio_barra = 3;
+                            int linha_seta_baixo = offset_inicio_barra + altura_barra + 1;
 
                             int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                             if (max_scroll_y < 0) max_scroll_y = 0;
@@ -929,12 +931,8 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                                         if (offset_y > 1) {
                                             offset_y -= 2;
 
-                                            int flag = 0;
-                                            if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                            wattron(table_win, COLOR_PAIR(28) | flag);
-                                            desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis - 1, 4);
-                                            wattroff(table_win, COLOR_PAIR(28) | flag);
-                                            mvwaddstr(table_win, 4 + max_linhas_dados_visiveis - 1, table_width - 2, "▼");
+                                            desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
+
                                             if (paran_count > itens_visiveis) {
                                                 int primeiro_item = (offset_y / 2) + 1;
                                                 int ultimo_item   = (offset_y / 2) + itens_visiveis;
@@ -943,7 +941,7 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                                                 }
                                         
                                                 // Limpa a linha da borda inferior antes de reescrever (evita sobras de dígitos antigos)
-                                                mvwhline(table_win, table_height - 1, 1, ACS_HLINE, table_width - 2);
+                                                mvwhline(table_win, table_height - 1, 1, ACS_HLINE, table_width - 4);
                                                 mvwprintw(table_win, table_height - 1, 2,
                                                     _("ESC: Return | ↓/↑: Scroll | [S] Toggle Sort by Planet/Orb (%d-%d of %d)"),
                                                         primeiro_item, ultimo_item, paran_count);
@@ -980,8 +978,7 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                                         if (offset_y < max_scroll_y - 1) {
 
                                             offset_y += 2;
-                                            int flag = 0;
-
+                                            
                                             if (DARK_MODE) flag |= A_DIM | A_REVERSE;
 
                                             if (paran_count > itens_visiveis) {
@@ -992,7 +989,7 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                                                 }
                                         
                                                 // Limpa a linha da borda inferior antes de reescrever (evita sobras de dígitos antigos)
-                                                mvwhline(table_win, table_height - 1, 1, ACS_HLINE, table_width - 2);
+                                                mvwhline(table_win, table_height - 1, 1, ACS_HLINE, table_width - 4);
                                                 mvwprintw(table_win, table_height - 1, 2,
                                                     _("ESC: Return | ↓/↑: Scroll | [S] Toggle Sort by Planet/Orb (%d-%d of %d)"),
                                                         primeiro_item, ultimo_item, paran_count);
@@ -1002,10 +999,8 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                                         
                                             wnoutrefresh(table_win);
 
-                                            wattron(table_win, COLOR_PAIR(28) | flag);
-                                            desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis - 1, 4);
-                                            mvwaddstr(table_win, 4 + max_linhas_dados_visiveis - 1, table_width - 2, "▼");
-                                            wattroff(table_win, COLOR_PAIR(28) | flag);
+                                            desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
+
                                             wnoutrefresh(table_win);
                                             prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                             doupdate();
@@ -1026,8 +1021,8 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                             } else if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
                                 nodelay(table_win, TRUE);
                                 int linha_trilho_atual = 0;
-                                if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                    linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                                if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                    linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                                 }
                                 int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
                                 int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
@@ -1038,14 +1033,14 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                                     int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
                                     if (modo_arrasto_trilho) {
                                         int delta_mouse = linha_clique_janela - linha_inicial_mouse;
-                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                            int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                             novo_offset = pad_line_pos_original + delta_scroll;
                                         }
                                     } else {
                                         if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
                                             if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                                novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                                novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                             }
                                         }
                                     }
@@ -1054,12 +1049,8 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                                     if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
                                     if (offset_y != novo_offset) {
                                         offset_y = novo_offset;
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis - 1, 4);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
-                                        mvwaddstr(table_win, 4 + max_linhas_dados_visiveis - 1, table_width - 2, "▼");
+
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         if (paran_count > itens_visiveis) {
                                             int primeiro_item = (offset_y / 2) + 1;
@@ -1069,7 +1060,7 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                                             }
                                     
                                             // Limpa a linha da borda inferior antes de reescrever (evita sobras de dígitos antigos)
-                                            mvwhline(table_win, table_height - 1, 1, ACS_HLINE, table_width - 2);
+                                            mvwhline(table_win, table_height - 1, 1, ACS_HLINE, table_width - 4);
                                             mvwprintw(table_win, table_height - 1, 2,
                                                 _("ESC: Return | ↓/↑: Scroll | [S] Toggle Sort by Planet/Orb (%d-%d of %d)"),
                                                     primeiro_item, ultimo_item, paran_count);
@@ -1110,9 +1101,9 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                 int flag = 0;
                 if (DARK_MODE) flag |= A_DIM | A_REVERSE;
                 wattron(table_win, COLOR_PAIR(28) | flag);
-                desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis - 1, 4);
+                desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
                 wattroff(table_win, COLOR_PAIR(28) | flag);
-                mvwaddstr(table_win, 4 + max_linhas_dados_visiveis - 1, table_width - 2, "▼");
+                
                 wnoutrefresh(table_win);
                 prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                 doupdate();
@@ -1593,7 +1584,7 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
             wattroff(scroll_pad, A_BOLD | A_DIM);
 
             wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
-            mvwhline(scroll_pad, row_pad + 1, 1, ACS_HLINE, pad_width - 2);
+            mvwhline(scroll_pad, row_pad + 1, 1, ACS_HLINE, pad_width - 4);
             wattroff(scroll_pad, COLOR_PAIR(10) | A_DIM);
 
             row_pad += 2;
@@ -1604,13 +1595,24 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
         int offset_y = 0;
         int max_scroll_y = row_pad - max_linhas_dados_visiveis;
         if (max_scroll_y < 0) max_scroll_y = 0;
+
         int itens_visiveis = max_linhas_dados_visiveis / 2;
 
-        keypad(table_win, TRUE);
-        nodelay(table_win, FALSE);
+        int altura_barra = max_linhas_dados_visiveis - 1;
 
-        mvwaddstr(table_win, 4, table_width - 2, "▲");
-        mvwaddstr(table_win, 4 + max_linhas_dados_visiveis - 1, table_width - 2, "▼");
+        int flag = 0;
+        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
+        wattron(table_win, COLOR_PAIR(28) | flag);
+        ScrollbarStatus bar = desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
+        wattroff(table_win, COLOR_PAIR(28) | flag);
+        wnoutrefresh(table_win);
+
+        if (bar == SCROLLBAR_YES) {
+            mvwaddstr(table_win, 3, table_width - 2, "▲");
+            mvwaddstr(table_win, 4 + altura_barra, table_width - 2, "▼");
+        }
+
+        keypad(table_win, TRUE);
 
         int ch;
         int need_resort = 0;
@@ -1619,10 +1621,8 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
             int flag = 0;
             if (DARK_MODE) flag |= A_DIM | A_REVERSE;
             wattron(table_win, COLOR_PAIR(28) | flag);
-            desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis - 1, 4);
+            desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
             wattroff(table_win, COLOR_PAIR(28) | flag);
-
-            mvwaddstr(table_win, 4 + max_linhas_dados_visiveis - 1, table_width - 2, "▼");
 
             draw_heliacal_footer(table_win, table_height, table_width, offset_y, itens_visiveis, row_count);
 
@@ -1685,9 +1685,9 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
                         int col_scrollbar_absoluta = getbegx(table_win) + (getmaxx(table_win) - 2);
 
                         if (event.x == col_scrollbar_absoluta) {
-                            int linha_seta_cima = 4;
-                            int offset_inicio_barra = 4;
-                            int linha_seta_baixo = offset_inicio_barra + max_linhas_dados_visiveis - 1;
+                            int linha_seta_cima = 3;
+                            int offset_inicio_barra = 3;
+                            int linha_seta_baixo = offset_inicio_barra + altura_barra + 1;
 
                             int max_scroll_y = row_pad - max_linhas_dados_visiveis;
                             if (max_scroll_y < 0) max_scroll_y = 0;
@@ -1699,12 +1699,7 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
                                         if (offset_y > 1) {
                                             offset_y -= 2;
 
-                                            int flag = 0;
-                                            if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                            wattron(table_win, COLOR_PAIR(28) | flag);
-                                            desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis - 1, 4);
-                                            wattroff(table_win, COLOR_PAIR(28) | flag);
-                                            mvwaddstr(table_win, 4 + max_linhas_dados_visiveis - 1, table_width - 2, "▼");
+                                            desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                             draw_heliacal_footer(table_win, table_height, table_width, offset_y, itens_visiveis, row_count);
                                         
@@ -1737,19 +1732,12 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
                                         if (offset_y < max_scroll_y - 1) {
 
                                             offset_y += 2;
-                                            int flag = 0;
-
-                                            if (DARK_MODE) flag |= A_DIM | A_REVERSE;
+                                            desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                             draw_heliacal_footer(table_win, table_height, table_width, offset_y, itens_visiveis, row_count);
                                         
                                             wnoutrefresh(table_win);
 
-                                            wattron(table_win, COLOR_PAIR(28) | flag);
-                                            desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis - 1, 4);
-                                            mvwaddstr(table_win, 4 + max_linhas_dados_visiveis - 1, table_width - 2, "▼");
-                                            wattroff(table_win, COLOR_PAIR(28) | flag);
-                                            wnoutrefresh(table_win);
                                             prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                             doupdate();
                                         } else {
@@ -1769,8 +1757,8 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
                             } else if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
                                 nodelay(table_win, TRUE);
                                 int linha_trilho_atual = 0;
-                                if (max_scroll_y > 0 && (max_linhas_dados_visiveis - 1) > 0) {
-                                    linha_trilho_atual = (offset_y * (max_linhas_dados_visiveis - 1)) / max_scroll_y;
+                                if (max_scroll_y > 0 && (max_linhas_dados_visiveis) > 1) {
+                                    linha_trilho_atual = (offset_y * (altura_barra)) / max_scroll_y;
                                 }
                                 int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
                                 int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
@@ -1781,14 +1769,14 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
                                     int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
                                     if (modo_arrasto_trilho) {
                                         int delta_mouse = linha_clique_janela - linha_inicial_mouse;
-                                        if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                            int delta_scroll = (delta_mouse * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                        if ((max_linhas_dados_visiveis) > 1 && max_scroll_y > 0) {
+                                            int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                             novo_offset = pad_line_pos_original + delta_scroll;
                                         }
                                     } else {
                                         if (linha_clique_barra >= 0 && linha_clique_barra < max_linhas_dados_visiveis) {
                                             if ((max_linhas_dados_visiveis - 1) > 0 && max_scroll_y > 0) {
-                                                novo_offset = (linha_clique_barra * max_scroll_y) / (max_linhas_dados_visiveis - 1);
+                                                novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);
                                             }
                                         }
                                     }
@@ -1797,13 +1785,8 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
                                     if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
                                     if (offset_y != novo_offset) {
                                         offset_y = novo_offset;
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(table_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(table_win, offset_y, row_pad, max_linhas_dados_visiveis - 1, 4);
-                                        wattroff(table_win, COLOR_PAIR(28) | flag);
-                                        mvwaddstr(table_win, 4 + max_linhas_dados_visiveis - 1, table_width - 2, "▼");
-
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
+                                        
                                         draw_heliacal_footer(table_win, table_height, table_width, offset_y, itens_visiveis, row_count);
 
                                         wnoutrefresh(table_win);

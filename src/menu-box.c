@@ -1264,18 +1264,22 @@ void del_chart() {
             if (item_index < row_count) {
                 int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(3) | A_REVERSE | A_BOLD) : COLOR_PAIR(2);
                 wattron(chart_win, attr);
-                mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]) - 2, "");
                 wattroff(chart_win, attr);
             }
         }
+        int altura_barra = max_display_items - 2;
+
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(chart_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+        ScrollbarStatus bar = desenhar_scrollbar3(chart_win, chart_scroll_offset, row_count, max_display_items, altura_barra, 1);
         wattroff(chart_win, COLOR_PAIR(28) | flag);
 
-        mvwaddstr(chart_win, 1, menu_width - 2, "▲");
-        mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
+        if (bar == SCROLLBAR_YES) {
+            mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+            mvwaddstr(chart_win, 2 + altura_barra, menu_width - 2, "▼");
+        }
         wattroff(chart_win, COLOR_PAIR(28) | flag);
         
         wnoutrefresh(chart_win);
@@ -1379,7 +1383,7 @@ void del_chart() {
                                     //wrefresh(chart_win);
 
                                     wattron(chart_win, A_BOLD);
-                                    const char *title = _(" Select Chart to Delete ");
+                                    const char *title = _(" Select Chart to Load ");
                                     
                                     mvwprintw(chart_win, 0, (menu_width - get_visual_width(title)) / 2, title);
                                     wattroff(chart_win, A_BOLD);
@@ -1399,16 +1403,17 @@ void del_chart() {
                                         if (item_index < row_count) {
                                             int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                             wattron(chart_win, attr);
-                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]) - 2, "");
                                             wattroff(chart_win, attr);
                                         }
                                     }
 
-                                    desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+                                    desenhar_scrollbar3(chart_win, chart_scroll_offset, row_count, max_display_items, altura_barra, 1);
 
-                                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
-                                    mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
-                                    
+                                    if (bar == SCROLLBAR_YES) {
+                                        mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                        mvwaddstr(chart_win, 2 + altura_barra, menu_width - 2, "▼");
+                                    }
                                     wnoutrefresh(chart_win);
                                     doupdate();
                                 }
@@ -1456,7 +1461,7 @@ void del_chart() {
                                     //wrefresh(chart_win);
 
                                     wattron(chart_win, A_BOLD);
-                                    const char *title = _(" Select Chart to Delete ");
+                                    const char *title = _(" Select Chart to Load ");
                                     
                                     mvwprintw(chart_win, 0, (menu_width - get_visual_width(title)) / 2, title);
                                     wattroff(chart_win, A_BOLD);
@@ -1476,16 +1481,17 @@ void del_chart() {
                                         if (item_index < row_count) {
                                             int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                             wattron(chart_win, attr);
-                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]) - 2, "");
                                             wattroff(chart_win, attr);
                                         }
                                     }
 
-                                    desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
-                                    
-                                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
-                                    mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
-                                    
+                                    desenhar_scrollbar3(chart_win, chart_scroll_offset, row_count, max_display_items, altura_barra, 1);
+
+                                    if (bar == SCROLLBAR_YES) {
+                                        mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                        mvwaddstr(chart_win, 2 + altura_barra, menu_width - 2, "▼");
+                                    }
                                     wnoutrefresh(chart_win);
                                     doupdate();
                                 } else {
@@ -1527,10 +1533,10 @@ void del_chart() {
                             // Calcula exatamente qual é a linha visual atual do trilho na tela
                             int linha_trilho_atual = 0;
                             if (max_scroll_y > 0 && max_display_items > 1) {
-                                linha_trilho_atual = (chart_scroll_offset * (max_display_items - 1)) / max_scroll_y;
+                                linha_trilho_atual = (chart_scroll_offset * (altura_barra)) / max_scroll_y;
                             }
                             // Ajusta para a coordenada interna da janela (considerando o offset inicial 2)
-                            int linha_trilho_janela = linha_trilho_atual + 2;
+                            int linha_trilho_janela = linha_trilho_atual + 1;
 
                             // Se o clique foi EXATAMENTE em cima do trilho, entramos no modo de arrasto relativo
                             int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
@@ -1546,17 +1552,17 @@ void del_chart() {
                                     // MODO ARRASTO RELATIVO: Move proporcionalmente ao movimento da mão do usuário
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if (max_display_items > 1 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_display_items - 1);
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = scroll_offset_original + delta_scroll;
                                     }
                                 } else {
                                     // MODO CLIQUE ABSOLUTO: Mantém o comportamento de teleportar se clicar fora do trilho
-                                    int offset_inicio_barra = 2; 
+                                    int offset_inicio_barra = 1; 
                                     int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
 
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {                            
                                         if (max_display_items > 1 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);                                
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);                                
                                         }
                                     }
                                 }
@@ -1594,7 +1600,7 @@ void del_chart() {
                                     //wrefresh(chart_win);
 
                                     wattron(chart_win, A_BOLD);
-                                    const char *title = _(" Select Chart to Delete ");
+                                    const char *title = _(" Select Chart to Load ");
                                     
                                     mvwprintw(chart_win, 0, (menu_width - get_visual_width(title)) / 2, title);
                                     wattroff(chart_win, A_BOLD);
@@ -1614,16 +1620,17 @@ void del_chart() {
                                         if (item_index < row_count) {
                                             int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                             wattron(chart_win, attr);
-                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]) - 2, "");
                                             wattroff(chart_win, attr);
                                         }
                                     }
 
-                                    desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+                                    desenhar_scrollbar3(chart_win, chart_scroll_offset, row_count, max_display_items, altura_barra, 1);
                                     
-                                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
-                                    mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
-                                    
+                                    if (bar == SCROLLBAR_YES) {
+                                        mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                        mvwaddstr(chart_win, 2 + altura_barra, menu_width - 2, "▼");
+                                    }
                                     wnoutrefresh(chart_win);
                                     doupdate();
 
@@ -1686,19 +1693,10 @@ void del_chart() {
                                             if (item_index < row_count) {
                                                 int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                                 wattron(chart_win, attr);
-                                                mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                                mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]) - 2, "");
                                                 wattroff(chart_win, attr);
                                             }
                                         }
-
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(chart_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
-                                        wattroff(chart_win, COLOR_PAIR(28) | flag);
-        
-                                        wnoutrefresh(chart_win);
-                                        doupdate(); // Agora o item clicado já brilha na tela física!
 
                                         chart_selected = 1;
                                         
@@ -1710,6 +1708,18 @@ void del_chart() {
                     }
 
                 }
+                if (DARK_MODE) flag |= A_DIM | A_REVERSE;
+                wattron(chart_win, COLOR_PAIR(28) | flag);
+                desenhar_scrollbar3(chart_win, chart_scroll_offset, row_count, max_display_items, altura_barra, 1);
+                wattroff(chart_win, COLOR_PAIR(28) | flag);
+
+                if (bar == SCROLLBAR_YES) {
+                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                    mvwaddstr(chart_win, 2 + altura_barra, menu_width - 2, "▼");
+                }
+
+                wnoutrefresh(chart_win);
+                doupdate();
                 break;
             }
             case 10: //
@@ -1966,19 +1976,23 @@ void load_chart() {
             if (item_index < row_count) {
                 int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                 wattron(chart_win, attr);
-                mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]) - 2, "");
                 wattroff(chart_win, attr);
             }
         }
 
+        int altura_barra = max_display_items - 2;
+
         int flag = 0;
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(chart_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+        ScrollbarStatus bar = desenhar_scrollbar3(chart_win, chart_scroll_offset, row_count, max_display_items, altura_barra, 1);
         wattroff(chart_win, COLOR_PAIR(28) | flag);
 
-        mvwaddstr(chart_win, 1, menu_width - 2, "▲");
-        mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
+        if (bar == SCROLLBAR_YES) {
+            mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+            mvwaddstr(chart_win, 2 + altura_barra, menu_width - 2, "▼");
+        }
         wattroff(chart_win, COLOR_PAIR(28) | flag);
         
         wnoutrefresh(chart_win);
@@ -2102,16 +2116,17 @@ void load_chart() {
                                         if (item_index < row_count) {
                                             int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                             wattron(chart_win, attr);
-                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]) - 2, "");
                                             wattroff(chart_win, attr);
                                         }
                                     }
 
-                                    desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+                                    desenhar_scrollbar3(chart_win, chart_scroll_offset, row_count, max_display_items, altura_barra, 1);
 
-                                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
-                                    mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
-                                    
+                                    if (bar == SCROLLBAR_YES) {
+                                        mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                        mvwaddstr(chart_win, 2 + altura_barra, menu_width - 2, "▼");
+                                    }
                                     wnoutrefresh(chart_win);
                                     doupdate();
                                 }
@@ -2179,16 +2194,17 @@ void load_chart() {
                                         if (item_index < row_count) {
                                             int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                             wattron(chart_win, attr);
-                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]) - 2, "");
                                             wattroff(chart_win, attr);
                                         }
                                     }
 
-                                    desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
-                                    
-                                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
-                                    mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
-                                    
+                                    desenhar_scrollbar3(chart_win, chart_scroll_offset, row_count, max_display_items, altura_barra, 1);
+
+                                    if (bar == SCROLLBAR_YES) {
+                                        mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                        mvwaddstr(chart_win, 2 + altura_barra, menu_width - 2, "▼");
+                                    }
                                     wnoutrefresh(chart_win);
                                     doupdate();
                                 } else {
@@ -2230,10 +2246,10 @@ void load_chart() {
                             // Calcula exatamente qual é a linha visual atual do trilho na tela
                             int linha_trilho_atual = 0;
                             if (max_scroll_y > 0 && max_display_items > 1) {
-                                linha_trilho_atual = (chart_scroll_offset * (max_display_items - 1)) / max_scroll_y;
+                                linha_trilho_atual = (chart_scroll_offset * (altura_barra)) / max_scroll_y;
                             }
                             // Ajusta para a coordenada interna da janela (considerando o offset inicial 2)
-                            int linha_trilho_janela = linha_trilho_atual + 2;
+                            int linha_trilho_janela = linha_trilho_atual + 1;
 
                             // Se o clique foi EXATAMENTE em cima do trilho, entramos no modo de arrasto relativo
                             int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
@@ -2249,17 +2265,17 @@ void load_chart() {
                                     // MODO ARRASTO RELATIVO: Move proporcionalmente ao movimento da mão do usuário
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if (max_display_items > 1 && max_scroll_y > 0) {
-                                        int delta_scroll = (delta_mouse * max_scroll_y) / (max_display_items - 1);
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (altura_barra);
                                         novo_offset = scroll_offset_original + delta_scroll;
                                     }
                                 } else {
                                     // MODO CLIQUE ABSOLUTO: Mantém o comportamento de teleportar se clicar fora do trilho
-                                    int offset_inicio_barra = 2; 
+                                    int offset_inicio_barra = 1; 
                                     int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
 
                                     if (linha_clique_barra >= 0 && linha_clique_barra < max_display_items) {                            
                                         if (max_display_items > 1 && max_scroll_y > 0) {
-                                            novo_offset = (linha_clique_barra * max_scroll_y) / (max_display_items - 1);                                
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (altura_barra);                                
                                         }
                                     }
                                 }
@@ -2317,16 +2333,17 @@ void load_chart() {
                                         if (item_index < row_count) {
                                             int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                             wattron(chart_win, attr);
-                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                            mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]) - 2, "");
                                             wattroff(chart_win, attr);
                                         }
                                     }
 
-                                    desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
+                                    desenhar_scrollbar3(chart_win, chart_scroll_offset, row_count, max_display_items, altura_barra, 1);
                                     
-                                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
-                                    mvwaddstr(chart_win, menu_height - 2, menu_width - 2, "▼");
-                                    
+                                    if (bar == SCROLLBAR_YES) {
+                                        mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                        mvwaddstr(chart_win, 2 + altura_barra, menu_width - 2, "▼");
+                                    }
                                     wnoutrefresh(chart_win);
                                     doupdate();
 
@@ -2389,19 +2406,10 @@ void load_chart() {
                                             if (item_index < row_count) {
                                                 int attr = (item_index == selected_chart_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                                 wattron(chart_win, attr);
-                                                mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]), "");
+                                                mvwprintw(chart_win, i + 1, 1, " %s%*s ", chart_names[item_index], menu_width - 4 - get_visual_width(chart_names[item_index]) - 2, "");
                                                 wattroff(chart_win, attr);
                                             }
                                         }
-
-                                        int flag = 0;
-                                        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
-                                        wattron(chart_win, COLOR_PAIR(28) | flag);
-                                        desenhar_scrollbar(chart_win, chart_scroll_offset, row_count, max_display_items - 1, 1);
-                                        wattroff(chart_win, COLOR_PAIR(28) | flag);
-        
-                                        wnoutrefresh(chart_win);
-                                        doupdate(); // Agora o item clicado já brilha na tela física!
 
                                         chart_selected = 1;
                                         
@@ -2413,6 +2421,18 @@ void load_chart() {
                     }
 
                 }
+                if (DARK_MODE) flag |= A_DIM | A_REVERSE;
+                wattron(chart_win, COLOR_PAIR(28) | flag);
+                desenhar_scrollbar3(chart_win, chart_scroll_offset, row_count, max_display_items, altura_barra, 1);
+                wattroff(chart_win, COLOR_PAIR(28) | flag);
+
+                if (bar == SCROLLBAR_YES) {
+                    mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                    mvwaddstr(chart_win, 2 + altura_barra, menu_width - 2, "▼");
+                }
+
+                wnoutrefresh(chart_win);
+                doupdate();
                 break;
             }
 
