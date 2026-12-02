@@ -727,9 +727,9 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
 
     // --- IMPRESSÃO DOS RESULTADOS NA TELA ---
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 2, 4, "Target Age Analyzed: ");
+    mvwprintw(table_win, 2, 4, _("Target Age Analyzed: "));
     wattron(table_win, A_BOLD | COLOR_PAIR(15));
-    wprintw(table_win, "%d years old", idade);
+    wprintw(table_win, _("%d years old"), idade);
     wattroff(table_win, A_BOLD | COLOR_PAIR(15));
 
     // CRÍTICO: Checa se a idade atual coincide com o ciclo de pulsação do seu Alcochoden!
@@ -741,7 +741,7 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
 
     wattron(table_win, COLOR_PAIR(10) | A_DIM);
     wmove(table_win, 4, 2);
-    whline(table_win, ACS_HLINE, table_width - 5);
+    whline(table_win, ACS_HLINE, table_width - 4);
     wattroff(table_win, COLOR_PAIR(10) | A_DIM);
 
     // Exibe a Casa e o Signo Natal Ativados
@@ -759,7 +759,7 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
 
     wattron(table_win, COLOR_PAIR(10) | A_DIM);
     wmove(table_win, 9, 2);
-    whline(table_win, ACS_HLINE, table_width - 5);
+    whline(table_win, ACS_HLINE, table_width - 4);
     wattroff(table_win, COLOR_PAIR(10) | A_DIM);
 
     // Exibe o Senhor do Ano (Lord of the Year)
@@ -772,7 +772,7 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
 
     wattron(table_win, COLOR_PAIR(10) | A_DIM);
     wmove(table_win, 13, 2);
-    whline(table_win, ACS_HLINE, table_width - 5);
+    whline(table_win, ACS_HLINE, table_width - 4);
     wattroff(table_win, COLOR_PAIR(10) | A_DIM);
 
     
@@ -787,7 +787,7 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
 
 
 
-    int max_linhas_dados_visiveis = table_height - 17 - 4; 
+    int max_linhas_dados_visiveis = table_height - 16 - 4; 
     WINDOW *pad = newpad(100, table_width - 4);
     wbkgd(pad, COLOR_PAIR(13) | FLAGS);
 
@@ -851,10 +851,14 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
         wattron(pad, A_DIM);
         mvwprintw(pad, row_pad, 6, "%s %d.", _("No natal parts placed in House"), prof.casa_ativada);
         wattroff(pad, A_DIM);
+
+        row_pad++;
     }
 
+    row_pad++;
+
     wattron(table_win, COLOR_PAIR(6));
-    wmove(table_win, table_height - 3, 2);
+    wmove(table_win, table_height - 4, 2);
     whline(table_win, ACS_HLINE, table_width - 5);
     wattroff(table_win, COLOR_PAIR(6));
 
@@ -872,16 +876,16 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
     int flag = 0;
     if (DARK_MODE) flag |= A_DIM | A_REVERSE;
     wattron(table_win, COLOR_PAIR(28) | flag);
-    ScrollbarStatus bar = desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 17);
+    ScrollbarStatus bar = desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 16);
     wattroff(table_win, COLOR_PAIR(28) | flag);
     wnoutrefresh(table_win);
 
     if (bar == SCROLLBAR_YES) {
-        mvwaddstr(table_win, 17, table_width - 2, "▲");
-        mvwaddstr(table_win, 17 + altura_barra + 1, table_width - 2, "▼");
+        mvwaddstr(table_win, 16, table_width - 2, "▲");
+        mvwaddstr(table_win, 16 + altura_barra + 1, table_width - 2, "▼");
     }    
     
-    prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+    prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
 
     doupdate();
        
@@ -933,8 +937,8 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
                     if (event.x == col_scrollbar_absoluta) {
                         
                         // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
-                        int linha_seta_cima = 17;
-                        int offset_inicio_barra = 17; 
+                        int linha_seta_cima = 16;
+                        int offset_inicio_barra = 16; 
                         int linha_seta_baixo = offset_inicio_barra + altura_barra + 1; // Linha logo após o canal
 
                         int max_scroll_y = row_pad - max_linhas_dados_visiveis;
@@ -951,10 +955,10 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
                                         offset_y--;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 17);
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 16);
 
                                         wnoutrefresh(table_win);
-                                        prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
 
                                         doupdate();
                                     }
@@ -984,10 +988,10 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
                                         offset_y++;
 
                                         // Redesenho imediato do Pad e da Scrollbar
-                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 17);
+                                        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 16);
 
                                         wnoutrefresh(table_win);
-                                        prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
 
                                         doupdate();
                                     } else {
@@ -1055,10 +1059,10 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
                                     offset_y = novo_offset;
                                     
                                     // Redesenho imediato
-                                    desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 17);
+                                    desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 16);
 
                                     wnoutrefresh(table_win);
-                                    prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                    prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
 
                                     doupdate();
                                 }
@@ -1089,11 +1093,11 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
                 }
                 if (DARK_MODE) flag |= A_DIM | A_REVERSE;
                 wattron(table_win, COLOR_PAIR(28) | flag);
-                desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 17);
+                desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 16);
                 wattroff(table_win, COLOR_PAIR(28) | flag);
                 wnoutrefresh(table_win);
 
-                prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
 
                 doupdate();
                 break;
@@ -1108,7 +1112,7 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
                 touchwin(table_win);
                 wnoutrefresh(shadow_win);
                 wnoutrefresh(table_win);
-                prefresh(pad, offset_y + 2, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
 
                 doupdate();
                 break;
@@ -1117,11 +1121,11 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
         }
         if (DARK_MODE) flag |= A_DIM | A_REVERSE;
         wattron(table_win, COLOR_PAIR(28) | flag);
-        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 17);
+        desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 16);
         wattroff(table_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(table_win);
 
-        prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+        prefresh(pad, offset_y, 0, start_y + 17, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
 
         doupdate();
     }

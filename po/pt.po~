@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 08:49-0300\n"
+"POT-Creation-Date: 2026-12-02 13:11-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -891,7 +891,7 @@ msgstr "Posição"
 
 #: src/arabic_parts.c:529 src/arabic_parts.c:1104 src/draw-chart.c:2546
 #: src/draw-chart.c:3708 src/draw-chart.c:4568 src/profections.c:292
-#: src/profections.c:749
+#: src/profections.c:750
 msgid "House"
 msgstr "Casa"
 
@@ -5551,55 +5551,55 @@ msgstr " Painel de Profecções Anuais "
 msgid "  [CRITICAL ALCOCHODEN RETURN YEAR!]"
 msgstr "  [ANO CRÍTICO DE RETORNO DO ALCOCHODEN]"
 
-#: src/profections.c:748
+#: src/profections.c:749
 msgid "ACTIVATED NATAL HOUSE: "
 msgstr "CASA NATAL ATIVADA: "
 
-#: src/profections.c:751
+#: src/profections.c:752
 msgid " (Focusing your natal experiences into this specific area of life)"
 msgstr " (Concentrando suas experiências natais nesta área específica da vida)"
 
-#: src/profections.c:754
+#: src/profections.c:755
 msgid "PROFECTED ZODIAC SIGN: "
 msgstr "SIGNO ZODIACAL PROFECTADO: "
 
-#: src/profections.c:765
+#: src/profections.c:767
 msgid "LORD OF THE YEAR (Chronocrator): "
 msgstr "SENHOR DO ANO (Cronocrata): "
 
-#: src/profections.c:769
+#: src/profections.c:771
 msgid "This planet rules your entire year and all transits to it"
 msgstr "Este planeta rege todo o seu ano e todos os trânsitos sobre ele"
 
-#: src/profections.c:793
+#: src/profections.c:796
 msgid "NATAL PLANETS AND ARABIC PARTS WOKEN UP IN THIS HOUSE:"
 msgstr "PLANETAS NATAIS E PARTES ÁRABES DESPERTADOS NESTA CASA:"
 
-#: src/profections.c:811
+#: src/profections.c:819
 msgid "is natally placed here and is now triggered."
 msgstr "está posicionado(a) aqui no mapa natal e agora está sendo ativado(a)."
 
-#: src/profections.c:820
+#: src/profections.c:828
 msgid "No natal planets placed in House"
 msgstr "Nenhum planeta posicionado na Casa"
 
-#: src/profections.c:820
+#: src/profections.c:828
 msgid "The Lord of the Year acts alone."
 msgstr "O Senhor do Ano age sozinho."
 
-#: src/profections.c:835
+#: src/profections.c:843
 msgid "is placed here in your natal chart and is now triggered."
 msgstr "está posicionada aqui no mapa natal e agora está sendo ativada."
 
-#: src/profections.c:844
+#: src/profections.c:852
 msgid "No natal parts placed in House"
 msgstr "Nenhuma parte posicionada na Casa"
 
-#: src/profections.c:848
+#: src/profections.c:865
 msgid "        Press [F2] to Open The Profections Table"
 msgstr "Pressione [F2] para Abrir a Tabela de Profecções"
 
-#: src/profections.c:849
+#: src/profections.c:866
 msgid "Press ESC to return to chart ─ F2 to Profections Table"
 msgstr "Pressione ESC para retornar ao mapa ─ F2 Tabela de Profecções"
 

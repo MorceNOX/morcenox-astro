@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 08:49-0300\n"
+"POT-Creation-Date: 2026-12-02 13:11-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -4932,6 +4932,16 @@ msgstr "Press [ESC] to cancel"
 msgid " Annual Profections Panel "
 msgstr "Location: "
 
+#: src/profections.c:730
+#, fuzzy
+msgid "Target Age Analyzed: "
+msgstr " Target Age Selection "
+
+#: src/profections.c:732
+#, c-format
+msgid "%d years old"
+msgstr ""
+
 #: src/profections.c:738
 msgid "  [CRITICAL ALCOCHODEN RETURN YEAR!]"
 msgstr ""
@@ -4980,12 +4990,12 @@ msgstr ""
 msgid "No natal parts placed in House"
 msgstr ""
 
-#: src/profections.c:861
+#: src/profections.c:865
 #, fuzzy
 msgid "        Press [F2] to Open The Profections Table"
 msgstr "Press [ESC] to cancel"
 
-#: src/profections.c:862
+#: src/profections.c:866
 #, fuzzy
 msgid "Press ESC to return to chart ─ F2 to Profections Table"
 msgstr "Press [ESC] to cancel"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 08:49-0300\n"
+"POT-Creation-Date: 2026-12-02 13:11-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -5547,6 +5547,15 @@ msgstr " Pressione ESC para retornar ─ [P] Exportar tabela para arquivo CSV "
 msgid " Annual Profections Panel "
 msgstr " Painel de Profecções Anuais "
 
+#: src/profections.c:730
+msgid "Target Age Analyzed: "
+msgstr "Idade Alvo Analizada: "
+
+#: src/profections.c:732
+#, c-format
+msgid "%d years old"
+msgstr "%d anos de idade"
+
 #: src/profections.c:738
 msgid "  [CRITICAL ALCOCHODEN RETURN YEAR!]"
 msgstr "  [ANO CRÍTICO DE RETORNO DO ALCOCHODEN]"
@@ -5595,11 +5604,11 @@ msgstr "está posicionada aqui no mapa natal e agora está sendo ativada."
 msgid "No natal parts placed in House"
 msgstr "Nenhuma parte posicionada na Casa"
 
-#: src/profections.c:861
+#: src/profections.c:865
 msgid "        Press [F2] to Open The Profections Table"
 msgstr "Pressione [F2] para Abrir a Tabela de Profecções"
 
-#: src/profections.c:862
+#: src/profections.c:866
 msgid "Press ESC to return to chart ─ F2 to Profections Table"
 msgstr "Pressione ESC para retornar ao mapa ─ F2 Tabela de Profecções"
 
