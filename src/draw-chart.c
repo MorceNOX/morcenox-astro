@@ -2047,6 +2047,15 @@ void draw_cusps_div_axis(int object_count,
                                 safe_mvprintw_clip(y, x, "▄▀");  
                             } else if (angle <= 0.2) {
                                 safe_mvprintw_clip(y-1, x, "▁▁");
+                                if (regiao_interna) {
+                                    if (j % 2 == 0) {
+                                        attroff(COLOR_PAIR(color_pair_even));
+                                        attron(COLOR_PAIR(color_pair_odd));
+                                    } else {
+                                        attroff(COLOR_PAIR(color_pair_odd));
+                                        attron(COLOR_PAIR(color_pair_even));
+                                    }
+                                }
                                 safe_mvprintw_clip(y,   x, "▔▔");
                             } else if (angle <= 0.95) {
                                 safe_mvprintw_clip(y, x, "▀▄");  
@@ -2059,7 +2068,25 @@ void draw_cusps_div_axis(int object_count,
                             } else if (angle < 2.99) {
                                 safe_mvprintw_clip(y, x, "▄▀");  
                             } else if (angle <= 3.25) {
+                                if (regiao_interna) {
+                                    if (j % 2 == 0) {
+                                        attroff(COLOR_PAIR(color_pair_even));
+                                        attron(COLOR_PAIR(color_pair_odd));
+                                    } else {
+                                        attroff(COLOR_PAIR(color_pair_odd));
+                                        attron(COLOR_PAIR(color_pair_even));
+                                    }
+                                }
                                 safe_mvprintw_clip(y,   x, "▁▁");
+                                if (regiao_interna) {
+                                    if (j % 2 == 0) {
+                                        attroff(COLOR_PAIR(color_pair_odd));
+                                        attron(COLOR_PAIR(color_pair_even));
+                                    } else {
+                                        attroff(COLOR_PAIR(color_pair_even));
+                                        attron(COLOR_PAIR(color_pair_odd));                                        
+                                    }
+                                }
                                 safe_mvprintw_clip(y+1, x, "▔▔");
                             } else if (angle <= 4.1) {
                                 safe_mvprintw_clip(y, x, "▀▄");  

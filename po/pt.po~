@@ -6110,6 +6110,10 @@ msgstr " Selecione o País "
 msgid "Country"
 msgstr "País"
 
+#: src/selections.c:10700
+msgid "No city found for this search criterion:"
+msgstr "Nenhuma cidade encontrada por este critério de seleção:"
+
 #: src/selections.c:10763 src/selections.c:10962 src/selections.c:11073
 #: src/selections.c:11241
 msgid "Select City in"

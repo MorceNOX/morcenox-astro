@@ -9,6 +9,8 @@ build_rpm_tmp/
 *.rpm
 *.deb
 *.tar.zst
+*.tar.xz
 *.bkp
 *.bak
 *.old
+*.saved
