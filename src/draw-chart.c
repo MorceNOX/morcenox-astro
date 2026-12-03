@@ -3899,6 +3899,14 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
                 mvwprintw(scroll_pad, row_pad, cond_x, _("JoyS ")); cond_x += 5; 
                 wattroff(scroll_pad, COLOR_PAIR(8));
             }
+
+            if (i == 1) {
+                if (dig[1].row.via_comb) {
+                    wattron(scroll_pad, COLOR_PAIR(11)); 
+                    mvwprintw(scroll_pad, row_pad, cond_x, _("ViaCb ")); cond_x += 6; 
+                    wattroff(scroll_pad, COLOR_PAIR(11));
+                }
+            }
         }
         if (i < 7 && i > 0) {
             char *planet_orientality = " ";
@@ -8767,8 +8775,18 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
             dig[i].row.haym = 0;
             dig[i].row.hayz = 0;
             dig[i].row.hayz_extra = 0;
+            dig[i].row.joy = 0;
+            dig[i].row.sign_joy = 0;
             dig[i].row.mut_reception = 0;
             dig[i].row.mut_reception_asp = 0;
+            dig[i].row.via_comb = 0;
+        }
+
+
+        // Moon - Via Combusta
+        if (plots[1].longitude >= 195.0 && plots[1].longitude < 225.0) {
+            dig[1].row.via_comb = 1;
+            dig[1].accidental -= 2;
         }
 
        

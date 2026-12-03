@@ -149,6 +149,7 @@ typedef struct {
     int sign_joy;
     int mut_reception;
     int mut_reception_asp;
+    int via_comb;
 } AccidentalDignities;
 
 
