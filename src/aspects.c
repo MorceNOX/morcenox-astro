@@ -926,8 +926,15 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
     // 2. Cabeçalhos Laterais (Símbolos das Estrelas)
     for (size_t i = 0; i < (size_t)total_stars; i++) {
         wattron(pad, A_BOLD);
+        if (stars[i].meta->polarity == POL_MALEFIC) {
+            wattron(pad, COLOR_PAIR(11));
+        } else if (stars[i].meta->polarity == POL_BENEFIC) {
+            wattron(pad, COLOR_PAIR(12));
+        } else {
+            wattron(pad, COLOR_PAIR(7));
+        }
         mvwprintw(pad, 1 + 2 * i, 0, "%20s", stars[i].meta->display_name);
-        wattroff(pad, A_BOLD);
+        wattroff(pad, A_BOLD | COLOR_PAIR(11) | COLOR_PAIR(12) | COLOR_PAIR(7));
     }
 
     // 4. Desenho das Linhas Verticais
@@ -1873,10 +1880,10 @@ AspectStarMatrix calculate_aspects_stars(PlotObject *plots, CalculatedStar *star
                 
                                 
                 // Injeta a lógica de cores e estilos diretamente no dado
-                if (strcmp(aspects_defs[closest].name, "Square") == 0 || strcmp(aspects_defs[closest].name, "Opposition") == 0) {
+                if (stars[i].meta->polarity == POL_MALEFIC) {
                     matrix.grid[i][j].color_pair = 11;
                     matrix.grid[i][j].is_bold = true;
-                } else if (strcmp(aspects_defs[closest].name, "Trine") == 0 || strcmp(aspects_defs[closest].name, "Sextile") == 0) {
+                } else if (stars[i].meta->polarity == POL_BENEFIC) {
                     matrix.grid[i][j].color_pair = 12;
                     matrix.grid[i][j].is_bold = false;
                 } else {
@@ -2061,7 +2068,7 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
                 // Exibe os minutos/graus residuais exatos do orbe formatado
                 wattron(pad, COLOR_PAIR(10) | A_DIM);
                 char orbe_str[8];
-                snprintf(orbe_str, 8, "%3.0f", cell.angle);
+                snprintf(orbe_str, 8, "%3.1f", cell.angle);
 
                 if (cell.is_reverse && DARK_MODE) {
                     wattron(pad, COLOR_PAIR(35));

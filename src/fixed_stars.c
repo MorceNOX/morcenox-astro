@@ -555,7 +555,6 @@ int compute_parans(double tjd_ut, double geo_lon, double geo_lat, double geo_alt
 
 
 
-// Janela ncurses seguindo exatamente a identidade visual do seu software
 void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *stars, double tz_offset, double max_orb_minutes) {
 
     (void)stars;
