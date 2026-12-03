@@ -186,6 +186,8 @@ Assist - Under assistance
 
 Siege - Under Siege
 
+ViaCb - Moon in Via Combusta
+
 
 
 
@@ -1064,6 +1066,8 @@ Mutual Reception without Aspect*** → +1 point
               Square with Malefics → -3 points
        Conjunction with North Node → +4 points
        Conjunction with South Node → -4 points
+       
+              Moon in Via Combusta → -2 points
     
 
 
@@ -2249,8 +2253,10 @@ Module Features and Displays
 1. Natal Aspects (Ecliptic and Declination):
 
 	• Displays longitudinal conjunctions with orbs adjusted according to the brightness (magnitude) of each star, ranging from 1°00' to 2°30'.
+	  The conjunction symbol will be displayed in the color according to the star polarity: Red for Malefic, Green for Benefic, and Magenta for Mixed.
 
 	• Calculates parallels and contra-parallels of declination, indicating alignments on the equatorial plane.
+	  In this window, the names of the stars are displayed in colors, according to their respective polarities.
 
 	• Provides the Ptolemaic temperament for each star (e.g., Mars/Jupiter, Saturn/Venus) to guide interpretation.
 

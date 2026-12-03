@@ -185,6 +185,8 @@ Assist - Sob Assistência
 
 Cerco - Sob Cerco
 
+ViaCb - Lua em Via Combusta
+
 
 
 
@@ -1071,6 +1073,8 @@ Use [↓↑] para deslizar a tabela.
 
                  Conjunção com Nodo Norte → +4 pontos
                    Conjunção com Nodo Sul → -4 pontos
+                   
+                      Lua em Via Combusta → -2 pontos
 
 
 
@@ -2133,8 +2137,10 @@ Recursos e Telas do Módulo
 1. Aspectos Natais (Eclíptica e Declinação):
 	
 	• Exibe Conjunções longitudinais com orbes ajustadas ao brilho (magnitude) de cada estrela, entre 1°00' e 2°30'.
+	  O símbolo de conjunção será exibido na cor conforme a polaridade da estrela: Vermelho para Maléfica, Verde para Benéfica e Magenta para Mista.
 	
 	• Calcula Paralelos e Contraparalelos de Declinação, indicando alinhamentos no plano equatorial.
+	  Nesta janela os nomes das estrelas são grafados em cores, de acordo com as respectivas polaridades.
 	
 	• Informa o Temperamento Ptolomaico de cada estrela (ex.: Marte/Júpiter, Saturno/Vênus) para orientar o julgamento.
 
