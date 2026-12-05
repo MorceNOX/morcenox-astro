@@ -309,7 +309,7 @@ void display_houses(PlotObject *plots, double *cusps, char pHouse[12][100], char
 void display_hours(int week_day, double *hours, int planetary_hour, double daytime_hour, double nighttime_hour, int *strength_planets, PlanetDignities *dig);
 void abrir_janela_interpretacao_horas(int regente_dia, int regente_hora, const char *regent_day_str, const char *regent_hour_str, int strength_reg_day, int strength_reg_hour, int dig_reg_day, int dig_reg_hour);
 
-void display_rising_times(PlotObject *plots, double tz_offset);
+void display_rising_times(PlotObject *plots, double tz_offset, int tipo_time);
 
 double get_hours_from_jd(double jd, double offset, int gregflag);
 void format_event_time(double jd, double offset, char *dest, size_t size_of_dest, int gregflag);

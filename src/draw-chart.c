@@ -2446,7 +2446,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
 
         Hora hs = get_fmt_hour(sanHour);
         
-        mvprintw(2, max_x - 39, "%s %s %d/%d/%d %02d:%02d:%02d %s", _("Syzygy"), plots[P_SAN - object_diff].object, sanYear, sanMon, sanDay, hs.hora, hs.min, hs.sec, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
+        mvprintw(2, max_x - 38, "%s %s %d/%d/%d %02d:%02d:%02d %s", _("Syzygy"), plots[P_SAN - object_diff].object, sanYear, sanMon, sanDay, hs.hora, hs.min, hs.sec, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
         mvprintw(3, max_x - 35, "%s: %s", _("Moon Phase"), phase);
         mvprintw(5, max_x - 35, "%s %s(%d)/%s(%d): %s / %s", _("Planetary"), (MAPA_DIURNO_CIVIL)?_("Day"):_("Night"), week_day, _("Hour"), planetary_hour, planet_regent_symbols[get_hour_regent(week_day - 1, (MAPA_DIURNO_CIVIL)?0:12)], planet_regent_symbols[get_hour_regent(week_day - 1, planetary_hour - 1)]);
         
@@ -6777,7 +6777,7 @@ void abrir_janela_interpretacao_horas(int regente_dia, int regente_hora, const c
 
 
 
-void display_rising_times(PlotObject *plots, double tz_offset) {
+void display_rising_times(PlotObject *plots, double tz_offset, int tipo_time) {
     int max_y, max_x;
     getmaxyx(stdscr, max_y, max_x);
     
@@ -6813,7 +6813,7 @@ void display_rising_times(PlotObject *plots, double tz_offset) {
     const char *title = _(" Rising, Setting, Culmination & Anti-Culmination Times ");
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
-    mvwprintw(table_win, 2, 4, _("       Rising                    Setting                   Culmination          Anti-Culminatin         Time zone: Local"));
+    mvwprintw(table_win, 2, 4, _("       Rising                    Setting                   Culmination          Anti-Culminatin         Time zone: %s"), (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
     mvwprintw(table_win, 3, 3, "────────────────────────────────────────────────────────────────────────────────────────────────────"); 
     wattroff(table_win, A_BOLD);
 
@@ -11080,7 +11080,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                     wnoutrefresh(stdscr);
                 } 
                 
-                display_rising_times(plots, tz_offset);
+                display_rising_times(plots, tz_offset, tipo_time);
                 ativar_arrasto_mouse();
                 flushinp();
                 break;
@@ -12205,7 +12205,7 @@ void open_menu_tables(ContextoMenu *ctx) {
             display_declination_aspects_stars(ctx->plots, ctx->stars, &ctx->matrix_stars_decl, ctx->total_stars);
             break;
         case 14:
-            display_rising_times(ctx->plots, ctx->tz_offset);
+            display_rising_times(ctx->plots, ctx->tz_offset, ctx->tipo_time);
             break;
         case 15:
             display_almutens(ctx->pontos_calculados, ctx->plots, &ctx->matrix, ctx->week_day + 1, ctx->planetary_hour + 1, ctx->mapa_retorno);
