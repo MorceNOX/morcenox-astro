@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 18:09-0300\n"
+"POT-Creation-Date: 2026-12-05 19:38-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -890,8 +890,8 @@ msgid "Position"
 msgstr "Posição"
 
 #: src/arabic_parts.c:529 src/arabic_parts.c:1104 src/draw-chart.c:2549
-#: src/draw-chart.c:3711 src/draw-chart.c:4586 src/profections.c:339
-#: src/profections.c:797
+#: src/draw-chart.c:3711 src/draw-chart.c:4586 src/profections.c:342
+#: src/profections.c:800
 msgid "House"
 msgstr "Casa"
 
@@ -1160,13 +1160,13 @@ msgid "Sol"
 msgstr "Sol"
 
 #: src/directions.c:1845 src/draw-chart.c:419 src/draw-chart.c:7880
-#: src/firdaria.c:97 src/hyleg.c:337 src/profections.c:698
+#: src/firdaria.c:97 src/hyleg.c:337 src/profections.c:701
 #: src/solar_return.c:1367 src/solar_return.c:1536
 msgid "Sun"
 msgstr "Sol"
 
 #: src/directions.c:1848 src/draw-chart.c:422 src/draw-chart.c:7883
-#: src/firdaria.c:98 src/hyleg.c:338 src/profections.c:697
+#: src/firdaria.c:98 src/hyleg.c:338 src/profections.c:700
 #: src/solar_return.c:1367 src/solar_return.c:1536
 msgid "Moon"
 msgstr "Lua"
@@ -1174,14 +1174,14 @@ msgstr "Lua"
 #: src/directions.c:1851 src/draw-chart.c:425 src/draw-chart.c:647
 #: src/draw-chart.c:664 src/draw-chart.c:1727 src/draw-chart.c:7351
 #: src/draw-chart.c:7882 src/firdaria.c:99 src/hyleg.c:339
-#: src/profections.c:696 src/solar_return.c:1367 src/solar_return.c:1536
+#: src/profections.c:699 src/solar_return.c:1367 src/solar_return.c:1536
 msgid "Mercury"
 msgstr "Mercúrio"
 
 #: src/directions.c:1854 src/directions.c:4046 src/directions.c:5138
 #: src/draw-chart.c:428 src/draw-chart.c:648 src/draw-chart.c:665
 #: src/draw-chart.c:1679 src/draw-chart.c:7352 src/draw-chart.c:7881
-#: src/firdaria.c:100 src/hyleg.c:340 src/hyleg.c:486 src/profections.c:695
+#: src/firdaria.c:100 src/hyleg.c:340 src/hyleg.c:486 src/profections.c:698
 #: src/solar_return.c:1367 src/solar_return.c:1536 src/solar_return.c:1598
 #: src/solar_return.c:1756
 msgid "Venus"
@@ -1190,7 +1190,7 @@ msgstr "Vênus"
 #: src/directions.c:1857 src/directions.c:4036 src/directions.c:5128
 #: src/draw-chart.c:431 src/draw-chart.c:649 src/draw-chart.c:666
 #: src/draw-chart.c:1703 src/draw-chart.c:7352 src/draw-chart.c:7886
-#: src/firdaria.c:101 src/hyleg.c:341 src/hyleg.c:489 src/profections.c:694
+#: src/firdaria.c:101 src/hyleg.c:341 src/hyleg.c:489 src/profections.c:697
 #: src/solar_return.c:1367 src/solar_return.c:1536 src/solar_return.c:1595
 #: src/solar_return.c:1753
 msgid "Mars"
@@ -1199,7 +1199,7 @@ msgstr "Marte"
 #: src/directions.c:1860 src/directions.c:4045 src/directions.c:5137
 #: src/draw-chart.c:434 src/draw-chart.c:650 src/draw-chart.c:667
 #: src/draw-chart.c:1711 src/draw-chart.c:7352 src/draw-chart.c:7885
-#: src/firdaria.c:102 src/hyleg.c:342 src/hyleg.c:486 src/profections.c:699
+#: src/firdaria.c:102 src/hyleg.c:342 src/hyleg.c:486 src/profections.c:702
 #: src/solar_return.c:1367 src/solar_return.c:1536 src/solar_return.c:1598
 #: src/solar_return.c:1756
 msgid "Jupiter"
@@ -1208,7 +1208,7 @@ msgstr "Júpiter"
 #: src/directions.c:1863 src/directions.c:4037 src/directions.c:5129
 #: src/draw-chart.c:437 src/draw-chart.c:651 src/draw-chart.c:668
 #: src/draw-chart.c:1719 src/draw-chart.c:7353 src/draw-chart.c:7884
-#: src/firdaria.c:103 src/hyleg.c:343 src/hyleg.c:489 src/profections.c:700
+#: src/firdaria.c:103 src/hyleg.c:343 src/hyleg.c:489 src/profections.c:703
 #: src/solar_return.c:1367 src/solar_return.c:1536 src/solar_return.c:1595
 #: src/solar_return.c:1753
 msgid "Saturn"
@@ -1350,12 +1350,12 @@ msgstr " │ Direções: "
 msgid "[←/→] Signif."
 msgstr "[←/→] Signif."
 
-#: src/directions.c:3979 src/directions.c:5076 src/profections.c:301
+#: src/directions.c:3979 src/directions.c:5076 src/profections.c:304
 #: src/selections.c:3176 src/selections.c:3494
 msgid "Age"
 msgstr "Idade"
 
-#: src/directions.c:3980 src/directions.c:5077 src/profections.c:302
+#: src/directions.c:3980 src/directions.c:5077 src/profections.c:305
 #: src/selections.c:4774
 msgid "Year"
 msgstr "Ano"
@@ -1466,15 +1466,15 @@ msgstr ""
 
 #: src/directions.c:4180 src/directions.c:4381 src/directions.c:4426
 #: src/directions.c:4508 src/directions.c:5270 src/directions.c:5471
-#: src/directions.c:5516 src/directions.c:5598 src/profections.c:378
-#: src/profections.c:497 src/profections.c:541 src/profections.c:620
+#: src/directions.c:5516 src/directions.c:5598 src/profections.c:381
+#: src/profections.c:500 src/profections.c:544 src/profections.c:623
 msgid "Showing"
 msgstr "Exibindo"
 
 #: src/directions.c:4183 src/directions.c:4384 src/directions.c:4429
 #: src/directions.c:4511 src/directions.c:5273 src/directions.c:5474
-#: src/directions.c:5519 src/directions.c:5601 src/profections.c:381
-#: src/profections.c:500 src/profections.c:544 src/profections.c:623
+#: src/directions.c:5519 src/directions.c:5601 src/profections.c:384
+#: src/profections.c:503 src/profections.c:547 src/profections.c:626
 msgid "of"
 msgstr "de"
 
@@ -1524,11 +1524,11 @@ msgstr "Placidus"
 msgid "Regio"
 msgstr "Regio"
 
-#: src/directions.c:5691 src/profections.c:160
+#: src/directions.c:5691 src/profections.c:163
 msgid "File already exists! Overwrite it?"
 msgstr "O arquivo já existe! Deseja sobrescrevê-lo?"
 
-#: src/directions.c:5695 src/profections.c:164
+#: src/directions.c:5695 src/profections.c:167
 msgid "Please, choose a name different than"
 msgstr "Por favor, escolha um nome diferente de"
 
@@ -5511,147 +5511,147 @@ msgstr ""
 msgid " Press ESC to return to chart | [↓↑] Scroll "
 msgstr " Pressione Q ou ESC para retornar - [↓↑] para rolar "
 
-#: src/profections.c:141
+#: src/profections.c:144
 msgid "Nothing to Print!"
 msgstr "Nada para imprimir!"
 
-#: src/profections.c:141
+#: src/profections.c:144
 msgid "No file created!"
 msgstr "Nenhum arquivo gerado!"
 
-#: src/profections.c:150 src/profections.c:165
+#: src/profections.c:153 src/profections.c:168
 msgid "profections_table"
 msgstr "tabela_de_profecções"
 
-#: src/profections.c:175
+#: src/profections.c:178
 msgid "Error attempting to save profections to file!"
 msgstr "Erro ao tentar salvar profecções para arquivo!"
 
-#: src/profections.c:181
+#: src/profections.c:184
 #, c-format
 msgid "Age;Year;Activated_House;Activated_Sign_Pos;Sign_Name;Profected_Asc_Long;Lord_of_Year_Glyph;Lord_of_Year_Name\n"
 msgstr "Idade;Ano;Casa_Ativada;Signo_Ativ_Pos;Signo_Nome;Asc_Profectado_Long;Regente_Ano_Glifo;Regente_Ano_Nome\n"
 
-#: src/profections.c:191
+#: src/profections.c:194
 #, c-format
 msgid "%d;%d;House %d;%d°%s%d';%s;%.4f;%s;%s\n"
 msgstr "%d;%d;Casa %d;%d°%s%d';%s;%.4f;%s;%s\n"
 
-#: src/profections.c:209
+#: src/profections.c:212
 msgid "Profections File:"
 msgstr "Arquivo de Profecções:"
 
-#: src/profections.c:272
+#: src/profections.c:275
 msgid " Profections "
 msgstr "Tabela de Profecções Anuais"
 
-#: src/profections.c:290
+#: src/profections.c:293
 msgid "Selected Age"
 msgstr "Idade Selecionada"
 
-#: src/profections.c:290 src/profections.c:305
+#: src/profections.c:293 src/profections.c:308
 msgid "Lord of the Year"
 msgstr "Regente do Ano"
 
-#: src/profections.c:303
+#: src/profections.c:306
 msgid "Activated House"
 msgstr "Casa Ativada"
 
-#: src/profections.c:304
+#: src/profections.c:307
 msgid "Profected Sign"
 msgstr "Signo Profectado"
 
-#: src/profections.c:306
+#: src/profections.c:309
 msgid "Critical Year?"
 msgstr "Ano Crítico?"
 
-#: src/profections.c:318
+#: src/profections.c:321
 msgid "No profection data available for this chart."
 msgstr "Não há dados de profecção disponíveis para este mapa."
 
-#: src/profections.c:385 src/profections.c:504
+#: src/profections.c:388 src/profections.c:507
 msgid "[↑/↓][PgUp/PgDn] Scroll"
 msgstr "[↑/↓][PgUp/PgDn] Rolar"
 
-#: src/profections.c:396
+#: src/profections.c:399
 msgid "Critical Years = Years of Alcochoden Return."
 msgstr "Anos Críticos = Anos de Retorno do Alcochoden."
 
-#: src/profections.c:397
+#: src/profections.c:400
 msgid "Profection System: Sign-by-Sign (Traditional Wheel) ─ 1 Sign = 1 Year"
 msgstr ""
 "Sistema de Profecção: Signo-por-Signo (Roda Tradicional) 1 Signo = 1 Ano"
 
-#: src/profections.c:400
+#: src/profections.c:403
 msgid " Press ESC to return ─ [P] Export table to CSV "
 msgstr " Pressione ESC para retornar ─ [P] Exportar tabela para arquivo CSV "
 
-#: src/profections.c:742
+#: src/profections.c:745
 msgid " Annual Profections Panel "
 msgstr " Painel de Profecções Anuais "
 
-#: src/profections.c:777
+#: src/profections.c:780
 msgid "Target Age Analyzed: "
 msgstr "Idade Alvo Analizada: "
 
-#: src/profections.c:779
+#: src/profections.c:782
 #, c-format
 msgid "%d years old"
 msgstr "%d anos de idade"
 
-#: src/profections.c:785
+#: src/profections.c:788
 msgid "  [CRITICAL ALCOCHODEN RETURN YEAR!]"
 msgstr "  [ANO CRÍTICO DE RETORNO DO ALCOCHODEN]"
 
-#: src/profections.c:796
+#: src/profections.c:799
 msgid "ACTIVATED NATAL HOUSE: "
 msgstr "CASA NATAL ATIVADA: "
 
-#: src/profections.c:799
+#: src/profections.c:802
 msgid " (Focusing your natal experiences into this specific area of life)"
 msgstr " (Concentrando suas experiências natais nesta área específica da vida)"
 
-#: src/profections.c:802
+#: src/profections.c:805
 msgid "PROFECTED ZODIAC SIGN: "
 msgstr "SIGNO ZODIACAL PROFECTADO: "
 
-#: src/profections.c:814
+#: src/profections.c:817
 msgid "LORD OF THE YEAR (Chronocrator): "
 msgstr "SENHOR DO ANO (Cronocrata): "
 
-#: src/profections.c:818
+#: src/profections.c:821
 msgid "This planet rules your entire year and all transits to it"
 msgstr "Este planeta rege todo o seu ano e todos os trânsitos sobre ele"
 
-#: src/profections.c:843
+#: src/profections.c:846
 msgid "NATAL PLANETS AND ARABIC PARTS WOKEN UP IN THIS HOUSE:"
 msgstr "PLANETAS NATAIS E PARTES ÁRABES DESPERTADOS NESTA CASA:"
 
-#: src/profections.c:866
+#: src/profections.c:869
 msgid "is natally placed here and is now triggered."
 msgstr "está posicionado(a) aqui no mapa natal e agora está sendo ativado(a)."
 
-#: src/profections.c:875
+#: src/profections.c:878
 msgid "No natal planets placed in House"
 msgstr "Nenhum planeta posicionado na Casa"
 
-#: src/profections.c:875
+#: src/profections.c:878
 msgid "The Lord of the Year acts alone."
 msgstr "O Senhor do Ano age sozinho."
 
-#: src/profections.c:890
+#: src/profections.c:893
 msgid "is placed here in your natal chart and is now triggered."
 msgstr "está posicionada aqui no mapa natal e agora está sendo ativada."
 
-#: src/profections.c:899
+#: src/profections.c:902
 msgid "No natal parts placed in House"
 msgstr "Nenhuma parte posicionada na Casa"
 
-#: src/profections.c:912
+#: src/profections.c:915
 msgid "        Press [F2] to Open The Profections Table"
 msgstr "Pressione [F2] para Abrir a Tabela de Profecções"
 
-#: src/profections.c:913
+#: src/profections.c:916
 msgid "Press ESC to return to chart ─ F2 to Profections Table"
 msgstr "Pressione ESC para retornar ao mapa ─ F2 Tabela de Profecções"
 
