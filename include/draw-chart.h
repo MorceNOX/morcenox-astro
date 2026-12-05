@@ -218,7 +218,7 @@ typedef struct {
     char *glifo_hyleg;
 
     int gregflag;
-    
+    int tipo_time;
 
 } ContextoMenu;
 
@@ -272,7 +272,7 @@ void draw_decans(int display_center_y, int display_center_x, float current_scale
 void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_ratio, float zoom_factor, float pan_x, float pan_y, 
     int n, struct tm *local_time, int tipo_time, double lat, double lon, double elev, double tz_offset,
     PlotObject *plots, double *cusps, int sanYear, int sanMon, int sanDay, double sanHour, 
-    char *sunrise_time, char *sunset_time, char *city, char *country, 
+    char *sunrise_time, char *sunset_time, char *next_sunrise_time, char *city, char *country, 
     double daytime_hour, double nighttime_hour, int week_day, int planetary_hour, 
     const char* phase, bool dark_mode, bool animated, int anim_interval, bool mapa_retorno,
     char *chart_name, char house_system, int gender_id, bool house_div, int last_hr, int last_min, double last_sec, bool show_dec, Termo terms[12][5], bool show_terms);
@@ -297,7 +297,7 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
 void display_planetary_energy_profile(PlotObject *plots, int *strength_planets);
 void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_planets);
 
-void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, double lat, double lon, double elev, PlotObject *plots, char *season,
+void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int tipo_time, double lat, double lon, double elev, PlotObject *plots, char *season,
     int sanYear, int sanMon, int sanDay, double sanHour, char *sunrise_time, char *sunset_time, char *next_sunrise_time,
     char *city, char *country, const char* phase, char *temperament, double ramc, double vertex, double east_point,
     int last_hr, int last_min, double last_sec, char *chart_name, int gender_id, double idade);
@@ -316,6 +316,7 @@ void format_event_time(double jd, double offset, char *dest, size_t size_of_dest
 double calc_solar_time(double julian_day, double ut_hours, double lon);
 struct tm julian_day_para_struct_tm2(double jd, int corte);
 struct tm julian_day_para_struct_tm(double jd_retorno, int gregflag);
+int extract_local_datetime_from_jd2(double jd, double offset, int *y, int *m, int *d, double *h, int corte);
 double calc_declination_mathematical_point(double jd, double longitude);
 int calc_declination_ra_point(double jd, double longitude, double *ra_out, double *dec_out);
 #endif
