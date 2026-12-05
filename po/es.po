@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:26-0300\n"
+"POT-Creation-Date: 2026-12-05 15:09-0300\n"
 "PO-Revision-Date: 2026-08-12 22:00-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1433,19 +1433,19 @@ msgstr ""
 
 #: src/draw-chart.c:2428 src/draw-chart.c:2449 src/draw-chart.c:2495
 #: src/draw-chart.c:4361 src/draw-chart.c:4397 src/draw-chart.c:4401
-#: src/draw-chart.c:4406 src/draw-chart.c:4429
+#: src/draw-chart.c:4406 src/draw-chart.c:4429 src/draw-chart.c:6816
 msgid "Local"
 msgstr ""
 
 #: src/draw-chart.c:2428 src/draw-chart.c:2449 src/draw-chart.c:4361
 #: src/draw-chart.c:4397 src/draw-chart.c:4401 src/draw-chart.c:4406
-#: src/draw-chart.c:4429
+#: src/draw-chart.c:4429 src/draw-chart.c:6816
 msgid "LMT"
 msgstr ""
 
 #: src/draw-chart.c:2428 src/draw-chart.c:2449 src/draw-chart.c:4361
 #: src/draw-chart.c:4397 src/draw-chart.c:4401 src/draw-chart.c:4406
-#: src/draw-chart.c:4429
+#: src/draw-chart.c:4429 src/draw-chart.c:6816
 msgid "UTC"
 msgstr ""
 
@@ -2566,9 +2566,10 @@ msgid " Rising, Setting, Culmination & Anti-Culmination Times "
 msgstr ""
 
 #: src/draw-chart.c:6816
+#, c-format
 msgid ""
 "       Rising                    Setting                   "
-"Culmination          Anti-Culminatin         Time zone: Local"
+"Culmination          Anti-Culminatin         Time zone: %s"
 msgstr ""
 
 #: src/draw-chart.c:8013
