@@ -55,6 +55,8 @@
 #include "solar_return.h"
 #include "motivation.h"
 #include "fixed_stars.h"
+#include "fuso-horario.h"
+
 
 #ifndef SE_KEEP_GREG_CAL
 #define SE_KEEP_GREG_CAL 2  /* 0 = Juliano, 1 = Gregoriano, 2 = Misto automático */
@@ -2352,7 +2354,7 @@ void draw_terms(int radius_multiplier, int object_count,
 
 
 void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_ratio, float zoom_factor, float pan_x, float pan_y, 
-                int n, struct tm *local_time, double lat, double lon, double elev, double tz_offset,
+                int n, struct tm *local_time, int tipo_time, double lat, double lon, double elev, double tz_offset,
                 PlotObject *plots, double *cusps, int sanYear, int sanMon, int sanDay, double sanHour, 
                 char *sunrise_time, char *sunset_time, char *city, char *country, 
                 double daytime_hour, double nighttime_hour, int week_day, int planetary_hour, 
@@ -2423,10 +2425,10 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     
     if (zoom_factor <= 1.5) {
         attron(A_BOLD);
-        mvprintw(1, 1, "%s: %d/%d/%d %02d:%02d:%02d %s, %s", _("Time"), local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, _("Local"), str_dow(local_time->tm_wday));
+        mvprintw(1, 1, "%s: %d/%d/%d %02d:%02d:%02d %s, %s", _("Time"), local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
         attroff(A_BOLD);
 
-        mvprintw(3, 1, "%s / %s (%.1f)", city, country, tz_offset);
+        mvprintw(3, 1, "%s / %s (%.4f)", city, country, tz_offset);
         mvprintw(4, 1, "Lat: %.4f / Lon: %.4f / Elev: %.1f", lat, lon, elev);
 
         attron(A_BOLD);
@@ -4389,18 +4391,18 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, dou
     mvwprintw(table_win, 11, 22, "%.4f", lon);
     mvwprintw(table_win, 11, 38, "%.4f", elev);
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 11, 55, _("Sunrise:"));
+    mvwprintw(table_win, 10, 55, _("Sunrise:"));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 11, 72, "%s", sunrise_time);
+    mvwprintw(table_win, 10, 72, "%s", sunrise_time);
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 12, 55, _("Sunset:"));
+    mvwprintw(table_win, 11, 55, _("Sunset:"));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 12, 72, "%s", sunset_time);
+    mvwprintw(table_win, 11, 72, "%s", sunset_time);
    
-    // wattron(table_win, A_BOLD);
-    // mvwprintw(table_win, 14, 55, _("Next Sunrise:"));
-    // wattroff(table_win, A_BOLD);
-    // mvwprintw(table_win, 14, 72, "%s", next_sunrise_time);
+    wattron(table_win, A_BOLD);
+    mvwprintw(table_win, 12, 55, _("Next Sunrise:"));
+    wattroff(table_win, A_BOLD);
+    mvwprintw(table_win, 12, 72, "%s", next_sunrise_time);
 
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 13, 55, _("Local Apparent Solar Time:"));
@@ -6960,7 +6962,7 @@ void display_rising_times(PlotObject *plots, double tz_offset) {
 }
 
 
-int extract_local_datetime_from_jd(double jd, double offset, int *y, int *m, int *d, double *h) {
+int extract_local_datetime_from_jd(double jd, double offset, int *y, int *m, int *d, double *h, int gregflag) {
     // Retorna um valor negativo sentinela caso o Dia Juliano seja inválido
     if (jd < 0) {
         return -1; 
@@ -6970,7 +6972,7 @@ int extract_local_datetime_from_jd(double jd, double offset, int *y, int *m, int
     double local_jd = jd + (offset / 24.0);
     
     // 2. A biblioteca extrai a hora decimal local perfeita (já lida com as viradas de dia)
-    swe_revjul(local_jd, SE_GREG_CAL, y, m, d, h);
+    swe_revjul(local_jd, gregflag, y, m, d, h);
     
     // 3. Garante que o valor retornado esteja estritamente no intervalo de [0.0, 24.0)
     // Isso previne anomalias matemáticas flutuantes nas bordas da meia-noite
@@ -6985,10 +6987,41 @@ int extract_local_datetime_from_jd(double jd, double offset, int *y, int *m, int
 }
 
 
+void normalizar_struct_tm(struct tm *t, int gregflag) {
+    // 1. Converte os campos (mesmo com segundos > 59 ou < 0) para hora decimal
+    double hora_decimal = t->tm_hour + 
+                          (t->tm_min / 60.0) + 
+                          (t->tm_sec / 3600.0);
+
+    // 2. A swe_julday() resolve automaticamente viradas de minuto, hora, dia, mês e ano bissexto!
+    double jd_temp = swe_julday(t->tm_year + 1900, 
+                                t->tm_mon + 1, 
+                                t->tm_mday, 
+                                hora_decimal, 
+                                gregflag);
+
+    
+    // 4. Reverte de volta para os campos normalizados da struct tm
+    int y, m, d;
+    double h;
+    swe_revjul(jd_temp + (0.5 / 86400.0), gregflag, &y, &m, &d, &h);
+
+    Hora hora = get_fmt_hour(h);
+
+    t->tm_year = y - 1900;
+    t->tm_mon  = m - 1;
+    t->tm_mday = d;
+    t->tm_hour = hora.hora;
+    t->tm_min  = hora.min;
+    t->tm_sec  = hora.sec;
+
+    // Atualiza também o dia da semana corretamente
+    t->tm_wday = (swe_day_of_week(jd_temp) + 1) % 7;
+}
 
 
 
-double get_hours_from_jd(double jd, double offset) {
+double get_hours_from_jd(double jd, double offset, int gregflag) {
     // Retorna um valor negativo sentinela caso o Dia Juliano seja inválido
     if (jd < 0) {
         return -1.0; 
@@ -7001,7 +7034,7 @@ double get_hours_from_jd(double jd, double offset) {
     double local_jd = jd + (offset / 24.0);
     
     // 2. A biblioteca extrai a hora decimal local perfeita (já lida com as viradas de dia)
-    swe_revjul(local_jd, SE_GREG_CAL, &y, &m, &d, &h);
+    swe_revjul(local_jd, gregflag, &y, &m, &d, &h);
     
     // 3. Garante que o valor retornado esteja estritamente no intervalo de [0.0, 24.0)
     // Isso previne anomalias matemáticas flutuantes nas bordas da meia-noite
@@ -7016,7 +7049,7 @@ double get_hours_from_jd(double jd, double offset) {
 }
 
 
-void format_event_time(double jd, double offset, char *dest, size_t size_of_dest) {
+void format_event_time(double jd, double offset, char *dest, size_t size_of_dest, int gregflag) {
     if (jd < 0) {
         snprintf(dest, size_of_dest, "--:--:--");
         return;
@@ -7027,9 +7060,10 @@ void format_event_time(double jd, double offset, char *dest, size_t size_of_dest
     
     // 1. Aplica o fuso horário diretamente no Dia Juliano antes da conversão
     double local_jd = jd + (offset / 24.0);
-    
+
+       
     // 2. Converte para a data e hora local
-    swe_revjul(local_jd, SE_GREG_CAL, &y, &m, &d, &h);
+    swe_revjul(local_jd, gregflag, &y, &m, &d, &h);
     //swe_jdut1_to_utc(local_jd, 2, &y, &m, &d, &h, &min, &sec);
     
     // 3. Arredondamento matemático dos segundos (evita que 05:44:59.99 apareça como 05:44:59)
@@ -7102,47 +7136,60 @@ double calc_solar_time(double julian_day, double ut_hours, double lon) {
 
 
 
-struct tm julian_day_para_struct_tm(double jd_retorno) {
-    // int ano, mes, dia, horas, minutos;
-    // double segundos_decimal;
-    int y, m, d; //, h, min;
+struct tm julian_day_para_struct_tm(double jd, int gregflag) {
+    int y, m, d;
     double h;
-    struct tm t_retorno;
+    struct tm t_time = {0}; // Zera todos os campos com segurança
 
-    // SE_KEEP_GREG_CAL respeita a transição histórica de 1582
-    //swe_jdut1_to_utc(jd_retorno, SE_KEEP_GREG_CAL, &ano, &mes, &dia, &horas, &minutos, &segundos_decimal);
-    swe_revjul(jd_retorno, SE_GREG_CAL, &y, &m, &d, &h);
+    swe_revjul(jd, gregflag, &y, &m, &d, &h);
 
-    // Arredonda os segundos com segurança
-    //int segundos = (int)(segundos_decimal + 0.5);
-
-    // Tratamento de estouro de segundos (se der 60, vira 0 e soma 1 minuto)
-    // if (segundos >= 60) {
-    //     segundos = 0;
-    //     minutos++;
-    //     if (minutos >= 60) {
-    //         minutos = 0;
-    //         horas++;
-    //         // Nota: Se as horas estourarem (>=24), a função timegm() abaixo 
-    //         // corrige os dias, meses e anos automaticamente para nós.
-    //     }
-    // }
     Hora hora = get_fmt_hour(h);
 
-    /* Preenche a struct tm com as regras padrão do C */
-    t_retorno.tm_year  = y - 1900;  /* Anos desde 1900 */
-    t_retorno.tm_mon   = m - 1;     /* Meses de 0 a 11 */
-    t_retorno.tm_mday  = d;
-    t_retorno.tm_hour  = hora.hora;
-    t_retorno.tm_min   = hora.min;
-    t_retorno.tm_sec   = hora.sec;
-    t_retorno.tm_isdst = -1;          
+    t_time.tm_year  = y - 1900;
+    t_time.tm_mon   = m - 1;
+    t_time.tm_mday  = d;
+    t_time.tm_hour  = hora.hora;
+    t_time.tm_min   = hora.min;
+    t_time.tm_sec   = hora.sec;
+    t_time.tm_isdst = 0; // Como é UTC/UT, horário de verão é sempre 0
 
-    // Normaliza a struct (corrige possíveis estouros de horas/minutos causados pelo arredondamento)
-    timegm(&t_retorno); 
+    // Preenche o dia da semana (tm_wday) com precisão astronômica para ambos os calendários!
+    // swe_day_of_week retorna: 0 = Segunda, 1 = Terça ... 6 = Domingo
+    // struct tm espera:        0 = Domingo, 1 = Segunda ... 6 = Sábado
+    int swe_dow = swe_day_of_week(jd);
+    t_time.tm_wday = (swe_dow + 1) % 7;
 
-    return t_retorno;
+    return t_time;
 }
+
+struct tm julian_day_para_struct_tm2(double jd, int corte) {
+    int y, m, d;
+    double h;
+    struct tm t_time = {0}; // Zera todos os campos com segurança
+    
+    int gregflag = (jd < corte) ? SE_JUL_CAL : SE_GREG_CAL;
+
+    swe_revjul(jd, gregflag, &y, &m, &d, &h);
+
+    Hora hora = get_fmt_hour(h);
+
+    t_time.tm_year  = y - 1900;
+    t_time.tm_mon   = m - 1;
+    t_time.tm_mday  = d;
+    t_time.tm_hour  = hora.hora;
+    t_time.tm_min   = hora.min;
+    t_time.tm_sec   = hora.sec;
+    t_time.tm_isdst = 0; // Como é UTC/UT, horário de verão é sempre 0
+
+    // Preenche o dia da semana (tm_wday) com precisão astronômica para ambos os calendários!
+    // swe_day_of_week retorna: 0 = Segunda, 1 = Terça ... 6 = Domingo
+    // struct tm espera:        0 = Domingo, 1 = Segunda ... 6 = Sábado
+    int swe_dow = swe_day_of_week(jd);
+    t_time.tm_wday = (swe_dow + 1) % 7;
+
+    return t_time;
+}
+
 
 int calc_declination_ra_point(double jd, double longitude, double *ra_out, double *dec_out) {
     double xpin[3], xpout[3];
@@ -7495,7 +7542,7 @@ void populate_plots(PlotObject *plots, bool show_modern_planets, double *longitu
 #define TABLE_BKGD 187 //223
 #define TABLE_BKGD_DARK 235
 
-int chart(struct tm *local_time, double lat, double lon, double elev, double tz_offset, char *city, char *country, bool animated, int anim_interval, char *chart_name, char house_system, int gender_id, int darkmode, int mapa_retorno, int senhor_da_profeccao, int id_senhor_firdaria, int id_senhor_subfirdaria, double armc_natal, double lat_natal, PlanetDignities *dig_natal, char *nome_anareta_natal, char *nome_s8_natal, int tipo_h_natal, int idx_hyleg_natal, double *longitudes_natal, double jd_natal, int *strength_natal, double asc_natal, double *cusps_natal, ChartObject *obj_natal, int total_obj_natal, double idade, bool *natal_star_active, CalculatedStar *natal_stars, double lon_natal, double elev_natal) {
+int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double lon, double elev, double tz_offset, char *city, char *country, bool animated, int anim_interval, char *chart_name, char house_system, int gender_id, int darkmode, int mapa_retorno, int senhor_da_profeccao, int id_senhor_firdaria, int id_senhor_subfirdaria, double armc_natal, double lat_natal, PlanetDignities *dig_natal, char *nome_anareta_natal, char *nome_s8_natal, int tipo_h_natal, int idx_hyleg_natal, double *longitudes_natal, double jd_natal, int *strength_natal, double asc_natal, double *cusps_natal, ChartObject *obj_natal, int total_obj_natal, double idade, bool *natal_star_active, CalculatedStar *natal_stars, double lon_natal, double elev_natal) {
     int n = 1;
 
    
@@ -8020,22 +8067,30 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
         // 1. Converter time para UT        
         struct tm backup_local = *local_time;
 
-        time_t timestamp_puro = timegm(local_time);
+        // time_t timestamp_puro = timegm(local_time);
 
-        time_t tempo_utc_timestamp = timestamp_puro - (time_t)(tz_offset * 3600.0);
+        // time_t tempo_utc_timestamp = timestamp_puro - (time_t)(tz_offset * 3600.0);
         
         struct tm ut_time = {0};
         struct tm *utc_time = &ut_time;
         memset(utc_time, 0, sizeof(struct tm));
         
-        gmtime_r(&tempo_utc_timestamp, utc_time);
+        // gmtime_r(&tempo_utc_timestamp, utc_time);
 
-        double hora_utc_decimal = utc_time->tm_hour + 
-                                  (utc_time->tm_min / 60.0) + 
-                                  (utc_time->tm_sec / 3600.0);
+        // double hora_utc_decimal = utc_time->tm_hour + 
+        //                           (utc_time->tm_min / 60.0) + 
+        //                           (utc_time->tm_sec / 3600.0);
 
         
-        
+        // 1.1. Extrai a hora local decimal diretamente do seu struct tm (sem usar timegm!)
+        double hora_local_decimal = local_time->tm_hour + 
+                                    (local_time->tm_min / 60.0) + 
+                                    (local_time->tm_sec / 3600.0);
+
+
+        // 1.2. Subtrai o offset (seja da libicu ou do LMT) para obter a hora em UT
+        double hora_utc_decimal = hora_local_decimal - tz_offset;
+
 
 
         // 2. Initialize topocentric system
@@ -8043,14 +8098,24 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
 
 
 
+        // // 3. Calcular o Julian Day correto em UT/UTC
+        // julian_day = swe_julday(utc_time->tm_year + 1900, 
+        //                         utc_time->tm_mon + 1, 
+        //                         utc_time->tm_mday, 
+        //                         hora_utc_decimal, 
+        //                         gregflag);
+
+        
         // 3. Calcular o Julian Day correto em UT/UTC
-        julian_day = swe_julday(utc_time->tm_year + 1900, 
-                                utc_time->tm_mon + 1, 
-                                utc_time->tm_mday, 
-                                hora_utc_decimal, 
-                                SE_GREG_CAL);
+        // Nota: Se hora_utc_decimal ficar negativa (ex: -2.5) ou >= 24.0 (ex: 25.5),
+        // a própria swe_julday() ajusta o dia/mês/ano automaticamente respeitando a gregflag!
+        julian_day = swe_julday(local_time->tm_year + 1900, 
+                        local_time->tm_mon + 1, 
+                        local_time->tm_mday, 
+                        hora_utc_decimal, 
+                        gregflag); // SE_JUL_CAL (0) ou SE_GREG_CAL (1)
 
-
+        *utc_time = julian_day_para_struct_tm(julian_day, gregflag);
 
         
         CalculatedStar stars[TRADITIONAL_STARS_COUNT];
@@ -8233,7 +8298,7 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
         }
         SAN = x2[0];
         
-        extract_local_datetime_from_jd(jdSAN, tz_offset, &sanYear, &sanMon, &sanDay, &sanHour);
+        extract_local_datetime_from_jd(jdSAN, tz_offset, &sanYear, &sanMon, &sanDay, &sanHour, gregflag);
 
 
 
@@ -8316,7 +8381,7 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
         
         
         // 20. Calculate the sunrise and sunset
-        double jd = swe_julday(utc_time->tm_year + 1900, utc_time->tm_mon + 1, utc_time->tm_mday, 0.0, SE_GREG_CAL);
+        double jd = swe_julday(utc_time->tm_year + 1900, utc_time->tm_mon + 1, utc_time->tm_mday, 0.0, gregflag);
         
         double sunrise_jd = find_sun_event(jd, lat, lon, elev, true); // true para sunrise
         double sunset_jd = find_sun_event(jd, lat, lon, elev, false); // false para sunset
@@ -8329,17 +8394,17 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
         char next_sunrise_time[16] = "--:--:--";
         char prev_sunset_time[16] = "--:--:--";
         
-        format_event_time(sunrise_jd, tz_offset, sunrise_time, sizeof(sunrise_time));
-        format_event_time(sunset_jd, tz_offset, sunset_time, sizeof(sunset_time));
-        format_event_time(next_sunrise_jd, tz_offset, next_sunrise_time, sizeof(next_sunrise_time));
-        format_event_time(prev_sunset_jd, tz_offset, prev_sunset_time, sizeof(prev_sunset_time));
+        format_event_time(sunrise_jd, tz_offset, sunrise_time, sizeof(sunrise_time), gregflag);
+        format_event_time(sunset_jd, tz_offset, sunset_time, sizeof(sunset_time), gregflag);
+        format_event_time(next_sunrise_jd, tz_offset, next_sunrise_time, sizeof(next_sunrise_time), gregflag);
+        format_event_time(prev_sunset_jd, tz_offset, prev_sunset_time, sizeof(prev_sunset_time), gregflag);
                
-        double riseHour = get_hours_from_jd(sunrise_jd, tz_offset);
-        double setHour = get_hours_from_jd(sunset_jd, tz_offset);
+        double riseHour = get_hours_from_jd(sunrise_jd, tz_offset, gregflag);
+        double setHour = get_hours_from_jd(sunset_jd, tz_offset, gregflag);
 
-        double next_riseHour = get_hours_from_jd(next_sunrise_jd, tz_offset);
-        double prev_setHour = get_hours_from_jd(prev_sunset_jd, tz_offset);
-        double prev_riseHour = get_hours_from_jd(prev_sunrise_jd, tz_offset);
+        double next_riseHour = get_hours_from_jd(next_sunrise_jd, tz_offset, gregflag);
+        double prev_setHour = get_hours_from_jd(prev_sunset_jd, tz_offset, gregflag);
+        double prev_riseHour = get_hours_from_jd(prev_sunrise_jd, tz_offset, gregflag);
 
 
 
@@ -8377,10 +8442,10 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
         } 
         else {
             // CÁLCULO PADRÃO PARA O RESTO DO MUNDO
-            swe_revjul(sunrise_jd, SE_GREG_CAL, &y, &m, &d, &h);        
+            swe_revjul(sunrise_jd, gregflag, &y, &m, &d, &h);        
             last_rise = calc_solar_time(sunrise_jd, h, lon);
             
-            swe_revjul(sunset_jd, SE_GREG_CAL, &y, &m, &d, &h);
+            swe_revjul(sunset_jd, gregflag, &y, &m, &d, &h);
             last_set = calc_solar_time(sunset_jd, h, lon);
         }
 
@@ -10427,9 +10492,22 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
         // Aries offset to draw the chart (deprecated code)
         n = mod_a(13 - ((int)ascendant / 30), 12);
 
-             
+        
+        if (strcmp(sunrise_time, "--:--:--") != 0) {
+            Hora hr = get_fmt_hour(hours[0]);
+            snprintf(sunrise_time, sizeof(sunrise_time), "%02d:%02d:%02d", hr.hora, hr.min, hr.sec);
+        }
+        if (strcmp(sunset_time, "--:--:--") != 0) {
+            Hora hs = get_fmt_hour(hours[12]);
+            snprintf(sunset_time, sizeof(sunset_time), "%02d:%02d:%02d", hs.hora, hs.min, hs.sec);
+        }
+        if (strcmp(next_sunrise_time, "--:--:--") != 0) {
+            Hora hn = get_fmt_hour(hours[24]);
+            snprintf(next_sunrise_time, sizeof(next_sunrise_time), "%02d:%02d:%02d", hn.hora, hn.min, hn.sec);
+        }
+
         // Draw the chart
-        draw_chart(center_y, center_x, max_y, max_x, aspect_ratio, zoom_factor, pan_x, pan_y, n - 1, local_time, lat, lon, elev, tz_offset, plots, cusps,
+        draw_chart(center_y, center_x, max_y, max_x, aspect_ratio, zoom_factor, pan_x, pan_y, n - 1, local_time, tipo_time, lat, lon, elev, tz_offset, plots, cusps,
                    sanYear, sanMon, sanDay, sanHour, sunrise_time, sunset_time, city, country, 
                    daytime_hour, nighttime_hour, week_day + 1, planetary_hour + 1, phase, 
                    dark_mode, animated, anim_interval, mapa_retorno, chart_name, house_system, gender_id, 
@@ -10588,6 +10666,8 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
         ctx.lon_hyleg = lon_hyleg;
         ctx.nome_hyleg = nome_hyleg;
         ctx.glifo_hyleg = glifo_hyleg;
+
+        ctx.gregflag = gregflag;
 
 
 
@@ -11243,7 +11323,7 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
                 // Do nothing - just continue the loop
                 if (animated) {
                     local_time->tm_sec += anim_interval;
-                    timegm(local_time);
+                    normalizar_struct_tm(local_time, gregflag);
                     if (QUICK_CHART && !mapa_retorno) {
                         YY = local_time->tm_year + 1900;
                         MM = local_time->tm_mon + 1;
@@ -11417,7 +11497,7 @@ int chart(struct tm *local_time, double lat, double lon, double elev, double tz_
             local_time->tm_min  = MIN;
             local_time->tm_sec  = SEC;
 
-            timegm(local_time);
+            normalizar_struct_tm(local_time, gregflag);
 
 
             bkgd(COLOR_PAIR(15) | FLAGS);
@@ -12432,7 +12512,7 @@ void open_menu_tables(ContextoMenu *ctx) {
         ctx->local_time->tm_min  = MIN;
         ctx->local_time->tm_sec  = SEC;
 
-        timegm(ctx->local_time);
+        normalizar_struct_tm(ctx->local_time, ctx->gregflag);
 
 
         ctx->total_objects = get_chart_objects(ctx->obj);

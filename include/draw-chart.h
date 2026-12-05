@@ -216,12 +216,14 @@ typedef struct {
     double lon_hyleg;
     char *nome_hyleg;
     char *glifo_hyleg;
+
+    int gregflag;
     
 
 } ContextoMenu;
 
 void open_menu_tables(ContextoMenu *ctx);
-
+void normalizar_struct_tm(struct tm *t, int gregflag);
 const char **get_planet_ascii(int planet_id);
 const char **get_planet_ascii_by_name(char *planet_name);
 const char **get_planet_ascii_by_gliph(char *planet);
@@ -250,13 +252,12 @@ int get_decan_ruler(int ndec);
 
 double get_sun_altitude(double tjd_ut, double lat, double lon, double elev);
 double find_sun_event(double jd_start_midnight_ut, double lat, double lon, double elev, bool is_sunrise);
-struct tm julian_day_para_struct_tm(double jd_retorno);
 double normalize360(double val);
 double normalize_angle(double angle);
 double get_sun_moon_diff(double jd);
 double find_last_astrological_event(double start_jd, bool is_opposition);
 
-int chart(struct tm *local_time, double lat, double lon, double elev, double tz_offset, char *city, char *country, bool animated, int anim_interval, char *chart_name, char house_system, int gender_id, int darkmode, int mapa_retorno, int senhor_da_profeccao, int id_senhor_firdaria, int id_senhor_subfirdaria, double armc_natal, double lat_natal, PlanetDignities *dig_natal, char *nome_anareta_natal, char *nome_s8_natal, int tipo_h_natal, int idx_hyleg_natal, double *longitudes_natal, double jd_natal, int *strength_natal, double asc_natal, double *cusps_natal, ChartObject *obj_natal, int total_obj_natal, double idade, bool *natal_star_active, CalculatedStar *natal_stars, double lon_natal, double elev_natal);
+int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double lon, double elev, double tz_offset, char *city, char *country, bool animated, int anim_interval, char *chart_name, char house_system, int gender_id, int darkmode, int mapa_retorno, int senhor_da_profeccao, int id_senhor_firdaria, int id_senhor_subfirdaria, double armc_natal, double lat_natal, PlanetDignities *dig_natal, char *nome_anareta_natal, char *nome_s8_natal, int tipo_h_natal, int idx_hyleg_natal, double *longitudes_natal, double jd_natal, int *strength_natal, double asc_natal, double *cusps_natal, ChartObject *obj_natal, int total_obj_natal, double idade, bool *natal_star_active, CalculatedStar *natal_stars, double lon_natal, double elev_natal);
 void draw_circle_points(int center_y, int center_x, float radius, float aspect_ratio, float current_scale, const wchar_t* character);
 void draw_circle_points_delay(int center_y, int center_x, float radius, float aspect_ratio, float current_scale, const wchar_t* character, int delay_ms, bool clockwise);
 void draw_circle_outline(int center_y, int center_x, float radius, float aspect_ratio, float current_scale, const wchar_t* character);
@@ -269,7 +270,7 @@ void draw_zodiac_signs(int display_center_y, int display_center_x, float current
 void draw_decans(int display_center_y, int display_center_x, float current_scale, float aspect_ratio, int n, int asc);
 
 void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_ratio, float zoom_factor, float pan_x, float pan_y, 
-    int n, struct tm *local_time, double lat, double lon, double elev, double tz_offset,
+    int n, struct tm *local_time, int tipo_time, double lat, double lon, double elev, double tz_offset,
     PlotObject *plots, double *cusps, int sanYear, int sanMon, int sanDay, double sanHour, 
     char *sunrise_time, char *sunset_time, char *city, char *country, 
     double daytime_hour, double nighttime_hour, int week_day, int planetary_hour, 
@@ -310,10 +311,11 @@ void abrir_janela_interpretacao_horas(int regente_dia, int regente_hora, const c
 
 void display_rising_times(PlotObject *plots, double tz_offset);
 
-double get_hours_from_jd(double jd, double offset);
-void format_event_time(double jd, double offset, char *dest, size_t size_of_dest);
+double get_hours_from_jd(double jd, double offset, int gregflag);
+void format_event_time(double jd, double offset, char *dest, size_t size_of_dest, int gregflag);
 double calc_solar_time(double julian_day, double ut_hours, double lon);
-struct tm julian_day_para_struct_tm(double jd_retorno);
+struct tm julian_day_para_struct_tm2(double jd, int corte);
+struct tm julian_day_para_struct_tm(double jd_retorno, int gregflag);
 double calc_declination_mathematical_point(double jd, double longitude);
 int calc_declination_ra_point(double jd, double longitude, double *ra_out, double *dec_out);
 #endif

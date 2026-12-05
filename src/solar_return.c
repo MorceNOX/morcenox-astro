@@ -47,9 +47,12 @@ struct tm obter_tempo_local_revolucao(double jd_revolucao_ut, double fuso_horari
           Exemplo: Se o fuso for -3.0 (Brasília), subtrai 3 horas do JD.
           Se o fuso tiver horário de verão (+1h), passe -2.0 ao invés de -3.0 */
     double jd_local = jd_revolucao_ut + (fuso_horario_destino / 24);
+    
+    
+    int gregflag = (jd_local < JD_CORTE_GREGORIANO) ? SE_JUL_CAL : SE_GREG_CAL;
 
     /* 2. Extrai os dados civis a partir do JD já localizado */
-    swe_revjul(jd_local, SE_GREG_CAL, &ano, &mes, &dia, &horas);
+    swe_revjul(jd_local, gregflag, &ano, &mes, &dia, &horas);
     //swe_jdut1_to_utc(jd_local, 2, &ano, &mes, &dia, &horas, &minutos, &segundos_decimal);
 
     Hora h = get_fmt_hour(horas);
@@ -66,7 +69,7 @@ struct tm obter_tempo_local_revolucao(double jd_revolucao_ut, double fuso_horari
     t_local->tm_isdst = -1; 
 
     /* 4. Normaliza os dias da semana/ano sem alterar o fuso */
-    timegm(t_local); 
+    normalizar_struct_tm(t_local, gregflag); 
 
     return *t_local;
 }
@@ -319,12 +322,17 @@ int disparar_revolucao_solar(double julian_day, char *chart_name, double *cusps_
     }
     else {
 
-        get_coordinates(CITY, COUNTRY, STATE, COUNTY, &lat, &lon, &elev, &tz_offset_retorno, tz_iana_retorno);
+        //get_coordinates(CITY, COUNTRY, STATE, COUNTY, &lat, &lon, &elev, &tz_offset_retorno, tz_iana_retorno);
 
         snprintf(cidade_retorno, 100, "%s", CITY);
         snprintf(country_retorno, 100, "%s", COUNTRY);
         snprintf(state_retorno, 100, "%s", STATE);
         snprintf(county_retorno, 100, "%s", COUNTY);
+        lat = LAT;
+        lon = LON;
+        elev = ELEV;
+        snprintf(tz_iana_retorno, 100, "%s", TZ_IANA);
+
     }
     
     //tz_offset_retorno = tz_offset_retorno / 3600;
@@ -347,10 +355,39 @@ int disparar_revolucao_solar(double julian_day, char *chart_name, double *cusps_
     
     double jd_retorno = calc_julian_day_retorno_solar(jd_natal, (int)floor(idade_escolhida));
 
-    // 2. Gera a struct tm compatível
-    struct tm tempo_retorno = julian_day_para_struct_tm(jd_retorno);
+     
     
-    struct tm tempo_local = obter_tempo_local_revolucao(jd_retorno, tz_offset_retorno, &tempo_local);
+    int tipo_time = TZ_TIME;
+    int corte = obter_corte_gregoriano_por_tz(tz_iana_retorno);
+
+    // 2. Gera a struct tm compatível
+    struct tm tempo_retorno = julian_day_para_struct_tm2(jd_retorno, corte);
+
+
+    int gregflag = determinar_calendario_swe(tempo_retorno.tm_year + 1900, tempo_retorno.tm_mon + 1, tempo_retorno.tm_mday, CAL_AUTO, corte);
+    tz_offset_retorno = (double)obter_offset_total_segundos(tz_iana_retorno, lon, tempo_retorno.tm_year + 1900, tempo_retorno.tm_mon + 1, tempo_retorno.tm_mday, tempo_retorno.tm_hour, tempo_retorno.tm_min, gregflag, &tipo_time) / 3600.0;
+
+     
+    //struct tm tempo_local = obter_tempo_local_revolucao(jd_retorno, tz_offset_retorno, &tempo_local);
+    double jd_local = jd_retorno + (tz_offset_retorno / 24);
+    int ano, mes, dia;
+    double horas;
+    swe_revjul(jd_local, gregflag, &ano, &mes, &dia, &horas);
+    Hora h = get_fmt_hour(horas);
+      
+    struct tm tempo_local = {0};
+    struct tm *t_local = &tempo_local;
+    memset(t_local, 0, sizeof(struct tm));
+
+    t_local->tm_year  = ano - 1900;
+    t_local->tm_mon   = mes - 1;
+    t_local->tm_mday  = dia;
+    t_local->tm_hour  = h.hora;
+    t_local->tm_min   = h.min;
+    t_local->tm_sec   = h.sec;
+    t_local->tm_isdst = -1; 
+
+    normalizar_struct_tm(t_local, gregflag); 
 
    
     // 3. Monta a string do nome do gráfico (Ex: "Retorno Solar 2026")
@@ -358,11 +395,10 @@ int disparar_revolucao_solar(double julian_day, char *chart_name, double *cusps_
     snprintf(novo_nome_chart, sizeof(novo_nome_chart), _("%s - Solar Return (%d)"), chart_name, tempo_retorno.tm_year + 1900);
 
 
-    double dst_offset = 0.0;
-    dst_offset = (double)obter_segundos_dst_na_data(tz_iana_retorno, tempo_retorno.tm_year + 1900, tempo_retorno.tm_mon + 1, tempo_retorno.tm_mday, tempo_retorno.tm_hour, tempo_retorno.tm_min) / 3600; 
+    //double dst_offset = 0.0;
+    //dst_offset = (double)obter_segundos_dst_na_data(tz_iana_retorno, tempo_retorno.tm_year + 1900, tempo_retorno.tm_mon + 1, tempo_retorno.tm_mday, tempo_retorno.tm_hour, tempo_retorno.tm_min) / 3600; 
 
-    tz_offset_retorno += dst_offset;
-
+   
 
 
 
@@ -417,7 +453,9 @@ int disparar_revolucao_solar(double julian_day, char *chart_name, double *cusps_
     // 4. Dispara a função chart de forma recursiva passando os dados locais do retorno
     // O parâmetro 'chart_name' receberá o 'novo_nome_chart'
     chart(
-        &tempo_local, 
+        &tempo_local,
+        tipo_time,
+        gregflag, 
         lat, 
         lon, 
         elev, 

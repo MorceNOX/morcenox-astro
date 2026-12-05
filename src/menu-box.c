@@ -41,6 +41,7 @@
 #include "var.h"
 #include "environment.h"
 #include "zonedetect.h"
+#include "draw-chart.h"
 #include <errno.h>
 #include <stdio.h>     // fopen, fread, fwrite, fclose, fseek, ftell, snprintf
 #include <stdbool.h>   // bool, true, false
@@ -3102,7 +3103,7 @@ void call_chart_now() {
 
     QUICK_CHART = true;
 
-    chart(&city_time, lat, lon, elev, tz_offset, city, country, true, 1, CHART_NAME, HOUSE_SYSTEM, GENDER, DARK_MODE, false, 0, 0, 0, 0.0, 0.0, NULL, NULL, NULL, -1, -1, NULL, 0.0, NULL, 0.0, NULL, NULL, 0, 0, NULL, NULL, 0.0, 0.0);
+    chart(&city_time, TZ_TIME, SE_GREG_CAL, lat, lon, elev, tz_offset, city, country, true, 1, CHART_NAME, HOUSE_SYSTEM, GENDER, DARK_MODE, false, 0, 0, 0, 0.0, 0.0, NULL, NULL, NULL, -1, -1, NULL, 0.0, NULL, 0.0, NULL, NULL, 0, 0, NULL, NULL, 0.0, 0.0);
 }
 
 
@@ -3119,17 +3120,23 @@ void call_chart() {
     local_time_struct.tm_sec   = SEC;
     local_time_struct.tm_isdst = DST;
 
+    int tipo_time = TZ_TIME;
+
+    int corte = obter_corte_gregoriano_por_tz(TZ_IANA);
+    int gregflag = determinar_calendario_swe(YY, MM, DD, CAL_AUTO, corte);
+    double offset_total = (double)obter_offset_total_segundos(TZ_IANA, LON, YY, MM, DD, HH, MIN, gregflag, &tipo_time) / 3600.0;
+
     // Normaliza tm_wday e tm_yday de forma neutra (sem depender do fuso da máquina)
-    timegm(&local_time_struct);
+    normalizar_struct_tm(&local_time_struct, gregflag);
 
-    double dst_offset = (double)obter_segundos_dst_na_data(TZ_IANA, YY, MM, DD, HH, MIN) / 3600.0; 
-    double tz_offset  = (double)obter_segundos_gmt_na_data(TZ_IANA, YY, MM, DD, HH, MIN) / 3600.0;   
+    //double dst_offset = (double)obter_segundos_dst_na_data(TZ_IANA, YY, MM, DD, HH, MIN) / 3600.0; 
+    //double tz_offset  = (double)obter_segundos_gmt_na_data(TZ_IANA, YY, MM, DD, HH, MIN) / 3600.0;   
 
-    tz_offset = tz_offset + dst_offset;
+    //tz_offset = tz_offset + dst_offset;
 
     QUICK_CHART = false;
 
-    chart(&local_time_struct, LAT, LON, ELEV, tz_offset, CITY, COUNTRY, false, 0, CHART_NAME, HOUSE_SYSTEM, GENDER, DARK_MODE, false, 0, 0, 0, 0.0, 0.0, NULL, NULL, NULL, -1, -1, NULL, 0.0, NULL, 0.0, NULL, NULL, 0, 0, NULL, NULL, 0.0, 0.0);
+    chart(&local_time_struct, tipo_time, gregflag, LAT, LON, ELEV, offset_total, CITY, COUNTRY, false, 0, CHART_NAME, HOUSE_SYSTEM, GENDER, DARK_MODE, false, 0, 0, 0, 0.0, 0.0, NULL, NULL, NULL, -1, -1, NULL, 0.0, NULL, 0.0, NULL, NULL, 0, 0, NULL, NULL, 0.0, 0.0);
 }
 
 
