@@ -423,7 +423,7 @@ For example, Princess Diana was born in Sandringham, a small village located in 
 
 The same happens to the Friedrich Nietzsche's chart. He was born in Röcken, a small village that was recently annexed to the town of Lützen, in Germany. So you must select Lützen, in the Saxony-Anhalt state, as the Nietzsche's hometown, or enter the Röcken coordinates manually.
 
-This software links with the ICU library (libicu), which is licensed under the ICU License and Unicode License. You can find the full license text at github.io (https://github.com/unicode-org/icu/blob/main/LICENSE)
+To obtain the timezone and daylight-saving times offsets this software uses the ICU library (libicu), which is licensed under the ICU License and Unicode License. You can find the full license text at github.io (https://github.com/unicode-org/icu/blob/main/LICENSE)
 
 To identify the correct country and time zone based on coordinates, this application — starting with version v1.40.0 — uses the ZoneDetect library and its associated databases to enable the calculation of an astrological chart using geographic coordinates.
 
