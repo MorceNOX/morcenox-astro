@@ -359,9 +359,10 @@ int disparar_revolucao_solar(double julian_day, char *chart_name, double *cusps_
     
     int tipo_time = TZ_TIME;
     int corte = obter_corte_gregoriano_por_tz(tz_iana_retorno);
+    double corte_jd = corte_aaaammdd_para_jd(corte);
 
     // 2. Gera a struct tm compatível
-    struct tm tempo_retorno = julian_day_para_struct_tm2(jd_retorno, corte);
+    struct tm tempo_retorno = julian_day_para_struct_tm2(jd_retorno, corte_jd);
 
 
     int gregflag = determinar_calendario_swe(tempo_retorno.tm_year + 1900, tempo_retorno.tm_mon + 1, tempo_retorno.tm_mday, CAL_AUTO, corte);

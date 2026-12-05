@@ -160,6 +160,28 @@ int get_gmt_offset(char *city, char *state, char *country) {
 
 
 /**
+ * Converte um corte AAAAMMDD (ex: 15821015) para o Julian Day exato às 00:00.
+ */
+double corte_aaaammdd_para_jd(int corte_aaaammdd) {
+    if (corte_aaaammdd <= 0) corte_aaaammdd = 15821015;
+    
+    int ano = corte_aaaammdd / 10000;
+    int mes = (corte_aaaammdd / 100) % 100;
+    int dia = corte_aaaammdd % 100;
+    
+    // Como a data do corte já é o PRIMEIRO dia do calendário Gregoriano,
+    // usamos SE_GREG_CAL às 0.0 horas (meia-noite).
+    return swe_julday(ano, mes, dia, 0.0, SE_GREG_CAL);
+}
+
+
+
+
+
+
+
+
+/**
  * Define qual flag da Swiss Ephemeris usar (SE_JUL_CAL ou SE_GREG_CAL).
  * Melhoria: permite passar uma data de corte específica do país (ex: 17520914 para UK/EUA),
  * usando 15821015 como fallback padrão.

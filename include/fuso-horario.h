@@ -33,6 +33,7 @@
 #define JD_CORTE_GREGORIANO_INGLATERRA 2361221.5
 
 
+double corte_aaaammdd_para_jd(int corte_aaaammdd);
 int obter_corte_gregoriano_por_tz(const char *tz_iana);
 int determinar_calendario_swe(int ano, int mes, int dia, int modo_usuario, int corte_gregoriano_aaaammdd);
 int obter_offset_total_segundos(const char* tz_iana, double longitude, 

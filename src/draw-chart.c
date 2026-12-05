@@ -6995,7 +6995,7 @@ int extract_local_datetime_from_jd(double jd, double offset, int *y, int *m, int
 }
 
 
-int extract_local_datetime_from_jd2(double jd, double offset, int *y, int *m, int *d, double *h, int corte) {
+int extract_local_datetime_from_jd2(double jd, double offset, int *y, int *m, int *d, double *h, double corte) {
     // Retorna um valor negativo sentinela caso o Dia Juliano seja inválido
     if (jd < 0) {
         return -1; 
@@ -7196,7 +7196,7 @@ struct tm julian_day_para_struct_tm(double jd, int gregflag) {
     return t_time;
 }
 
-struct tm julian_day_para_struct_tm2(double jd, int corte) {
+struct tm julian_day_para_struct_tm2(double jd, double corte) {
     int y, m, d;
     double h;
     struct tm t_time = {0}; // Zera todos os campos com segurança
@@ -8332,8 +8332,9 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         }
         SAN = x2[0];
 
-        int corte = obter_corte_gregoriano_por_tz(TZ_IANA);        
-        extract_local_datetime_from_jd2(jdSAN, tz_offset, &sanYear, &sanMon, &sanDay, &sanHour, corte);
+        int corte = obter_corte_gregoriano_por_tz(TZ_IANA); 
+        double corte_jd = corte_aaaammdd_para_jd(corte);      
+        extract_local_datetime_from_jd2(jdSAN, tz_offset, &sanYear, &sanMon, &sanDay, &sanHour, corte_jd);
 
 
 

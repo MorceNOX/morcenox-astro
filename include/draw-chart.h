@@ -315,9 +315,9 @@ void display_rising_times(PlotObject *plots, double tz_offset, int tipo_time);
 double get_hours_from_jd(double jd, double offset, int gregflag);
 void format_event_time(double jd, double offset, char *dest, size_t size_of_dest, int gregflag);
 double calc_solar_time(double julian_day, double ut_hours, double lon);
-struct tm julian_day_para_struct_tm2(double jd, int corte);
+struct tm julian_day_para_struct_tm2(double jd, double corte);
 struct tm julian_day_para_struct_tm(double jd_retorno, int gregflag);
-int extract_local_datetime_from_jd2(double jd, double offset, int *y, int *m, int *d, double *h, int corte);
+int extract_local_datetime_from_jd2(double jd, double offset, int *y, int *m, int *d, double *h, double corte);
 double calc_declination_mathematical_point(double jd, double longitude);
 int calc_declination_ra_point(double jd, double longitude, double *ra_out, double *dec_out);
 #endif
