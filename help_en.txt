@@ -848,6 +848,8 @@ Likewise, each element in the astrological chart changes position whenever its d
 
 The clocks, the moon phase, the day/night and hour rulers, the syzygy at the upper corners, and the position tables beside the wheel are updated accordingly. At faster speeds, you can track the movement of the planets and celestial bodies within the chart wheel.
 
+You can hit [ENTER] to speed up the update time in the animation pace without waiting 1 second normal screen update. Do it several times to see the wheel spinning faster.
+
 Access this resource whenever you want to find the position of one or more objects at a specific date and time.
 
 

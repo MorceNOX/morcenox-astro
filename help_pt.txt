@@ -852,6 +852,8 @@ Da mesma forma, cada elemento no gráfico astrológico muda de posição sempre 
 
 Os relógios, a fase da Lua, os regentes de dia/noite e hora, a sizígia nos cantos superiores, assim como as tabelas de posição ao lado da roda são atualizados de acordo. Em velocidades mais rápidas você poderá acompanhar o movimento dos planetas e corpos celestes dentro da roda do mapa.
 
+Pressione [ENTER] para acelerar a animação no passo selecionado sem aguardar a atualização normal de 1 segundo. Faça isso várias vezes consecutivas para ver a roda girando mais rápido.
+
 Acesse este recurso sempre que quiser encontrar a posição de um ou mais objetos em uma data e hora específicas.
 
 
