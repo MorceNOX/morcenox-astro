@@ -96,23 +96,23 @@ void gerar_tabela_profecoes_anuais(LinhaProfecao *tabela, int max_anos,
     // Encontra o signo natal do Ascendente (0 = Áries, 11 = Peixes)
     int signo_asc_natal = (int)(lon_asc_natal / 30.0);
 
+    // Começa exatamente no instante do nascimento
+    double jd_atual = jd_nascimento;
+
     for (int idade = 0; idade < max_anos; idade++) {
         LinhaProfecao *p = &tabela[idade];
         
-        // 1. ESTIMA O JULIAN DAY DO ANIVERSÁRIO E VERIFICA O CALENDÁRIO VIGENTE NAQUELE ANO
-        // 365.2421904 é a duração média do ano trópico (mantém o aniversário alinhado às estações)
-        double jd_aniversario = jd_nascimento + (idade * obter_ano_tropical_dinamico(jd_nascimento));
-        int gregflag_ano = (jd_aniversario < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+        // 1. VERIFICA O CALENDÁRIO VIGENTE NO JD ATUAL
+        int gregflag_ano = (jd_atual < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
 
         int ano_civil, m, d;
         double h;
-        swe_revjul(jd_aniversario, gregflag_ano, &ano_civil, &m, &d, &h);
+        swe_revjul(jd_atual, gregflag_ano, &ano_civil, &m, &d, &h);
 
         p->idade = idade;
         p->ano_calendario = ano_civil;
 
         // 2. CÁLCULO DA CASA E DO SIGNO PROSPECTADO (Sign-by-Sign)
-        // Ciclo de 12 casas (Idade 0 = Casa 1, Idade 12 = Casa 1...)
         p->casa_profectada = (idade % 12) + 1;
         p->signo_id = (signo_asc_natal + idade) % 12;
 
@@ -128,6 +128,9 @@ void gerar_tabela_profecoes_anuais(LinhaProfecao *tabela, int max_anos,
         p->senhor_ano_glifo = obter_glifo_planeta_por_id(p->senhor_ano_id);
 
         p->anos_alcochoden = anos_alcochoden;
+
+        // 5. AVANÇA EXATAMENTE 1 ANO TROPICAL A PARTIR DO JD CORRENTE
+        jd_atual += obter_ano_tropical_dinamico(jd_atual);
     }
 }
 
