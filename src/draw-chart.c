@@ -4269,7 +4269,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
 
 
 
-void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int tipo_time, double lat, double lon, double elev, PlotObject *plots, char *season,
+void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int tipo_time, char *tz_iana, double lat, double lon, double elev, PlotObject *plots, char *season,
     int sanYear, int sanMon, int sanDay, double sanHour, char *sunrise_time, char *sunset_time, char *next_sunrise_time,
     char *city, char *country, const char* phase, char *temperament, double ramc, double vertex, double east_point,
     int last_hr, int last_min, double last_sec, char *chart_name, int gender_id, double idade) {
@@ -4340,8 +4340,6 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     mvwprintw(table_win, 6, 2, "─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"); 
     wattroff(table_win, A_DIM);
 
-    wattron(table_win, A_BOLD);
-
     if (mapa_retorno) {
         wattron(table_win, COLOR_PAIR(11) | A_BOLD);
         mvwprintw(table_win, 7, 2, _("%s (Age: %8.4f)"), _("Solar Revolution Chart"), idade);
@@ -4352,17 +4350,33 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
         mvwprintw(table_win, 7, 2, _("Radix Chart")); 
         wattron(table_win, A_BOLD);
     }
-    mvwprintw(table_win, 10, 2, _("Location:")); 
-    wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 10, 15, "%s, %s", city, country);
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 14, 2, _("Time: "));
+    mvwprintw(table_win, 9, 2, _("Location:")); 
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 14, 15, "%d/%d/%d %02d:%02d:%02d %s, %s", local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
+    mvwprintw(table_win, 9, 15, "%s, %s", city, country);
+    
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 15, 2, _("Julian Day: "));
+    mvwprintw(table_win, 10, 2, "Lat:");  
+    mvwprintw(table_win, 10, 15, ", Lon:     ");
+    mvwprintw(table_win, 10, 30, ", Elev:     ");
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 15, 15, "%.15f", jd);
+    mvwprintw(table_win, 10, 7, "%.4f", lat);
+    mvwprintw(table_win, 10, 22, "%.4f", lon);
+    mvwprintw(table_win, 10, 38, "%.4f", elev);
+
+    wattron(table_win, A_BOLD);
+    mvwprintw(table_win, 12, 2, _("Timezone:")); 
+    wattroff(table_win, A_BOLD);
+    mvwprintw(table_win, 13, 2, "%s", tz_iana);
+
+    wattron(table_win, A_BOLD);
+    mvwprintw(table_win, 15, 2, _("Time: "));
+    wattroff(table_win, A_BOLD);
+    mvwprintw(table_win, 15, 15, "%d/%d/%d %02d:%02d:%02d %s, %s", local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
+    wattron(table_win, A_BOLD);
+    mvwprintw(table_win, 16, 2, _("Julian Day: "));
+    wattroff(table_win, A_BOLD);
+    mvwprintw(table_win, 16, 15, "%.15f", jd);
     wattron(table_win, A_BOLD);
 
     char st[16] = "--:--:--";
@@ -4370,31 +4384,24 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
 
 
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 17, 2, _("Sidereal Time: "));
+    mvwprintw(table_win, 18, 2, _("Sidereal Time: "));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 17, 17, "%s", st);
+    mvwprintw(table_win, 18, 17, "%s", st);
     wattron(table_win, A_BOLD);
 
     char ob[16];
     formatar_dms(get_obliquidade(jd), ob);
 
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 19, 2, _("Obliquity of Ecliptic:"));
+    mvwprintw(table_win, 20, 2, _("Obliquity of Ecliptic:"));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 19, 28, "%s", ob);
-    wattron(table_win, A_BOLD);
-
-    mvwprintw(table_win, 11, 2, "Lat:");  
-    mvwprintw(table_win, 11, 15, ", Lon:     ");
-    mvwprintw(table_win, 11, 30, ", Elev:     ");
-    wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 11, 7, "%.4f", lat);
-    mvwprintw(table_win, 11, 22, "%.4f", lon);
-    mvwprintw(table_win, 11, 38, "%.4f", elev);
+    mvwprintw(table_win, 20, 28, "%s", ob);
+    
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 10, 55, _("Sunrise:"));
     wattroff(table_win, A_BOLD);
     mvwprintw(table_win, 10, 72, "%s %s", sunrise_time, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
+    
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 11, 55, _("Sunset:"));
     wattroff(table_win, A_BOLD);
@@ -7569,7 +7576,7 @@ void populate_plots(PlotObject *plots, bool show_modern_planets, double *longitu
 #define TABLE_BKGD 187 //223
 #define TABLE_BKGD_DARK 235
 
-int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double lon, double elev, double tz_offset, char *city, char *country, bool animated, int anim_interval, char *chart_name, char house_system, int gender_id, int darkmode, int mapa_retorno, int senhor_da_profeccao, int id_senhor_firdaria, int id_senhor_subfirdaria, double armc_natal, double lat_natal, PlanetDignities *dig_natal, char *nome_anareta_natal, char *nome_s8_natal, int tipo_h_natal, int idx_hyleg_natal, double *longitudes_natal, double jd_natal, int *strength_natal, double asc_natal, double *cusps_natal, ChartObject *obj_natal, int total_obj_natal, double idade, bool *natal_star_active, CalculatedStar *natal_stars, double lon_natal, double elev_natal) {
+int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double lon, double elev, double tz_offset, char *tz_iana, char *city, char *country, bool animated, int anim_interval, char *chart_name, char house_system, int gender_id, int darkmode, int mapa_retorno, int senhor_da_profeccao, int id_senhor_firdaria, int id_senhor_subfirdaria, double armc_natal, double lat_natal, PlanetDignities *dig_natal, char *nome_anareta_natal, char *nome_s8_natal, int tipo_h_natal, int idx_hyleg_natal, double *longitudes_natal, double jd_natal, int *strength_natal, double asc_natal, double *cusps_natal, ChartObject *obj_natal, int total_obj_natal, double idade, bool *natal_star_active, CalculatedStar *natal_stars, double lon_natal, double elev_natal) {
     int n = 1;
 
    
@@ -7704,7 +7711,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(57, 242, COLOR_BLACK);
         init_pair(58, COLOR_WHITE, COLOR_BLACK);
         init_pair(59, 242, COLOR_BLACK);
-        init_pair(60, 25, TABLE_BKGD_DARK);
+        init_pair(60, 25, 18);
         init_pair(61, 61, 54); // magenta
         init_pair(62, 60, TABLE_BKGD_DARK);
 
@@ -11031,7 +11038,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 } 
                 
                 display_table_data(
-                    mapa_retorno, julian_day, local_time, tipo_time, lat, lon, elev, plots, season_fmt,
+                    mapa_retorno, julian_day, local_time, tipo_time, tz_iana, lat, lon, elev, plots, season_fmt,
                     sanYear, sanMon, sanDay, sanHour, sunrise_time, sunset_time, next_sunrise_time, city, country, 
                     phase, moon_temperament, armc, vertex, east_point, last_hr, last_min, last_sec, chart_name, gender_id, idade
                 );
@@ -12156,7 +12163,7 @@ void open_menu_tables(ContextoMenu *ctx) {
     switch(selected_index) {
         case 0:
             display_table_data(
-                ctx->mapa_retorno, ctx->julian_day, ctx->local_time, ctx->tipo_time, ctx->lat, ctx->lon, ctx->elev, ctx->plots, ctx->season_fmt,
+                ctx->mapa_retorno, ctx->julian_day, ctx->local_time, ctx->tipo_time, ctx->tz_iana, ctx->lat, ctx->lon, ctx->elev, ctx->plots, ctx->season_fmt,
                 ctx->sanYear, ctx->sanMon, ctx->sanDay, ctx->sanHour, ctx->sunrise_time, ctx->sunset_time, ctx->next_sunrise_time, ctx->city, ctx->country, 
                 ctx->phase, ctx->moon_temperament, ctx->armc, ctx->vertex, ctx->east_point, ctx->last_hr, ctx->last_min, ctx->last_sec, ctx->chart_name, ctx->gender_id, ctx->idade
             );

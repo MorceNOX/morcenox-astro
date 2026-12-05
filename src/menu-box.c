@@ -3103,7 +3103,7 @@ void call_chart_now() {
 
     QUICK_CHART = true;
 
-    chart(&city_time, TZ_TIME, SE_GREG_CAL, lat, lon, elev, tz_offset, city, country, true, 1, CHART_NAME, HOUSE_SYSTEM, GENDER, DARK_MODE, false, 0, 0, 0, 0.0, 0.0, NULL, NULL, NULL, -1, -1, NULL, 0.0, NULL, 0.0, NULL, NULL, 0, 0, NULL, NULL, 0.0, 0.0);
+    chart(&city_time, TZ_TIME, SE_GREG_CAL, lat, lon, elev, tz_offset, TZ_IANA, city, country, true, 1, CHART_NAME, HOUSE_SYSTEM, GENDER, DARK_MODE, false, 0, 0, 0, 0.0, 0.0, NULL, NULL, NULL, -1, -1, NULL, 0.0, NULL, 0.0, NULL, NULL, 0, 0, NULL, NULL, 0.0, 0.0);
 }
 
 
@@ -3136,7 +3136,7 @@ void call_chart() {
 
     QUICK_CHART = false;
 
-    chart(&local_time_struct, tipo_time, gregflag, LAT, LON, ELEV, offset_total, CITY, COUNTRY, false, 0, CHART_NAME, HOUSE_SYSTEM, GENDER, DARK_MODE, false, 0, 0, 0, 0.0, 0.0, NULL, NULL, NULL, -1, -1, NULL, 0.0, NULL, 0.0, NULL, NULL, 0, 0, NULL, NULL, 0.0, 0.0);
+    chart(&local_time_struct, tipo_time, gregflag, LAT, LON, ELEV, offset_total, TZ_IANA, CITY, COUNTRY, false, 0, CHART_NAME, HOUSE_SYSTEM, GENDER, DARK_MODE, false, 0, 0, 0, 0.0, 0.0, NULL, NULL, NULL, -1, -1, NULL, 0.0, NULL, 0.0, NULL, NULL, 0, 0, NULL, NULL, 0.0, 0.0);
 }
 
 
