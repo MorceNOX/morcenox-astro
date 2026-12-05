@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:48-0300\n"
+"POT-Creation-Date: 2026-12-02 22:18-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -29,21 +29,21 @@ msgstr "   Ponto Hylegíaco        Longitude       Almuten Calculado"
 msgid "Sol "
 msgstr "Sol "
 
-#: src/almuten.c:561 src/directions.c:1845 src/draw-chart.c:420
-#: src/draw-chart.c:644 src/draw-chart.c:661 src/draw-chart.c:1685
-#: src/draw-chart.c:7270 src/hyleg.c:338
+#: src/almuten.c:561 src/directions.c:1845 src/draw-chart.c:422
+#: src/draw-chart.c:646 src/draw-chart.c:663 src/draw-chart.c:1687
+#: src/draw-chart.c:7317 src/hyleg.c:338
 msgid "Luna"
 msgstr "Lua"
 
-#: src/almuten.c:561 src/draw-chart.c:1616 src/draw-chart.c:7361
-#: src/draw-chart.c:10294 src/draw-chart.c:10369
+#: src/almuten.c:561 src/draw-chart.c:1618 src/draw-chart.c:7408
+#: src/draw-chart.c:10359 src/draw-chart.c:10434
 msgid "Ascendant"
 msgstr "Ascendente"
 
 #: src/almuten.c:561 src/directions.c:3496 src/directions.c:4575
-#: src/draw-chart.c:453 src/draw-chart.c:1620 src/draw-chart.c:7315
-#: src/draw-chart.c:10025 src/draw-chart.c:10043 src/draw-chart.c:10079
-#: src/draw-chart.c:10151 src/draw-chart.c:10269 src/draw-chart.c:10352
+#: src/draw-chart.c:455 src/draw-chart.c:1622 src/draw-chart.c:7362
+#: src/draw-chart.c:10090 src/draw-chart.c:10108 src/draw-chart.c:10144
+#: src/draw-chart.c:10216 src/draw-chart.c:10334 src/draw-chart.c:10417
 msgid "Part of Fortune"
 msgstr "Parte da Fortuna"
 
@@ -55,22 +55,22 @@ msgstr "Sizígia Pré-Natal        "
 msgid "Tie"
 msgstr "Empate"
 
-#: src/almuten.c:606 src/draw-chart.c:2448
+#: src/almuten.c:606 src/draw-chart.c:2450
 msgid "Planetary"
 msgstr "Regente"
 
 #: src/almuten.c:606 src/directions.c:3964 src/directions.c:5058
-#: src/draw-chart.c:2448 src/draw-chart.c:5950 src/selections.c:4776
+#: src/draw-chart.c:2450 src/draw-chart.c:5952 src/selections.c:4776
 msgid "Day"
 msgstr "Dia"
 
-#: src/almuten.c:606 src/draw-chart.c:2448 src/draw-chart.c:5950
-#: src/draw-chart.c:5978
+#: src/almuten.c:606 src/draw-chart.c:2450 src/draw-chart.c:5952
+#: src/draw-chart.c:5980
 msgid "Night"
 msgstr "Noite"
 
-#: src/almuten.c:606 src/draw-chart.c:2448 src/draw-chart.c:5950
-#: src/draw-chart.c:5978 src/selections.c:5085
+#: src/almuten.c:606 src/draw-chart.c:2450 src/draw-chart.c:5952
+#: src/draw-chart.c:5980 src/selections.c:5085
 msgid "Hour"
 msgstr "Hora"
 
@@ -87,7 +87,7 @@ msgstr "(Empate)"
 msgid "Score:  %d"
 msgstr "Pontuação:  %d"
 
-#: src/almuten.c:676 src/draw-chart.c:5987 src/temperament.c:751
+#: src/almuten.c:676 src/draw-chart.c:5989 src/temperament.c:751
 msgid "        Press [i] to Open Interpretation Window"
 msgstr "Press. [i] para Abrir a Janela de Interpretação"
 
@@ -99,8 +99,8 @@ msgstr "Pressione ESC para retornar ao mapa - [i] interpretação"
 msgid " Almuten Figuris Spiritual Guide "
 msgstr "Almuten Figuris Guia Espiritual"
 
-#: src/almuten.c:793 src/almuten.c:1345 src/fixed_stars.c:1953
-#: src/solar_return.c:523 src/solar_return.c:1463
+#: src/almuten.c:793 src/almuten.c:1345 src/fixed_stars.c:1952
+#: src/solar_return.c:561 src/solar_return.c:1501
 msgid " [↓↑|JK: Scroll | Q|ESC: Return to Chart] "
 msgstr " [↓↑|JK: Rolagem | Q|ESC: Retornar ao Mapa] "
 
@@ -123,7 +123,7 @@ msgstr ""
 "elevado, os talentos latentes e o caminho para a maestria interior.\n"
 "\n"
 
-#: src/almuten.c:831 src/solar_return.c:567
+#: src/almuten.c:831 src/solar_return.c:605
 msgid ""
 "CO-REGENCY DETECTED: Spiritual Conjunction\n"
 "\n"
@@ -131,7 +131,7 @@ msgstr ""
 "CO-REGÊNCIA DETECTADA: Conjunção Espiritual\n"
 "\n"
 
-#: src/almuten.c:836 src/solar_return.c:572
+#: src/almuten.c:836 src/solar_return.c:610
 #, c-format
 msgid ""
 "Your chart presents a rare cosmic occurrence: a shared throne. Multiple "
@@ -866,16 +866,16 @@ msgid "Gender"
 msgstr "Gênero"
 
 #: src/arabic_parts.c:517 src/arabic_parts.c:1092 src/arabic_parts.c:1874
-#: src/draw-chart.c:2401 src/selections.c:4173
+#: src/draw-chart.c:2403 src/selections.c:4173
 msgid "Masculine"
 msgstr "Masculino"
 
 #: src/arabic_parts.c:517 src/arabic_parts.c:1092 src/arabic_parts.c:1874
-#: src/draw-chart.c:2401 src/selections.c:4173
+#: src/draw-chart.c:2403 src/selections.c:4173
 msgid "Feminine"
 msgstr "Feminino"
 
-#: src/arabic_parts.c:517 src/arabic_parts.c:1092 src/draw-chart.c:2401
+#: src/arabic_parts.c:517 src/arabic_parts.c:1092 src/draw-chart.c:2403
 #: src/selections.c:1660 src/selections.c:4173
 msgid "Neuter"
 msgstr "Neutro"
@@ -884,13 +884,13 @@ msgstr "Neutro"
 msgid "Part Name"
 msgstr "Nome da Parte"
 
-#: src/arabic_parts.c:528 src/arabic_parts.c:1103 src/draw-chart.c:3703
-#: src/draw-chart.c:4575 src/fixed_stars.c:1467
+#: src/arabic_parts.c:528 src/arabic_parts.c:1103 src/draw-chart.c:3705
+#: src/draw-chart.c:4577 src/fixed_stars.c:1466
 msgid "Position"
 msgstr "Posição"
 
-#: src/arabic_parts.c:529 src/arabic_parts.c:1104 src/draw-chart.c:2546
-#: src/draw-chart.c:3708 src/draw-chart.c:4576 src/profections.c:292
+#: src/arabic_parts.c:529 src/arabic_parts.c:1104 src/draw-chart.c:2548
+#: src/draw-chart.c:3710 src/draw-chart.c:4578 src/profections.c:292
 #: src/profections.c:750
 msgid "House"
 msgstr "Casa"
@@ -920,12 +920,12 @@ msgid "Use [↑/↓] Select | [e] Edit | [i] Include | [d] Delete | [x] Aspects.
 msgstr ""
 "Use [↑/↓] Seleciona | [e] Editar | [i] Incluir | [d] Excluir | [x] Aspectos."
 
-#: src/arabic_parts.c:694 src/arabic_parts.c:1212 src/draw-chart.c:4478
-#: src/draw-chart.c:5754 src/draw-chart.c:6917 src/firdaria.c:464
-#: src/fixed_stars.c:785 src/fixed_stars.c:828 src/fixed_stars.c:851
-#: src/fixed_stars.c:873 src/fixed_stars.c:895 src/fixed_stars.c:949
-#: src/fixed_stars.c:997 src/fixed_stars.c:1068 src/hyleg.c:844
-#: src/hyleg.c:1201 src/mind.c:331 src/solar_return.c:2093
+#: src/arabic_parts.c:694 src/arabic_parts.c:1212 src/draw-chart.c:4480
+#: src/draw-chart.c:5756 src/draw-chart.c:6919 src/firdaria.c:464
+#: src/fixed_stars.c:784 src/fixed_stars.c:827 src/fixed_stars.c:850
+#: src/fixed_stars.c:872 src/fixed_stars.c:894 src/fixed_stars.c:948
+#: src/fixed_stars.c:996 src/fixed_stars.c:1067 src/hyleg.c:844
+#: src/hyleg.c:1201 src/mind.c:331 src/solar_return.c:2131
 msgid "Press ESC to return to chart"
 msgstr "Pressione ESC para retornar ao mapa"
 
@@ -1153,98 +1153,98 @@ msgstr "Falha ao persistir os dados!"
 msgid "Mundane"
 msgstr "Mundana"
 
-#: src/directions.c:1842 src/draw-chart.c:417 src/draw-chart.c:643
-#: src/draw-chart.c:660 src/draw-chart.c:1693 src/draw-chart.c:7270
+#: src/directions.c:1842 src/draw-chart.c:419 src/draw-chart.c:645
+#: src/draw-chart.c:662 src/draw-chart.c:1695 src/draw-chart.c:7317
 #: src/hyleg.c:337
 msgid "Sol"
 msgstr "Sol"
 
-#: src/directions.c:1842 src/draw-chart.c:417 src/draw-chart.c:7799
+#: src/directions.c:1842 src/draw-chart.c:419 src/draw-chart.c:7846
 #: src/firdaria.c:97 src/hyleg.c:337 src/profections.c:651
-#: src/solar_return.c:1327 src/solar_return.c:1496
+#: src/solar_return.c:1365 src/solar_return.c:1534
 msgid "Sun"
 msgstr "Sol"
 
-#: src/directions.c:1845 src/draw-chart.c:420 src/draw-chart.c:7802
+#: src/directions.c:1845 src/draw-chart.c:422 src/draw-chart.c:7849
 #: src/firdaria.c:98 src/hyleg.c:338 src/profections.c:650
-#: src/solar_return.c:1327 src/solar_return.c:1496
+#: src/solar_return.c:1365 src/solar_return.c:1534
 msgid "Moon"
 msgstr "Lua"
 
-#: src/directions.c:1848 src/draw-chart.c:423 src/draw-chart.c:645
-#: src/draw-chart.c:662 src/draw-chart.c:1725 src/draw-chart.c:7270
-#: src/draw-chart.c:7801 src/firdaria.c:99 src/hyleg.c:339
-#: src/profections.c:649 src/solar_return.c:1327 src/solar_return.c:1496
+#: src/directions.c:1848 src/draw-chart.c:425 src/draw-chart.c:647
+#: src/draw-chart.c:664 src/draw-chart.c:1727 src/draw-chart.c:7317
+#: src/draw-chart.c:7848 src/firdaria.c:99 src/hyleg.c:339
+#: src/profections.c:649 src/solar_return.c:1365 src/solar_return.c:1534
 msgid "Mercury"
 msgstr "Mercúrio"
 
 #: src/directions.c:1851 src/directions.c:4028 src/directions.c:5117
-#: src/draw-chart.c:426 src/draw-chart.c:646 src/draw-chart.c:663
-#: src/draw-chart.c:1677 src/draw-chart.c:7271 src/draw-chart.c:7800
+#: src/draw-chart.c:428 src/draw-chart.c:648 src/draw-chart.c:665
+#: src/draw-chart.c:1679 src/draw-chart.c:7318 src/draw-chart.c:7847
 #: src/firdaria.c:100 src/hyleg.c:340 src/hyleg.c:486 src/profections.c:648
-#: src/solar_return.c:1327 src/solar_return.c:1496 src/solar_return.c:1558
-#: src/solar_return.c:1716
+#: src/solar_return.c:1365 src/solar_return.c:1534 src/solar_return.c:1596
+#: src/solar_return.c:1754
 msgid "Venus"
 msgstr "Vênus"
 
 #: src/directions.c:1854 src/directions.c:4018 src/directions.c:5107
-#: src/draw-chart.c:429 src/draw-chart.c:647 src/draw-chart.c:664
-#: src/draw-chart.c:1701 src/draw-chart.c:7271 src/draw-chart.c:7805
+#: src/draw-chart.c:431 src/draw-chart.c:649 src/draw-chart.c:666
+#: src/draw-chart.c:1703 src/draw-chart.c:7318 src/draw-chart.c:7852
 #: src/firdaria.c:101 src/hyleg.c:341 src/hyleg.c:489 src/profections.c:647
-#: src/solar_return.c:1327 src/solar_return.c:1496 src/solar_return.c:1555
-#: src/solar_return.c:1713
+#: src/solar_return.c:1365 src/solar_return.c:1534 src/solar_return.c:1593
+#: src/solar_return.c:1751
 msgid "Mars"
 msgstr "Marte"
 
 #: src/directions.c:1857 src/directions.c:4027 src/directions.c:5116
-#: src/draw-chart.c:432 src/draw-chart.c:648 src/draw-chart.c:665
-#: src/draw-chart.c:1709 src/draw-chart.c:7271 src/draw-chart.c:7804
+#: src/draw-chart.c:434 src/draw-chart.c:650 src/draw-chart.c:667
+#: src/draw-chart.c:1711 src/draw-chart.c:7318 src/draw-chart.c:7851
 #: src/firdaria.c:102 src/hyleg.c:342 src/hyleg.c:486 src/profections.c:652
-#: src/solar_return.c:1327 src/solar_return.c:1496 src/solar_return.c:1558
-#: src/solar_return.c:1716
+#: src/solar_return.c:1365 src/solar_return.c:1534 src/solar_return.c:1596
+#: src/solar_return.c:1754
 msgid "Jupiter"
 msgstr "Júpiter"
 
 #: src/directions.c:1860 src/directions.c:4019 src/directions.c:5108
-#: src/draw-chart.c:435 src/draw-chart.c:649 src/draw-chart.c:666
-#: src/draw-chart.c:1717 src/draw-chart.c:7272 src/draw-chart.c:7803
+#: src/draw-chart.c:437 src/draw-chart.c:651 src/draw-chart.c:668
+#: src/draw-chart.c:1719 src/draw-chart.c:7319 src/draw-chart.c:7850
 #: src/firdaria.c:103 src/hyleg.c:343 src/hyleg.c:489 src/profections.c:653
-#: src/solar_return.c:1327 src/solar_return.c:1496 src/solar_return.c:1555
-#: src/solar_return.c:1713
+#: src/solar_return.c:1365 src/solar_return.c:1534 src/solar_return.c:1593
+#: src/solar_return.c:1751
 msgid "Saturn"
 msgstr "Saturno"
 
-#: src/directions.c:1863 src/draw-chart.c:438 src/draw-chart.c:650
-#: src/draw-chart.c:667 src/draw-chart.c:1662 src/draw-chart.c:7272
-#: src/solar_return.c:1496
+#: src/directions.c:1863 src/draw-chart.c:440 src/draw-chart.c:652
+#: src/draw-chart.c:669 src/draw-chart.c:1664 src/draw-chart.c:7319
+#: src/solar_return.c:1534
 msgid "Uranus"
 msgstr "Urano"
 
-#: src/directions.c:1866 src/draw-chart.c:441 src/draw-chart.c:651
-#: src/draw-chart.c:668 src/draw-chart.c:1647 src/draw-chart.c:7272
-#: src/solar_return.c:1496
+#: src/directions.c:1866 src/draw-chart.c:443 src/draw-chart.c:653
+#: src/draw-chart.c:670 src/draw-chart.c:1649 src/draw-chart.c:7319
+#: src/solar_return.c:1534
 msgid "Neptune"
 msgstr "Netuno"
 
-#: src/directions.c:1869 src/draw-chart.c:444 src/draw-chart.c:652
-#: src/draw-chart.c:669 src/draw-chart.c:1632 src/draw-chart.c:7273
-#: src/solar_return.c:1496
+#: src/directions.c:1869 src/draw-chart.c:446 src/draw-chart.c:654
+#: src/draw-chart.c:671 src/draw-chart.c:1634 src/draw-chart.c:7320
+#: src/solar_return.c:1534
 msgid "Pluto"
 msgstr "Plutão"
 
 #: src/directions.c:1872 src/directions.c:1896 src/directions.c:4029
-#: src/directions.c:5118 src/draw-chart.c:447 src/draw-chart.c:653
-#: src/draw-chart.c:670 src/draw-chart.c:1733 src/draw-chart.c:7273
-#: src/firdaria.c:104 src/solar_return.c:1496 src/solar_return.c:1558
-#: src/solar_return.c:1716
+#: src/directions.c:5118 src/draw-chart.c:449 src/draw-chart.c:655
+#: src/draw-chart.c:672 src/draw-chart.c:1735 src/draw-chart.c:7320
+#: src/firdaria.c:104 src/solar_return.c:1534 src/solar_return.c:1596
+#: src/solar_return.c:1754
 msgid "North Node"
 msgstr "Nodo Norte"
 
 #: src/directions.c:1875 src/directions.c:1897 src/directions.c:4020
-#: src/directions.c:5109 src/draw-chart.c:450 src/draw-chart.c:654
-#: src/draw-chart.c:671 src/draw-chart.c:1733 src/draw-chart.c:7273
-#: src/firdaria.c:105 src/solar_return.c:1496 src/solar_return.c:1555
-#: src/solar_return.c:1713
+#: src/directions.c:5109 src/draw-chart.c:452 src/draw-chart.c:656
+#: src/draw-chart.c:673 src/draw-chart.c:1735 src/draw-chart.c:7320
+#: src/firdaria.c:105 src/solar_return.c:1534 src/solar_return.c:1593
+#: src/solar_return.c:1751
 msgid "South Node"
 msgstr "Nodo Sul"
 
@@ -1288,13 +1288,13 @@ msgstr "ArcSV-RA"
 msgid "TSArcRA-Birth"
 msgstr "ArcSV-RA-Aniv"
 
-#: src/directions.c:3425 src/fixed_stars.c:597 src/fixed_stars.c:636
-#: src/fixed_stars.c:648 src/fixed_stars.c:682
+#: src/directions.c:3425 src/fixed_stars.c:596 src/fixed_stars.c:635
+#: src/fixed_stars.c:647 src/fixed_stars.c:681
 msgid "Planet"
 msgstr "Planeta"
 
 #: src/directions.c:3426 src/directions.c:4007 src/directions.c:5096
-#: src/draw-chart.c:4588
+#: src/draw-chart.c:4590
 msgid "Term"
 msgstr "Termo"
 
@@ -1516,7 +1516,7 @@ msgstr " Direções Primárias às Partes Árabes "
 msgid "Topo"
 msgstr "Topo"
 
-#: src/directions.c:5649 src/draw-chart.c:5365
+#: src/directions.c:5649 src/draw-chart.c:5367
 msgid "Placidus"
 msgstr "Placidus"
 
@@ -1602,494 +1602,506 @@ msgstr "Quantidade de Direções"
 msgid "Directions metadata exported to file:"
 msgstr "Metadados exportados para arquivo:"
 
-#: src/draw-chart.c:447
+#: src/draw-chart.c:449
 msgid "Caput Draconis"
 msgstr "Cabeça do Dragão"
 
-#: src/draw-chart.c:450
+#: src/draw-chart.c:452
 msgid "Cauda Draconis"
 msgstr "Cauda do Dragão"
 
-#: src/draw-chart.c:672
+#: src/draw-chart.c:674
 msgid "?"
 msgstr "?"
 
-#: src/draw-chart.c:810 src/draw-chart.c:823 src/draw-chart.c:831
+#: src/draw-chart.c:812 src/draw-chart.c:825 src/draw-chart.c:833
 msgid "🌑 New Moon"
 msgstr "🌑 Lua Nova"
 
-#: src/draw-chart.c:811 src/draw-chart.c:824
+#: src/draw-chart.c:813 src/draw-chart.c:826
 msgid "🌘 Waxing Crescent"
 msgstr "🌘 Crescente Côncava"
 
-#: src/draw-chart.c:812 src/draw-chart.c:825
+#: src/draw-chart.c:814 src/draw-chart.c:827
 msgid "🌗 First Quarter"
 msgstr "🌗 Quarto Crescente"
 
-#: src/draw-chart.c:813 src/draw-chart.c:826
+#: src/draw-chart.c:815 src/draw-chart.c:828
 msgid "🌖 Waxing Gibbous"
 msgstr "🌖 Crescente Convexa"
 
-#: src/draw-chart.c:814 src/draw-chart.c:827
+#: src/draw-chart.c:816 src/draw-chart.c:829
 msgid "🌕 Full Moon"
 msgstr "🌕 Lua Cheia"
 
-#: src/draw-chart.c:815 src/draw-chart.c:828
+#: src/draw-chart.c:817 src/draw-chart.c:830
 msgid "🌔 Waning Gibbous"
 msgstr "🌔 Minguante Convexa"
 
-#: src/draw-chart.c:816 src/draw-chart.c:829
+#: src/draw-chart.c:818 src/draw-chart.c:831
 msgid "🌓 Last Quarter"
 msgstr "🌓 Quarto Minguante"
 
-#: src/draw-chart.c:817 src/draw-chart.c:830
+#: src/draw-chart.c:819 src/draw-chart.c:832
 msgid "🌒 Waning Crescent"
 msgstr "🌒 Minguante Côncava"
 
-#: src/draw-chart.c:1617 src/draw-chart.c:7384 src/draw-chart.c:10295
-#: src/draw-chart.c:10370
+#: src/draw-chart.c:1619 src/draw-chart.c:7431 src/draw-chart.c:10360
+#: src/draw-chart.c:10435
 msgid "Midheaven"
 msgstr "Meio-do-Céu"
 
-#: src/draw-chart.c:1618 src/draw-chart.c:7430 src/draw-chart.c:10295
-#: src/draw-chart.c:10370
+#: src/draw-chart.c:1620 src/draw-chart.c:7477 src/draw-chart.c:10360
+#: src/draw-chart.c:10435
 msgid "Nadir"
 msgstr "Fundo-do-Céu"
 
-#: src/draw-chart.c:1619 src/draw-chart.c:7407 src/draw-chart.c:10294
-#: src/draw-chart.c:10369
+#: src/draw-chart.c:1621 src/draw-chart.c:7454 src/draw-chart.c:10359
+#: src/draw-chart.c:10434
 msgid "Descendant"
 msgstr "Descendente"
 
-#: src/draw-chart.c:1621 src/draw-chart.c:7338 src/draw-chart.c:10229
-#: src/draw-chart.c:10312
+#: src/draw-chart.c:1623 src/draw-chart.c:7385 src/draw-chart.c:10294
+#: src/draw-chart.c:10377
 msgid "SAN"
 msgstr "SAN"
 
-#: src/draw-chart.c:1622 src/draw-chart.c:7453
+#: src/draw-chart.c:1624 src/draw-chart.c:7500
 msgid "Vertex"
 msgstr "Vértex"
 
-#: src/draw-chart.c:2426 src/draw-chart.c:2492 src/fixed_stars.c:602
-#: src/fixed_stars.c:687
+#: src/draw-chart.c:2428 src/draw-chart.c:2494 src/fixed_stars.c:601
+#: src/fixed_stars.c:686
 msgid "Time"
 msgstr "Horário"
 
-#: src/draw-chart.c:2426 src/draw-chart.c:2492
+#: src/draw-chart.c:2428 src/draw-chart.c:2494
 msgid "Local"
 msgstr "Local"
 
-#: src/draw-chart.c:2433
+#: src/draw-chart.c:2428
+msgid "LMT"
+msgstr "LMT"
+
+#: src/draw-chart.c:2428
+msgid "UTC"
+msgstr "UTC"
+
+#: src/draw-chart.c:2435
 msgid "Sunrise"
 msgstr "Nascer-do-Sol"
 
-#: src/draw-chart.c:2434
+#: src/draw-chart.c:2436
 msgid " Sunset"
 msgstr "   Pôr-do-Sol"
 
-#: src/draw-chart.c:2440
+#: src/draw-chart.c:2442
 msgid "  Hour (Day)"
 msgstr " Hora Diurna"
 
-#: src/draw-chart.c:2441
+#: src/draw-chart.c:2443
 msgid "Hour (Night)"
 msgstr "Hora Noturna"
 
-#: src/draw-chart.c:2442
+#: src/draw-chart.c:2444
 msgid "Houses"
 msgstr "Casas"
 
-#: src/draw-chart.c:2446
+#: src/draw-chart.c:2448
 msgid "Syzygy"
 msgstr "Sizígia"
 
-#: src/draw-chart.c:2447
+#: src/draw-chart.c:2449
 msgid "Moon Phase"
 msgstr "Fase da Lua"
 
-#: src/draw-chart.c:2450
+#: src/draw-chart.c:2452
 msgid "Sun Clock"
 msgstr "Rel. de Sol"
 
-#: src/draw-chart.c:2454
+#: src/draw-chart.c:2456
 msgid "Radix Confrontation: C | Annual Transits: T "
 msgstr "Confrontação Radix: C | Trânsitos do Ano: T"
 
-#: src/draw-chart.c:2455
+#: src/draw-chart.c:2457
 msgid "Anim: A | Parts SR/Radix: P | Stars Activ: O "
 msgstr "Anim: A | Partes RS/Radix: P | Estrelas Ativ: O"
 
-#: src/draw-chart.c:2458
+#: src/draw-chart.c:2460
 msgid "Anim: A ␣  | Menu: M "
 msgstr "Anim: A ␣  | Menu: M "
 
-#: src/draw-chart.c:2461
+#: src/draw-chart.c:2463
 msgid "Aspect: / *| Speed: ]/[ | Quit: Q "
 msgstr "Aspecto: /*| Veloc: ]/[ | Sair: Q "
 
-#: src/draw-chart.c:2464 src/draw-chart.c:11305 src/draw-chart.c:11316
+#: src/draw-chart.c:2466 src/draw-chart.c:11385 src/draw-chart.c:11396
 msgid "[    MENU    ]"
 msgstr "[    MENU    ]"
 
-#: src/draw-chart.c:2477
+#: src/draw-chart.c:2479
 msgid " Action: F1..F12, 0..9, I,X,V,S,F,Y "
 msgstr " Ação: F1..F12, 0..9, I,X,V,S,F,Y "
 
-#: src/draw-chart.c:2478
+#: src/draw-chart.c:2480
 msgid " Houses: H | Terms: B | Decans: D "
 msgstr " Casas: H | Termos: B | Decans: D "
 
-#: src/draw-chart.c:2479
+#: src/draw-chart.c:2481
 msgid "      Aspect Ratio: "
 msgstr "           Aspecto: "
 
-#: src/draw-chart.c:2484
+#: src/draw-chart.c:2486
 msgid "▶️  Running"
 msgstr "▶️  Rodando"
 
-#: src/draw-chart.c:2484 src/draw-chart.c:10689 src/draw-chart.c:10732
-#: src/draw-chart.c:10745 src/draw-chart.c:10759 src/draw-chart.c:10772
-#: src/draw-chart.c:10812 src/draw-chart.c:10825 src/draw-chart.c:10839
-#: src/draw-chart.c:10920 src/draw-chart.c:10935 src/draw-chart.c:10948
-#: src/draw-chart.c:10959 src/draw-chart.c:10970 src/draw-chart.c:10981
-#: src/draw-chart.c:10992 src/draw-chart.c:11004 src/draw-chart.c:11017
-#: src/draw-chart.c:11030 src/draw-chart.c:11044 src/draw-chart.c:11058
-#: src/draw-chart.c:11072 src/draw-chart.c:11086 src/draw-chart.c:11099
-#: src/draw-chart.c:11112 src/draw-chart.c:11134 src/draw-chart.c:11161
-#: src/draw-chart.c:11173 src/draw-chart.c:11204 src/draw-chart.c:11226
-#: src/draw-chart.c:11299
+#: src/draw-chart.c:2486 src/draw-chart.c:10769 src/draw-chart.c:10812
+#: src/draw-chart.c:10825 src/draw-chart.c:10839 src/draw-chart.c:10852
+#: src/draw-chart.c:10892 src/draw-chart.c:10905 src/draw-chart.c:10919
+#: src/draw-chart.c:11000 src/draw-chart.c:11015 src/draw-chart.c:11028
+#: src/draw-chart.c:11039 src/draw-chart.c:11050 src/draw-chart.c:11061
+#: src/draw-chart.c:11072 src/draw-chart.c:11084 src/draw-chart.c:11097
+#: src/draw-chart.c:11110 src/draw-chart.c:11124 src/draw-chart.c:11138
+#: src/draw-chart.c:11152 src/draw-chart.c:11166 src/draw-chart.c:11179
+#: src/draw-chart.c:11192 src/draw-chart.c:11214 src/draw-chart.c:11241
+#: src/draw-chart.c:11253 src/draw-chart.c:11284 src/draw-chart.c:11306
+#: src/draw-chart.c:11379
 msgid "⏸️  Stopped"
 msgstr "⏸️  Parado "
 
-#: src/draw-chart.c:2495
+#: src/draw-chart.c:2497
 msgid "Speed Animation"
 msgstr "Veloc. Animação"
 
-#: src/draw-chart.c:2770
+#: src/draw-chart.c:2772
 msgid "Aries"
 msgstr "Áries"
 
-#: src/draw-chart.c:2771
+#: src/draw-chart.c:2773
 msgid "Taurus"
 msgstr "Touro"
 
-#: src/draw-chart.c:2772
+#: src/draw-chart.c:2774
 msgid "Gemini"
 msgstr "Gêmeos"
 
-#: src/draw-chart.c:2773
+#: src/draw-chart.c:2775
 msgid "Cancer"
 msgstr "Câncer"
 
-#: src/draw-chart.c:2774
+#: src/draw-chart.c:2776
 msgid "Leo"
 msgstr "Leão"
 
-#: src/draw-chart.c:2775
+#: src/draw-chart.c:2777
 msgid "Virgo"
 msgstr "Virgem"
 
-#: src/draw-chart.c:2776
+#: src/draw-chart.c:2778
 msgid "Libra"
 msgstr "Libra"
 
-#: src/draw-chart.c:2777
+#: src/draw-chart.c:2779
 msgid "Scorpio"
 msgstr "Escorpião"
 
-#: src/draw-chart.c:2778
+#: src/draw-chart.c:2780
 msgid "Sagittarius"
 msgstr "Sagitário"
 
-#: src/draw-chart.c:2779
+#: src/draw-chart.c:2781
 msgid "Capricorn"
 msgstr "Capricórnio"
 
-#: src/draw-chart.c:2780
+#: src/draw-chart.c:2782
 msgid "Aquarius"
 msgstr "Aquário"
 
-#: src/draw-chart.c:2781
+#: src/draw-chart.c:2783
 msgid "Pisces"
 msgstr "Peixes"
 
-#: src/draw-chart.c:2834 src/draw-chart.c:2838 src/draw-chart.c:2842
+#: src/draw-chart.c:2836 src/draw-chart.c:2840 src/draw-chart.c:2844
 #: src/motivation.c:432 src/temperament.c:71 src/temperament.c:664
 #: src/temperament.c:670 src/temperament.c:683 src/temperament.c:701
 #, c-format
 msgid "Fire"
 msgstr "Fogo"
 
-#: src/draw-chart.c:2835 src/draw-chart.c:2839 src/draw-chart.c:2843
+#: src/draw-chart.c:2837 src/draw-chart.c:2841 src/draw-chart.c:2845
 #: src/motivation.c:436 src/temperament.c:74 src/temperament.c:665
 #: src/temperament.c:673 src/temperament.c:689 src/temperament.c:709
 #, c-format
 msgid "Earth"
 msgstr "Terra"
 
-#: src/draw-chart.c:2836 src/draw-chart.c:2840 src/draw-chart.c:2844
+#: src/draw-chart.c:2838 src/draw-chart.c:2842 src/draw-chart.c:2846
 #: src/motivation.c:440 src/temperament.c:73 src/temperament.c:658
 #: src/temperament.c:672 src/temperament.c:682 src/temperament.c:697
 #, c-format
 msgid "Air"
 msgstr "Ar"
 
-#: src/draw-chart.c:2837 src/draw-chart.c:2841 src/draw-chart.c:2845
+#: src/draw-chart.c:2839 src/draw-chart.c:2843 src/draw-chart.c:2847
 #: src/motivation.c:445 src/temperament.c:72 src/temperament.c:659
 #: src/temperament.c:671 src/temperament.c:688 src/temperament.c:705
 #, c-format
 msgid "Water"
 msgstr "Água"
 
-#: src/draw-chart.c:2952
+#: src/draw-chart.c:2954
 msgid " Planetary Energy Profile "
 msgstr " Perfil de Energia Planetária "
 
-#: src/draw-chart.c:2977
+#: src/draw-chart.c:2979
 msgid ""
 "Planet               Bar Chart Representation                        Points"
 msgstr ""
 "Planeta              Representação do Gráfico de Barras              Pontos"
 
-#: src/draw-chart.c:3049
+#: src/draw-chart.c:3051
 msgid "Press Q or ESC to return - Use [↓↑ / JK] to scroll"
 msgstr "Pressione Q ou ESC para retornar - Use [↓↑ / JK] para rolar"
 
-#: src/draw-chart.c:3316
+#: src/draw-chart.c:3318
 msgid " Planetary Strength "
 msgstr " Força Planetária "
 
-#: src/draw-chart.c:3338
+#: src/draw-chart.c:3340
 msgid ""
 "Planet    Essential    Accidental        Score          Weight        "
 "Strength"
 msgstr ""
 "Planeta   Essencial    Acidental         Pontuação      Peso          Força"
 
-#: src/draw-chart.c:3403
+#: src/draw-chart.c:3405
 msgid "Press Q or ESC to return - [↓↑] to scroll"
 msgstr "Pressione Q ou ESC para retornar - Use [↓↑] para rolar"
 
-#: src/draw-chart.c:3679
+#: src/draw-chart.c:3681
 msgid " Accidental Dignities "
 msgstr " Dignidades Acidentais "
 
-#: src/draw-chart.c:3702 src/draw-chart.c:4574 src/draw-chart.c:5109
+#: src/draw-chart.c:3704 src/draw-chart.c:4576 src/draw-chart.c:5111
 msgid "Object"
 msgstr "Objeto"
 
-#: src/draw-chart.c:3704
+#: src/draw-chart.c:3706
 msgid "Ess"
 msgstr "Ess"
 
-#: src/draw-chart.c:3705
+#: src/draw-chart.c:3707
 msgid "Acc"
 msgstr "Aci"
 
-#: src/draw-chart.c:3706 src/draw-chart.c:4577
+#: src/draw-chart.c:3708 src/draw-chart.c:4579
 msgid "Mov"
 msgstr "Mov"
 
-#: src/draw-chart.c:3707 src/draw-chart.c:4578
+#: src/draw-chart.c:3709 src/draw-chart.c:4580
 msgid "Speed"
 msgstr "Veloc"
 
-#: src/draw-chart.c:3709
+#: src/draw-chart.c:3711
 msgid "State / Conditions"
 msgstr "Estado / Condição"
 
-#: src/draw-chart.c:3710
+#: src/draw-chart.c:3712
 msgid "Aspects (B/M)"
 msgstr "Aspectos (B/M)"
 
-#: src/draw-chart.c:3712 src/draw-chart.c:4599
+#: src/draw-chart.c:3714 src/draw-chart.c:4601
 msgid "Mut.Rec"
 msgstr "Rec.Mút"
 
-#: src/draw-chart.c:3811
+#: src/draw-chart.c:3813
 msgid "Sta"
 msgstr "Est"
 
-#: src/draw-chart.c:3821
+#: src/draw-chart.c:3823
 msgid "Fast"
 msgstr "Rápido"
 
-#: src/draw-chart.c:3821
+#: src/draw-chart.c:3823
 msgid "Mean"
 msgstr "Médio"
 
-#: src/draw-chart.c:3821
+#: src/draw-chart.c:3823
 msgid "Slow"
 msgstr "Lento"
 
-#: src/draw-chart.c:3876
+#: src/draw-chart.c:3878
 msgid "VoC "
 msgstr "VdC "
 
-#: src/draw-chart.c:3883
+#: src/draw-chart.c:3885
 msgid "Siege "
 msgstr "Cerco "
 
-#: src/draw-chart.c:3894
+#: src/draw-chart.c:3896
 msgid "Joy "
 msgstr "Júb "
 
-#: src/draw-chart.c:3899
+#: src/draw-chart.c:3901
 msgid "JoyS "
 msgstr "JúbS "
 
-#: src/draw-chart.c:3906
+#: src/draw-chart.c:3908
 msgid "ViaCb "
 msgstr "ViaCb "
 
-#: src/draw-chart.c:3921 src/draw-chart.c:3928
+#: src/draw-chart.c:3923 src/draw-chart.c:3930
 msgid "Occid "
 msgstr "Ocid "
 
-#: src/draw-chart.c:3988
+#: src/draw-chart.c:3990
 msgid "Press ESC/Q to close - F3 Strength - F4 Energy Profile - [↓↑/JK] Scroll"
 msgstr ""
 "Pressione Q/ESC retornar - F3 Força - F4 Perfil de Energia - [↓↑/JK] rolar"
 
-#: src/draw-chart.c:4312
+#: src/draw-chart.c:4314
 msgid " Chart Data "
 msgstr " Dados do Mapa "
 
-#: src/draw-chart.c:4344
+#: src/draw-chart.c:4346
 #, c-format
 msgid "%s (Age: %8.4f)"
 msgstr "%s (Idade: %8.4f)"
 
-#: src/draw-chart.c:4344
+#: src/draw-chart.c:4346
 msgid "Solar Revolution Chart"
 msgstr "Mapa de Revolução Solar"
 
-#: src/draw-chart.c:4349
+#: src/draw-chart.c:4351
 msgid "Radix Chart"
 msgstr "Mapa Radical"
 
-#: src/draw-chart.c:4352
+#: src/draw-chart.c:4354
 msgid "Location:"
 msgstr "Localidade:"
 
-#: src/draw-chart.c:4356
+#: src/draw-chart.c:4358
 msgid "Time: "
 msgstr "Horário:"
 
-#: src/draw-chart.c:4360
+#: src/draw-chart.c:4362
 msgid "Julian Day: "
 msgstr "Dia Juliano:"
 
-#: src/draw-chart.c:4370
+#: src/draw-chart.c:4372
 msgid "Sidereal Time: "
 msgstr "Hora Sideral:"
 
-#: src/draw-chart.c:4379
+#: src/draw-chart.c:4381
 msgid "Obliquity of Ecliptic:"
 msgstr "Obliquidade da Eclíptica:"
 
-#: src/draw-chart.c:4392
+#: src/draw-chart.c:4394
 msgid "Sunrise:"
 msgstr "Nascer-do-Sol:"
 
-#: src/draw-chart.c:4396
+#: src/draw-chart.c:4398
 msgid "Sunset:"
 msgstr "Pôr-do-Sol:"
 
-#: src/draw-chart.c:4406
+#: src/draw-chart.c:4403
+msgid "Next Sunrise:"
+msgstr "Próx.Nasc.Sol:"
+
+#: src/draw-chart.c:4408
 msgid "Local Apparent Solar Time:"
 msgstr "Horário Solar Aparente Local:"
 
-#: src/draw-chart.c:4410
+#: src/draw-chart.c:4412
 msgid "Moon Phase:"
 msgstr "Fase da Lua:"
 
-#: src/draw-chart.c:4415
+#: src/draw-chart.c:4417
 msgid "Syzygy Ante-Nativitatem:"
 msgstr "Sizígia Pré-Natal (SAN):"
 
-#: src/draw-chart.c:4430
+#: src/draw-chart.c:4432
 msgid "Conjunctional pre-natal syzygy - New Moon"
 msgstr "Sizígia pré-natal conjuncional - Nova"
 
-#: src/draw-chart.c:4433
+#: src/draw-chart.c:4435
 msgid "Preventional pre-natal syzygy - Full Moon"
 msgstr "Sizígia pré-natal prevencional - Cheia"
 
-#: src/draw-chart.c:4437
+#: src/draw-chart.c:4439
 msgid "Astrological Season:"
 msgstr "Estação do Ano:"
 
-#: src/draw-chart.c:4439
+#: src/draw-chart.c:4441
 #, c-format
 msgid "%s (North Hemisphere)"
 msgstr "%s (Hemisfério Norte)"
 
-#: src/draw-chart.c:4447
+#: src/draw-chart.c:4449
 msgid "Vertex: "
 msgstr "Vértex: "
 
-#: src/draw-chart.c:4453
+#: src/draw-chart.c:4455
 msgid "East Point: "
 msgstr "Ascendente Equatorial: "
 
-#: src/draw-chart.c:4462
+#: src/draw-chart.c:4464
 msgid "Diurnal chart (Civil time)"
 msgstr "Mapa Diurno (Horário civil)"
 
-#: src/draw-chart.c:4465
+#: src/draw-chart.c:4467
 msgid "Nocturnal chart (Civil time)"
 msgstr "Mapa Noturno (Horário civil)"
 
-#: src/draw-chart.c:4469
+#: src/draw-chart.c:4471
 msgid "Diurnal chart (Astronomical time)"
 msgstr "Mapa Diurno (Horário astronômico)"
 
-#: src/draw-chart.c:4472
+#: src/draw-chart.c:4474
 msgid "Nocturnal chart (Astronomical time)"
 msgstr "Mapa Noturno (Horário astronômico)"
 
-#: src/draw-chart.c:4475
+#: src/draw-chart.c:4477
 msgid "Masculine chart"
 msgstr "Mapa Masculino"
 
-#: src/draw-chart.c:4475
+#: src/draw-chart.c:4477
 msgid "Feminine chart"
 msgstr "Mapa Feminino"
 
-#: src/draw-chart.c:4475
+#: src/draw-chart.c:4477
 msgid "Neuter gender chart"
 msgstr "Mapa de Gênero Neutro"
 
-#: src/draw-chart.c:4553
+#: src/draw-chart.c:4555
 msgid " Dignities & Rulership "
 msgstr " Dignidades & Regências "
 
-#: src/draw-chart.c:4579
+#: src/draw-chart.c:4581
 msgid "Dignity"
 msgstr "Dignidade"
 
-#: src/draw-chart.c:4580
+#: src/draw-chart.c:4582
 msgid "Gen/Sect/Quad"
 msgstr "Gên/Seita/Quad"
 
-#: src/draw-chart.c:4581 src/draw-chart.c:9585
+#: src/draw-chart.c:4583 src/draw-chart.c:9650
 msgid "Orient"
 msgstr "Orient"
 
-#: src/draw-chart.c:4584
+#: src/draw-chart.c:4586
 msgid "Dec"
 msgstr "Dec"
 
-#: src/draw-chart.c:4592
+#: src/draw-chart.c:4594
 msgid "Trip"
 msgstr "Trip"
 
-#: src/draw-chart.c:4596
+#: src/draw-chart.c:4598
 msgid "Dom/Ex"
 msgstr "Dom/Ex"
 
-#: src/draw-chart.c:4739
+#: src/draw-chart.c:4741
 msgid ""
 "Press ESC/Q to close ─ F2 Speculum ─ F3 Dignities ─ F4 Strength ─ F5 Energy "
 "Profile ─ [↓↑/JK] Scroll"
@@ -2097,182 +2109,182 @@ msgstr ""
 "Pressione Q/ESC retornar ─ F2 Speculum ─ F3 Dignidades ─ F4 Força ─ F5 "
 "Perfil de Energia - [↓↑/JK] Rolar"
 
-#: src/draw-chart.c:5089
+#: src/draw-chart.c:5091
 msgid " Speculum "
 msgstr " Speculum "
 
-#: src/draw-chart.c:5110
+#: src/draw-chart.c:5112
 msgid "Zod. Long."
 msgstr "Long. Zod."
 
-#: src/draw-chart.c:5111
+#: src/draw-chart.c:5113
 msgid "House Pos."
 msgstr "Pos. Casa"
 
-#: src/draw-chart.c:5112 src/fixed_stars.c:1503 src/solar_return.c:2137
+#: src/draw-chart.c:5114 src/fixed_stars.c:1502 src/solar_return.c:2175
 msgid "Longitude"
 msgstr "Longitude"
 
-#: src/draw-chart.c:5113
+#: src/draw-chart.c:5115
 msgid "Latitude"
 msgstr "Latitude"
 
-#: src/draw-chart.c:5114
+#: src/draw-chart.c:5116
 msgid "Declination"
 msgstr "Declinação"
 
-#: src/draw-chart.c:5115
+#: src/draw-chart.c:5117
 msgid "Right Ascension"
 msgstr "Ascensão Reta"
 
-#: src/draw-chart.c:5116
+#: src/draw-chart.c:5118
 msgid "Semi-Arc (Day)"
 msgstr "Semi-Arco (Dia)"
 
-#: src/draw-chart.c:5117
+#: src/draw-chart.c:5119
 msgid "Mund. Pos."
 msgstr "Pos. Mund."
 
-#: src/draw-chart.c:5118
+#: src/draw-chart.c:5120
 msgid "Hourly Dist."
 msgstr "Dist. Horária"
 
-#: src/draw-chart.c:5365
+#: src/draw-chart.c:5367
 msgid "Regiomontanus"
 msgstr "Regiomontanus"
 
-#: src/draw-chart.c:5366
+#: src/draw-chart.c:5368
 #, c-format
 msgid "(**)PM & HD according to %s."
 msgstr "(**)PM & DH de acordo com %s."
 
-#: src/draw-chart.c:5366
+#: src/draw-chart.c:5368
 msgid "Method Placidus"
 msgstr "Método Placidus"
 
-#: src/draw-chart.c:5366
+#: src/draw-chart.c:5368
 msgid "Method Regiomontanus"
 msgstr "Método Regiomontanus"
 
-#: src/draw-chart.c:5366
+#: src/draw-chart.c:5368
 msgid "Method Topocentric"
 msgstr "Método Topocêntrico"
 
-#: src/draw-chart.c:5368
+#: src/draw-chart.c:5370
 msgid "Press ESC/Q to return - [↓↑/JK] Scroll"
 msgstr "Pressione Q ou ESC para retornar - [↓↑] para rolar"
 
-#: src/draw-chart.c:5637
+#: src/draw-chart.c:5639
 msgid " Houses "
 msgstr "Casas"
 
-#: src/draw-chart.c:5658
+#: src/draw-chart.c:5660
 msgid "   House    Cusp         Rulers(Dom/Exalt)  Objects in the House "
 msgstr "   Casa     Cúspide      Regentes(Dom/Ex)   Objetos na Casa "
 
-#: src/draw-chart.c:5746
+#: src/draw-chart.c:5748
 msgid "House System: "
 msgstr "Sistema de Casas: "
 
-#: src/draw-chart.c:5753
+#: src/draw-chart.c:5755
 msgid "           Press F3 or [x]: Aspects with Cusps"
 msgstr " Pressione F3 or [x]: Aspectos com as Cúspides"
 
-#: src/draw-chart.c:5835
+#: src/draw-chart.c:5837
 msgid " Planetary Hours "
 msgstr "Horas Planetárias"
 
-#: src/draw-chart.c:5855
+#: src/draw-chart.c:5857
 msgid "Day:"
 msgstr "Dia:"
 
-#: src/draw-chart.c:5856
+#: src/draw-chart.c:5858
 msgid "Night:"
 msgstr "Noite:"
 
-#: src/draw-chart.c:5930
+#: src/draw-chart.c:5932
 msgid "Next day (hour 1):"
 msgstr "Próx.Dia (hora 1):"
 
-#: src/draw-chart.c:5944
+#: src/draw-chart.c:5946
 msgid "  Hour length (Day)"
 msgstr "        Hora Diurna"
 
-#: src/draw-chart.c:5945
+#: src/draw-chart.c:5947
 msgid "Hour length (Night)"
 msgstr "       Hora Noturna"
 
-#: src/draw-chart.c:5950
+#: src/draw-chart.c:5952
 msgid "Chart's Planetary"
 msgstr "Regente Planetário"
 
-#: src/draw-chart.c:5978
+#: src/draw-chart.c:5980
 msgid " Day"
 msgstr " Dia"
 
-#: src/draw-chart.c:5978
+#: src/draw-chart.c:5980
 msgid "  Hour"
 msgstr "  Hora"
 
-#: src/draw-chart.c:5988
+#: src/draw-chart.c:5990
 msgid "Press ESC to return to chart | [i] for interpretation."
 msgstr "Pressione ESC para retornar ao mapa - [i] interpretação"
 
-#: src/draw-chart.c:6094
+#: src/draw-chart.c:6096
 msgid " Planetary Hours Analysis "
 msgstr "Análise da Hora Planetária"
 
-#: src/draw-chart.c:6113
+#: src/draw-chart.c:6115
 msgid " [↓↑|JK: Scroll | Q|ESC: Return] "
 msgstr " [↓↑|JK: Rolagem | Q|ESC: Retornar] "
 
-#: src/draw-chart.c:6142
+#: src/draw-chart.c:6144
 #, c-format
 msgid "  1. REGENT OF THE %s: %s  \n"
 msgstr "  1. REGENTE D%s: %s  \n"
 
-#: src/draw-chart.c:6142
+#: src/draw-chart.c:6144
 msgid "DAY"
 msgstr "O DIA"
 
-#: src/draw-chart.c:6142
+#: src/draw-chart.c:6144
 msgid "NIGHT"
 msgstr "A NOITE"
 
-#: src/draw-chart.c:6150
+#: src/draw-chart.c:6152
 msgid "Leadership and visibility."
 msgstr "Liderança e visibilidade."
 
-#: src/draw-chart.c:6153
+#: src/draw-chart.c:6155
 msgid "A day marked by a certain restlessness and heightened sensitivity."
 msgstr "Dia em que impera certa agitação e sensibilidade à flor-da-pele."
 
-#: src/draw-chart.c:6156
+#: src/draw-chart.c:6158
 msgid "A day for communications, studies, business, and partnerships."
 msgstr "Dia para as comunicações, estudos, negócios e associações."
 
-#: src/draw-chart.c:6159
+#: src/draw-chart.c:6161
 msgid "A day associated with pleasure and comfort."
 msgstr "Dia associado ao prazer e ao conforto."
 
-#: src/draw-chart.c:6162
+#: src/draw-chart.c:6164
 msgid "Beginnings, action, competition, achievements, and discipline."
 msgstr "Inícios, ação, competição, conquistas e disciplina."
 
-#: src/draw-chart.c:6165
+#: src/draw-chart.c:6167
 msgid "A favorable day for any undertaking."
 msgstr "Dia favorável a qualquer empreendimento."
 
-#: src/draw-chart.c:6168
+#: src/draw-chart.c:6170
 msgid "Discipline, patience, and deep reflection."
 msgstr "Disciplina, paciência e reflexão profunda."
 
-#: src/draw-chart.c:6177
+#: src/draw-chart.c:6179
 #, c-format
 msgid "  2. REGENT OF THE HOUR: %s  \n"
 msgstr "  2. REGENTE DA HORA: %s  \n"
 
-#: src/draw-chart.c:6185
+#: src/draw-chart.c:6187
 #, c-format
 msgid ""
 "This is a favorable time for energetic activities or those involving "
@@ -2291,7 +2303,7 @@ msgstr ""
 "construção.\n"
 "\n"
 
-#: src/draw-chart.c:6189
+#: src/draw-chart.c:6191
 #, c-format
 msgid ""
 "Time to shine. It favors activities requiring energy or matters related to "
@@ -2306,7 +2318,7 @@ msgstr ""
 "financeiros, de prosperidade e negócios, bem como para procurar emprego, "
 "fazer planos para o futuro e comprar coisas novas.\n"
 
-#: src/draw-chart.c:6195
+#: src/draw-chart.c:6197
 #, c-format
 msgid ""
 "A favorable time for all domestic activities (especially buying food) and "
@@ -2324,7 +2336,7 @@ msgstr ""
 "Desfavorável para tarefas que exigem estabilidade.\n"
 "\n"
 
-#: src/draw-chart.c:6200
+#: src/draw-chart.c:6202
 #, c-format
 msgid ""
 "Ideal for routine tasks. It is a good time to review and re-evaluate your "
@@ -2339,7 +2351,7 @@ msgstr ""
 "decisões rápidas, limpar e organizar sua casa ou seu negócio, e viajar para "
 "visitar parentes. No entanto, não é um bom momento para mudar de casa.\n"
 
-#: src/draw-chart.c:6206
+#: src/draw-chart.c:6208
 #, c-format
 msgid ""
 "Mercury is suitable for communication, as well as for sending, signing, and "
@@ -2360,7 +2372,7 @@ msgstr ""
 "profissionais.\n"
 "\n"
 
-#: src/draw-chart.c:6211
+#: src/draw-chart.c:6213
 #, c-format
 msgid ""
 "Time for communication. It is an excellent time for sending documents and "
@@ -2376,7 +2388,7 @@ msgstr ""
 "documentos oficiais, dedicar-se a atividades relacionadas a estudos ou ao "
 "ensino em geral, e memorizar textos.\n"
 
-#: src/draw-chart.c:6218
+#: src/draw-chart.c:6220
 #, c-format
 msgid ""
 "A suitable time for harmony and beauty, and ideal for pleasure, social "
@@ -2397,7 +2409,7 @@ msgstr ""
 "que exijam grande seriedade, concentração ou esforço.\n"
 "\n"
 
-#: src/draw-chart.c:6226
+#: src/draw-chart.c:6228
 #, c-format
 msgid ""
 "A time for harmony and matters related to beauty. It is ideal for activities "
@@ -2415,7 +2427,7 @@ msgstr ""
 "momento perfeito para adquirir itens para a casa, renovar o guarda-roupa ou "
 "marcar a data do noivado ou de um casamento feliz.\n"
 
-#: src/draw-chart.c:6234
+#: src/draw-chart.c:6236
 #, c-format
 msgid ""
 "A time for action, achievements, and new beginnings. Ideal for starting "
@@ -2434,7 +2446,7 @@ msgstr ""
 "superiores e autoridades ou firmar parcerias.\n"
 "\n"
 
-#: src/draw-chart.c:6240
+#: src/draw-chart.c:6242
 #, c-format
 msgid ""
 "A time for action, achievements, and picking up where you left off. It is "
@@ -2447,7 +2459,7 @@ msgstr ""
 "competitivo. Recomenda-se cautela com discussões, acidentes e incêndios, "
 "dada a energia poderosa deste horário.\n"
 
-#: src/draw-chart.c:6246
+#: src/draw-chart.c:6248
 #, c-format
 msgid ""
 "An auspicious time to launch any type of venture or project. An ideal moment "
@@ -2468,7 +2480,7 @@ msgstr ""
 "governança.\n"
 "\n"
 
-#: src/draw-chart.c:6251
+#: src/draw-chart.c:6253
 #, c-format
 msgid ""
 "It is time to expand toward new horizons and find happiness. It brings "
@@ -2481,7 +2493,7 @@ msgstr ""
 "e tratar de assuntos relacionados a dinheiro, abundância e prosperidade, bem "
 "como para agilizar questões jurídicas.\n"
 
-#: src/draw-chart.c:6256
+#: src/draw-chart.c:6258
 #, c-format
 msgid ""
 "A suitable time for deep reflection, organizing ideas, and carrying out "
@@ -2507,7 +2519,7 @@ msgstr ""
 "comerciais ou casamentos).\n"
 "\n"
 
-#: src/draw-chart.c:6264
+#: src/draw-chart.c:6266
 #, c-format
 msgid ""
 "It is time to resolve matters. This period calls for deep reflection, a "
@@ -2526,211 +2538,211 @@ msgstr ""
 "feitas. É excelente para finalizar assuntos, mas péssimo para iniciar coisas "
 "novas.\n"
 
-#: src/draw-chart.c:6283
+#: src/draw-chart.c:6285
 msgid "  3. PLANETARY ALIGNMENT SYNTHESIS:  \n"
 msgstr "  3. SÍNTESE DO ALINHAMENTO PLANETÁRIO:  \n"
 
-#: src/draw-chart.c:6295
+#: src/draw-chart.c:6297
 msgid "A moment of peak vitality and visible leadership."
 msgstr "Um momento de vitalidade máxima e liderança visível."
 
-#: src/draw-chart.c:6296
+#: src/draw-chart.c:6298
 msgid "Emotional sensitivity meets outward energy."
 msgstr "A sensibilidade emocional encontra a energia voltada para o exterior."
 
-#: src/draw-chart.c:6297
+#: src/draw-chart.c:6299
 msgid "Communicative leadership; a time to speak with authority."
 msgstr "Liderança comunicativa: um momento para falar com autoridade."
 
-#: src/draw-chart.c:6298
+#: src/draw-chart.c:6300
 msgid "A beautiful moment for public displays of affection or art."
 msgstr "Um belo momento para demonstrações públicas de afeto ou arte."
 
-#: src/draw-chart.c:6299
+#: src/draw-chart.c:6301
 msgid "Aggressive leadership; use your power with caution."
 msgstr "Liderança agressiva; use seu poder com cautela."
 
-#: src/draw-chart.c:6300
+#: src/draw-chart.c:6302
 msgid "Expanding your influence through visible action."
 msgstr "Expandindo sua influência por meio de ações visíveis."
 
-#: src/draw-chart.c:6301
+#: src/draw-chart.c:6303
 msgid "Structured success; leading with discipline."
 msgstr "Sucesso estruturado; liderança com disciplina."
 
-#: src/draw-chart.c:6306
+#: src/draw-chart.c:6308
 msgid "Action driven by intuition."
 msgstr "Ação impulsionada pela intuição."
 
-#: src/draw-chart.c:6307
+#: src/draw-chart.c:6309
 msgid "A quiet, reflective moment of domestic peace."
 msgstr "Um momento tranquilo e reflexivo de paz doméstica."
 
-#: src/draw-chart.c:6308
+#: src/draw-chart.c:6310
 msgid "Quick changes in moods; perfect for writing or chatting."
 msgstr "Mudanças rápidas de humor; perfeito para escrever ou conversar."
 
-#: src/draw-chart.c:6309
+#: src/draw-chart.c:6311
 msgid "A day of aesthetic beauty and emotional comfort."
 msgstr "Um dia de beleza estética e conforto emocional."
 
-#: src/draw-chart.c:6310
+#: src/draw-chart.c:6312
 msgid "A turbulent day; emotions may fuel physical conflicts."
 msgstr "Um dia turbulento; as emoções podem alimentar conflitos físicos."
 
-#: src/draw-chart.c:6311
+#: src/draw-chart.c:6313
 msgid "An expansive time for emotional growth and travel."
 msgstr "Um período de grande expansão para o crescimento emocional e viagens."
 
-#: src/draw-chart.c:6312
+#: src/draw-chart.c:6314
 msgid "A day of emotional boundaries and serious reflection."
 msgstr "Um dia de limites emocionais e reflexão profunda."
 
-#: src/draw-chart.c:6317
+#: src/draw-chart.c:6319
 msgid "A sharp, communicative start to a powerful day."
 msgstr "Um começo dinâmico e comunicativo para um dia poderoso."
 
-#: src/draw-chart.c:6318
+#: src/draw-chart.c:6320
 msgid "Fluid communication influenced by deep emotions."
 msgstr "Comunicação fluida influenciada por emoções profundas."
 
-#: src/draw-chart.c:6319
+#: src/draw-chart.c:6321
 msgid "The peak of intellectual and commercial activity."
 msgstr "O auge da atividade intelectual e comercial."
 
-#: src/draw-chart.c:6320
+#: src/draw-chart.c:6322
 msgid "Artistic expression through words and design."
 msgstr "Expressão artística por meio de palavras e design."
 
-#: src/draw-chart.c:6321
+#: src/draw-chart.c:6323
 msgid "A sharp, potentially argumentative energy."
 msgstr "Uma energia incisiva, potencialmente propensa a discussões."
 
-#: src/draw-chart.c:6322
+#: src/draw-chart.c:6324
 msgid "A great time for business expansion and ideas."
 msgstr "Um ótimo momento para a expansão dos negócios e para novas ideias."
 
-#: src/draw-chart.c:6323
+#: src/draw-chart.c:6325
 msgid "Logical, structured, and disciplined communication."
 msgstr "Comunicação lógica, estruturada e disciplinada."
 
-#: src/draw-chart.c:6328
+#: src/draw-chart.c:6330
 msgid "Radiant beauty meets solar visibility."
 msgstr "Beleza radiante encontra visibilidade solar."
 
-#: src/draw-chart.c:6329
+#: src/draw-chart.c:6331
 msgid "A soft, romantic, and emotionally harmonious moment."
 msgstr "Um momento suave, romântico e emocionalmente harmonioso."
 
-#: src/draw-chart.c:6330
+#: src/draw-chart.c:6332
 msgid "Charming words and attractive social connections."
 msgstr "Palavras encantadoras e conexões sociais atraentes."
 
-#: src/draw-chart.c:6331
+#: src/draw-chart.c:6333
 msgid "Maximum pleasure, harmony, and aesthetic joy."
 msgstr "Máximo prazer, harmonia e deleite estético."
 
-#: src/draw-chart.c:6332
+#: src/draw-chart.c:6334
 msgid "Passionate energy meeting artistic grace."
 msgstr "Energia apaixonada encontrando a graça artística."
 
-#: src/draw-chart.c:6333
+#: src/draw-chart.c:6335
 msgid "Luxurious and abundant social encounters."
 msgstr "Encontros sociais luxuosos e fartos."
 
-#: src/draw-chart.c:6334
+#: src/draw-chart.c:6336
 msgid "Classic, disciplined elegance and refined taste."
 msgstr "Elegância clássica e disciplinada, e gosto refinado."
 
-#: src/draw-chart.c:6339
+#: src/draw-chart.c:6341
 msgid "Heroic action and bold, visible leadership."
 msgstr "Ação heroica e liderança ousada e visível."
 
-#: src/draw-chart.c:6340
+#: src/draw-chart.c:6342
 msgid "Sudden, impulsive movements driven by passion."
 msgstr "Movimentos repentinos e impulsivos, impulsionados pela paixão."
 
-#: src/draw-chart.c:6341
+#: src/draw-chart.c:6343
 msgid "Decisive, sharp, and energetic communication."
 msgstr "Comunicação decisiva, incisiva e enérgica."
 
-#: src/draw-chart.c:6342
+#: src/draw-chart.c:6344
 msgid "Intense passion and physical attraction."
 msgstr "Paixão intensa e atração física."
 
-#: src/draw-chart.c:6343
+#: src/draw-chart.c:6345
 msgid "Unbridled energy and pure, competitive drive."
 msgstr "Energia desenfreada e um impulso competitivo puro."
 
-#: src/draw-chart.c:6344
+#: src/draw-chart.c:6346
 msgid "Bold, expansive, and courageous new undertakings."
 msgstr "Novos empreendimentos ousados, abrangentes e corajosos."
 
-#: src/draw-chart.c:6345
+#: src/draw-chart.c:6347
 msgid "Hard-fought victories through endurance and strength."
 msgstr "Vitórias arduamente conquistadas graças à resistência e à força."
 
-#: src/draw-chart.c:6351
+#: src/draw-chart.c:6353
 msgid "Great prosperity and public recognition."
 msgstr "Grande prosperidade e reconhecimento público."
 
-#: src/draw-chart.c:6352
+#: src/draw-chart.c:6354
 msgid "Expansive moods and fortunate travels."
 msgstr "Estados de espírito expansivos e viagens auspiciosas."
 
-#: src/draw-chart.c:6353
+#: src/draw-chart.c:6355
 msgid "Profitable deals and wise negotiations."
 msgstr "Estados de espírito expansivos e viagens auspiciosas."
 
-#: src/draw-chart.c:6354
+#: src/draw-chart.c:6356
 msgid "Joyful abundance in your social life."
 msgstr "Abundância repleta de alegria em sua vida social."
 
-#: src/draw-chart.c:6355
+#: src/draw-chart.c:6357
 msgid "Large-scale, energetic, and prosperous projects."
 msgstr "Projetos de grande escala, dinâmicos e prósperos."
 
-#: src/draw-chart.c:6356
+#: src/draw-chart.c:6358
 msgid "Maximum expansion and unparalleled luck."
 msgstr "Expansão máxima e sorte inigualável."
 
-#: src/draw-chart.c:6357
+#: src/draw-chart.c:6359
 msgid "Wise, structured growth and long-term gains."
 msgstr "Crescimento sensato e estruturado e ganhos de longo prazo."
 
-#: src/draw-chart.c:6362
+#: src/draw-chart.c:6364
 msgid "Serious leadership and heavy responsibility."
 msgstr "Liderança séria e grande responsabilidade."
 
-#: src/draw-chart.c:6363
+#: src/draw-chart.c:6365
 msgid "Somber reflection and emotional restraint."
 msgstr "Reflexão sombria e contenção emocional."
 
-#: src/draw-chart.c:6364
+#: src/draw-chart.c:6366
 msgid "Careful, methodical, and slow communication."
 msgstr "Comunicação cuidadosa, metódica e lenta."
 
-#: src/draw-chart.c:6365
+#: src/draw-chart.c:6367
 msgid "Tasteful restraint and classic, structured beauty."
 msgstr "Contenção de bom gosto e beleza clássica e estruturada."
 
-#: src/draw-chart.c:6366
+#: src/draw-chart.c:6368
 msgid "Intense discipline and defensive strength."
 msgstr "Disciplina intensa e solidez defensiva."
 
-#: src/draw-chart.c:6367
+#: src/draw-chart.c:6369
 msgid "Expanding through careful, structured planning."
 msgstr "Expandindo por meio de um planejamento cuidadoso e estruturado."
 
-#: src/draw-chart.c:6368
+#: src/draw-chart.c:6370
 msgid "The peak of discipline, duty, and endurance."
 msgstr "O auge da disciplina, do dever e da resistência."
 
-#: src/draw-chart.c:6382
+#: src/draw-chart.c:6384
 msgid "  4. REGENTS' STRENGTH:  \n"
 msgstr "  4. FORÇA DOS REGENTES: \n"
 
-#: src/draw-chart.c:6397
+#: src/draw-chart.c:6399
 #, c-format
 msgid ""
 " • REGENT OF %s: ( %s )\n"
@@ -2739,15 +2751,15 @@ msgstr ""
 " • REGENTE D%s: ( %s )\n"
 "\n"
 
-#: src/draw-chart.c:6397
+#: src/draw-chart.c:6399
 msgid "THE DAY"
 msgstr "O DIA"
 
-#: src/draw-chart.c:6397
+#: src/draw-chart.c:6399
 msgid "THE NIGHT"
 msgstr "A NOITE"
 
-#: src/draw-chart.c:6402
+#: src/draw-chart.c:6404
 #, c-format
 msgid ""
 "The base dignity score of the Regent of %s is: %d.\n"
@@ -2760,15 +2772,15 @@ msgstr ""
 "Líquida).\n"
 "\n"
 
-#: src/draw-chart.c:6404 src/draw-chart.c:6449
+#: src/draw-chart.c:6406 src/draw-chart.c:6451
 msgid "the Day"
 msgstr "o Dia"
 
-#: src/draw-chart.c:6404 src/draw-chart.c:6449
+#: src/draw-chart.c:6406 src/draw-chart.c:6451
 msgid "the Night"
 msgstr "a Noite"
 
-#: src/draw-chart.c:6408 src/draw-chart.c:6471 src/solar_return.c:612
+#: src/draw-chart.c:6410 src/draw-chart.c:6473 src/solar_return.c:650
 msgid ""
 "Structural Efficiency Verdict:\n"
 "\n"
@@ -2776,7 +2788,7 @@ msgstr ""
 "Veredito sobre a Eficiência Estrutural:\n"
 "\n"
 
-#: src/draw-chart.c:6416 src/draw-chart.c:6479 src/solar_return.c:619
+#: src/draw-chart.c:6418 src/draw-chart.c:6481 src/solar_return.c:657
 msgid ""
 " • HIGH OPERATIONAL CAPACITY (EXCELLENT CHAPTER):\n"
 "\n"
@@ -2784,7 +2796,7 @@ msgstr ""
 " • ALTA CAPACIDADE OPERACIONAL (EXCELENTE TÓPICO):\n"
 "\n"
 
-#: src/draw-chart.c:6421
+#: src/draw-chart.c:6423
 #, c-format
 msgid ""
 "This planet commands %s with magnificent backing.\n"
@@ -2804,15 +2816,15 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/draw-chart.c:6424
+#: src/draw-chart.c:6426
 msgid "the day"
 msgstr "o dia"
 
-#: src/draw-chart.c:6424
+#: src/draw-chart.c:6426
 msgid "the night"
 msgstr "a noite"
 
-#: src/draw-chart.c:6428 src/draw-chart.c:6491 src/solar_return.c:631
+#: src/draw-chart.c:6430 src/draw-chart.c:6493 src/solar_return.c:669
 msgid ""
 " • MODERATE OPERATIONAL CAPACITY (BALANCED CHAPTER):\n"
 "\n"
@@ -2820,7 +2832,7 @@ msgstr ""
 " • CAPACIDADE OPERACIONAL MODERADA (TÓPICO BALANCEADO):\n"
 "\n"
 
-#: src/draw-chart.c:6433 src/draw-chart.c:6496
+#: src/draw-chart.c:6435 src/draw-chart.c:6498
 #, c-format
 msgid ""
 "This planet holds average, stable ground in your baseline blueprint (%d%%).\n"
@@ -2841,7 +2853,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/draw-chart.c:6440 src/draw-chart.c:6503 src/solar_return.c:643
+#: src/draw-chart.c:6442 src/draw-chart.c:6505 src/solar_return.c:681
 msgid ""
 " • CRITICAL CAPACITY DRAIN (MUTED OR IMPEDED CHAPTER):\n"
 "\n"
@@ -2849,7 +2861,7 @@ msgstr ""
 " • DRENAGEM CRÍTICA DE CAPACIDADE (TÓPICO SILENCIADO OU IMPEDIDO):\n"
 "\n"
 
-#: src/draw-chart.c:6445
+#: src/draw-chart.c:6447
 #, c-format
 msgid ""
 "WARNING: The Lord of %s operates under extreme systemic debility (%d%%).\n"
@@ -2869,7 +2881,7 @@ msgstr ""
 "bloqueios administrativos ou a sensação de tentar abrir uma porta \n"
 "trancada.\n"
 
-#: src/draw-chart.c:6460
+#: src/draw-chart.c:6462
 #, c-format
 msgid ""
 " • REGENT OF THE HOUR: ( %s )\n"
@@ -2878,7 +2890,7 @@ msgstr ""
 " • REGENTE DA HORA: ( %s )\n"
 "\n"
 
-#: src/draw-chart.c:6465
+#: src/draw-chart.c:6467
 #, c-format
 msgid ""
 "The base dignity score of the Regent of the hour is: %d.\n"
@@ -2891,7 +2903,7 @@ msgstr ""
 "Líquida).\n"
 "\n"
 
-#: src/draw-chart.c:6484
+#: src/draw-chart.c:6486
 #, c-format
 msgid ""
 "This planet commands the hour with magnificent backing.\n"
@@ -2911,7 +2923,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/draw-chart.c:6508
+#: src/draw-chart.c:6510
 #, c-format
 msgid ""
 "WARNING: The Lord of the hour operates under extreme systemic debility "
@@ -2932,15 +2944,15 @@ msgstr ""
 "bloqueios administrativos ou a sensação de tentar abrir uma porta \n"
 "trancada.\n"
 
-#: src/draw-chart.c:6523
+#: src/draw-chart.c:6525
 msgid "  [NARRATIVE END] - Press 'Q' or ESC to return to the table.\n"
 msgstr "  [FIM DA NARRATIVA] - Pressione 'Q' ou ESC para retornar à tabela.\n"
 
-#: src/draw-chart.c:6810
+#: src/draw-chart.c:6812
 msgid " Rising, Setting, Culmination & Anti-Culmination Times "
 msgstr " Horários de Ascensão, Ocaso, Culminação & Anti-Culminação "
 
-#: src/draw-chart.c:6813
+#: src/draw-chart.c:6815
 msgid ""
 "       Rising                    Setting                   "
 "Culmination          Anti-Culminatin         Time zone: Local"
@@ -2948,286 +2960,286 @@ msgstr ""
 "       Ascensão                  Ocaso                     "
 "Culminação           Anti-Culminação         Fuso Horário: Local"
 
-#: src/draw-chart.c:7939
+#: src/draw-chart.c:7986
 #, c-format
 msgid "Fatal Error: Ephemeris not initialized!\n"
 msgstr "Erro Fatal: Efemérides não inicializada!\n"
 
-#: src/draw-chart.c:7944
+#: src/draw-chart.c:7991
 msgid "Using Moshier fallback (reduced precision, no Fixed Stars)."
 msgstr "Utilizando Moshier fallback (precisão reduzida, sem Estrelas Fixas)."
 
-#: src/draw-chart.c:7945
+#: src/draw-chart.c:7992
 msgid "Warning: Ephemeris files (.se1) not found!"
 msgstr "Aviso: Arquivos de Efemérides (.se1) não encontrados!"
 
-#: src/draw-chart.c:7949
+#: src/draw-chart.c:7996
 msgid "Fixed Stars and Parans calculations will be unavailable."
 msgstr "Os cáclculos de Estrelas Fixas e Parans estarão indisponíveis."
 
-#: src/draw-chart.c:7950
+#: src/draw-chart.c:7997
 msgid "Warning: Star catalog (sefstars.txt) not found!"
 msgstr "Aviso: Catálogo de estrelas (sefstars.txt) não encontrado!"
 
-#: src/draw-chart.c:9216
+#: src/draw-chart.c:9281
 msgid "Dom "
 msgstr "Dom "
 
-#: src/draw-chart.c:9232
+#: src/draw-chart.c:9297
 msgid "Exalt "
 msgstr "Exalt "
 
-#: src/draw-chart.c:9248
+#: src/draw-chart.c:9313
 msgid "Tri "
 msgstr "Tri "
 
-#: src/draw-chart.c:9262
+#: src/draw-chart.c:9327
 msgid "Dec "
 msgstr "Dec "
 
-#: src/draw-chart.c:9276
+#: src/draw-chart.c:9341
 msgid "Term "
 msgstr "Term "
 
-#: src/draw-chart.c:9292
+#: src/draw-chart.c:9357
 msgid "Exile "
 msgstr "Exílio "
 
-#: src/draw-chart.c:9304
+#: src/draw-chart.c:9369
 msgid "Fall "
 msgstr "Queda "
 
-#: src/draw-chart.c:9324
+#: src/draw-chart.c:9389
 msgid "pilgrim "
 msgstr "peregrino "
 
-#: src/draw-chart.c:9589
+#: src/draw-chart.c:9654
 msgid "Occid"
 msgstr "Ocid"
 
-#: src/draw-chart.c:9641
+#: src/draw-chart.c:9706
 msgid "Spring"
 msgstr "Primavera"
 
-#: src/draw-chart.c:9641 src/draw-chart.c:9660
+#: src/draw-chart.c:9706 src/draw-chart.c:9725
 msgid "Sanguine"
 msgstr "Sanguíneo"
 
-#: src/draw-chart.c:9644
+#: src/draw-chart.c:9709
 msgid "Summer"
 msgstr "Verão"
 
-#: src/draw-chart.c:9644 src/draw-chart.c:9664
+#: src/draw-chart.c:9709 src/draw-chart.c:9729
 msgid "Choleric"
 msgstr "Colérico"
 
-#: src/draw-chart.c:9647
+#: src/draw-chart.c:9712
 msgid "Autumn"
 msgstr "Outono"
 
-#: src/draw-chart.c:9647 src/draw-chart.c:9668
+#: src/draw-chart.c:9712 src/draw-chart.c:9733
 msgid "Melancholic"
 msgstr "Melancólico"
 
-#: src/draw-chart.c:9650
+#: src/draw-chart.c:9715
 msgid "Winter"
 msgstr "Inverno"
 
-#: src/draw-chart.c:9650 src/draw-chart.c:9672
+#: src/draw-chart.c:9715 src/draw-chart.c:9737
 msgid "Phlegmatic"
 msgstr "Fleumático"
 
-#: src/draw-chart.c:10004
+#: src/draw-chart.c:10069
 msgid "Mundane Part of Fortune"
 msgstr "Parte da Fortuna Mundana"
 
-#: src/draw-chart.c:10096
+#: src/draw-chart.c:10161
 #, c-format
 msgid "Cusp %d"
 msgstr "Cúspide %d"
 
-#: src/draw-chart.c:10778 src/draw-chart.c:10845 src/draw-chart.c:11179
-#: src/draw-chart.c:11210 src/draw-chart.c:12180 src/draw-chart.c:12195
-#: src/draw-chart.c:12229 src/fixed_stars.c:241 src/fixed_stars.c:430
+#: src/draw-chart.c:10858 src/draw-chart.c:10925 src/draw-chart.c:11259
+#: src/draw-chart.c:11290 src/draw-chart.c:12260 src/draw-chart.c:12275
+#: src/draw-chart.c:12309 src/fixed_stars.c:241 src/fixed_stars.c:430
 msgid "Check if 'sefstars.txt' is inside your ephe folder."
 msgstr "Verifique se 'sefstars.txt' existe na sua pasta ephe."
 
-#: src/draw-chart.c:10779 src/draw-chart.c:10846 src/draw-chart.c:11180
-#: src/draw-chart.c:11211 src/draw-chart.c:12181 src/draw-chart.c:12196
-#: src/draw-chart.c:12230 src/fixed_stars.c:242 src/fixed_stars.c:431
+#: src/draw-chart.c:10859 src/draw-chart.c:10926 src/draw-chart.c:11260
+#: src/draw-chart.c:11291 src/draw-chart.c:12261 src/draw-chart.c:12276
+#: src/draw-chart.c:12310 src/fixed_stars.c:242 src/fixed_stars.c:431
 msgid "Fixed Stars catalog not loaded!"
 msgstr "Catálogo de Estrelas Fixas não carregado!"
 
-#: src/draw-chart.c:11460 src/draw-chart.c:11497
+#: src/draw-chart.c:11540 src/draw-chart.c:11577
 msgid "01. Chart Data Panel"
 msgstr "01. Dados do Mapa"
 
-#: src/draw-chart.c:11461 src/draw-chart.c:11498
+#: src/draw-chart.c:11541 src/draw-chart.c:11578
 msgid "02. Speculum"
 msgstr "02. Speculum"
 
-#: src/draw-chart.c:11462 src/draw-chart.c:11499
+#: src/draw-chart.c:11542 src/draw-chart.c:11579
 msgid "03. Dignities & Rulerships"
 msgstr "03. Dignidades & Regências"
 
-#: src/draw-chart.c:11463 src/draw-chart.c:11500
+#: src/draw-chart.c:11543 src/draw-chart.c:11580
 msgid "04. Accidental Dignities"
 msgstr "04. Dignidades Acidentais"
 
-#: src/draw-chart.c:11464 src/draw-chart.c:11501
+#: src/draw-chart.c:11544 src/draw-chart.c:11581
 msgid "05. Strength of the Planets"
 msgstr "05. Força dos Planetas"
 
-#: src/draw-chart.c:11465 src/draw-chart.c:11502
+#: src/draw-chart.c:11545 src/draw-chart.c:11582
 msgid "06. Planetary Energy Profile"
 msgstr "06. Perfil de Energia Planetária "
 
-#: src/draw-chart.c:11466 src/draw-chart.c:11503
+#: src/draw-chart.c:11546 src/draw-chart.c:11583
 msgid "07. Houses"
 msgstr "07. Casas"
 
-#: src/draw-chart.c:11467 src/draw-chart.c:11504
+#: src/draw-chart.c:11547 src/draw-chart.c:11584
 msgid "08. Aspects"
 msgstr "08. Aspectos"
 
-#: src/draw-chart.c:11468 src/draw-chart.c:11505
+#: src/draw-chart.c:11548 src/draw-chart.c:11585
 msgid "09. Declination Aspects"
 msgstr "09. Aspectos de Declinação"
 
-#: src/draw-chart.c:11469 src/draw-chart.c:11506
+#: src/draw-chart.c:11549 src/draw-chart.c:11586
 msgid "10. Aspects by Sign"
 msgstr "10. Aspectos por Signo"
 
-#: src/draw-chart.c:11470 src/draw-chart.c:11507
+#: src/draw-chart.c:11550 src/draw-chart.c:11587
 msgid "11. Aspects to Antiscia"
 msgstr "11. Aspectos com Antiscia"
 
-#: src/draw-chart.c:11471 src/draw-chart.c:11508
+#: src/draw-chart.c:11551 src/draw-chart.c:11588
 msgid "12. Aspects to Contrantiscia"
 msgstr "12. Aspectos para Contrantiscia"
 
-#: src/draw-chart.c:11472 src/draw-chart.c:11509
+#: src/draw-chart.c:11552 src/draw-chart.c:11589
 msgid "13. Conjunctions with Fixed Stars"
 msgstr "13. Conjunções com Estrelas Fixas"
 
-#: src/draw-chart.c:11473 src/draw-chart.c:11510
+#: src/draw-chart.c:11553 src/draw-chart.c:11590
 msgid "14. Declination Aspects with Fixed Stars"
 msgstr "14. Aspectos de Declinação com Estrelas Fixas"
 
-#: src/draw-chart.c:11474 src/draw-chart.c:11511
+#: src/draw-chart.c:11554 src/draw-chart.c:11591
 msgid "15. Rising, Setting & Culmination Times"
 msgstr "15. Horários de Ascensão, Ocaso & Culminação"
 
-#: src/draw-chart.c:11475 src/draw-chart.c:11512
+#: src/draw-chart.c:11555 src/draw-chart.c:11592
 msgid "16. Hylegiacal & Figuris Almuten"
 msgstr "16. Almuten Figuris & dos Pontos Hylegíacos"
 
-#: src/draw-chart.c:11476
+#: src/draw-chart.c:11556
 msgid "17. Temperament Analysis"
 msgstr "17. Análise do Temperamento"
 
-#: src/draw-chart.c:11477
+#: src/draw-chart.c:11557
 msgid "18. Mind Analysis"
 msgstr "18. Análise da Mente"
 
-#: src/draw-chart.c:11478
+#: src/draw-chart.c:11558
 msgid "19. Primary Motivation"
 msgstr "19. Motivação Primária"
 
-#: src/draw-chart.c:11479
+#: src/draw-chart.c:11559
 msgid "20. Planetary Hours"
 msgstr "20. Horas Planetárias"
 
-#: src/draw-chart.c:11480
+#: src/draw-chart.c:11560
 msgid "21. Arabic Parts"
 msgstr "21. Partes Árabes"
 
-#: src/draw-chart.c:11481
+#: src/draw-chart.c:11561
 msgid "22. Annual Profections"
 msgstr "22. Profecções Anuais"
 
-#: src/draw-chart.c:11482
+#: src/draw-chart.c:11562
 msgid "23. Firdaria"
 msgstr "23. Firdária"
 
-#: src/draw-chart.c:11483
+#: src/draw-chart.c:11563
 msgid "24. Vital Chronocrators: Life Givers"
 msgstr "24. Cronocratas Vitais: Doadores de Vida"
 
-#: src/draw-chart.c:11484
+#: src/draw-chart.c:11564
 msgid "25. Vital Threats: The Anareta"
 msgstr "25. Ameaças Vitais: O Anareta"
 
-#: src/draw-chart.c:11485
+#: src/draw-chart.c:11565
 msgid "26. Primary Directions"
 msgstr "26. Direções Primárias"
 
-#: src/draw-chart.c:11486
+#: src/draw-chart.c:11566
 msgid "27. Prymary Directions to Arabic Parts"
 msgstr "27. Direções Primárias às Partes Árabes"
 
-#: src/draw-chart.c:11487
+#: src/draw-chart.c:11567
 msgid "28. Solar Revolution"
 msgstr "28. Revolução Solar"
 
-#: src/draw-chart.c:11488
+#: src/draw-chart.c:11568
 msgid "29. Fixed Stars Parans"
 msgstr "29. Parans de Estrelas Fixas"
 
-#: src/draw-chart.c:11489
+#: src/draw-chart.c:11569
 msgid "30. Heliacal Phases & Stars Visibility"
 msgstr "30. Fases Heliacais & Visibilidade de Estrelas"
 
-#: src/draw-chart.c:11490
+#: src/draw-chart.c:11570
 msgid "31. Activated Fixed Stars & Delineation"
 msgstr "31. Estrelas Fixas Ativadas & Delineação"
 
-#: src/draw-chart.c:11491
+#: src/draw-chart.c:11571
 msgid "32. Aspects to House Cusps"
 msgstr "32. Aspectos com as Cúspides"
 
-#: src/draw-chart.c:11513
+#: src/draw-chart.c:11593
 msgid "17. Planetary Hours"
 msgstr "17. Horas Planetárias"
 
-#: src/draw-chart.c:11514
+#: src/draw-chart.c:11594
 msgid "18. Arabic Parts"
 msgstr "18. Partes Árabes"
 
-#: src/draw-chart.c:11515
+#: src/draw-chart.c:11595
 msgid "19. Arabic Parts Solar Return Radix Confrontation"
 msgstr "19. Partes Árabes - Confrontação Rev. Solar/Radix"
 
-#: src/draw-chart.c:11516
+#: src/draw-chart.c:11596
 msgid "20. Radix Confrontation: Solar Return Integration"
 msgstr "20. Confrontação Radix e Retorno Solar"
 
-#: src/draw-chart.c:11517
+#: src/draw-chart.c:11597
 msgid "21. Annual Transits & Radical Projections"
 msgstr "21. Trânsitos do Ano & Projeções Radicais"
 
-#: src/draw-chart.c:11518
+#: src/draw-chart.c:11598
 msgid "22. Fixed Stars Parans"
 msgstr "22. Parans de Estrelas Fixas"
 
-#: src/draw-chart.c:11519
+#: src/draw-chart.c:11599
 msgid "23. Heliacal Phases & Stars Visibility"
 msgstr "23. Fases Heliacais & Visibilidade de Estrelas"
 
-#: src/draw-chart.c:11520
+#: src/draw-chart.c:11600
 msgid "24. Activated Stars On Solar Revolution"
 msgstr "24. Estrelas Ativadas na Revolução Solar"
 
-#: src/draw-chart.c:11521
+#: src/draw-chart.c:11601
 msgid "25. Activated Fixed Stars in SR & Delineation"
 msgstr "25. Estrelas Fixas Ativadas na RS & Delineação"
 
-#: src/draw-chart.c:11522
+#: src/draw-chart.c:11602
 msgid "26. Aspects to House Cusps"
 msgstr "26. Aspectos com as Cúspides"
 
-#: src/draw-chart.c:11602 src/draw-chart.c:11737 src/draw-chart.c:11811
-#: src/draw-chart.c:11947
+#: src/draw-chart.c:11682 src/draw-chart.c:11817 src/draw-chart.c:11891
+#: src/draw-chart.c:12027
 msgid " Select a Module or Action "
 msgstr " Selecione um Módulo ou Ação "
 
@@ -3284,7 +3296,7 @@ msgstr "Data Inicial"
 msgid "End Date"
 msgstr "Data Final"
 
-#: src/firdaria.c:343 src/fixed_stars.c:1469
+#: src/firdaria.c:343 src/fixed_stars.c:1468
 msgid "Status"
 msgstr "Status"
 
@@ -3761,116 +3773,116 @@ msgstr "Culminando"
 msgid "Anti-Culminating"
 msgstr "Anti-Culminando"
 
-#: src/fixed_stars.c:589
+#: src/fixed_stars.c:588
 #, c-format
 msgid " Fixed Stars Parans (Max Orb: %.0f min | Total: %d) "
 msgstr " Parans de Estrelas Fixas (Orbe Máximo: %.0f min | Total: %d) "
 
-#: src/fixed_stars.c:598 src/fixed_stars.c:683
+#: src/fixed_stars.c:597 src/fixed_stars.c:682
 msgid "Planet Angle"
 msgstr "Ângulo do Planeta"
 
-#: src/fixed_stars.c:599 src/fixed_stars.c:684 src/fixed_stars.c:1466
-#: src/solar_return.c:2135
+#: src/fixed_stars.c:598 src/fixed_stars.c:683 src/fixed_stars.c:1465
+#: src/solar_return.c:2173
 msgid "Fixed Star"
 msgstr "Estrela Fixa"
 
-#: src/fixed_stars.c:600 src/fixed_stars.c:685 src/fixed_stars.c:1468
-#: src/solar_return.c:2136
+#: src/fixed_stars.c:599 src/fixed_stars.c:684 src/fixed_stars.c:1467
+#: src/solar_return.c:2174
 msgid "Nature"
 msgstr "Natureza"
 
-#: src/fixed_stars.c:601 src/fixed_stars.c:686
+#: src/fixed_stars.c:600 src/fixed_stars.c:685
 msgid "Star Angle"
 msgstr "Ângulo da Estrela"
 
-#: src/fixed_stars.c:603 src/fixed_stars.c:651 src/fixed_stars.c:688
-#: src/solar_return.c:2138
+#: src/fixed_stars.c:602 src/fixed_stars.c:650 src/fixed_stars.c:687
+#: src/solar_return.c:2176
 msgid "Orb"
 msgstr "Orbe"
 
-#: src/fixed_stars.c:604 src/fixed_stars.c:689
+#: src/fixed_stars.c:603 src/fixed_stars.c:688
 msgid "Visibility"
 msgstr "Visibilidade"
 
-#: src/fixed_stars.c:654
+#: src/fixed_stars.c:653
 msgid "Life Phase (Brady)"
 msgstr "Fase da Vida (Brady)"
 
-#: src/fixed_stars.c:670
+#: src/fixed_stars.c:669
 #, c-format
 msgid " Fixed Stars Parans (Max Orb: %.0f min | Total: %d | Sorted by: %s) "
 msgstr ""
 " Parans de Estrelas Fixas (Orbe Máximo: %.0f min | Total: %d | Ordenado por: "
 "%s) "
 
-#: src/fixed_stars.c:698
+#: src/fixed_stars.c:697
 #, c-format
 msgid "No Parans found within %.0f minutes orb."
 msgstr "Nenhum Paran encontrado dentro dos %.0f minutos de orbe."
 
-#: src/fixed_stars.c:717 src/fixed_stars.c:1517
+#: src/fixed_stars.c:716 src/fixed_stars.c:1516
 msgid "Visible"
 msgstr "Visível"
 
-#: src/fixed_stars.c:719 src/fixed_stars.c:1519 src/solar_return.c:2205
-#: src/solar_return.c:2211
+#: src/fixed_stars.c:718 src/fixed_stars.c:1518 src/solar_return.c:2243
+#: src/solar_return.c:2249
 msgid "Under Beams"
 msgstr "Sob Raios"
 
-#: src/fixed_stars.c:721 src/fixed_stars.c:1521
+#: src/fixed_stars.c:720 src/fixed_stars.c:1520
 msgid "Circumpolar"
 msgstr "Circumpolar"
 
-#: src/fixed_stars.c:782 src/fixed_stars.c:825 src/fixed_stars.c:848
-#: src/fixed_stars.c:870 src/fixed_stars.c:892 src/fixed_stars.c:946
-#: src/fixed_stars.c:994 src/fixed_stars.c:1065
+#: src/fixed_stars.c:781 src/fixed_stars.c:824 src/fixed_stars.c:847
+#: src/fixed_stars.c:869 src/fixed_stars.c:891 src/fixed_stars.c:945
+#: src/fixed_stars.c:993 src/fixed_stars.c:1064
 #, c-format
 msgid "ESC: Return | ↓/↑: Scroll | [S] Toggle Sort by Planet/Orb (%d-%d of %d)"
 msgstr ""
 "ESC: Retorna | ↓/↑: Rolagem | [S] Alterna a Ordenação entre Planeta/Orbe (%d-"
 "%d of %d)"
 
-#: src/fixed_stars.c:1384
+#: src/fixed_stars.c:1383
 #, c-format
 msgid " Heliacal Phases & Visibility (Stars: %d | Sorted by: %s) "
 msgstr " Fases Heliacais & Visibilidade (Estrelas: %d | Ordenado por: %s) "
 
-#: src/fixed_stars.c:1405
+#: src/fixed_stars.c:1404
 #, c-format
 msgid "ESC: Return | ↓/↑: Scroll | [S] Sort criteria (%d-%d of %d)"
 msgstr "ESC: Retorna | ↓/↑: Rolagem | [S] Critério de Ordenação (%d-%d of %d)"
 
-#: src/fixed_stars.c:1408
+#: src/fixed_stars.c:1407
 msgid "ESC: Return | [S] Sort criteria"
 msgstr "ESC: Retorna | [S] Critério de Ordenação"
 
-#: src/fixed_stars.c:1470
+#: src/fixed_stars.c:1469
 msgid "Last Rising"
 msgstr "Último Nascer"
 
-#: src/fixed_stars.c:1471
+#: src/fixed_stars.c:1470
 msgid "Last Setting"
 msgstr "Último Ocaso"
 
-#: src/fixed_stars.c:1472
+#: src/fixed_stars.c:1471
 msgid "Next Rising"
 msgstr "Próximo Nascer"
 
-#: src/fixed_stars.c:1473
+#: src/fixed_stars.c:1472
 msgid "Days Active"
 msgstr "Dias Ativa"
 
-#: src/fixed_stars.c:1500
+#: src/fixed_stars.c:1499
 msgid "Heliacal Rising"
 msgstr "Nascer Heliacal"
 
-#: src/fixed_stars.c:1525
+#: src/fixed_stars.c:1524
 #, c-format
 msgid "%d days"
 msgstr "%d dias"
 
-#: src/fixed_stars.c:1840
+#: src/fixed_stars.c:1839
 msgid ""
 "Combines martial courage and initiative with Jupiterian nobility, "
 "leadership, and expansion."
@@ -3878,7 +3890,7 @@ msgstr ""
 "Combina a coragem e a iniciativa marciais com a nobreza, a liderança e a "
 "expansão jupiterianas."
 
-#: src/fixed_stars.c:1843
+#: src/fixed_stars.c:1842
 msgid ""
 "Blends Saturnian endurance, gravity, and structure with Jupiterian authority "
 "and prudence."
@@ -3886,7 +3898,7 @@ msgstr ""
 "Une a resistência, a gravidade e a estrutura saturninas à autoridade e à "
 "prudência jupiterianas."
 
-#: src/fixed_stars.c:1846
+#: src/fixed_stars.c:1845
 msgid ""
 "Unites sharp intellect, speed, and incisive speech with boldness, strategy, "
 "and executive drive."
@@ -3894,7 +3906,7 @@ msgstr ""
 "Integra intelecto aguçado, rapidez e discurso incisivo à ousadia, estratégia "
 "e impulso executivo."
 
-#: src/fixed_stars.c:1849
+#: src/fixed_stars.c:1848
 msgid ""
 "Harmonizes artistic grace, charm, and social refinement with eloquence, wit, "
 "and versatility."
@@ -3902,7 +3914,7 @@ msgstr ""
 "Harmoniza graça artística, charme e refinamento social com eloquência, "
 "perspicácia e versatilidade."
 
-#: src/fixed_stars.c:1852
+#: src/fixed_stars.c:1851
 msgid ""
 "Fuses aesthetic magnetism and desire with passion, creative drive, and "
 "strong interpersonal energy."
@@ -3910,7 +3922,7 @@ msgstr ""
 "Funde magnetismo estético e desejo com paixão, impulso criativo e forte "
 "energia interpessoal."
 
-#: src/fixed_stars.c:1855
+#: src/fixed_stars.c:1854
 msgid ""
 "Tempers affection and artistic taste with loyalty, restraint, realism, and "
 "lasting commitment."
@@ -3918,7 +3930,7 @@ msgstr ""
 "Modera o afeto e o gosto artístico com lealdade, sobriedade, realismo e "
 "compromisso duradouro."
 
-#: src/fixed_stars.c:1858
+#: src/fixed_stars.c:1857
 msgid ""
 "Concentrates disciplined force, resilience under pressure, and austerity; "
 "requires patience to avoid harshness."
@@ -3926,7 +3938,7 @@ msgstr ""
 "Concentra força disciplinada, resiliência sob pressão e austeridade; exige "
 "paciência para evitar dureza excessiva."
 
-#: src/fixed_stars.c:1861
+#: src/fixed_stars.c:1860
 msgid ""
 "Gives deep concentration, analytical rigor, skepticism, and serious "
 "scholarly or technical focus."
@@ -3934,7 +3946,7 @@ msgstr ""
 "Confere concentração profunda, rigor analítico, ceticismo e foco técnico ou "
 "erudito."
 
-#: src/fixed_stars.c:1864
+#: src/fixed_stars.c:1863
 msgid ""
 "Heightens emotional intensity, instinctual courage, and sensitivity, "
 "requiring emotional balance."
@@ -3942,7 +3954,7 @@ msgstr ""
 "Amplifica a intensidade emocional, a coragem instintiva e a sensibilidade, "
 "exigindo equilíbrio afetivo."
 
-#: src/fixed_stars.c:1867
+#: src/fixed_stars.c:1866
 msgid ""
 "Brings emotional sobriety, historical memory, endurance, and introspective "
 "depth."
@@ -3950,7 +3962,7 @@ msgstr ""
 "Traz sobriedade emocional, memória histórica, resistência e profundidade "
 "introspectiva."
 
-#: src/fixed_stars.c:1870
+#: src/fixed_stars.c:1869
 msgid ""
 "Radiates solar vitality, command, and fierce willpower, demanding self-"
 "control to avoid excess."
@@ -3958,20 +3970,20 @@ msgstr ""
 "Irradia vitalidade solar, comando e intensa força de vontade, exigindo "
 "autocontrole contra excessos."
 
-#: src/fixed_stars.c:1873
+#: src/fixed_stars.c:1872
 msgid ""
 "Pure martial temperament: courage, decisiveness, conquest, and direct action."
 msgstr ""
 "Temperamento marcial puro: coragem, poder de decisão, conquista e ação "
 "direta."
 
-#: src/fixed_stars.c:1876
+#: src/fixed_stars.c:1875
 msgid ""
 "Pure Venusian temperament: harmony, grace, beauty, and relational attraction."
 msgstr ""
 "Temperamento venusiano puro: harmonia, graça, beleza e atração relacional."
 
-#: src/fixed_stars.c:1879
+#: src/fixed_stars.c:1878
 msgid ""
 "Pure Mercurial temperament: agility of mind, communication, skill, and "
 "adaptability."
@@ -3979,7 +3991,7 @@ msgstr ""
 "Temperamento mercurial puro: agilidade mental, comunicação, destreza e "
 "adaptabilidade."
 
-#: src/fixed_stars.c:1882
+#: src/fixed_stars.c:1881
 msgid ""
 "Pure Jupiterian temperament: wisdom, generosity, protection, and dignified "
 "elevation."
@@ -3987,7 +3999,7 @@ msgstr ""
 "Temperamento jupiteriano puro: sabedoria, generosidade, proteção e elevação "
 "digna."
 
-#: src/fixed_stars.c:1885
+#: src/fixed_stars.c:1884
 msgid ""
 "Pure Saturnian temperament: gravity, perseverance, detachment, and "
 "structural mastery."
@@ -3995,7 +4007,7 @@ msgstr ""
 "Temperamento saturnino puro: gravidade, perseverança, desapego e domínio "
 "estrutural."
 
-#: src/fixed_stars.c:1887
+#: src/fixed_stars.c:1886
 msgid ""
 "Classical planetary temperament governing how the star channels its "
 "influence."
@@ -4003,19 +4015,19 @@ msgstr ""
 "Temperamento planetário clássico que rege o modo como a estrela canaliza sua "
 "influência."
 
-#: src/fixed_stars.c:1933
+#: src/fixed_stars.c:1932
 msgid " Solar Return Fixed Stars & Delineation "
 msgstr " Estrelas Fixas do Retorno Solar & Delineamento "
 
-#: src/fixed_stars.c:1934
+#: src/fixed_stars.c:1933
 msgid " Radical Fixed Stars & Delineation "
 msgstr " Estrelas Fixas & Delineamento Radical "
 
-#: src/fixed_stars.c:1990
+#: src/fixed_stars.c:1989
 msgid "FIXED STARS ACTIVATED IN THE SOLAR RETURN\n"
 msgstr "ESTRELAS FIXAS ATIVADAS NO RETORNO SOLAR\n"
 
-#: src/fixed_stars.c:1996
+#: src/fixed_stars.c:1995
 msgid ""
 "Below is the classical delineation of the fixed stars anchored by "
 "conjunction, parallel, or local paran in your Solar Return chart, governing "
@@ -4027,11 +4039,11 @@ msgstr ""
 "para este ciclo anual.\n"
 "\n"
 
-#: src/fixed_stars.c:2001
+#: src/fixed_stars.c:2000
 msgid "FIXED STARS ACTIVATED IN THE RADIX BLUEPRINT\n"
 msgstr "ESTRELAS FIXAS ATIVADAS NA ESTRUTURA DO MAPA RADICAL\n"
 
-#: src/fixed_stars.c:2007
+#: src/fixed_stars.c:2006
 msgid ""
 "In traditional astrology, fixed stars do not cast rays like wandering "
 "planets; they act through bodily conjunction, equatorial parallel, or local "
@@ -4045,17 +4057,17 @@ msgstr ""
 "estrelas ancoradas no seu mapa natal.\n"
 "\n"
 
-#: src/fixed_stars.c:2024
+#: src/fixed_stars.c:2023
 #, c-format
 msgid "[CRITICAL MONITOR] FIXED STARS CONJUNCT NATAL HYLEG (%s %s)\n"
 msgstr "[MONITOR CRÍTICO] ESTRELAS FIXAS CONJUNTAS AO HYLEG NATAL (%s %s)\n"
 
-#: src/fixed_stars.c:2049
+#: src/fixed_stars.c:2048
 #, c-format
 msgid "[*] %s (%s) IS CONJUNCT YOUR NATAL HYLEG (Orb: %.2f°)\n"
 msgstr "[*] %s (%s) ESTÁ CONJUNTA AO SEU HYLEG NATAL (Orbe: %.2f°)\n"
 
-#: src/fixed_stars.c:2065
+#: src/fixed_stars.c:2064
 msgid ""
 "No fixed stars from the classical catalog fall in direct bodily conjunction "
 "with your Natal Hyleg.\n"
@@ -4065,106 +4077,106 @@ msgstr ""
 "com o seu Hyleg Natal.\n"
 "\n"
 
-#: src/fixed_stars.c:2093
+#: src/fixed_stars.c:2092
 msgid "CLASSICAL"
 msgstr "CLÁSSICA"
 
-#: src/fixed_stars.c:2096
+#: src/fixed_stars.c:2095
 msgid "ROYAL STAR"
 msgstr "ESTRELA REAL"
 
-#: src/fixed_stars.c:2100
+#: src/fixed_stars.c:2099
 msgid "NEBULA"
 msgstr "NEBULOSA"
 
-#: src/fixed_stars.c:2105
+#: src/fixed_stars.c:2104
 msgid "CRITICAL"
 msgstr "CRÍTICA"
 
-#: src/fixed_stars.c:2108
+#: src/fixed_stars.c:2107
 msgid "BEHENIAN"
 msgstr "BEHENIANA"
 
-#: src/fixed_stars.c:2114
+#: src/fixed_stars.c:2113
 #, c-format
 msgid "    ★  %s (%s) — %s | Nature: %s | %s | Mag: %.2f"
 msgstr "    ★  %s (%s) — %s | Natureza: %s | %s | Mag: %.2f"
 
-#: src/fixed_stars.c:2119
+#: src/fixed_stars.c:2118
 msgid "MALEFIC"
 msgstr "MALÉFICA"
 
-#: src/fixed_stars.c:2119
+#: src/fixed_stars.c:2118
 msgid "BENEFIC"
 msgstr "BENÉFICA"
 
-#: src/fixed_stars.c:2119
+#: src/fixed_stars.c:2118
 msgid "MIXED"
 msgstr "MISTA"
 
-#: src/fixed_stars.c:2127
+#: src/fixed_stars.c:2126
 msgid "Visible in Sky (Direct, public, and manifest expression)"
 msgstr "Visível no Céu (Expressão direta, pública e manifesta)"
 
-#: src/fixed_stars.c:2129
+#: src/fixed_stars.c:2128
 msgid "Under the Sun's Beams (Latent, private, or internal expression)"
 msgstr "Sob os Raios do Sol (Expressão latente, reservada ou interna)"
 
-#: src/fixed_stars.c:2131
+#: src/fixed_stars.c:2130
 msgid "Circumpolar (Continuously above the local horizon)"
 msgstr "Circumpolar (Continuamente acima do horizonte local)"
 
-#: src/fixed_stars.c:2135
+#: src/fixed_stars.c:2134
 #, c-format
 msgid " • Heliacal Condition: %s\n"
 msgstr " • Condição Helíaca: %s\n"
 
-#: src/fixed_stars.c:2142
+#: src/fixed_stars.c:2141
 msgid " • Active Solar Return Connections:\n"
 msgstr " • Conexões Ativas no Retorno Solar:\n"
 
-#: src/fixed_stars.c:2142
+#: src/fixed_stars.c:2141
 msgid " • Active Radical Connections:\n"
 msgstr " • Conexões Radicais Ativas:\n"
 
-#: src/fixed_stars.c:2150
+#: src/fixed_stars.c:2149
 #, c-format
 msgid "   [*] BODILY CONJUNCTION WITH %s %s (Orb: %.2f°)\n"
 msgstr "   [*] CONJUNÇÃO CORPORAL COM %s %s (Orbe: %.2f°)\n"
 
-#: src/fixed_stars.c:2159
+#: src/fixed_stars.c:2158
 #, c-format
 msgid "   [*] PARALLEL OF DECLINATION WITH %s %s (Orb: %.2f°)\n"
 msgstr "   [*] PARALELO DE DECLINAÇÃO COM %s %s (Orbe: %.2f°)\n"
 
-#: src/fixed_stars.c:2163
+#: src/fixed_stars.c:2162
 #, c-format
 msgid "   [*] CONTRA-PARALLEL OF DECLINATION WITH %s %s (Orb: %.2f°)\n"
 msgstr "   [*] CONTRAPARALELO DE DECLINAÇÃO COM %s %s (Orbe: %.2f°)\n"
 
-#: src/fixed_stars.c:2172
+#: src/fixed_stars.c:2171
 msgid "SOLAR RETURN PARAN"
 msgstr "PARAN DO RETORNO SOLAR"
 
-#: src/fixed_stars.c:2172
+#: src/fixed_stars.c:2171
 msgid "NATAL PARAN"
 msgstr "NATAL PARAN"
 
-#: src/fixed_stars.c:2173
+#: src/fixed_stars.c:2172
 #, c-format
 msgid "   [*] %s: Star %s while %s %s is %s (Orb: %.1f min)\n"
 msgstr "   [*] %s: Estrela %s enquanto %s %s está %s (Orbe: %.1f min)\n"
 
-#: src/fixed_stars.c:2190
+#: src/fixed_stars.c:2189
 #, c-format
 msgid " • Planetary Temperament (%s):\n"
 msgstr " • Temperamento Planetário (%s):\n"
 
-#: src/fixed_stars.c:2200
+#: src/fixed_stars.c:2199
 msgid " • Traditional Delineation:\n"
 msgstr " • Delineamento Tradicional:\n"
 
-#: src/fixed_stars.c:2213
+#: src/fixed_stars.c:2212
 #, c-format
 msgid ""
 "   [★ RADIX REINFORCEMENT] This star is also anchored in your Natal Chart!\n"
@@ -4172,7 +4184,7 @@ msgstr ""
 "   [★ [REFORÇO NO RADIX] Esta estrela também está ancorada no seu Mapa "
 "Natal!\n"
 
-#: src/fixed_stars.c:2223
+#: src/fixed_stars.c:2222
 msgid ""
 "No fixed stars form tight conjunctions, parallels, or narrow-orb parans in "
 "this natal chart.\n"
@@ -4182,7 +4194,7 @@ msgstr ""
 "neste mapa natal.\n"
 "\n"
 
-#: src/fixed_stars.c:2230
+#: src/fixed_stars.c:2229
 msgid ""
 "  [FIXED STARS END] - Press 'Q' or ESC to return to the Chart interface.\n"
 msgstr ""
@@ -4432,252 +4444,252 @@ msgid ""
 msgstr ""
 "Sua ativação requer conjunções explícitas ou direções primárias hostis."
 
-#: src/menu-box.c:763
+#: src/menu-box.c:764
 msgid "Location not found!"
 msgstr "Localidade não encontrada!"
 
-#: src/menu-box.c:763
+#: src/menu-box.c:764
 msgid "Do you want to search for location again?"
 msgstr "Você quer procurar pela localidade novamente?"
 
-#: src/menu-box.c:784
+#: src/menu-box.c:785
 msgid "To continue you have to enter the coordinates or restart the operation."
 msgstr ""
 "Para continuar você deve informar as coordenadas ou reiniciar a operação."
 
-#: src/menu-box.c:784
+#: src/menu-box.c:785
 msgid "Do you want to enter the coordinates of the location?"
 msgstr "Você quer digitar as coordenadas da localidade?"
 
-#: src/menu-box.c:831
+#: src/menu-box.c:832
 msgid "Timezone:"
 msgstr "Fuso-Horário:"
 
-#: src/menu-box.c:845
+#: src/menu-box.c:846
 msgid "Country not found!"
 msgstr "País não encontrado!"
 
-#: src/menu-box.c:845
+#: src/menu-box.c:846
 msgid "Please, verify the coordinates!"
 msgstr "Por favor, verifique as coordenadas!"
 
-#: src/menu-box.c:860 src/menu-box.c:931 src/menu-box.c:948 src/menu-box.c:965
+#: src/menu-box.c:861 src/menu-box.c:932 src/menu-box.c:949 src/menu-box.c:966
 msgid "Data have not been changed."
 msgstr "Os dados não foram alterados"
 
-#: src/menu-box.c:870
+#: src/menu-box.c:871
 msgid "Country:"
 msgstr "País:"
 
-#: src/menu-box.c:883
+#: src/menu-box.c:884
 msgid "State:"
 msgstr "Estado:"
 
-#: src/menu-box.c:884
+#: src/menu-box.c:885
 msgid "Elevation:"
 msgstr "Elevação:"
 
-#: src/menu-box.c:1002
+#: src/menu-box.c:1003
 msgid "City could not be saved!"
 msgstr "Falha ao tentar salvar cidade!"
 
-#: src/menu-box.c:1002 src/menu-box.c:1003 src/menu-box.c:1024
+#: src/menu-box.c:1003 src/menu-box.c:1004 src/menu-box.c:1025
 #, c-format
 msgid "Chart not saved!"
 msgstr "O mapa não foi salvo"
 
-#: src/menu-box.c:1022
+#: src/menu-box.c:1023
 msgid "Are you sure you want to SAVE the chart"
 msgstr "Você tem certeza que quer SALVAR o mapa"
 
-#: src/menu-box.c:1069
+#: src/menu-box.c:1070
 msgid "Chart not saved! (Prepare error)"
 msgstr "O mapa não foi salvo (Erro na preparação)"
 
-#: src/menu-box.c:1118
+#: src/menu-box.c:1119
 msgid "Chart saved!"
 msgstr "Mapa salvo!"
 
-#: src/menu-box.c:1119
+#: src/menu-box.c:1120
 msgid "Chart saved successfully!"
 msgstr "Mapa salvo com sucesso."
 
-#: src/menu-box.c:1121
+#: src/menu-box.c:1122
 msgid "Chart not saved completely!"
 msgstr "O mapa não foi completamente salvo"
 
-#: src/menu-box.c:1122
+#: src/menu-box.c:1123
 msgid "Failed saving chart to Disk!"
 msgstr "Falha ao salvar o mapa em disco!"
 
-#: src/menu-box.c:1166 src/menu-box.c:1887
+#: src/menu-box.c:1167 src/menu-box.c:1888
 msgid "No charts available."
 msgstr "Não há mapas disponíveis."
 
-#: src/menu-box.c:1248
+#: src/menu-box.c:1249
 msgid " Select Chart to Delete "
 msgstr " Selecione o Mapa para Excluir "
 
-#: src/menu-box.c:1386 src/menu-box.c:1464 src/menu-box.c:1603
-#: src/menu-box.c:1972 src/menu-box.c:2112 src/menu-box.c:2190
-#: src/menu-box.c:2329
+#: src/menu-box.c:1387 src/menu-box.c:1465 src/menu-box.c:1604
+#: src/menu-box.c:1973 src/menu-box.c:2113 src/menu-box.c:2191
+#: src/menu-box.c:2330
 msgid " Select Chart to Load "
 msgstr " Selecione o Mapa para Carregar "
 
-#: src/menu-box.c:1763
+#: src/menu-box.c:1764
 msgid "No chart deleted!"
 msgstr "Nenhum mapa excluído!"
 
-#: src/menu-box.c:1823
+#: src/menu-box.c:1824
 msgid "Error deleting chart."
 msgstr "Erro ao excluir mapa."
 
-#: src/menu-box.c:1832
+#: src/menu-box.c:1833
 msgid "Chart deleted successfully."
 msgstr "Mapa excluído com sucesso."
 
-#: src/menu-box.c:2552
+#: src/menu-box.c:2553
 msgid "Chart not found!"
 msgstr "Mapa não encontrado!"
 
-#: src/menu-box.c:2864
+#: src/menu-box.c:2865
 msgid "Location: "
 msgstr "  Cidade: "
 
-#: src/menu-box.c:2872
+#: src/menu-box.c:2873
 msgid "┃ Date/Time: "
 msgstr "┃ Data/Hora: "
 
-#: src/menu-box.c:2880
+#: src/menu-box.c:2881
 msgid "┃ Dst: "
 msgstr "┃ HDV: "
 
-#: src/menu-box.c:2884 src/selections.c:8043 src/selections.c:8193
+#: src/menu-box.c:2885 src/selections.c:8043 src/selections.c:8193
 msgid "Yes "
 msgstr "Sim "
 
-#: src/menu-box.c:2884 src/selections.c:8042 src/selections.c:8196
+#: src/menu-box.c:2885 src/selections.c:8042 src/selections.c:8196
 msgid "No  "
 msgstr "Não "
 
-#: src/menu-box.c:2884 src/selections.c:8041
+#: src/menu-box.c:2885 src/selections.c:8041
 msgid "Auto"
 msgstr "Auto"
 
-#: src/menu-box.c:2888
+#: src/menu-box.c:2889
 msgid "┃ Gen: "
 msgstr "┃ Gên: "
 
-#: src/menu-box.c:3101
+#: src/menu-box.c:3102
 #, c-format
 msgid "Here And Now"
 msgstr "Aqui e Agora"
 
-#: src/menu-box.c:3462
+#: src/menu-box.c:3469
 msgid "Are you sure you want to OPEN this link?"
 msgstr "Você tem certeza que quer ABRIR este link?"
 
-#: src/menu-box.c:3728
+#: src/menu-box.c:3735
 msgid "Help file could not be loaded!"
 msgstr "O arquivo de ajuda não pôde ser carregado."
 
-#: src/menu-box.c:3732 src/menu-box.c:3951
+#: src/menu-box.c:3739 src/menu-box.c:3958
 msgid "Help"
 msgstr "Ajuda"
 
-#: src/menu-box.c:3750
+#: src/menu-box.c:3757
 msgid "Topics file could not be loaded!"
 msgstr "O arquivo de tópicos não pôde ser carregado."
 
-#: src/menu-box.c:3754 src/menu-box.c:3952
+#: src/menu-box.c:3761 src/menu-box.c:3959
 msgid "Technical Topics"
 msgstr "Tópicos de Caráter Técnico"
 
-#: src/menu-box.c:3765
+#: src/menu-box.c:3772
 msgid "Settings unchanged!"
 msgstr "Configurações não foram modificadas!"
 
-#: src/menu-box.c:3801
+#: src/menu-box.c:3808
 msgid "Settings updated!"
 msgstr "Configurações atualizadas!"
 
-#: src/menu-box.c:3943
+#: src/menu-box.c:3950
 msgid "Quick Chart"
 msgstr "Mapa Rápido"
 
-#: src/menu-box.c:3943
+#: src/menu-box.c:3950
 msgid "View the chart for the current moment in the default city."
 msgstr "Veja o mapa para o presente momento na localidade padrão."
 
-#: src/menu-box.c:3944
+#: src/menu-box.c:3951
 msgid "New Chart"
 msgstr "Gerar um Novo Mapa"
 
-#: src/menu-box.c:3944
+#: src/menu-box.c:3951
 msgid "Set the data to load a new chart."
 msgstr "Defina os dados para criar um novo mapa."
 
-#: src/menu-box.c:3945
+#: src/menu-box.c:3952
 msgid "Load Chart"
 msgstr "Abrir um Mapa"
 
-#: src/menu-box.c:3945
+#: src/menu-box.c:3952
 msgid "Load a previously saved chart."
 msgstr "Abrir um mapa previamente salvo."
 
-#: src/menu-box.c:3946
+#: src/menu-box.c:3953
 msgid "Save the Chart"
 msgstr "Salvar o Mapa"
 
-#: src/menu-box.c:3946
+#: src/menu-box.c:3953
 msgid "Save the current chart."
 msgstr "Salvar o mapa aberto."
 
-#: src/menu-box.c:3947
+#: src/menu-box.c:3954
 msgid "Delete Chart"
 msgstr "Excluir um Mapa"
 
-#: src/menu-box.c:3947
+#: src/menu-box.c:3954
 msgid "Delete a previously saved chart."
 msgstr "Escolha um mapa previamente salvo para excluir."
 
-#: src/menu-box.c:3948
+#: src/menu-box.c:3955
 msgid "Display Chart"
 msgstr "Exibir Mapa"
 
-#: src/menu-box.c:3948
+#: src/menu-box.c:3955
 msgid "Display the current chart."
 msgstr "Exibir o mapa que está aberto."
 
-#: src/menu-box.c:3949
+#: src/menu-box.c:3956
 msgid "Change the Default Location"
 msgstr "Mudar a Localidade Padrão"
 
-#: src/menu-box.c:3949
+#: src/menu-box.c:3956
 msgid "Select a new city as default for the Quick Chart."
 msgstr "Selecione uma nova cidade como padrão para o Mapa Rápido."
 
-#: src/menu-box.c:3950
+#: src/menu-box.c:3957
 msgid "Settings"
 msgstr "Configurações"
 
-#: src/menu-box.c:3950
+#: src/menu-box.c:3957
 msgid "Modify the default settings."
 msgstr "Modifica as configurações padrão."
 
-#: src/menu-box.c:3951
+#: src/menu-box.c:3958
 msgid "See the help window for this application."
 msgstr "Abre a janela de ajuda deste programa."
 
-#: src/menu-box.c:3952
+#: src/menu-box.c:3959
 msgid "Some technical topics used in this program."
 msgstr "Tópicos de caráter técnico usados neste programa."
 
-#: src/menu-box.c:3953
+#: src/menu-box.c:3960
 msgid "Exit"
 msgstr "Sair"
 
-#: src/menu-box.c:3953
+#: src/menu-box.c:3960
 msgid "Exit the program."
 msgstr "Sair do programa."
 
@@ -6178,24 +6190,24 @@ msgstr "Cidade padrão alterada"
 msgid "City not found! Default city has not changed."
 msgstr "Cidade não encontrada! Cidade padrão não alterada."
 
-#: src/solar_return.c:315
+#: src/solar_return.c:318
 msgid "Keep the same city"
 msgstr "Manter a mesma cidade do nascimento"
 
-#: src/solar_return.c:358
+#: src/solar_return.c:395
 #, c-format
 msgid "%s - Solar Return (%d)"
 msgstr "%s - Retorno Solar (%d)"
 
-#: src/solar_return.c:502
+#: src/solar_return.c:540
 msgid " Radix Confrontation: Solar Return Integration "
 msgstr " Confrontação com Radix: Integração com Retorno Solar "
 
-#: src/solar_return.c:546
+#: src/solar_return.c:584
 msgid "THE GOLDEN RADIX RULE: CONFRONTING THE LORD OF THE YEAR\n"
 msgstr "A REGRA DE OURO DO RADIX: CONFRONTANDO O REGENTE DO ANO\n"
 
-#: src/solar_return.c:552
+#: src/solar_return.c:590
 msgid ""
 "According to Hellenistic and Medieval tradition, the Solar Return Almuten "
 "cannot be interpreted in a vacuum. Its promises are deeply filtered by its "
@@ -6209,35 +6221,35 @@ msgstr ""
 "trânsitos cruzados estruturais.\n"
 "\n"
 
-#: src/solar_return.c:562
+#: src/solar_return.c:600
 msgid "SUN ☉"
 msgstr "SOL ☉"
 
-#: src/solar_return.c:562
+#: src/solar_return.c:600
 msgid "MOON ☾"
 msgstr "LUA ☾"
 
-#: src/solar_return.c:562
+#: src/solar_return.c:600
 msgid "MERCURY ☿"
 msgstr "MERCÚRIO ☿"
 
-#: src/solar_return.c:562
+#: src/solar_return.c:600
 msgid "VENUS ♀"
 msgstr "VÊNUS ♀"
 
-#: src/solar_return.c:562
+#: src/solar_return.c:600
 msgid "MARS ♂"
 msgstr "MARTE ♂"
 
-#: src/solar_return.c:562
+#: src/solar_return.c:600
 msgid "JUPITER ♃"
 msgstr "JÚPITER ♃"
 
-#: src/solar_return.c:562
+#: src/solar_return.c:600
 msgid "SATURN ♄"
 msgstr "SATURNO ♄"
 
-#: src/solar_return.c:578
+#: src/solar_return.c:616
 #, c-format
 msgid ""
 "Each co-regent have to be analyzed and confronted with the Lords of "
@@ -6250,7 +6262,7 @@ msgstr ""
 "cada um dos co-regentes separadamente.\n"
 "\n"
 
-#: src/solar_return.c:592
+#: src/solar_return.c:630
 msgid ""
 "  [CHECK I] RADIX DIGNITY & STRUCTURAL EFFICIENCY FILTER\n"
 "\n"
@@ -6258,7 +6270,7 @@ msgstr ""
 "  [CHECK I] DIGNIDADE NO RADIX & FILTRO DA EFICIÊNCIA ESTRUTURAL\n"
 "\n"
 
-#: src/solar_return.c:602
+#: src/solar_return.c:640
 #, c-format
 msgid ""
 "The Lord of the Year is the %s. In your Natal Chart, its base dignity score "
@@ -6271,7 +6283,7 @@ msgstr ""
 "Força Líquida).\n"
 "\n"
 
-#: src/solar_return.c:624
+#: src/solar_return.c:662
 #, c-format
 msgid ""
 "This planet commands the year with magnificent backing from your birth "
@@ -6291,7 +6303,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:636
+#: src/solar_return.c:674
 #, c-format
 msgid ""
 "This planet holds average, stable ground in your baseline blueprint (%d%%).\n"
@@ -6310,7 +6322,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:648
+#: src/solar_return.c:686
 #, c-format
 msgid ""
 "WARNING: The Lord of the Year operates under extreme systemic debility "
@@ -6331,7 +6343,7 @@ msgstr ""
 "sensação de tentar abrir uma porta trancada.\n"
 "\n"
 
-#: src/solar_return.c:669
+#: src/solar_return.c:707
 msgid ""
 "  [CHECK II] RADIX HOUSE TRANSIT\n"
 "\n"
@@ -6339,7 +6351,7 @@ msgstr ""
 "  [CHECK II] TRÂNSITO EM CASA RADICAL\n"
 "\n"
 
-#: src/solar_return.c:671
+#: src/solar_return.c:709
 #, c-format
 msgid ""
 "The Solar Return Almuten is currently transiting through your NATAL HOUSE "
@@ -6350,8 +6362,8 @@ msgstr ""
 "sua CASA NATAL %d.\n"
 "\n"
 
-#: src/solar_return.c:676 src/solar_return.c:760 src/solar_return.c:813
-#: src/solar_return.c:877 src/solar_return.c:920
+#: src/solar_return.c:714 src/solar_return.c:798 src/solar_return.c:851
+#: src/solar_return.c:915 src/solar_return.c:958
 msgid ""
 "Interpretation:\n"
 "\n"
@@ -6359,7 +6371,7 @@ msgstr ""
 "Interpretação:\n"
 "\n"
 
-#: src/solar_return.c:682
+#: src/solar_return.c:720
 #, c-format
 msgid ""
 "The lens focuses strictly on your physical body, personal vitality, and "
@@ -6375,7 +6387,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:687
+#: src/solar_return.c:725
 #, c-format
 msgid ""
 "The core theme will revolve entirely around your personal resources, "
@@ -6390,7 +6402,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:691
+#: src/solar_return.c:729
 #, c-format
 msgid ""
 "The activation shifts attention to your immediate environment, daily "
@@ -6405,7 +6417,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:695
+#: src/solar_return.c:733
 #, c-format
 msgid ""
 "The spotlight falls deeply upon your private life, home environment, family "
@@ -6420,7 +6432,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:699
+#: src/solar_return.c:737
 #, c-format
 msgid ""
 "The cosmic current vitalizes your sectors of creative self-expression, "
@@ -6435,7 +6447,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:703
+#: src/solar_return.c:741
 #, c-format
 msgid ""
 "The planet activates the house of bodily challenges and daily labors. Focus "
@@ -6451,7 +6463,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:707
+#: src/solar_return.c:745
 #, c-format
 msgid ""
 "The planet activates the gateway of shared resources and deep "
@@ -6468,7 +6480,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:711
+#: src/solar_return.c:749
 #, c-format
 msgid ""
 "The planet activates the house of the unseen and self-undoing. The cosmic "
@@ -6485,7 +6497,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:715
+#: src/solar_return.c:753
 #, c-format
 msgid ""
 "The mirror of relationship is triggered, bringing your significant "
@@ -6500,7 +6512,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:719
+#: src/solar_return.c:757
 #, c-format
 msgid ""
 "The horizon widens toward higher education, long-distance journeys, legal "
@@ -6516,7 +6528,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:723
+#: src/solar_return.c:761
 #, c-format
 msgid ""
 "The cosmic spotlight hits your professional destiny, career elevation, and "
@@ -6531,7 +6543,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:727
+#: src/solar_return.c:765
 #, c-format
 msgid ""
 "The lens energizes your network, long-term aspirations, community "
@@ -6547,7 +6559,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:732
+#: src/solar_return.c:770
 #, c-format
 msgid ""
 "This alignment directly activates the baseline promises of your radix, "
@@ -6561,7 +6573,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:751
+#: src/solar_return.c:789
 msgid ""
 "  [CHECK III] THE TIMELORD CO-ALIGNMENT\n"
 "\n"
@@ -6569,7 +6581,7 @@ msgstr ""
 "  [CHECK III] CO-ALINHAMENTO DO SENHOR DO TEMPO\n"
 "\n"
 
-#: src/solar_return.c:756
+#: src/solar_return.c:794
 #, c-format
 msgid ""
 " ✦ The current Profection Lord of the Year is: %s.\n"
@@ -6580,7 +6592,7 @@ msgstr ""
 " ✦ O atual Almuten da Revolução Solar é: %s.\n"
 "\n"
 
-#: src/solar_return.c:767
+#: src/solar_return.c:805
 msgid ""
 "CRITICAL YEAR CRITERIA MATCH: FATAL EVENTS AHEAD.\n"
 "\n"
@@ -6588,7 +6600,7 @@ msgstr ""
 "CORRESPONDÊNCIA DE CRITÉRIOS DE ANO CRÍTICO: EVENTOS FATAIS À FRENTE.\n"
 "\n"
 
-#: src/solar_return.c:772
+#: src/solar_return.c:810
 #, c-format
 msgid ""
 "The Lord of the Return is the EXACT same planet ruling your profection time "
@@ -6611,7 +6623,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:780
+#: src/solar_return.c:818
 #, c-format
 msgid ""
 "Standard Alignment. The Return Lord and the Profection Lord are operating "
@@ -6629,7 +6641,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:801
+#: src/solar_return.c:839
 msgid ""
 "  [CHECK IV] THE FIRDARIA CHRONOCRATOR ALIGNMENT\n"
 "\n"
@@ -6637,7 +6649,7 @@ msgstr ""
 "  [CHECK IV] ALINHAMENTO COM OS CRONOCRATAS DA FIRDÁRIA\n"
 "\n"
 
-#: src/solar_return.c:806
+#: src/solar_return.c:844
 #, c-format
 msgid ""
 " ✦ Current Firdaria Master Ruler: %s\n"
@@ -6650,7 +6662,7 @@ msgstr ""
 " ✦ Almuten da Revolução Solar (Senhor do Ano): %s\n"
 "\n"
 
-#: src/solar_return.c:820
+#: src/solar_return.c:858
 #, c-format
 msgid ""
 "MAJOR CHRONOCRATOR ALIGNMENT DETECTED.\n"
@@ -6659,7 +6671,7 @@ msgstr ""
 "ALINHAMENTO COM O REGENTE MAIOR DETECTADO.\n"
 "\n"
 
-#: src/solar_return.c:824
+#: src/solar_return.c:862
 #, c-format
 msgid ""
 "The Lord of the Year is also the supreme ruler of your current Firdaria "
@@ -6678,7 +6690,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:831
+#: src/solar_return.c:869
 #, c-format
 msgid ""
 "SUB-FIRDARIA ALIGNMENT DETECTED.\n"
@@ -6687,7 +6699,7 @@ msgstr ""
 "ALINHAMENTO COM A SUB-FIRDÁRIA DETECTADO.\n"
 "\n"
 
-#: src/solar_return.c:835
+#: src/solar_return.c:873
 #, c-format
 msgid ""
 "The Lord of the Year coordinates directly with your current Firdaria sub-"
@@ -6706,7 +6718,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:841
+#: src/solar_return.c:879
 #, c-format
 msgid ""
 "Parallel Current. The Lord of the Year operates on a distinct energetic line "
@@ -6725,7 +6737,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:869
+#: src/solar_return.c:907
 msgid ""
 "  [CHECK V] SOLAR RETURN ASCENDANT PROJECTION\n"
 "\n"
@@ -6733,7 +6745,7 @@ msgstr ""
 "  [CHECK V] PROJEÇÃO DO ASCENDENTE DO RETORNO SOLAR\n"
 "\n"
 
-#: src/solar_return.c:875
+#: src/solar_return.c:913
 #, c-format
 msgid ""
 "The Solar Return Ascendant falls into your NATAL HOUSE %d.\n"
@@ -6742,7 +6754,7 @@ msgstr ""
 "O Ascendente do Retorno Solar cai na sua CASA NATAL %d.\n"
 "\n"
 
-#: src/solar_return.c:883
+#: src/solar_return.c:921
 #, c-format
 msgid ""
 "A year of absolute self-empowerment. Your personal choices, physical "
@@ -6757,7 +6769,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:886
+#: src/solar_return.c:924
 #, c-format
 msgid ""
 "Focus on foundations, family, and home life. Events will deeply affect your "
@@ -6771,7 +6783,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:889
+#: src/solar_return.c:927
 #, c-format
 msgid ""
 "The year centers on partnerships, contracts, and legal matters. "
@@ -6786,7 +6798,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:892
+#: src/solar_return.c:930
 #, c-format
 msgid ""
 "A powerful professional window. Your career, public standing, and long-term "
@@ -6800,7 +6812,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:895
+#: src/solar_return.c:933
 #, c-format
 msgid ""
 "This house activation indicates that your immediate daily affairs, social "
@@ -6815,7 +6827,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:912
+#: src/solar_return.c:950
 msgid ""
 "  [CHECK VI] NATAL ASCENDANT PROJECTION IN SOLAR RETURN\n"
 "\n"
@@ -6823,7 +6835,7 @@ msgstr ""
 "  [CHECK VI] PROJEÇÃO DO ASCENDENTE NATAL NO RETORNO SOLAR\n"
 "\n"
 
-#: src/solar_return.c:918
+#: src/solar_return.c:956
 #, c-format
 msgid ""
 "Your Natal Ascendant falls into your SOLAR RETURN HOUSE %d.\n"
@@ -6832,7 +6844,7 @@ msgstr ""
 "Seu Ascendente Natal cai em sua CASA %d DO RETORNO SOLAR.\n"
 "\n"
 
-#: src/solar_return.c:926
+#: src/solar_return.c:964
 #, c-format
 msgid ""
 "Total alignment. Your core identity acts with absolute clarity and "
@@ -6846,7 +6858,7 @@ msgstr ""
 "máscaras ou atritos.\n"
 "\n"
 
-#: src/solar_return.c:929
+#: src/solar_return.c:967
 #, c-format
 msgid ""
 "Your vital energy is heavily directed toward financial security and "
@@ -6861,7 +6873,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:932
+#: src/solar_return.c:970
 #, c-format
 msgid ""
 "Your mind and immediate expression are highlighted. Communication, short "
@@ -6876,7 +6888,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:935
+#: src/solar_return.c:973
 #, c-format
 msgid ""
 "An internal, reflective year. You are drawn to privacy, emotional security, "
@@ -6890,7 +6902,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:938
+#: src/solar_return.c:976
 #, c-format
 msgid ""
 "A highly expressive and creative period. Your vital drive seeks joy, "
@@ -6905,7 +6917,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:941
+#: src/solar_return.c:979
 #, c-format
 msgid ""
 "A year requiring duty, physical adjustment, or service. You will need to "
@@ -6920,7 +6932,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:944
+#: src/solar_return.c:982
 #, c-format
 msgid ""
 "Your identity is mirrored through others. You will find yourself adapting "
@@ -6935,7 +6947,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:947
+#: src/solar_return.c:985
 #, c-format
 msgid ""
 "A period of psychological crisis or deep transformation. You are dealing "
@@ -6950,7 +6962,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:950
+#: src/solar_return.c:988
 #, c-format
 msgid ""
 "Expansion of consciousness. Your personal focus shifts toward higher "
@@ -6965,7 +6977,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:953
+#: src/solar_return.c:991
 #, c-format
 msgid ""
 "High public visibility. Your personal actions are on display for the world "
@@ -6980,7 +6992,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:956
+#: src/solar_return.c:994
 #, c-format
 msgid ""
 "A year of alliances and aspirations. Your focus is placed on collective "
@@ -6994,7 +7006,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:959
+#: src/solar_return.c:997
 #, c-format
 msgid ""
 "A period of relative isolation or spiritual retreat. You operate behind the "
@@ -7009,7 +7021,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:962
+#: src/solar_return.c:1000
 #, c-format
 msgid ""
 "Invalid house data calculated for the projection.\n"
@@ -7020,7 +7032,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:970
+#: src/solar_return.c:1008
 msgid ""
 "The world demands immediate, independent action from you, forcing individual "
 "projects to the forefront"
@@ -7028,7 +7040,7 @@ msgstr ""
 "O mundo exige de você uma ação imediata e independente, colocando projetos "
 "individuais em primeiro plano"
 
-#: src/solar_return.c:971
+#: src/solar_return.c:1009
 msgid ""
 "Financial matters, cash flow, and material security will be the central "
 "stage where events play out"
@@ -7036,7 +7048,7 @@ msgstr ""
 "Questões financeiras, fluxo de caixa e segurança material serão o palco "
 "central onde os acontecimentos se desenrolam"
 
-#: src/solar_return.c:972
+#: src/solar_return.c:1010
 msgid ""
 "Circumstances will force heavy communication, frequent local travel, or "
 "immediate family/peer interactions"
@@ -7044,7 +7056,7 @@ msgstr ""
 "As circunstâncias exigirão comunicação intensa, viagens locais frequentes ou "
 "interações imediatas com familiares ou colegas"
 
-#: src/solar_return.c:973
+#: src/solar_return.c:1011
 msgid ""
 "External events shift drastically toward your domestic life, home, "
 "foundations, or family property"
@@ -7052,7 +7064,7 @@ msgstr ""
 "Eventos externos voltam-se drasticamente para a sua vida doméstica, o lar, "
 "as bases, ou o patrimônio familiar"
 
-#: src/solar_return.c:974
+#: src/solar_return.c:1012
 msgid ""
 "The environment opens up opportunities for creativity, speculation, "
 "children, or romance"
@@ -7060,13 +7072,13 @@ msgstr ""
 "O ambiente abre oportunidades para a criatividade, a especulação, crianças, "
 "ou o romance"
 
-#: src/solar_return.c:975
+#: src/solar_return.c:1013
 msgid ""
 "The year brings heavy focus on labor obligations, health management, or "
 "addressing daily friction"
 msgstr ""
 
-#: src/solar_return.c:976
+#: src/solar_return.c:1014
 msgid ""
 "Critical events will manifest through contracts, open confrontations, or "
 "important partnerships"
@@ -7074,7 +7086,7 @@ msgstr ""
 "O ano traz um forte foco em obrigações trabalhistas, gestão de saúde ou "
 "lidar com atritos cotidianos"
 
-#: src/solar_return.c:977
+#: src/solar_return.c:1015
 msgid ""
 "Circumstances push you to deal with joint resources, legacy matters, deep "
 "psychological shifts, or debts"
@@ -7082,7 +7094,7 @@ msgstr ""
 "As circunstâncias levam você a lidar com recursos compartilhados, questões "
 "de legado, profundas mudanças psicológicas ou dívidas"
 
-#: src/solar_return.c:978
+#: src/solar_return.c:1016
 msgid ""
 "The outer world calls you toward long journeys, academic pursuits, legal "
 "matters, or philosophical changes"
@@ -7090,7 +7102,7 @@ msgstr ""
 "O mundo exterior o chama para longas jornadas, atividades acadêmicas, "
 "questões jurídicas ou mudanças filosóficas"
 
-#: src/solar_return.c:979
+#: src/solar_return.c:1017
 msgid ""
 "A massive spotlight is placed on your professional arena, public status, and "
 "career obligations"
@@ -7098,7 +7110,7 @@ msgstr ""
 "Um grande destaque recai sobre a sua esfera profissional, o seu status "
 "público e as suas obrigações de carreira"
 
-#: src/solar_return.c:980
+#: src/solar_return.c:1018
 msgid ""
 "Events will actively involve your social circles, networks, benefactors, or "
 "long-term alliances"
@@ -7106,7 +7118,7 @@ msgstr ""
 "Os eventos envolverão ativamente seus círculos sociais, redes de contatos, "
 "benfeitores ou alianças de longo prazo"
 
-#: src/solar_return.c:981
+#: src/solar_return.c:1019
 msgid ""
 "Circumstances will force you into the background, dealing with hidden "
 "matters, institutions, or isolation"
@@ -7114,7 +7126,7 @@ msgstr ""
 "As circunstâncias o levarão para os bastidores, lidando com questões "
 "ocultas, instituições ou isolamento"
 
-#: src/solar_return.c:986
+#: src/solar_return.c:1024
 msgid ""
 "you will face this with total autonomy, absolute vitality, hand clear "
 "personal alignment."
@@ -7122,7 +7134,7 @@ msgstr ""
 "você enfrentará isso com total autonomia, vitalidade absoluta e um claro "
 "alinhamento pessoal."
 
-#: src/solar_return.c:987
+#: src/solar_return.c:1025
 msgid ""
 "your primary focus will be protecting your resources, asking 'what is this "
 "worth to me?'."
@@ -7130,7 +7142,7 @@ msgstr ""
 "seu foco principal será proteger seus recursos, perguntando 'quanto isso "
 "vale para mim?'."
 
-#: src/solar_return.c:988
+#: src/solar_return.c:1026
 msgid ""
 "your mind will operate at high speed, analyzing, learning, and sharing "
 "information constantly."
@@ -7138,7 +7150,7 @@ msgstr ""
 "sua mente operará em alta velocidade, analisando, aprendendo e "
 "compartilhando informações constantemente."
 
-#: src/solar_return.c:989
+#: src/solar_return.c:1027
 msgid ""
 "you will respond by seeking emotional security, privacy, and anchoring "
 "yourself in your roots."
@@ -7146,7 +7158,7 @@ msgstr ""
 "você responderá buscando segurança emocional, privacidade e ancorando-se em "
 "suas raízes."
 
-#: src/solar_return.c:990
+#: src/solar_return.c:1028
 msgid ""
 "your vital drive will demand joy, dramatic self-expression, and a desire to "
 "take risks."
@@ -7154,7 +7166,7 @@ msgstr ""
 "seu impulso vital exigirá alegria, autoexpressão dramática e o desejo de "
 "correr riscos."
 
-#: src/solar_return.c:991
+#: src/solar_return.c:1029
 msgid ""
 "you will feel a strong call to service, requiring patience, physical "
 "discipline, and duty."
@@ -7162,7 +7174,7 @@ msgstr ""
 "você sentirá um forte chamado para servir, exigindo paciência, disciplina "
 "física e senso de dever."
 
-#: src/solar_return.c:992
+#: src/solar_return.c:1030
 msgid ""
 "you will constantly seek the mirror of the 'Other', adapting your identity "
 "to keep relationships balanced."
@@ -7170,7 +7182,7 @@ msgstr ""
 "você buscará constantemente o espelho do 'Outro', adaptando sua identidade "
 "para manter o equilíbrio nas relações."
 
-#: src/solar_return.c:993
+#: src/solar_return.c:1031
 msgid ""
 "you will experience an internal crisis or intense urge to transform and let "
 "go of what is dead."
@@ -7178,7 +7190,7 @@ msgstr ""
 "você vivenciará uma crise interna ou um desejo intenso de se transformar e "
 "deixar ir o que está morto."
 
-#: src/solar_return.c:994
+#: src/solar_return.c:1032
 msgid ""
 "your consciousness will expand, looking at the big picture through faith, "
 "study, or exploration."
@@ -7186,7 +7198,7 @@ msgstr ""
 "sua consciência se expandirá, contemplando o panorama geral por meio da fé, "
 "do estudo ou da exploração."
 
-#: src/solar_return.c:995
+#: src/solar_return.c:1033
 msgid ""
 "your ego will drive you to be seen, aiming for authority, leadership, and "
 "public recognition."
@@ -7194,7 +7206,7 @@ msgstr ""
 "seu ego o levará a querer ser visto, buscando autoridade, liderança e "
 "reconhecimento público."
 
-#: src/solar_return.c:996
+#: src/solar_return.c:1034
 msgid ""
 "your energy will be poured into collective hopes, relying heavily on support "
 "from friends."
@@ -7202,7 +7214,7 @@ msgstr ""
 "sua energia será canalizada para esperanças coletivas, dependendo fortemente "
 "do apoio de amigos."
 
-#: src/solar_return.c:997
+#: src/solar_return.c:1035
 msgid ""
 "you will feel internally drained or reflective, operating best from behind "
 "the scenes."
@@ -7210,7 +7222,7 @@ msgstr ""
 "você se sentirá internamente esgotado ou reflexivo, atuando melhor nos "
 "bastidores."
 
-#: src/solar_return.c:1007
+#: src/solar_return.c:1045
 msgid ""
 "  [CHECK VII] SYNTHESIS: THE CROSS PROJECTION\n"
 "\n"
@@ -7218,7 +7230,7 @@ msgstr ""
 "  [CHECK VII] SÍNTESE: A PROJEÇÃO CRUZADA\n"
 "\n"
 
-#: src/solar_return.c:1017
+#: src/solar_return.c:1055
 msgid ""
 "Astrological Synthesis for your Year:\n"
 "\n"
@@ -7226,7 +7238,7 @@ msgstr ""
 "Síntese Astrológica para seu Ano:\n"
 "\n"
 
-#: src/solar_return.c:1027
+#: src/solar_return.c:1065
 #, c-format
 msgid ""
 "%s; however, %s\n"
@@ -7235,11 +7247,11 @@ msgstr ""
 "%s; entretanto, %s\n"
 "\n"
 
-#: src/solar_return.c:1038
+#: src/solar_return.c:1076
 msgid "Context: "
 msgstr "Contexto: "
 
-#: src/solar_return.c:1048
+#: src/solar_return.c:1086
 #, c-format
 msgid ""
 "An intensely focused year. Your environment and your psychological driveare "
@@ -7249,7 +7261,7 @@ msgstr ""
 "perfeitamente alinhados, acelerando resultados com pouquíssimo atrito "
 "interno."
 
-#: src/solar_return.c:1051
+#: src/solar_return.c:1089
 #, c-format
 msgid ""
 "A polarizing year. The tension between public obligations and the "
@@ -7260,7 +7272,7 @@ msgstr ""
 "absoluta de recolhimento pessoal exigirá limites rígidos para evitar o "
 "esgotamento."
 
-#: src/solar_return.c:1054
+#: src/solar_return.c:1092
 #, c-format
 msgid ""
 "A year of multi-layered experiences. You will need to learn how to balance "
@@ -7270,7 +7282,7 @@ msgstr ""
 "equilibrar as demandas externas concretas da Casa %d com suas necessidades "
 "internas na Casa %d."
 
-#: src/solar_return.c:1062
+#: src/solar_return.c:1100
 msgid ""
 "Error: Invalid house calculation data for synthesis mapping.\n"
 "\n"
@@ -7280,7 +7292,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/solar_return.c:1079
+#: src/solar_return.c:1117
 msgid ""
 "  [CONFRONTATION END] - Press 'Q' or ESC to return to the Solar Return "
 "interface.\n"
@@ -7288,15 +7300,15 @@ msgstr ""
 "  [FIM DA CONFRONTAÇÃO] - Pressione 'Q' ou ESC para retornar ao Mapa da "
 "Revolução Solar.\n"
 
-#: src/solar_return.c:1442
+#: src/solar_return.c:1480
 msgid " Annual Transits & Radical Projections "
 msgstr " Trânsitos do Ano & Projeções Radicais "
 
-#: src/solar_return.c:1482
+#: src/solar_return.c:1520
 msgid "ANNUAL TRANSITS OVER THE RADIX BLUEPRINT\n"
 msgstr "TRÂNSITOS ANUAIS SOBRE O MAPA NATAL\n"
 
-#: src/solar_return.c:1490
+#: src/solar_return.c:1528
 msgid ""
 "The positions of the planets at the exact moment of your Solar Return act as "
 "a frozen layer of transits governing the next 12 months. Below is the "
@@ -7311,21 +7323,21 @@ msgstr ""
 "vida.\n"
 "\n"
 
-#: src/solar_return.c:1532
+#: src/solar_return.c:1570
 #, c-format
 msgid ""
 "[CRITICAL MONITOR] VITAL PROTECTION: TRANSITS OVER NATAL HYLEG (%s %s)\n"
 msgstr ""
 "[MONITOR CRÍTICO] PROTEÇÃO VITAL: TRÂNSITOS SOBRE O HYLEG NATAL (%s %s)\n"
 
-#: src/solar_return.c:1564
+#: src/solar_return.c:1602
 #, c-format
 msgid "[*] TRANSITING %s IS CONJUNCT YOUR NATAL HYLEG (%s) (Orb: %.2f°)\n"
 msgstr ""
 "[*] %s EM TRÂNSITO ESTÁ EM CONJUNÇÃO COM O SEU HYLEG NATAL (%s) (Orbe: "
 "%.2f°)\n"
 
-#: src/solar_return.c:1572
+#: src/solar_return.c:1610
 #, c-format
 msgid ""
 "[VITAL ALERT] Saturn (Great Malefic) is constricting your Natal Hyleg!\n"
@@ -7333,7 +7345,7 @@ msgstr ""
 "[ALERTA VITAL] Saturno (o Grande Maléfico) está restringindo o seu Hyleg "
 "natal!\n"
 
-#: src/solar_return.c:1577
+#: src/solar_return.c:1615
 msgid ""
 "This year promises severe depletion of vital energy, physical fatigue, or "
 "structural health tests. Rest, discipline, and caution are mandatory.\n"
@@ -7344,13 +7356,13 @@ msgstr ""
 "obrigatórios.\n"
 "\n"
 
-#: src/solar_return.c:1583
+#: src/solar_return.c:1621
 msgid "[VITAL ALERT] Mars (Lesser Malefic) is overheating your Natal Hyleg!\n"
 msgstr ""
 "[ALERTA VITAL] Marte (o Maléfico Menor) está superaquecendo o seu Hyleg "
 "natal!\n"
 
-#: src/solar_return.c:1587
+#: src/solar_return.c:1625
 msgid ""
 "High risk of acute inflammatory episodes, fevers, injuries, or sudden "
 "surgeries. Avoid reckless physical behavior and channel stress "
@@ -7362,11 +7374,11 @@ msgstr ""
 "de forma construtiva.\n"
 "\n"
 
-#: src/solar_return.c:1593
+#: src/solar_return.c:1631
 msgid "[GREAT PROTECTOR] Jupiter is magnifying your Natal Hyleg!\n"
 msgstr "[GRANDE PROTETOR] Júpiter está amplificando o seu Hyleg natal!\n"
 
-#: src/solar_return.c:1597
+#: src/solar_return.c:1635
 msgid ""
 "Excellent providential protection. A year of physical recovery, expansion of "
 "vital forces, and an invisible protective shield against major crises.\n"
@@ -7376,11 +7388,11 @@ msgstr ""
 "forças vitais e um escudo protetor invisível contra grandes crises.\n"
 "\n"
 
-#: src/solar_return.c:1603
+#: src/solar_return.c:1641
 msgid "[LESSER BENEFIC] Venus is soothing your Natal Hyleg!\n"
 msgstr "[MENOR BENÉFICO] Vênus está acalmando seu Hyleg Natal!\n"
 
-#: src/solar_return.c:1607
+#: src/solar_return.c:1645
 msgid ""
 "A period of physical ease, revitalization, and biochemical harmony. "
 "Excellent for aesthetic improvements, restorative treatments, and bodily "
@@ -7392,11 +7404,11 @@ msgstr ""
 "bem-estarcorporal.\n"
 "\n"
 
-#: src/solar_return.c:1613
+#: src/solar_return.c:1651
 msgid "[AMPLIFIER] The North Node is expanding your Natal Hyleg!\n"
 msgstr "[AMPLIFICADOR] O Nodo Norte está expandindo o seu Hyleg natal!\n"
 
-#: src/solar_return.c:1617
+#: src/solar_return.c:1655
 msgid ""
 "A massive surge of physical ambition and vital drive. While it grants great "
 "evolutionary energy, guard against bodily overexcitation, nervous strain, or "
@@ -7408,11 +7420,11 @@ msgstr ""
 "ou os excessos.\n"
 "\n"
 
-#: src/solar_return.c:1623
+#: src/solar_return.c:1661
 msgid "[VITAL ALERT] The South Node is draining your Natal Hyleg!\n"
 msgstr "[ALERTA VITAL] O Nodo Sul está drenando o seu Hyleg Natal!\n"
 
-#: src/solar_return.c:1627
+#: src/solar_return.c:1665
 msgid ""
 "High risk of sudden vitality leaks, unexplained fatigue, or lowered "
 "immunity. A crucial year to detoxify the physical body, release toxic "
@@ -7424,7 +7436,7 @@ msgstr ""
 "abandonar hábitos tóxicos e evitar o esforço excessivo.\n"
 "\n"
 
-#: src/solar_return.c:1633
+#: src/solar_return.c:1671
 #, c-format
 msgid ""
 "The annual transit of %s brings daily focus and minor adjustments to your "
@@ -7435,7 +7447,7 @@ msgstr ""
 "vitalidade e ao seu ambiente físico imediato neste ano.\n"
 "\n"
 
-#: src/solar_return.c:1645
+#: src/solar_return.c:1683
 msgid ""
 "No planetary conjunctions from the Solar Return are currently putting "
 "friction or direct pressure on your Natal Hyleg. Your vital root remains "
@@ -7447,19 +7459,19 @@ msgstr ""
 "intocada.\n"
 "\n"
 
-#: src/solar_return.c:1662
+#: src/solar_return.c:1700
 #, c-format
 msgid "    %s  %s (Solar Return)"
 msgstr "    %s  %s (Retorno Solar)"
 
-#: src/solar_return.c:1670
+#: src/solar_return.c:1708
 #, c-format
 msgid " • House Projection: Operating inside your NATAL HOUSE %d.\n"
 msgstr ""
 " • Projeção da Casa: Atuando dentro da sua CASA NATAL %d.\n"
 "\n"
 
-#: src/solar_return.c:1675
+#: src/solar_return.c:1713
 #, c-format
 msgid ""
 "This year, the physical affairs governed by your Natal House %d will be "
@@ -7472,17 +7484,17 @@ msgstr ""
 "ativas de %s.\n"
 "\n"
 
-#: src/solar_return.c:1682
+#: src/solar_return.c:1720
 msgid " • Active Radical Conjunctions:\n"
 msgstr " • Conjunções Radicais Ativas:\n"
 
-#: src/solar_return.c:1722
+#: src/solar_return.c:1760
 #, c-format
 msgid "[*] TRANSITING %s IS CONJUNCT YOUR NATAL %s (Orbe: %.2f°)\n"
 msgstr ""
 "[*] %s EM TRÂNSITO ESTÁ EM CONJUNÇÃO COM O SEU %s NATAL (Orbe: %.2f°)\n"
 
-#: src/solar_return.c:1728
+#: src/solar_return.c:1766
 #, c-format
 msgid ""
 "[CRITICAL] Saturn brings a strict reality check, heavy boundaries, "
@@ -7494,7 +7506,7 @@ msgstr ""
 "%s natal.\n"
 "\n"
 
-#: src/solar_return.c:1733
+#: src/solar_return.c:1771
 #, c-format
 msgid ""
 "[BENEFIC] Jupiter injects providential protection, sudden opportunities, "
@@ -7505,7 +7517,7 @@ msgstr ""
 "expansão e sorte nas promessas fundamentais do seu %s natal.\n"
 "\n"
 
-#: src/solar_return.c:1737
+#: src/solar_return.c:1775
 #, c-format
 msgid ""
 "[DYNAMISM] Mars triggers acute friction, conflicts, separation, or high "
@@ -7516,7 +7528,7 @@ msgstr ""
 "gasto de vitalidade física sobre o seu %s natal.\n"
 "\n"
 
-#: src/solar_return.c:1741
+#: src/solar_return.c:1779
 #, c-format
 msgid ""
 "[BENEFIC] Venus injects harmony, personal magnetism, ease, pleasure, and "
@@ -7528,7 +7540,7 @@ msgstr ""
 "natal.\n"
 "\n"
 
-#: src/solar_return.c:1745
+#: src/solar_return.c:1783
 #, c-format
 msgid ""
 "[BENEFIC] The North Node injects a powerful drive for growth, intense "
@@ -7541,7 +7553,7 @@ msgstr ""
 "%s natal.\n"
 "\n"
 
-#: src/solar_return.c:1749
+#: src/solar_return.c:1787
 #, c-format
 msgid ""
 "[CRITICAL] The South Node triggers energy drainage, necessary releases, "
@@ -7554,7 +7566,7 @@ msgstr ""
 "passado relacionados ao seu %s natal.\n"
 "\n"
 
-#: src/solar_return.c:1752
+#: src/solar_return.c:1790
 #, c-format
 msgid ""
 "This conjunction wakes up the natal potential of your %s, making its themes "
@@ -7565,7 +7577,7 @@ msgstr ""
 "muito evidentes no cotidiano ao longo deste ciclo anual.\n"
 "\n"
 
-#: src/solar_return.c:1762
+#: src/solar_return.c:1800
 msgid ""
 "No exact conjunctions detected over your natal planets within a 5° orb.\n"
 "\n"
@@ -7574,7 +7586,7 @@ msgstr ""
 "de um orbe de 5°.\n"
 "\n"
 
-#: src/solar_return.c:1771
+#: src/solar_return.c:1809
 msgid ""
 "  [TRANSITS END] - Press 'Q' or ESC to return to the Solar Return "
 "interface.\n"
@@ -7582,29 +7594,29 @@ msgstr ""
 "  [FIM DOS TRÂNSITOS] - Pressione 'Q' ou ESC para retornar ao Mapa da "
 "Revolução Solar.\n"
 
-#: src/solar_return.c:2090
+#: src/solar_return.c:2128
 #, c-format
 msgid "ESC: Return | ↓/↑: Scroll (%d-%d of %d)"
 msgstr "ESC: Retorna | ↓/↑: Rolar (%d-%d of %d)"
 
-#: src/solar_return.c:2126
+#: src/solar_return.c:2164
 #, c-format
 msgid " Solar Return Fixed Star Activations (Total: %d) "
 msgstr " Ativações das Estrelas Fixas no Retorno Solar (Total: %d) "
 
-#: src/solar_return.c:2134
+#: src/solar_return.c:2172
 msgid "SR Point"
 msgstr "Pontos RS"
 
-#: src/solar_return.c:2139
+#: src/solar_return.c:2177
 msgid "Natal Link / Status"
 msgstr "Link Natal / Status"
 
-#: src/solar_return.c:2184
+#: src/solar_return.c:2222
 msgid "No Fixed Star conjunctions found in this Solar Return."
 msgstr "Não há conjunções com Estrelas Fixas encontradas neste Retorno Solar"
 
-#: src/solar_return.c:2205 src/solar_return.c:2207
+#: src/solar_return.c:2243 src/solar_return.c:2245
 msgid "Natal Active"
 msgstr "Ativa no Natal"
 
@@ -8552,9 +8564,6 @@ msgstr ""
 
 #~ msgid "Divisions = Zodiac Signs"
 #~ msgstr "Divisões = Signos do Zodíaco"
-
-#~ msgid "Next Sunrise:"
-#~ msgstr "Próx.Nasc.Sol:"
 
 #~ msgid "Astrological Positions Table"
 #~ msgstr "Tabela de Posições Astrológicas"
