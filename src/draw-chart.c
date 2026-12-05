@@ -11135,7 +11135,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                         wnoutrefresh(stdscr);
                     } 
                     
-                    display_profections(plots, alco.anos_concedidos, cusps, obj, total_objects, julian_day);
+                    display_profections(plots, alco.anos_concedidos, cusps, obj, total_objects, julian_day, tz_iana);
                     ativar_arrasto_mouse();
                     flushinp();
                 }
@@ -11190,7 +11190,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                         wnoutrefresh(stdscr);
                     } 
                     
-                    display_primary_directions(plots, sig, &matrix, pontos_calculados, regente_dia, regente_hora, nome_anareta, nome_senhor_da_casa8, tipo_h, idx_objeto_h, mapa_retorno, julian_day, tipo_san, dig, armc, lat, prom, obj_dir[P_FORTUNA - object_diff]);
+                    display_primary_directions(plots, sig, &matrix, pontos_calculados, regente_dia, regente_hora, nome_anareta, nome_senhor_da_casa8, tipo_h, idx_objeto_h, mapa_retorno, julian_day, tipo_san, dig, armc, lat, prom, obj_dir[P_FORTUNA - object_diff], TZ_IANA);
                     ativar_arrasto_mouse();
                     flushinp();
                 }
@@ -11204,7 +11204,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                         wnoutrefresh(stdscr);
                     } 
                     
-                    display_primary_directions_parts(prom, nome_anareta, nome_senhor_da_casa8, obj_dir, total_objects, cusps, julian_day, armc, lat);
+                    display_primary_directions_parts(prom, nome_anareta, nome_senhor_da_casa8, obj_dir, total_objects, cusps, julian_day, armc, lat, TZ_IANA);
                     ativar_arrasto_mouse();
                     flushinp();
                 }
@@ -12275,7 +12275,7 @@ void open_menu_tables(ContextoMenu *ctx) {
             break;
         case 21:
             if (!ctx->mapa_retorno) {
-                display_profections(ctx->plots, ctx->anos_alcochoden, ctx->cusps, ctx->obj, ctx->total_objects, ctx->julian_day);
+                display_profections(ctx->plots, ctx->anos_alcochoden, ctx->cusps, ctx->obj, ctx->total_objects, ctx->julian_day, ctx->tz_iana);
             } else {
                 ParanEntry parans[200];
                 memset(parans, 0, sizeof(parans));
@@ -12413,7 +12413,7 @@ void open_menu_tables(ContextoMenu *ctx) {
             break;
         case 25:
             if (!ctx->mapa_retorno) {
-                display_primary_directions(ctx->plots, ctx->sig, &ctx->matrix, ctx->pontos_calculados, ctx->regente_dia, ctx->regente_hora, ctx->nome_anareta, ctx->nome_senhor_da_casa8, ctx->tipo_h, ctx->idx_objeto_h, ctx->mapa_retorno, ctx->julian_day, ctx->tipo_san, ctx->dig, ctx->armc, ctx->lat, ctx->prom, ctx->obj_dir[P_FORTUNA - ctx->object_diff]);
+                display_primary_directions(ctx->plots, ctx->sig, &ctx->matrix, ctx->pontos_calculados, ctx->regente_dia, ctx->regente_hora, ctx->nome_anareta, ctx->nome_senhor_da_casa8, ctx->tipo_h, ctx->idx_objeto_h, ctx->mapa_retorno, ctx->julian_day, ctx->tipo_san, ctx->dig, ctx->armc, ctx->lat, ctx->prom, ctx->obj_dir[P_FORTUNA - ctx->object_diff], ctx->tz_iana);
             } else {
                 AspectHouseMatrix matrix = {0}; 
                 matrix = calculate_aspects_with_cusps(ctx->plots, ctx->cusps);
@@ -12423,7 +12423,7 @@ void open_menu_tables(ContextoMenu *ctx) {
             break;
         case 26:
             if (!ctx->mapa_retorno) {
-                display_primary_directions_parts(ctx->prom, ctx->nome_anareta, ctx->nome_senhor_da_casa8, ctx->obj_dir, ctx->total_objects, ctx->cusps, ctx->julian_day, ctx->armc, ctx->lat);
+                display_primary_directions_parts(ctx->prom, ctx->nome_anareta, ctx->nome_senhor_da_casa8, ctx->obj_dir, ctx->total_objects, ctx->cusps, ctx->julian_day, ctx->armc, ctx->lat, ctx->tz_iana);
             }           
             break;
         case 27:

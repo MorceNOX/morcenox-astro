@@ -28,6 +28,8 @@
 #include "draw-chart.h"
 #include "planet_table.h"
 #include "db-utils.h"
+#include "directions.h"
+#include "fuso-horario.h"
 #include "profections.h"
 
 
@@ -46,25 +48,70 @@ int obter_regente_trad(int id_signo) {
 }
 
 
-void gerar_tabela_profecoes_anuais(LinhaProfecao *tabela, int max_anos, double lon_asc_natal, double jd_nascimento, int anos_alcochoden) {
-    int y, m, d; //, h, min;
-    double h;
+// void gerar_tabela_profecoes_anuais(LinhaProfecao *tabela, int max_anos, double lon_asc_natal, double jd_nascimento, int anos_alcochoden) {
+//     int y, m, d; //, h, min;
+//     double h;
     
-    // Converte o JD de nascimento para descobrir o ano inicial
-    //swe_jdut1_to_utc(jd_nascimento, 2, &ano_natal, &mes_n, &dia_n, &hora_n, &min_n, &sec_n);
-    swe_revjul(jd_nascimento, SE_GREG_CAL, &y, &m, &d, &h);
+//     // Converte o JD de nascimento para descobrir o ano inicial
+//     //swe_jdut1_to_utc(jd_nascimento, 2, &ano_natal, &mes_n, &dia_n, &hora_n, &min_n, &sec_n);
+//     swe_revjul(jd_nascimento, SE_GREG_CAL, &y, &m, &d, &h);
 
 
+//     // Encontra o signo natal do Ascendente (0 = Áries, 11 = Peixes)
+//     int signo_asc_natal = (int)(lon_asc_natal / 30.0);
+
+//     for (int idade = 0; idade < max_anos; idade++) {
+//         LinhaProfecao *p = &tabela[idade];
+        
+//         p->idade = idade;
+//         p->ano_calendario = y + idade; // No C puro: p->ano_calendario = ano_natal + idade;
+
+//         // 1. CÁLCULO DA CASA E DO SIGNO PROSPECTADO (Sign-by-Sign)
+//         // Ciclo de 12 casas (Idade 0 = Casa 1, Idade 12 = Casa 1...)
+//         p->casa_profectada = (idade % 12) + 1;
+//         p->signo_id = (signo_asc_natal + idade) % 12;
+
+//         p->signo_nome  = get_sign_name(p->signo_id);
+//         p->signo_glifo = get_sign(p->signo_id);
+
+//         // 2. LONGITUDE EXATA DO ASCENDENTE PROFECTADO
+//         p->longitude_asc_prof = lon_asc_natal + (idade * 30.0);
+//         if (p->longitude_asc_prof >= 360.0) {
+//             p->longitude_asc_prof = fmod(p->longitude_asc_prof, 360.0);
+//         }
+
+//         // 3. IDENTIFICAÇÃO DO SENHOR DO ANO
+//         p->senhor_ano_id    = obter_regente_trad(p->signo_id);
+//         p->senhor_ano_nome  = obter_nome_planeta_por_id(p->senhor_ano_id);
+//         p->senhor_ano_glifo = obter_glifo_planeta_por_id(p->senhor_ano_id);
+
+//         p->anos_alcochoden = anos_alcochoden;
+//     }
+// }
+
+
+void gerar_tabela_profecoes_anuais(LinhaProfecao *tabela, int max_anos, 
+                                   double lon_asc_natal, double jd_nascimento, 
+                                   double corte_jd, int anos_alcochoden) {
     // Encontra o signo natal do Ascendente (0 = Áries, 11 = Peixes)
     int signo_asc_natal = (int)(lon_asc_natal / 30.0);
 
     for (int idade = 0; idade < max_anos; idade++) {
         LinhaProfecao *p = &tabela[idade];
         
-        p->idade = idade;
-        p->ano_calendario = y + idade; // No C puro: p->ano_calendario = ano_natal + idade;
+        // 1. ESTIMA O JULIAN DAY DO ANIVERSÁRIO E VERIFICA O CALENDÁRIO VIGENTE NAQUELE ANO
+        // 365.2421904 é a duração média do ano trópico (mantém o aniversário alinhado às estações)
+        double jd_aniversario = jd_nascimento + (idade * obter_ano_tropical_dinamico(jd_nascimento));
+        int gregflag_ano = (jd_aniversario < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
 
-        // 1. CÁLCULO DA CASA E DO SIGNO PROSPECTADO (Sign-by-Sign)
+        int ano_civil, m, d;
+        double h;
+        swe_revjul(jd_aniversario, gregflag_ano, &ano_civil, &m, &d, &h);
+
+        p->idade = idade;
+        p->ano_calendario = ano_civil;
+
+        // 2. CÁLCULO DA CASA E DO SIGNO PROSPECTADO (Sign-by-Sign)
         // Ciclo de 12 casas (Idade 0 = Casa 1, Idade 12 = Casa 1...)
         p->casa_profectada = (idade % 12) + 1;
         p->signo_id = (signo_asc_natal + idade) % 12;
@@ -72,13 +119,10 @@ void gerar_tabela_profecoes_anuais(LinhaProfecao *tabela, int max_anos, double l
         p->signo_nome  = get_sign_name(p->signo_id);
         p->signo_glifo = get_sign(p->signo_id);
 
-        // 2. LONGITUDE EXATA DO ASCENDENTE PROFECTADO
-        p->longitude_asc_prof = lon_asc_natal + (idade * 30.0);
-        if (p->longitude_asc_prof >= 360.0) {
-            p->longitude_asc_prof = fmod(p->longitude_asc_prof, 360.0);
-        }
+        // 3. LONGITUDE EXATA DO ASCENDENTE PROFECTADO
+        p->longitude_asc_prof = fmod(lon_asc_natal + (idade * 30.0), 360.0);
 
-        // 3. IDENTIFICAÇÃO DO SENHOR DO ANO
+        // 4. IDENTIFICAÇÃO DO SENHOR DO ANO
         p->senhor_ano_id    = obter_regente_trad(p->signo_id);
         p->senhor_ano_nome  = obter_nome_planeta_por_id(p->senhor_ano_id);
         p->senhor_ano_glifo = obter_glifo_planeta_por_id(p->senhor_ano_id);
@@ -86,6 +130,9 @@ void gerar_tabela_profecoes_anuais(LinhaProfecao *tabela, int max_anos, double l
         p->anos_alcochoden = anos_alcochoden;
     }
 }
+
+
+
 
 
 
@@ -658,7 +705,7 @@ DadosProfeccao calcular_profeccao_anual(double asc_longitude, int idade_atual) {
 
 
 
-void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, ChartObject *obj, int num_objects, double jd) {
+void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, ChartObject *obj, int num_objects, double jd, char *tz_iana) {
     int max_y, max_x;
     getmaxyx(stdscr, max_y, max_x);
     
@@ -1105,7 +1152,11 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
             
             case KEY_F(2): {
                 LinhaProfecao tabela[121];
-                gerar_tabela_profecoes_anuais(tabela, 121, cusps[1], jd, anos_alcochoden);
+
+                int corte = obter_corte_gregoriano_por_tz(tz_iana);
+                double corte_jd = corte_aaaammdd_para_jd(corte);
+
+                gerar_tabela_profecoes_anuais(tabela, 121, cusps[1], jd, corte_jd, anos_alcochoden);
                 exibir_janela_tabela_profecoes(tabela, 121, idade, prof.glifo_senhor, prof.nome_senhor);
 
                 touchwin(shadow_win);

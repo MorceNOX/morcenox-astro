@@ -31,6 +31,7 @@
 #include "db-utils.h"
 #include "directions.h"
 #include "draw-chart.h"
+#include "fuso-horario.h"
 #include "hyleg.h"
 
 #ifndef SE_KEEP_GREG_CAL
@@ -1193,7 +1194,7 @@ void calcular_paralelos_rapto(Promissor *sig, Promissor *prom, double *arco_rapt
 
 
 
-int calc_mundane_directions(Promissor *sig, LinhaDirecao *lista_resultado, double jd, double ramc, double lat_geografica, int sentido, Promissor *promissors, int *mundane_aspects) {
+int calc_mundane_directions(Promissor *sig, LinhaDirecao *lista_resultado, double jd, double ramc, double lat_geografica, int sentido, Promissor *promissors, int *mundane_aspects, double corte_jd) {
     int qtd_direcoes = 0;
 
     processar_astro(ramc, lat_geografica, sig);
@@ -1386,7 +1387,9 @@ int calc_mundane_directions(Promissor *sig, LinhaDirecao *lista_resultado, doubl
                     double hora_c;
                     //double sec_c;
                     //swe_jdut1_to_utc(jd_evento, 2, &ano_c, &mes_c, &dia_c, &hora_c, &min_c, &sec_c);
-                    swe_revjul(jd_evento, SE_GREG_CAL, &ano_c, &mes_c, &dia_c, &hora_c);
+
+                    int gregflag = (jd_evento < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+                    swe_revjul(jd_evento, gregflag, &ano_c, &mes_c, &dia_c, &hora_c);
             
                     d->ano_calendario = ano_c;
                     d->mes_calendario = mes_c;
@@ -2176,7 +2179,7 @@ double calcular_ra(double longitude, double declinacao, double jd) {
 
 int calcular_direcoes_zodiacais_topocentrico(Promissor *sig, int idx_alvo, LinhaDirecao *lista_resultado, 
                                             double jd, int sentido, Promissor *prom, int total_promissores,
-                                            double ramc, double lat_geografica, int *qtd_direcoes, bool is_part) {
+                                            double ramc, double lat_geografica, int *qtd_direcoes, bool is_part, double corte_jd) {
     
     int object_diff = show_modern_planets ? 0 : 3;
     double angulos_aspectos[] = {0.0, 60.0, -60.0, 90.0, -90.0, 120.0, -120.0, 180.0, 999.9, 999.9};
@@ -2352,7 +2355,9 @@ int calcular_direcoes_zodiacais_topocentrico(Promissor *sig, int idx_alvo, Linha
                             double hora_c;
                             //double sec_c;
                             //swe_jdut1_to_utc(jd_evento, 2, &ano_c, &mes_c, &dia_c, &hora_c, &min_c, &sec_c);
-                            swe_revjul(jd_evento, SE_GREG_CAL, &ano_c, &mes_c, &dia_c, &hora_c);
+
+                            int gregflag = (jd_evento < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+                            swe_revjul(jd_evento, gregflag, &ano_c, &mes_c, &dia_c, &hora_c);
 
                             d->ano_calendario = ano_c; d->mes_calendario = mes_c; d->dia_calendario = dia_c;
                             strcpy(d->tipo_direcao, "Zodiacal");
@@ -2467,7 +2472,9 @@ int calcular_direcoes_zodiacais_topocentrico(Promissor *sig, int idx_alvo, Linha
                     double hora_c;
                     //double sec_c;
                     //swe_jdut1_to_utc(jd_evento, 2, &ano_c, &mes_c, &dia_c, &hora_c, &min_c, &sec_c);
-                    swe_revjul(jd_evento, SE_GREG_CAL, &ano_c, &mes_c, &dia_c, &hora_c);
+
+                    int gregflag = (jd_evento < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+                    swe_revjul(jd_evento, gregflag, &ano_c, &mes_c, &dia_c, &hora_c);
 
                     d->ano_calendario = ano_c; d->mes_calendario = mes_c; d->dia_calendario = dia_c;
                     strcpy(d->tipo_direcao, "Zodiacal");
@@ -2518,7 +2525,7 @@ fim_calculo:
 
 int calcular_direcoes_zodiacais_regiomontanus(Promissor *sig, int idx_alvo, LinhaDirecao *lista_resultado, 
                                               double jd, int sentido, Promissor *prom, int total_promissores,
-                                              double ramc, double lat_geografica, int *qtd_direcoes, bool is_part) {
+                                              double ramc, double lat_geografica, int *qtd_direcoes, bool is_part, double corte_jd) {
     
     int object_diff = show_modern_planets ? 0 : 3;
     double angulos_aspectos[] = {0.0, 60.0, -60.0, 90.0, -90.0, 120.0, -120.0, 180.0, 999.9, 999.9};
@@ -2683,7 +2690,9 @@ int calcular_direcoes_zodiacais_regiomontanus(Promissor *sig, int idx_alvo, Linh
                             double hora_c;
                             //double sec_c;
                             //swe_jdut1_to_utc(jd_evento, 2, &ano_c, &mes_c, &dia_c, &hora_c, &min_c, &sec_c);
-                            swe_revjul(jd_evento, SE_GREG_CAL, &ano_c, &mes_c, &dia_c, &hora_c);
+
+                            int gregflag = (jd_evento < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+                            swe_revjul(jd_evento, gregflag, &ano_c, &mes_c, &dia_c, &hora_c);
 
                             d->ano_calendario = ano_c; d->mes_calendario = mes_c; d->dia_calendario = dia_c;
                             strcpy(d->tipo_direcao, "Zodiacal");
@@ -2802,7 +2811,9 @@ int calcular_direcoes_zodiacais_regiomontanus(Promissor *sig, int idx_alvo, Linh
                     double hora_c;
                     //double sec_c;
                     //swe_jdut1_to_utc(jd_evento, 2, &ano_c, &mes_c, &dia_c, &hora_c, &min_c, &sec_c);
-                    swe_revjul(jd_evento, SE_GREG_CAL, &ano_c, &mes_c, &dia_c, &hora_c);
+
+                    int gregflag = (jd_evento < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+                    swe_revjul(jd_evento, gregflag, &ano_c, &mes_c, &dia_c, &hora_c);
 
                     d->ano_calendario = ano_c; d->mes_calendario = mes_c; d->dia_calendario = dia_c;
                     strcpy(d->tipo_direcao, "Zodiacal");
@@ -2855,7 +2866,7 @@ fim_calculo:
 
 
 // Calcula o cronograma de direções zodiacais para QUALQUER ponto escolhido
-int calcular_direcoes_zodiacais_geral(Promissor *sig, int idx_alvo, LinhaDirecao *lista_resultado, double jd, int sentido, Promissor *prom, bool is_part) {
+int calcular_direcoes_zodiacais_geral(Promissor *sig, int idx_alvo, LinhaDirecao *lista_resultado, double jd, int sentido, Promissor *prom, bool is_part, double corte_jd) {
 
     int qtd_direcoes = 0;
     int object_diff = show_modern_planets ? 0 : 3;
@@ -2995,7 +3006,9 @@ int calcular_direcoes_zodiacais_geral(Promissor *sig, int idx_alvo, LinhaDirecao
                             double hora_c;
                             //double sec_c;
                             //swe_jdut1_to_utc(jd_evento, 2, &ano_c, &mes_c, &dia_c, &hora_c, &min_c, &sec_c);
-                            swe_revjul(jd_evento, SE_GREG_CAL, &ano_c, &mes_c, &dia_c, &hora_c);
+
+                            int gregflag = (jd_evento < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+                            swe_revjul(jd_evento, gregflag, &ano_c, &mes_c, &dia_c, &hora_c);
 
                             d->ano_calendario = ano_c;
                             d->mes_calendario = mes_c;
@@ -3114,7 +3127,9 @@ int calcular_direcoes_zodiacais_geral(Promissor *sig, int idx_alvo, LinhaDirecao
                     double hora_c;
                     //double sec_c;
                     //swe_jdut1_to_utc(jd_evento, 2, &ano_c, &mes_c, &dia_c, &hora_c, &min_c, &sec_c);
-                    swe_revjul(jd_evento, SE_GREG_CAL, &ano_c, &mes_c, &dia_c, &hora_c);
+
+                    int gregflag = (jd_evento < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+                    swe_revjul(jd_evento, gregflag, &ano_c, &mes_c, &dia_c, &hora_c);
 
                     // 5. Alimenta a estrutura LinhaDirecao com a precisão mecânica da biblioteca
                     d->ano_calendario = ano_c;
@@ -3437,7 +3452,7 @@ const char *get_promissor_type_name(int type) {
 
 
 
-void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix *matrix, PontosHylegiacos pontos, int regente_dia, int regente_hora, char *nome_anareta, char *nome_senhor_da_casa8, int tipo_h_natal, int idx_hyleg_natal, bool mapa_retorno, double jd, int tipo_san, PlanetDignities *dig, double ramc, double lat, Promissor *prom, ChartObject for_m) {
+void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix *matrix, PontosHylegiacos pontos, int regente_dia, int regente_hora, char *nome_anareta, char *nome_senhor_da_casa8, int tipo_h_natal, int idx_hyleg_natal, bool mapa_retorno, double jd, int tipo_san, PlanetDignities *dig, double ramc, double lat, Promissor *prom, ChartObject for_m, char *tz_iana) {
     (void)for_m;
     
     int max_y, max_x;
@@ -3632,6 +3647,9 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
 
     bool recalculate = true;
 
+    int corte = obter_corte_gregoriano_por_tz(tz_iana);
+    double corte_jd = corte_aaaammdd_para_jd(corte);
+
     while (loop_interativo) {
         werase(table_win);
         werase(scroll_pad);
@@ -3663,30 +3681,30 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
             
             memset(cronograma_asc, 0, sizeof(cronograma_asc));
             if (METODO_CALCULO_ATIVO == METODO_TOPOCENTRICO) {
-                qtd_direcoes_asc = calcular_direcoes_zodiacais_topocentrico(sig, indices_significadores[3], cronograma_asc, jd, 2, prom, prom_id, ramc, lat, &qtd_direcoes_asc, PART_DIRECTIONS);
+                qtd_direcoes_asc = calcular_direcoes_zodiacais_topocentrico(sig, indices_significadores[3], cronograma_asc, jd, 2, prom, prom_id, ramc, lat, &qtd_direcoes_asc, PART_DIRECTIONS, corte_jd);
             }
             else if (METODO_CALCULO_ATIVO == METODO_PLACIDUS_SEMI_ARCO) {
-                qtd_direcoes_asc = calcular_direcoes_zodiacais_geral(sig, indices_significadores[3], cronograma_asc, jd, 2, prom, PART_DIRECTIONS);
+                qtd_direcoes_asc = calcular_direcoes_zodiacais_geral(sig, indices_significadores[3], cronograma_asc, jd, 2, prom, PART_DIRECTIONS, corte_jd);
             }
             else {
-                qtd_direcoes_asc = calcular_direcoes_zodiacais_regiomontanus(sig, indices_significadores[3], cronograma_asc, jd, 2, prom, prom_id, ramc, lat, &qtd_direcoes_asc, PART_DIRECTIONS);
+                qtd_direcoes_asc = calcular_direcoes_zodiacais_regiomontanus(sig, indices_significadores[3], cronograma_asc, jd, 2, prom, prom_id, ramc, lat, &qtd_direcoes_asc, PART_DIRECTIONS, corte_jd);
             }
 
             if (tipo != 1) {
                 memset(cronograma_z, 0, sizeof(cronograma_z));
                 if (METODO_CALCULO_ATIVO == METODO_TOPOCENTRICO) {
-                    qtd_direcoes_zod = calcular_direcoes_zodiacais_topocentrico(sig, idx_atual_calculo, cronograma_z, jd, sentido, prom, prom_id, ramc, lat, &qtd_direcoes_zod, PART_DIRECTIONS);
+                    qtd_direcoes_zod = calcular_direcoes_zodiacais_topocentrico(sig, idx_atual_calculo, cronograma_z, jd, sentido, prom, prom_id, ramc, lat, &qtd_direcoes_zod, PART_DIRECTIONS, corte_jd);
                 }
                 else if (METODO_CALCULO_ATIVO == METODO_PLACIDUS_SEMI_ARCO) {
-                    qtd_direcoes_zod = calcular_direcoes_zodiacais_geral(sig, idx_atual_calculo, cronograma_z, jd, sentido, prom, PART_DIRECTIONS);
+                    qtd_direcoes_zod = calcular_direcoes_zodiacais_geral(sig, idx_atual_calculo, cronograma_z, jd, sentido, prom, PART_DIRECTIONS, corte_jd);
                 }
                 else {
-                    qtd_direcoes_zod = calcular_direcoes_zodiacais_regiomontanus(sig, idx_atual_calculo, cronograma_z, jd, sentido, prom, prom_id, ramc, lat, &qtd_direcoes_zod, PART_DIRECTIONS);
+                    qtd_direcoes_zod = calcular_direcoes_zodiacais_regiomontanus(sig, idx_atual_calculo, cronograma_z, jd, sentido, prom, prom_id, ramc, lat, &qtd_direcoes_zod, PART_DIRECTIONS, corte_jd);
                 }
             }
             if (tipo != 0) {   
                 memset(cronograma_m, 0, sizeof(cronograma_m));            
-                qtd_direcoes_mun = calc_mundane_directions(&sig[idx_atual_calculo], cronograma_m, jd, ramc, lat, sentido, prom, mundane_aspects);            
+                qtd_direcoes_mun = calc_mundane_directions(&sig[idx_atual_calculo], cronograma_m, jd, ramc, lat, sentido, prom, mundane_aspects, corte_jd);            
                 //qtd_direcoes_mun = calcular_direcoes_mundanas_geral(sig, idx_atual_calculo, cronograma_m, jd, ramc, lat, sentido, prom, mundane_aspects);            
             }
         
@@ -4549,7 +4567,7 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
 }
 
 
-void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char *nome_senhor_da_casa8, ChartObject *obj, int num_objects, double *cusps, double jd, double ramc, double lat) {
+void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char *nome_senhor_da_casa8, ChartObject *obj, int num_objects, double *cusps, double jd, double ramc, double lat, char *tz_iana) {
 
     int max_y, max_x;
     getmaxyx(stdscr, max_y, max_x);
@@ -4696,6 +4714,9 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
 
     int mundane_aspects[12] = {1,1,1,1,1,1,1,1,1,1,1,1};
 
+    int corte = obter_corte_gregoriano_por_tz(tz_iana);
+    double corte_jd = corte_aaaammdd_para_jd(corte);
+
     while (loop_interativo) {
         // Limpa todas as estruturas gráficas antes de recalcular
         werase(table_win);
@@ -4726,30 +4747,30 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
 
             memset(cronograma_for, 0, sizeof(cronograma_for));
             if (METODO_CALCULO_ATIVO == METODO_TOPOCENTRICO) {
-                qtd_direcoes_for = calcular_direcoes_zodiacais_topocentrico(sig, indices_significadores[idx_fortuna], cronograma_for, jd, 2, prom, prom_id, ramc, lat, &qtd_direcoes_for, PART_DIRECTIONS);
+                qtd_direcoes_for = calcular_direcoes_zodiacais_topocentrico(sig, indices_significadores[idx_fortuna], cronograma_for, jd, 2, prom, prom_id, ramc, lat, &qtd_direcoes_for, PART_DIRECTIONS, corte_jd);
             }
             else if (METODO_CALCULO_ATIVO == METODO_PLACIDUS_SEMI_ARCO) {
-                qtd_direcoes_for = calcular_direcoes_zodiacais_geral(sig, indices_significadores[idx_fortuna], cronograma_for, jd, 2, prom, PART_DIRECTIONS);
+                qtd_direcoes_for = calcular_direcoes_zodiacais_geral(sig, indices_significadores[idx_fortuna], cronograma_for, jd, 2, prom, PART_DIRECTIONS, corte_jd);
             }
             else {
-                qtd_direcoes_for = calcular_direcoes_zodiacais_regiomontanus(sig, indices_significadores[idx_fortuna], cronograma_for, jd, 2, prom, prom_id, ramc, lat, &qtd_direcoes_for, PART_DIRECTIONS);
+                qtd_direcoes_for = calcular_direcoes_zodiacais_regiomontanus(sig, indices_significadores[idx_fortuna], cronograma_for, jd, 2, prom, prom_id, ramc, lat, &qtd_direcoes_for, PART_DIRECTIONS, corte_jd);
             }
 
             if (tipo != 1) {
                 memset(cronograma_z, 0, sizeof(cronograma_z));
                 if (METODO_CALCULO_ATIVO == METODO_TOPOCENTRICO) {
-                    qtd_direcoes_zod = calcular_direcoes_zodiacais_topocentrico(sig, idx_atual_calculo, cronograma_z, jd, sentido, prom, prom_id, ramc, lat, &qtd_direcoes_zod, PART_DIRECTIONS);
+                    qtd_direcoes_zod = calcular_direcoes_zodiacais_topocentrico(sig, idx_atual_calculo, cronograma_z, jd, sentido, prom, prom_id, ramc, lat, &qtd_direcoes_zod, PART_DIRECTIONS, corte_jd);
                 }
                 else if (METODO_CALCULO_ATIVO == METODO_PLACIDUS_SEMI_ARCO) {
-                    qtd_direcoes_zod = calcular_direcoes_zodiacais_geral(sig, idx_atual_calculo, cronograma_z, jd, sentido, prom, PART_DIRECTIONS);
+                    qtd_direcoes_zod = calcular_direcoes_zodiacais_geral(sig, idx_atual_calculo, cronograma_z, jd, sentido, prom, PART_DIRECTIONS, corte_jd);
                 }
                 else {
-                    qtd_direcoes_zod = calcular_direcoes_zodiacais_regiomontanus(sig, idx_atual_calculo, cronograma_z, jd, sentido, prom, prom_id, ramc, lat, &qtd_direcoes_zod, PART_DIRECTIONS);
+                    qtd_direcoes_zod = calcular_direcoes_zodiacais_regiomontanus(sig, idx_atual_calculo, cronograma_z, jd, sentido, prom, prom_id, ramc, lat, &qtd_direcoes_zod, PART_DIRECTIONS, corte_jd);
                 }
             }
             if (tipo != 0) {   
                 memset(cronograma_m, 0, sizeof(cronograma_m));            
-                qtd_direcoes_mun = calc_mundane_directions(&sig[idx_atual_calculo], cronograma_m, jd, ramc, lat, sentido, prom, mundane_aspects);            
+                qtd_direcoes_mun = calc_mundane_directions(&sig[idx_atual_calculo], cronograma_m, jd, ramc, lat, sentido, prom, mundane_aspects, corte_jd);            
                 //qtd_direcoes_mun = calcular_direcoes_mundanas_geral(sig, idx_atual_calculo, cronograma_m, jd, ramc, lat, sentido, prom, mundane_aspects);            
             }
         
