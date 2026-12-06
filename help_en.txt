@@ -485,6 +485,7 @@ Define the parameters for chart generation. This allows you to create Natal Char
 The selection boxes appear in the following sequence:
 
 1. Date (set year, month, and day using the arrow keys).
+   For historical charts, the program automatically determines — based on the date and location — whether a given date falls under the Gregorian or the Julian calendar. Some websites, books, or manuals containing historical astrological charts often convert Julian dates into the Gregorian calendar. To ensure the chart is calculated correctly, prioritize sources that provide the original Julian date, and avoid using converted dates.
 
 2. Time (set hour, minute, and second using arrow keys). This must be the local time, the time in effect in the birthday place and not the universal time.
 

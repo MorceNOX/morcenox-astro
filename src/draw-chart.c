@@ -2363,7 +2363,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
                 char *sunrise_time, char *sunset_time, char *next_sunrise_time, char *city, char *country, 
                 double daytime_hour, double nighttime_hour, int week_day, int planetary_hour, 
                 const char* phase, bool dark_mode, bool animated, int anim_interval, bool mapa_retorno,
-                char *chart_name, char house_system, int gender_id, bool house_div, int last_hr, int last_min, double last_sec, bool show_dec, Termo terms[12][5], bool show_terms) {
+                char *chart_name, char house_system, int gender_id, bool house_div, int last_hr, int last_min, double last_sec, bool show_dec, Termo terms[12][5], bool show_terms, int gregflag) {
     
     int object_diff = 0;
     if (show_modern_planets) {
@@ -2429,8 +2429,12 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     
     if (zoom_factor <= 1.5) {
         attron(A_BOLD);
-        mvprintw(1, 1, "%s: %d/%d/%d %02d:%02d:%02d %s, %s", _("Time"), local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
+        mvprintw(1, 1, "%s: %d/%d/%d %02d:%02d:%02d %s%s, %s", _("Time"), local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
         attroff(A_BOLD);
+
+        // attron(A_ITALIC);
+        // mvprintw(2, 1, "%s", (gregflag == SE_JUL_CAL)?_("(Julian Calendar)"):"");
+        // attroff(A_ITALIC);
 
         mvprintw(3, 1, "%s / %s (%.4f)", city, country, tz_offset);
         mvprintw(4, 1, "Lat: %.4f / Lon: %.4f / Elev: %.1f", lat, lon, elev);
@@ -10594,7 +10598,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                    daytime_hour, nighttime_hour, week_day + 1, planetary_hour + 1, phase, 
                    dark_mode, animated, anim_interval, mapa_retorno, chart_name, house_system, gender_id, 
                    house_div, last_hr, last_min, last_sec, show_dec, 
-                   (terms_system == 1) ? tabela_termos_egipcios : tabela_termos_ptolomeu, show_terms);
+                   (terms_system == 1) ? tabela_termos_egipcios : tabela_termos_ptolomeu, show_terms, gregflag);
 
         
         bool saiu_retorno = false;

@@ -490,14 +490,17 @@ Defina os parâmetros para a geração do mapa. Isso permite que você crie Mapa
 As caixas de seleção aparecem na seguinte sequência:
 
 1. Data (defina ano, mês e dia usando as teclas de seta).
+   Para mapas antigos, o programa identifica pela data e pelo local automaticamente se a data informada está no Calendário Gregoriano ou no Calendário Juliano. Alguns sites, livros ou manuais que contêm mapas astrológicos antigos costumam transformar as datas julianas para o Calendário Gregoriano. Prefira referências em que a própria data juliana é informada e não use as datas convertidas para que o mapa seja calculado corretamente. 
 
 2. Hora (defina hora, minuto e segundo usando teclas de seta). Este deve ser o horário local, o horário em vigor no local de nascimento e não o tempo universal.
 
 3. O gênero do nativo; ou neutro para mapas não pessoais.
 
 4. País (Selecione da lista rolável).
+   Obs: Para facilitar a internacionalização dos bancos de dados de localidades, os nomes dos países estão em inglês. Portanto, se quiser, por exemplo, gerar uma mapa para alguém nascido na Alemanha, procure por Germany; se no Reino Unido, procure por United Kingdom, etc.
 
 5. Cidade (Digite um fragmento do nome da localidade desejada e selecione da lista rolável que aparecerá em seguida, filtrada pelo fragmento de texto digitado; o Condado, quando aplicável, e o Estado/Província/Região são exibidos na 2ª coluna para ajudar a distinguir cidades homônimas).
+   Obs: Diferentemente dos países, o nome das cidades, condados e estados estão grafados de acordo com a pronúncia local, incluindo-se os acentos diacríticos quando for o caso. Por exemplo, se quiser gerar uma mapa para alguém nascido na Polônia em Varsóvia, procure Poland para o país e Warsaw para a cidade. Em países de língua cujo alfabeto seja diferente do latino, a localidade estará grafada de acordo com a devida transliteração.
 
 6. Fuso Horário (TZ) (Exibe o fuso horário da cidade). Na verdade, isso é exibido apenas para referência, porque o programa sempre calcula o fuso horário correto para a cidade selecionada. (Esta opção tornou-se obsoleta da versão v1.40.0 em diante, e não será exibida).
 

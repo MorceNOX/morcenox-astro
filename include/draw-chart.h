@@ -276,7 +276,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     char *sunrise_time, char *sunset_time, char *next_sunrise_time, char *city, char *country, 
     double daytime_hour, double nighttime_hour, int week_day, int planetary_hour, 
     const char* phase, bool dark_mode, bool animated, int anim_interval, bool mapa_retorno,
-    char *chart_name, char house_system, int gender_id, bool house_div, int last_hr, int last_min, double last_sec, bool show_dec, Termo terms[12][5], bool show_terms);
+    char *chart_name, char house_system, int gender_id, bool house_div, int last_hr, int last_min, double last_sec, bool show_dec, Termo terms[12][5], bool show_terms, int gregflag);
 
 
 int get_opposite_sign(int sign);
