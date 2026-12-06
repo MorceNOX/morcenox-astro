@@ -2005,7 +2005,7 @@ void draw_cusps_div_axis(int object_count,
         }
 
         // Determina em qual região de raio o traço atual se encontra
-        int regiao_interna = (radius >= 6.25f * current_scale && radius <= 15.0f * current_scale) ? 1 : 0;
+        int regiao_interna = (radius >= 6.0f * current_scale && radius <= 15.0f * current_scale) ? 1 : 0;
 
         for (int i = imin; i < imax; i++) {
             float angle = i * PI / 180.0;
