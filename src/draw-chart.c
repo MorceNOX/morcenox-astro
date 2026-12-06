@@ -1991,7 +1991,7 @@ void draw_cusps_div_axis(int object_count,
     attron(A_BOLD);
 
     // O loop agora inicia em 7.0 para cobrir toda a faixa interna solicitada
-    for (float radius = 6.25f * current_scale; radius < 20.0f * current_scale; radius += 0.25) {    
+    for (float radius = 6.0f * current_scale; radius < 20.0f * current_scale; radius++) {    
         
         int imin;
         int imax;
@@ -2042,7 +2042,9 @@ void draw_cusps_div_axis(int object_count,
                             if (angle <= -1.79) {
                                 safe_mvprintw_clip(y, x, "⧹");  
                             } else if (angle <= -1.35 || (angle >= 4.5 && angle < 4.93)) {
-                                safe_mvprintw_clip(y, x-1, "▕▎");                            
+                                safe_mvprintw_clip(y, x-1, "▕▎");  
+                            // } else if (angle < -1.0 || angle >= -1.1) {
+                            //     safe_mvprintw_clip(y, x, "⧸");
                             } else if (angle <= -0.8 || angle >= 4.93) {
                                 safe_mvprintw_clip(y, x, "⧸");  
                             } else if (angle <= -0.2) {
@@ -2060,7 +2062,9 @@ void draw_cusps_div_axis(int object_count,
                                 }
                                 safe_mvprintw_clip(y,   x, "▔▔");
                             } else if (angle <= 0.95) {
-                                safe_mvprintw_clip(y, x, "▀▄");  
+                                safe_mvprintw_clip(y, x, "▀▄"); 
+                            // } else if (angle < 1.35) {
+                            //     safe_mvprintw_clip(y, x, "⧹");  
                             } else if (angle < 1.35) {
                                 safe_mvprintw_clip(y, x, "⧹"); 
                             } else if (angle < 1.79) {
@@ -2124,47 +2128,47 @@ void draw_day_hour_regents(int week_day, int planetary_hour, int display_center_
         for (int j = 0; j < 6; j++) {
             if (y >= 0 && y < LINES && x >= 0 && x < COLS) {   
                 if (day_regent == PH_SOL) {
-                    safe_mvprintw_clip(y + j, x + 2, sol_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 2, sol_ascii[j]);
                 }
                 else if (day_regent == PH_LUNA) {
-                    safe_mvprintw_clip(y + j, x + 2, lua_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 2, lua_ascii[j]);
                 }
                 else if (day_regent == PH_MERCURY) {
-                    safe_mvprintw_clip(y + j, x + 2, mercury_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 2, mercury_ascii[j]);
                 }
                 else if (day_regent == PH_VENUS) {
-                    safe_mvprintw_clip(y + j, x + 2, venus_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 2, venus_ascii[j]);
                 }
                 else if (day_regent == PH_MARS) {
-                    safe_mvprintw_clip(y + j, x + 2, marte_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 2, marte_ascii[j]);
                 }
                 else if (day_regent == PH_JUPITER) {
-                    safe_mvprintw_clip(y + j, x + 2, jupiter_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 2, jupiter_ascii[j]);
                 }
                 else if (day_regent == PH_SATURN) {
-                    safe_mvprintw_clip(y + j, x + 2, saturno_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 2, saturno_ascii[j]);
                 }
 
                 if (hour_regent == PH_SOL) {
-                    safe_mvprintw_clip(y + j, x + 8, sol_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 8, sol_ascii[j]);
                 }
                 else if (hour_regent == PH_LUNA) {
-                    safe_mvprintw_clip(y + j, x + 8, lua_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 8, lua_ascii[j]);
                 }
                 else if (hour_regent == PH_MERCURY) {
-                    safe_mvprintw_clip(y + j, x + 8, mercury_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 8, mercury_ascii[j]);
                 }
                 else if (hour_regent == PH_VENUS) {
-                    safe_mvprintw_clip(y + j, x + 8, venus_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 8, venus_ascii[j]);
                 }
                 else if (hour_regent == PH_MARS) {
-                    safe_mvprintw_clip(y + j, x + 8, marte_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 8, marte_ascii[j]);
                 }
                 else if (hour_regent == PH_JUPITER) {
-                    safe_mvprintw_clip(y + j, x + 8, jupiter_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 8, jupiter_ascii[j]);
                 }
                 else if (hour_regent == PH_SATURN) {
-                    safe_mvprintw_clip(y + j, x + 8, saturno_ascii[j]);
+                    safe_mvprintw_clip(y + j - 1, x + 8, saturno_ascii[j]);
                 }
             }
         }
