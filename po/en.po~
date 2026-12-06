@@ -1727,10 +1727,6 @@ msgstr ""
 msgid "Aspects (B/M)"
 msgstr ""
 
-#: src/draw-chart.c:3717 src/draw-chart.c:4611
-msgid "Mut.Rec"
-msgstr ""
-
 #: src/draw-chart.c:3816
 msgid "Sta"
 msgstr ""
@@ -1932,6 +1928,10 @@ msgstr ""
 
 #: src/draw-chart.c:4608
 msgid "Dom/Ex"
+msgstr ""
+
+#: src/draw-chart.c:4611
+msgid "Mut.Rec"
 msgstr ""
 
 #: src/draw-chart.c:4751
