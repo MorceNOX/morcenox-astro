@@ -1310,7 +1310,65 @@ forward.
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 13: Primary Directions Module
+Index 13: Hayz & Haym
+                    ▖  ▖        ▖ ▖▄▖▖▖TM           
+                    ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
+                    ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
+                                                    
+       ▄▄▄        ██████ ▄▄▄█████▓ ██▀███   ▒█████  
+      ▒████▄    ▒██    ▒ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒
+      ▒██  ▀█▄  ░ ▓██▄   ▒ ▓██░ ▒░▓██ ░▄█ ▒▒██░  ██▒
+      ░██▄▄▄▄██   ▒   ██▒░ ▓██▓ ░ ▒██▀▀█▄  ▒██   ██░
+       ▓█   ▓██▒▒██████▒▒  ▒██▒ ░ ░██▓ ▒██▒░ ████▓▒░
+       ▒▒   ▓▒█░▒ ▒▓▒ ▒ ░  ▒ ░░   ░ ▒▓ ░▒▓░░ ▒░▒░▒░ 
+        ▒   ▒▒ ░░ ░▒  ░ ░    ░      ░▒ ░ ▒░  ░ ▒ ▒░ 
+        ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
+            ░  ░      ░              ░         ░ ░  
+    
+Press Q or ESC to return to the main menu.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+• Hayz & Haym
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+
+1. What is Hayz?
+
+It is the state of maximum alignment between a planet and the celestial environment. For a planet to be in Hayz, it must satisfy three simultaneous conditions:
+
+1. Diurnal Chart (Sun above the horizon):
+
+	• A diurnal planet (Sun, Jupiter, Saturn) + positioned above the horizon (Houses 7–12) + in a masculine sign (Fire or Air).
+	
+2. Nocturnal Chart (Sun below the horizon):
+
+	• A nocturnal planet (Moon, Venus, Mars) + positioned below the horizon (Houses 1–6) + in a feminine sign (Earth or Water).
+	
+(Note: Mercury is considered diurnal when it rises before the Sun—oriental—and nocturnal when it sets after the Sun—occidental. Its gender varies according to the sign it occupies or its relationship to the Sun.)
+
+2. What is Haym (or Halb / Similitude)?
+
+The term Haym (derived from Arabic/medieval traditions, such as those of Al-Biruni and Abu Ma'shar) refers to a planet that is well-positioned in relation to the light and the horizon, but fails to meet the sign requirement.
+
+In the most common practice of traditional calculations:
+
+• A diurnal planet is above the horizon during the day (or a nocturnal planet is below the horizon during the night), but it is located in a sign of the opposite gender (e.g., Jupiter above the horizon during the day, but in Taurus, a feminine sign).
+
+• It gains only the benefit of the light/hemisphere, without the additional reinforcement provided by the nature of the sign.
+
+Practical Summary
+
+• Hayz = Compatible Sect + Hemisphere + Sign (the planet is "at home" on every level).
+
+• Haym = Compatible Sect + Hemisphere only (the planet has the support of the chart's light, but lacks the elemental affinity of the sign).
+
+The planet gains an additional 2 points of accidental dignity if it is in Hayz and its gender matches the gender of the quadrant in which it is located.
+
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Index 14: Primary Directions Module
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1435,7 +1493,7 @@ natal functional chart agency:
    
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 14: Primary Directions: Direct vs. Converse Mechanics
+Index 15: Primary Directions: Direct vs. Converse Mechanics
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1507,7 +1565,7 @@ Press Q or ESC to return to the main menu.
 
    
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 15: Arabic Parts
+Index 16: Arabic Parts
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1823,7 +1881,7 @@ When astrologers look at these 7 lots, they use a quick hierarchy to determine w
 
    
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 16: Arabic Parts in the Solar Revolution Chart
+Index 17: Arabic Parts in the Solar Revolution Chart
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1897,7 +1955,7 @@ SR Ruler   │What is the condition of  │It shows whether the annual
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 17: Fixed Stars
+Index 18: Fixed Stars
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1960,7 +2018,7 @@ All calculations account for the precession of the equinoxes and true nutation f
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 18: Copyright
+Index 19: Copyright
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             

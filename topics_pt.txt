@@ -1328,7 +1328,65 @@ Portanto, um planeta se torna Vazio de Curso porque abandonou seu último aspect
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 13: Módulo de Direções Primárias
+Index 13: Hayz & Haym
+                    ▖  ▖        ▖ ▖▄▖▖▖TM           
+                    ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
+                    ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
+                                                    
+       ▄▄▄        ██████ ▄▄▄█████▓ ██▀███   ▒█████  
+      ▒████▄    ▒██    ▒ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒
+      ▒██  ▀█▄  ░ ▓██▄   ▒ ▓██░ ▒░▓██ ░▄█ ▒▒██░  ██▒
+      ░██▄▄▄▄██   ▒   ██▒░ ▓██▓ ░ ▒██▀▀█▄  ▒██   ██░
+       ▓█   ▓██▒▒██████▒▒  ▒██▒ ░ ░██▓ ▒██▒░ ████▓▒░
+       ▒▒   ▓▒█░▒ ▒▓▒ ▒ ░  ▒ ░░   ░ ▒▓ ░▒▓░░ ▒░▒░▒░ 
+        ▒   ▒▒ ░░ ░▒  ░ ░    ░      ░▒ ░ ▒░  ░ ▒ ▒░ 
+        ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
+            ░  ░      ░              ░         ░ ░  
+    
+Press Q ou ESC para retornar ao menu principal.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+• Hays & Haym
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+
+1. O que é Hayz?
+
+É o estado de máxima conformidade de um planeta com o ambiente celeste. Para um planeta estar em Hayz, ele precisa cumprir três regras simultâneas:
+
+1. Mapa Diurno (Sol acima do horizonte):
+
+	• Planeta diurno (Sol, Júpiter, Saturno) + posicionado acima do horizonte (Casas 7 a 12) + em um signo masculino (Fogo ou Ar).
+	
+2. Mapa Noturno (Sol abaixo do horizonte):
+
+	• Planeta noturno (Lua, Vênus, Marte) + posicionado abaixo do horizonte (Casas 1 a 6) + em um signo feminino (Terra ou Água).
+	
+(Nota: Mercúrio é considerado diurno quando nasce antes do Sol — oriental — e noturno quando se põe depois do Sol — ocidental. Seu gênero varia conforme o signo ou a relação com o Sol).
+
+2. O que é Haym (ou Halb / Similitude)?
+
+O termo Haym (derivado de tradições árabes/medievais como Al-Biruni e Abu Ma'shar) refere-se a um planeta que está bem posicionado em relação à luz e ao horizonte, mas falha no requisito do signo.
+
+Na prática mais comum dos cálculos tradicionais:
+
+• O planeta diurno está acima do horizonte durante o dia (ou o noturno está abaixo do horizonte durante a noite), porém está em um signo de gênero oposto ao seu (ex: Júpiter acima do horizonte de dia, mas em Touro, um signo feminino).
+
+• Ele ganha apenas o benefício da luz/hemisfério, sem o reforço da natureza do signo.
+
+Resumo Prático
+
+• Hayz = Seita + Hemisfério + Signo compatíveis (o planeta está "em casa" em todos os níveis).
+
+• Haym = Apenas Seita + Hemisfério compatíveis (o planeta tem o suporte da luz do mapa, mas não a afinidade elemental do signo).
+
+O planeta leva mais 2 pontos de dignidade acidental se estiver em Hayz e seu gênero for igual ao gênero do quadrante em que se encontra.
+
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Index 14: Módulo de Direções Primárias
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1403,7 +1461,7 @@ Para eliminar avisos modernos genéricos e preservar a rigidez preditiva tradici
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 14: Direções Primárias: Mecânica Direta vs. Conversa
+Index 15: Direções Primárias: Mecânica Direta vs. Conversa
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1457,7 +1515,7 @@ Press Q ou ESC para retornar ao menu principal.
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 15: Partes Árabes
+Index 16: Partes Árabes
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1769,7 +1827,7 @@ Ao examinar esses 7 Lotes, os astrólogos utilizam uma hierarquia rápida para d
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 16: Partes Árabes no Mapa da Revolução Solar
+Index 17: Partes Árabes no Mapa da Revolução Solar
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1843,7 +1901,7 @@ da RS      │planeta que rege a nova   │se manifestará com fluidez
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 17: Estrelas Fixas
+Index 18: Estrelas Fixas
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1906,7 +1964,7 @@ Todos os cálculos consideram a precessão dos equinócios e a nutação verdade
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 18: Copyright
+Index 19: Copyright
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             

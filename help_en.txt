@@ -971,7 +971,11 @@ Press Q or ESC to return to the main menu.
 • Rulers by domicile, exaltation, triplicity, term and decan;
 
 • Mutual reception: 
-  This column shows the pair of planets that are in mutual reception, either by domicile, exaltation, term and decan. When there is an aspect between the planets, the table shows them within curly brackets "{ }"; if not, they will be presented within parenhthesis "( )". In the next table—accessible by pressing F3—we can see the (Asp) flag if an aspect exists, as well as more detailed information regarding accidental dignities.
+  This column shows the pairs of planets that are in mutual reception, either by domicile, exaltation, triplicity, term and decan. When there is an aspect between the planets, the table shows them separated by "|"; if not, they will be presented also separated by "|" but within parenhthesis "( )".
+  
+  The planets in reception, when there is an aspect between them, will be scored each one according to the kind of reception. You can see the values in the table right bellow.
+  
+  Reception without aspect is called "generosity" and it is scored by 1 only point, independent on the kind of reception.
   
   It is possible more than one mutual reception for one planet. In this case you will see the line of the corresponding pair display the same pair of planets on mutual reception.
 
@@ -1038,11 +1042,12 @@ Use [↓↑] to scroll the table.
 Mutual Reception without Aspect*** → +1 point
    Mutual Reception with Aspect*** → +4 points if by exaltation, or 
                                      +5 points if by domicile, or
+                                     +3 points if by triplicity, or
                                      +2 points if by term, or
                                      +1 point if by decan.
-(***)by Domicile/Exaltation/Term/Decan/Mixed.
+ (***)by Domicile/Exaltation/Triplicity/Term/Decan/Mixed.
  (***)Aspect by degree or by sign.
-      
+       
                       Joy by House → +2 points
                       
                        Joy by Sign → +3 points

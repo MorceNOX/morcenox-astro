@@ -973,11 +973,15 @@ Pressione Q ou ESC para retornar ao menu principal.
 • Regentes por domicílio, exaltação, triplicidade, termo e decanato;
 
 • Recepção mútua: 
-Esta coluna mostra o par de planetas que estão recebendo um ao outro, ou por domicílio, ou por exaltação, ou por termo, ou por face (decanato). Quando há aspecto entre os planetas, o programa exibe os dois juntos entre chaves "{ }"; se não houver aspecto, estarão representados entre parênteses. Na próxima tabela - pressionando F3 para ter acesso - podemos ver a flag (Asp) se houver aspecto, além de outras informações mais detalhadas sobre as dignidades acidentais.
+Esta coluna mostra o par de planetas que estão recebendo um ao outro, ou por domicílio, ou por exaltação, ou por triplicidade, ou por termo, ou por face (decanato). Quando há aspecto entre os planetas, o programa exibe os dois juntos separados por "|"; se não houver aspecto, estarão ainda separados por "|", mas representados entre parênteses "( )".
+
+Quando dois planetas estiverem em Recepção Mútua, cada um deles receberá os pontos da acordo com a dignidade recebida. Abaixo segue a tabela com todas as pontuações de dignidades.
+
+Se não houver aspecto, a recepção é chamada de "generosidade" e será pontuada somente com 1 ponto, independente do tipo de recepção.
 
 Pode ocorrer mais de uma recepção mútua para o mesmo planeta. Neste caso, a linha do respectivo par também exibirá a recepção para o mesmo par de planetas.
 
-Pressionando-se F2, você verá as Medidas Equatoriais e Locais, que são dados astronômicos calculados que refletem exatamente como estavam os planetaas e outros pontos no exato momento do nascimento (o horário do mapa ativo). Os antigos chamavam tais dados de medidas esféricas do cèu, e usualmente chamada de Sepeculum.
+Pressionando-se F2, você verá as Medidas Equatoriais e Locais, que são dados astronômicos calculados que refletem exatamente como estavam os planetaas e outros pontos no exato momento do nascimento (o horário do mapa ativo). Os antigos chamavam tais dados de medidas esféricas do cèu, e usualmente chamada de Speculum, que é o nome que adotamos aqui.
 
 Ao pressionar F3, você pode ver detalhes sobre as dignidades acidentais e o estado dos planetas e corpos.
 
@@ -1042,12 +1046,14 @@ Use [↓↑] para deslizar a tabela.
                                                exaltação, ou 
                                             +5 pontos se por 
                                                domicílio, ou
+                                            +3 pontos se por
+                                               decanato
                                             +2 pontos se por 
                                                termo, ou
                                             +1 ponto se por 
                                                decanato.
-                (***)Por Domicílio/Exaltação/Termo/Decanato/Misto.
-                (***)Aspecto por grau ou por signo.
+    (***)Por Domicílio/Exaltação/Termo/Triplicidade/Decanato/Misto.
+    (***)Aspecto por grau ou por signo.
 
                           Júbilo por Casa → +2 pontos
 
