@@ -1991,7 +1991,7 @@ void draw_cusps_div_axis(int object_count,
     attron(A_BOLD);
 
     // O loop agora inicia em 7.0 para cobrir toda a faixa interna solicitada
-    for (float radius = 7.0f * current_scale; radius < 20.0f * current_scale; radius++) {    
+    for (float radius = 6.25f * current_scale; radius < 20.0f * current_scale; radius += 0.25) {    
         
         int imin;
         int imax;
@@ -2005,7 +2005,7 @@ void draw_cusps_div_axis(int object_count,
         }
 
         // Determina em qual região de raio o traço atual se encontra
-        int regiao_interna = (radius >= 7.0f * current_scale && radius <= 15.0f * current_scale) ? 1 : 0;
+        int regiao_interna = (radius >= 6.25f * current_scale && radius <= 15.0f * current_scale) ? 1 : 0;
 
         for (int i = imin; i < imax; i++) {
             float angle = i * PI / 180.0;
@@ -2644,14 +2644,6 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
 
 
 
-    if (dark_mode) attron(COLOR_PAIR(52) | FLAGS); else attron(COLOR_PAIR(1));
-    draw_circle_points(display_center_y, display_center_x, 6, aspect_ratio, current_scale, L"▒");
-    if (dark_mode) attroff(COLOR_PAIR(52) | FLAGS);
-    wnoutrefresh(stdscr);
-
-
-
-
     //draw_cusps_div_axis(12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);
     draw_cusps_div_axis(12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio, 16, 47);
     wnoutrefresh(stdscr);
@@ -2661,6 +2653,16 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
         
     }
 
+    
+    
+    if (dark_mode) attron(COLOR_PAIR(52) | FLAGS); else attron(COLOR_PAIR(1));
+    draw_circle_points(display_center_y, display_center_x, 6, aspect_ratio, current_scale, L"▒");
+    if (dark_mode) attroff(COLOR_PAIR(52) | FLAGS);
+    wnoutrefresh(stdscr);
+
+
+    
+    
     // Draw house numbers
     draw_cusps(6, 12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);
     draw_cusps(20, 12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);
