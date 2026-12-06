@@ -3712,9 +3712,9 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
     mvwprintw(table_win, 2, 41, _("Speed"));
     mvwprintw(table_win, 2, 48, _("House"));
     mvwprintw(table_win, 2, 55, _("State / Conditions"));
-    mvwprintw(table_win, 2, 95, _("Aspects (B/M)"));
-    mvwprintw(table_win, 2, 112, "Hayz");
-    mvwprintw(table_win, 2, 120, _("Mut.Rec"));
+    mvwprintw(table_win, 2, 102, _("Aspects (B/M)"));
+    mvwprintw(table_win, 2, 127, "Hayz");
+    //mvwprintw(table_win, 2, 120, _("Mut.Rec"));
     wattroff(table_win, A_BOLD);
 
     wattron(table_win, COLOR_PAIR(13));
@@ -3941,7 +3941,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
         }
 
         // 8. Aspectos com Benéficos / Maléficos e Nodos
-        int asp_x = 93;
+        int asp_x = 100;
         wattron(scroll_pad, COLOR_PAIR(8));
         if (dig[i].row.asp_benef_conj)    { mvwprintw(scroll_pad, row_pad, asp_x, "BN_☌ "); asp_x += 5; }
         if (dig[i].row.asp_benef_trine)   { mvwprintw(scroll_pad, row_pad, asp_x, "BN_△ "); asp_x += 5; }
@@ -3959,27 +3959,27 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
         // 9. Condição de Hayz / Haym
         if (dig[i].row.hayz == 1) {
             wattron(scroll_pad, COLOR_PAIR(8)); 
-            mvwprintw(scroll_pad, row_pad, 110, "Hayz  "); 
+            mvwprintw(scroll_pad, row_pad, 125, "Hayz  "); 
             wattroff(scroll_pad, COLOR_PAIR(8));
         } else if (dig[i].row.hayz == -1) {
             wattron(scroll_pad, COLOR_PAIR(11)); 
-            mvwprintw(scroll_pad, row_pad, 110, "AntiHz"); 
+            mvwprintw(scroll_pad, row_pad, 125, "AntiHz"); 
             wattroff(scroll_pad, COLOR_PAIR(11));
         } else if (dig[i].row.haym) {
             wattron(scroll_pad, COLOR_PAIR(8)); 
-            mvwprintw(scroll_pad, row_pad, 110, "Haym  "); 
+            mvwprintw(scroll_pad, row_pad, 125, "Haym  "); 
             wattroff(scroll_pad, COLOR_PAIR(8));
         }
 
         // 10. Recepção Mútua
-        if (dig[i].row.mut_reception) {
-            wattron(scroll_pad, COLOR_PAIR(8));
-            mvwprintw(scroll_pad, row_pad, 118, "✅");
-            if (dig[i].row.mut_reception_asp) {
-                mvwprintw(scroll_pad, row_pad, 121, "(Asp)");
-            }
-            wattroff(scroll_pad, COLOR_PAIR(8));
-        }
+        // if (dig[i].row.mut_reception) {
+        //     wattron(scroll_pad, COLOR_PAIR(8));
+        //     mvwprintw(scroll_pad, row_pad, 118, "✅");
+        //     if (dig[i].row.mut_reception_asp) {
+        //         mvwprintw(scroll_pad, row_pad, 121, "(Asp)");
+        //     }
+        //     wattroff(scroll_pad, COLOR_PAIR(8));
+        // }
         wattroff(scroll_pad, A_BOLD);
 
         wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
@@ -9458,20 +9458,35 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                     
                     if (i == j) continue;
                     if (strcmp(plots[i].sign, plots[j].sign) == 0) continue;
+
+                    int element_i = 0;
+                    int element_j = 0;
+                    get_sign_element_id((int)floor(plots[i].longitude / 30) + 1, &element_i);
+                    get_sign_element_id((int)floor(plots[j].longitude / 30) + 1, &element_j);
             
                     char *ruler_dom_de_i = NULL; // Quem rege o signo onde 'i' está hospedado
                     char *ruler_exal_de_i = NULL; // Quem exalta no signo onde 'i' está hospedado
                     char *ruler_ter_de_i = NULL;
                     char *ruler_dec_de_i = NULL;
+                    char *ruler_tri1_de_i = NULL;
+                    char *ruler_tri2_de_i= NULL;
+                    char *ruler_tri3_de_i = NULL;
                     
                     char *ruler_dom_de_j = NULL; // Quem rege o signo onde 'j' está hospedado
                     char *ruler_exal_de_j = NULL; // Quem exalta no signo onde 'j' está hospedado
                     char *ruler_ter_de_j = NULL;
                     char *ruler_dec_de_j = NULL;
+                    char *ruler_tri1_de_j = NULL;
+                    char *ruler_tri2_de_j = NULL;
+                    char *ruler_tri3_de_j = NULL;
                     
                     // 1. Descobre os donos da casa onde o Planeta I está pisando
                     int n_dom, n_exalted, n_tri1, n_tri2, n_tri3, n_term, n_dec;
+                    n_dom = 0; n_exalted = 0; n_tri1 = 0; n_tri2 = 0; n_tri3 = 0; n_term = 0; n_dec = 0;
                     get_rulers_by_lon(plots[i].longitude, consider_modern_planets_rulling, &n_dom, &n_exalted, &n_tri1, &n_tri2, &n_tri3, &n_term, &n_dec);
+                    get_planet_symbol(n_tri1, &ruler_tri1_de_i);
+                    get_planet_symbol(n_tri2, &ruler_tri2_de_i);
+                    get_planet_symbol(n_tri3, &ruler_tri3_de_i);
 
                     get_sign_ruler_by_domicile(plots[i].sign, &ruler_dom_de_i);
                     get_sign_ruler_by_exaltation(plots[i].sign, &ruler_exal_de_i, consider_modern_planets_rulling);
@@ -9482,8 +9497,12 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
 
                     
                     // 2. Descobre os donos da casa onde o Planeta J está pisando
+                    n_dom = 0; n_exalted = 0; n_tri1 = 0; n_tri2 = 0; n_tri3 = 0; n_term = 0; n_dec = 0;
                     get_rulers_by_lon(plots[j].longitude, consider_modern_planets_rulling, &n_dom, &n_exalted, &n_tri1, &n_tri2, &n_tri3, &n_term, &n_dec);
-
+                    get_planet_symbol(n_tri1, &ruler_tri1_de_j);
+                    get_planet_symbol(n_tri2, &ruler_tri2_de_j);
+                    get_planet_symbol(n_tri3, &ruler_tri3_de_j);
+                    
                     get_sign_ruler_by_domicile(plots[j].sign, &ruler_dom_de_j);
                     get_sign_ruler_by_exaltation(plots[j].sign, &ruler_exal_de_j, consider_modern_planets_rulling);
 
@@ -9498,13 +9517,19 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                     int j_recebe_i = (ruler_dom_de_i && strcmp(plots[j].object, ruler_dom_de_i) == 0) || 
                                      (ruler_exal_de_i && strcmp(plots[j].object, ruler_exal_de_i) == 0) ||
                                      (ruler_ter_de_i && strcmp(plots[j].object, ruler_ter_de_i) == 0) ||
-                                     (ruler_dec_de_i && strcmp(plots[j].object, ruler_dec_de_i) == 0);
+                                     (ruler_dec_de_i && strcmp(plots[j].object, ruler_dec_de_i) == 0) ||
+                                     (ruler_tri1_de_i && strcmp(plots[j].object, ruler_tri1_de_i) == 0 && element_i != element_j) ||
+                                     (ruler_tri2_de_i && strcmp(plots[j].object, ruler_tri2_de_i) == 0 && element_i != element_j) ||
+                                     (ruler_tri3_de_i && strcmp(plots[j].object, ruler_tri3_de_i) == 0 && element_i != element_j);
                                     
                     // O Planeta I é dono do lugar onde o Planeta J está?
                     int i_recebe_j = (ruler_dom_de_j && strcmp(plots[i].object, ruler_dom_de_j) == 0) || 
                                      (ruler_exal_de_j && strcmp(plots[i].object, ruler_exal_de_j) == 0) ||
                                      (ruler_ter_de_j && strcmp(plots[i].object, ruler_ter_de_j) == 0) ||
-                                     (ruler_dec_de_j && strcmp(plots[i].object, ruler_dec_de_j) == 0);
+                                     (ruler_dec_de_j && strcmp(plots[i].object, ruler_dec_de_j) == 0) ||
+                                     (ruler_tri1_de_j && strcmp(plots[i].object, ruler_tri1_de_j) == 0 && element_i != element_j) ||
+                                     (ruler_tri2_de_j && strcmp(plots[i].object, ruler_tri2_de_j) == 0 && element_i != element_j) ||
+                                     (ruler_tri3_de_j && strcmp(plots[i].object, ruler_tri3_de_j) == 0 && element_i != element_j);
                                     
                     int ha_recepcao = j_recebe_i && i_recebe_j && strcmp(plots[i].sign, plots[j].sign) != 0;
             
@@ -9530,9 +9555,18 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                             else if (ruler_dec_de_i && strcmp(plots[j].object, ruler_dec_de_i) == 0) {
                                 dig[i].accidental += 1;
                             }
+                            else if (ruler_tri1_de_i && strcmp(plots[j].object, ruler_tri1_de_i) == 0 && element_i != element_j) {
+                                dig[i].accidental += 3;
+                            }
+                            else if (ruler_tri2_de_i && strcmp(plots[j].object, ruler_tri2_de_i) == 0 && element_i != element_j) {
+                                dig[i].accidental += 3;
+                            }
+                            else if (ruler_tri3_de_i && strcmp(plots[j].object, ruler_tri3_de_i) == 0 && element_i != element_j) {
+                                dig[i].accidental += 3;
+                            }
                             
 
-                            snprintf(mut, 30, "{ %s %s }", plots[i].object, plots[j].object);
+                            snprintf(mut, 30, "%s|%s ", plots[i].object, plots[j].object);
                             strncat(row->mutual_reception, mut, 50 - strlen(row->mutual_reception) - 1);
 
                             dig[i].row.mut_reception = 1;
@@ -9540,7 +9574,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                         } else {
                             dig[i].accidental += 1; 
 
-                            snprintf(mut, 30, "( %s %s )", plots[i].object, plots[j].object);
+                            snprintf(mut, 30, "(%s|%s) ", plots[i].object, plots[j].object);
                             strncat(row->mutual_reception, mut, 50 - strlen(row->mutual_reception) - 1);
 
                             dig[i].row.mut_reception = 1;
@@ -9556,6 +9590,12 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                     if (ruler_dec_de_i) free(ruler_dec_de_i);
                     if (ruler_ter_de_j) free(ruler_ter_de_j);
                     if (ruler_dec_de_j) free(ruler_dec_de_j);
+                    if (ruler_tri1_de_i) free(ruler_tri1_de_i);
+                    if (ruler_tri2_de_i) free(ruler_tri2_de_i);
+                    if (ruler_tri3_de_i) free(ruler_tri3_de_i);
+                    if (ruler_tri1_de_j) free(ruler_tri1_de_j);
+                    if (ruler_tri2_de_j) free(ruler_tri2_de_j);
+                    if (ruler_tri3_de_j) free(ruler_tri3_de_j);
                 }
             
 
