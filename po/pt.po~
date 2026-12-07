@@ -1697,10 +1697,6 @@ msgstr "LMT"
 msgid "UTC"
 msgstr "UTC"
 
-#: src/draw-chart.c:2436
-msgid "(Julian Calendar)"
-msgstr "(Calendário Juliano)"
-
 #: src/draw-chart.c:2443
 msgid "Sunrise"
 msgstr "Nascer-do-Sol"
@@ -8475,6 +8471,9 @@ msgstr "Classificação"
 msgid "  [NARRATIVE END] - Press 'Q' or ESC to return to the graphs.\n"
 msgstr ""
 "  [FIM DA NARRATIVA] - Pressione 'Q' ou ESC para retornar aos gráficos.\n"
+
+#~ msgid "(Julian Calendar)"
+#~ msgstr "(Calendário Juliano)"
 
 #~ msgid " Text to Search For "
 #~ msgstr " Texto para Busca "

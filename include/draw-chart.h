@@ -301,7 +301,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
 void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int tipo_time, char *tz_iana, double lat, double lon, double elev, PlotObject *plots, char *season,
     int sanYear, int sanMon, int sanDay, double sanHour, char *sunrise_time, char *sunset_time, char *next_sunrise_time,
     char *city, char *country, const char* phase, char *temperament, double ramc, double vertex, double east_point,
-    int last_hr, int last_min, double last_sec, char *chart_name, int gender_id, double idade);
+    int last_hr, int last_min, double last_sec, char *chart_name, int gender_id, double idade, int gregflag);
 
 void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities *dig, int *strength_planets, double ramc, double lat, double jd, Promissor *fortuna_m);
 void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc, double lat, double jd, Promissor *fortuna_m);

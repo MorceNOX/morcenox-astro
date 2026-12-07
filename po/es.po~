@@ -1453,10 +1453,6 @@ msgstr ""
 msgid "UTC"
 msgstr ""
 
-#: src/draw-chart.c:2436
-msgid "(Julian Calendar)"
-msgstr ""
-
 #: src/draw-chart.c:2443
 msgid "Sunrise"
 msgstr ""
