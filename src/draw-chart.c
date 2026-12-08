@@ -56,6 +56,7 @@
 #include "motivation.h"
 #include "fixed_stars.h"
 #include "fuso-horario.h"
+#include "lunar.h"
 
 
 #ifndef SE_KEEP_GREG_CAL
@@ -2485,7 +2486,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
         else attroff(COLOR_PAIR(55));
 
 
-        mvprintw(LINES - 4, max_x - 37, _(" Action: F1..F12, 0..9, I,X,V,S,F,Y "));
+        mvprintw(LINES - 4, max_x - 39, _(" Action: F1..F12, 0..9, I,X,L,V,S,F,Y "));
         mvprintw(LINES - 3, max_x - 35, _(" Houses: H | Terms: B | Decans: D "));
         mvprintw(LINES - 2, max_x - 28, "%s%.4f",_("      Aspect Ratio: "), aspect_ratio);
 
@@ -2987,7 +2988,7 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
     // Colunas reposicionadas: Nome ganhou mais espaço (coluna 4 a 22)
     wattron(table_win, A_BOLD);
 
-    mvwprintw(table_win, 2, 4, _("Planet               Bar Chart Representation                        Points"));
+    mvwprintw(table_win, 2, 4, _("Planet               Bar Chart Representation                              Points"));
     //mvwprintw(table_win, 3, 2, "────────────────────────────────────────────────────────────────────────────────────────────────"); 
     
     wattron(table_win, COLOR_PAIR(6));
@@ -3013,9 +3014,12 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
         int aproveitamento_puro = strength_planets[i]; // Agora isso é a porcentagem pura (ex: 84)
 
         // 1. Definição de cores justa e democratizada (Mercúrio fica verde!)
-        if (aproveitamento_puro >= 65)      wattron(pad, COLOR_PAIR(12) | A_BOLD); // Verde
-        else if (aproveitamento_puro >= 35) wattron(pad, COLOR_PAIR(8) | A_BOLD);  // Azul
-        else                                wattron(pad, COLOR_PAIR(11) | A_BOLD); // Vermelho
+
+        int cor = 7;
+
+        if (aproveitamento_puro >= 65)      { wattron(pad, COLOR_PAIR(12) | A_BOLD); cor = 12;} // Verde
+        else if (aproveitamento_puro >= 35) { wattron(pad, COLOR_PAIR(8) | A_BOLD); cor = 8;}  // Azul
+        else                                { wattron(pad, COLOR_PAIR(11) | A_BOLD); cor = 11;} // Vermelho
 
         //if (aproveitamento_puro >= 65)      wattron(pad, COLOR_PAIR(12) | A_REVERSE);
         mvwprintw(pad, row_pad, 2, "  %s %-14s", plots[i].object, plots[i].object_name);
@@ -3030,21 +3034,23 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
         int strength_pontos = (int)ceil(forca_ponderada);
 
         // Mapeia o tamanho visual da barra de blocos na tela
-        int num_blocos = (int)(forca_ponderada / 1.5);
-        if (num_blocos > 40) num_blocos = 40;
-        if (num_blocos < 1 && strength_pontos > 0) num_blocos = 1;
+        // int num_blocos = (int)(forca_ponderada / 1.5);
+        // if (num_blocos > 40) num_blocos = 40;
+        // if (num_blocos < 1 && strength_pontos > 0) num_blocos = 1;
 
-        wmove(pad, row_pad, 23);
-        wattron(pad, A_UNDERLINE);
-        for (int b = 0; b < num_blocos; b++) wprintw(pad, "█");
-        wattroff(pad, COLOR_PAIR(12) | COLOR_PAIR(8) | COLOR_PAIR(11) | A_BOLD);
+        //wmove(pad, row_pad, 23);
+        // wattron(pad, A_UNDERLINE);
+        // for (int b = 0; b < num_blocos; b++) wprintw(pad, "█");
+        // wattroff(pad, COLOR_PAIR(12) | COLOR_PAIR(8) | COLOR_PAIR(11) | A_BOLD);
 
-        wattron(pad, COLOR_PAIR(10) | A_DIM);
-        for (int c = 0; c < 40 - num_blocos; c++) wprintw(pad, "░");
-        wattroff(pad, COLOR_PAIR(10) | A_UNDERLINE | A_DIM);
-        
+        // wattron(pad, COLOR_PAIR(10) | A_DIM);
+        // for (int c = 0; c < 40 - num_blocos; c++) wprintw(pad, "░");
+        // wattroff(pad, COLOR_PAIR(10) | A_UNDERLINE | A_DIM);
+        desenhar_barra_porcentagem(pad, row_pad, 23, (aproveitamento_puro), cor, 40);
+
+
         // Exibe os pontos ponderados reais na direita (Sol/Lua chegam a 50+, Mercúrio a 34)
-        mvwprintw(pad, row_pad, 68, "[ %3d pts ]", strength_pontos);
+        mvwprintw(pad, row_pad, 74, "[ %3d pts ]", strength_pontos);
 
         //if (row_pad > 0) {
             wattron(pad, COLOR_PAIR(10) | A_DIM);
@@ -7571,11 +7577,11 @@ void populate_plots(PlotObject *plots, bool show_modern_planets, double *longitu
 
 
 
-#define COLOR_BACK_1_SIGN  217
-#define COLOR_BACK_2_SIGN  181
+#define COLOR_BACK_1_SIGN  217 //140 //140 //217
+#define COLOR_BACK_2_SIGN  181 //217 //146 //181
 
-#define COLOR_BACK_1 218 //219 //218 //218 //147 //219 //219 //193 //224 //182 //181 //225 //195 //230 // 194 //159
-#define COLOR_BACK_2 182 //183 //182 //217 //141 //217 //218 //194 //225 //181 //217 //224 //194 //229 // 193 //123
+#define COLOR_BACK_1 218 //153 //218 //219 //218 //218 //147 //219 //219 //193 //224 //182 //181 //225 //195 //230 // 194 //159
+#define COLOR_BACK_2 182 //218 //182 //183 //182 //217 //141 //217 //218 //194 //225 //181 //217 //224 //194 //229 // 193 //123
 
 #define COLOR_BACK_DARK_1_SIGN 237
 #define COLOR_BACK_DARK_2_SIGN 238
@@ -7762,7 +7768,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(50, TABLE_BKGD, COLOR_BACK_2);
 
         init_pair(11, COLOR_RED, TABLE_BKGD); // red
-        init_pair(12, 28, TABLE_BKGD); // green
+        init_pair(12, 22, TABLE_BKGD); // green
         init_pair(13, COLOR_BLACK, TABLE_BKGD);
         
         init_pair(14, COLOR_WHITE, COLOR_BLACK);
@@ -7818,7 +7824,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(25, 226, COLOR_BLACK); // yellow
         init_pair(26, COLOR_BLACK, 73); // Verde quase ciano
         init_pair(27, COLOR_RED, 73);
-        init_pair(28, COLOR_MAGENTA, 224);
+        init_pair(28, COLOR_MAGENTA, 249);
         init_pair(29, 230, 230);
         init_pair(30, COLOR_CYAN, COLOR_MAGENTA);
 
@@ -10755,7 +10761,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
 
         ctx.gregflag = gregflag;
         ctx.tipo_time = tipo_time;
-
+        ctx.tz_iana = TZ_IANA;
 
 
 
@@ -10892,6 +10898,19 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case 'H':
                     house_div = !house_div;
                     break;
+            case 'l':
+            case 'L':
+                desativar_arrasto_mouse();
+                if (animated) {
+                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    wnoutrefresh(stdscr);
+                } 
+                
+                display_mansion(plots[1].longitude, julian_day, TZ_IANA, lon);
+
+                ativar_arrasto_mouse();
+                flushinp();
+                break;
             case 'm':
             case 'M':            
                 desativar_arrasto_mouse();
@@ -11655,7 +11674,8 @@ void open_menu_tables(ContextoMenu *ctx) {
         _("29. Fixed Stars Parans"),
         _("30. Heliacal Phases & Stars Visibility"),
         _("31. Activated Fixed Stars & Delineation"),
-        _("32. Aspects to House Cusps")  
+        _("32. Aspects to House Cusps"),
+        _("33. Lunar Mansion")  
     };
     // Calcula automaticamente o total de opções adicionadas ao array
     int total_opcoes1 = sizeof(opcoes1) / sizeof(opcoes1[0]);
@@ -11686,7 +11706,8 @@ void open_menu_tables(ContextoMenu *ctx) {
         _("23. Heliacal Phases & Stars Visibility"),
         _("24. Activated Stars On Solar Revolution"),
         _("25. Activated Fixed Stars in SR & Delineation"),
-        _("26. Aspects to House Cusps")
+        _("26. Aspects to House Cusps"),
+        _("27. Lunar Mansion")
     };
     // Calcula automaticamente o total de opções adicionadas ao array
     int total_opcoes2 = sizeof(opcoes2) / sizeof(opcoes2[0]);
@@ -12474,7 +12495,9 @@ void open_menu_tables(ContextoMenu *ctx) {
         case 26:
             if (!ctx->mapa_retorno) {
                 display_primary_directions_parts(ctx->prom, ctx->nome_anareta, ctx->nome_senhor_da_casa8, ctx->obj_dir, ctx->total_objects, ctx->cusps, ctx->julian_day, ctx->armc, ctx->lat, ctx->tz_iana);
-            }           
+            } else {
+                display_mansion(ctx->plots[1].longitude, ctx->julian_day, ctx->tz_iana, ctx->lon);               
+            }         
             break;
         case 27:
             if (!ctx->mapa_retorno) {
@@ -12584,6 +12607,12 @@ void open_menu_tables(ContextoMenu *ctx) {
 
                 display_aspects_with_cusps(ctx->plots, ctx->cusps, &matrix);
             }
+            break;
+        case 32:
+            if (!ctx->mapa_retorno) {
+                display_mansion(ctx->plots[1].longitude, ctx->julian_day, ctx->tz_iana, ctx->lon);               
+            }
+            break;
         default:
             break;
     }

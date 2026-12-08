@@ -44,8 +44,8 @@ typedef struct {
 
 
 
-void desenhar_barra_porcentagem(WINDOW *win, int row, int col, float porcentagem, int cor_par);
-void desenhar_barra_temperamento(WINDOW *win, int row, int col, int valor, int total, int cor_par);
+void desenhar_barra_porcentagem(WINDOW *win, int row, int col, float porcentagem, int cor_par, int width);
+void desenhar_barra_temperamento(WINDOW *win, int row, int col, int valor, int total, int cor_par, int width);
 void display_temperament(PlotObject *plots, AspectMatrix *aspecto_matrix, int fase_lunar, int estacao, int week_day, int planetary_hour);
 void abrir_janela_interpretacao_temperamento(ScoreTemperament score, ItemTemperamento *lista, int eixo_calor, int eixo_umidade);
 

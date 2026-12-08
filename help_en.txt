@@ -306,6 +306,8 @@ Press Q or ESC to return to the main menu.
     • Y - Active Fixed Stars & Delineation
     
     • 0 - Primary Motivation
+    
+    • L - Lunar Mansion
        
      
      
@@ -495,7 +497,7 @@ The selection boxes appear in the following sequence:
    From version v1.58.0 onwards, the Country name will be displayed according to the selected language for the interface. 
 
 5. City (Select from the scrolling list; the County, when exists, and the State/Province/Region are displayed in the 2nd column to help you distinguish homonymous cities).
-   Note: Unlike country names, city names are presented using English-language spelling, while retaining any original diacritical marks where applicable. For example, if you wish to generate a map for someone born in Munich, Germany, select "Germany" for the country and "Munich" for the city. For countries where the language uses an alphabet other than the Latin script, the location is provided according to its standard transliteration.
+   Note: Unlike country names, city names are presented using international-language spelling, while retaining any original diacritical marks where applicable. For example, if you wish to generate a map for someone born in Munich, Germany, select "Germany" for the country and "Munich" for the city. For countries where the language uses an alphabet other than the Latin script, the location is provided according to its standard transliteration.
 
 6. Timezone (TZ) (Displays the timezone from the cities database; you may confirm or manually type a new one). Actually this is shown only for reference, because the program always calculates the correct timezone for the selected city (From version v1.40.0 onwards it is automatically selected and the dialog does not appear aanymore). (Deprecated since version v1.40.0).
 
@@ -2309,7 +2311,7 @@ Module Features and Displays
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 28: Licenses
+Index 28: Lunar Mansion
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -2327,6 +2329,70 @@ Index 28: Licenses
 Press Q or ESC to return to the main menu.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 28
+
+• Lunar Mansion:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Lunar Mansions (Manāzil al-Qamar)
+
+What They Are?
+
+The Lunar Mansions (Manāzil al-Qamar in the Arabic tradition) represent an ancient division of the Moon's path around the ecliptic into 28 equal sectors of 12°51'26" each (360° ÷ 28), corresponding to the Moon's average daily motion across a sidereal month (~27.3 days). Widely used in traditional Arabic and medieval astrology (such as in the Picatrix and the works of Al-Biruni and Agrippa), they provide nuanced insight into the Moon's condition for electional, horary, natal, and talismanic astrology.
+
+How the Module Works
+
+The module determines which of the 28 mansions the Moon occupies at the exact time of the calculated chart, measured in the tropical zodiac starting from 0° Aries. Using high-precision lunar ephemerides, the system computes:
+
+• Identification and Correspondences: 
+
+Displays the mansion number (1 to 28), transliterated Arabic name and original Arabic script, name meaning, classical Latin nomenclature, traditional planetary ruler, reference fixed star, electional nature (Fortunate, Unfortunate, or Mixed), and detailed traditional significance.
+
+• Exact Transition Times: 
+
+Uses high-precision numerical approximation to find the exact moments when the Moon enters and leaves the current mansion, automatically accounting for dynamic time zones (Local, LMT, or UTC) and the historical cutoff between the Julian and Gregorian calendars.
+
+• Duration and Progress: 
+
+Shows the Moon's total stay in the mansion (ranging from ~21h to ~26h depending on lunar speed), elapsed time, remaining time, and a visual percentage progress bar.
+
+• Next Mansion Preview: 
+
+Provides a summary of the upcoming mansion along with the countdown until the transition, helping you evaluate favorable timing (elections) without changing the chart date.
+
+How to Interact with the Panel 
+
+The module is displayed inside a scrollable window to accommodate both the astronomical data and the traditional interpretive texts:
+
+• Vertical Scrolling: 
+
+Use the Up Arrow (↑) and Down Arrow (↓) keys (or click over the scrollbar) to scroll through the entire content, including the full traditional meaning and the next mansion preview.
+
+• Close / Return: 
+
+Press ESC or q (or click over the button [X]) to exit the panel and return to the main chart screen.
+
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Index 29: Licenses
+                    ▖  ▖        ▖ ▖▄▖▖▖TM           
+                    ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
+                    ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
+                                                    
+       ▄▄▄        ██████ ▄▄▄█████▓ ██▀███   ▒█████  
+      ▒████▄    ▒██    ▒ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒
+      ▒██  ▀█▄  ░ ▓██▄   ▒ ▓██░ ▒░▓██ ░▄█ ▒▒██░  ██▒
+      ░██▄▄▄▄██   ▒   ██▒░ ▓██▓ ░ ▒██▀▀█▄  ▒██   ██░
+       ▓█   ▓██▒▒██████▒▒  ▒██▒ ░ ░██▓ ▒██▒░ ████▓▒░
+       ▒▒   ▓▒█░▒ ▒▓▒ ▒ ░  ▒ ░░   ░ ▒▓ ░▒▓░░ ▒░▒░▒░ 
+        ▒   ▒▒ ░░ ░▒  ░ ░    ░      ░▒ ░ ▒░  ░ ▒ ▒░ 
+        ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
+            ░  ░      ░              ░         ░ ░  
+    
+Press Q or ESC to return to the main menu.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+29
 
 • Licenses:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

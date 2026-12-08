@@ -1521,7 +1521,7 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
             }
 
             if (rows[idx].info.state == HELIACAL_VISIBLE && rows[idx].days_since_rising >= 0.0) {
-                snprintf(str_days, sizeof(str_days), _("%d days"), (int)round(rows[idx].days_since_rising));
+                snprintf(str_days, sizeof(str_days), _("%3d days"), (int)round(rows[idx].days_since_rising));
             } else {
                 snprintf(str_days, sizeof(str_days), "%s", "-");
             }

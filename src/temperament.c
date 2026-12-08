@@ -79,59 +79,166 @@ const char **get_element_ascii_by_name(char *name) {
 
 
 // Função auxiliar para desenhar a barra gráfica baseada em porcentagem (0 a 100%)
-void desenhar_barra_porcentagem(WINDOW *win, int row, int col, float porcentagem, int cor_par) {
-    int max_barra_width = 40; // Mantém o mesmo tamanho padrão de 30 caracteres
+// void desenhar_barra_porcentagem(WINDOW *win, int row, int col, float porcentagem, int cor_par) {
+//     int max_barra_width = 40; // Mantém o mesmo tamanho padrão de 30 caracteres
     
-    // Calcula o número de blocos proporcional a 100%
-    int num_blocos = (int)((porcentagem * max_barra_width) / 100.0f);
-    if (num_blocos > max_barra_width) num_blocos = max_barra_width;
-    if (num_blocos < 0) num_blocos = 0;
+//     // Calcula o número de blocos proporcional a 100%
+//     int num_blocos = (int)((porcentagem * max_barra_width) / 100.0f);
+//     if (num_blocos > max_barra_width) num_blocos = max_barra_width;
+//     if (num_blocos < 0) num_blocos = 0;
     
-    // Imprime o valor numérico formatado com uma casa decimal antes da barra
+//     // Imprime o valor numérico formatado com uma casa decimal antes da barra
+//     mvwprintw(win, row, col, "[%6.2f%%] ", porcentagem);
+    
+//     // Desenha os blocos preenchidos da barra
+//     wattron(win, COLOR_PAIR(cor_par) | A_DIM | A_UNDERLINE | FLAGS);
+//     for (int i = 0; i < num_blocos; i++) {
+//         wprintw(win, "█");
+//     }
+//     wattroff(win, COLOR_PAIR(cor_par) | A_DIM | FLAGS);
+    
+//     // Desenha o fundo residual da barra (vazio)
+//     wattron(win, COLOR_PAIR(10) | A_DIM | FLAGS);
+//     for (int i = num_blocos; i < max_barra_width; i++) {
+//         wprintw(win, "░");
+//     }
+//     wattroff(win, COLOR_PAIR(10) | A_DIM | A_UNDERLINE);
+// }
+
+void desenhar_barra_porcentagem(WINDOW *win, int row, int col, float porcentagem, int cor_par, int width) {
+    int max_barra_width = width; // 40 colunas * 8 subdivisões = 320 passos de precisão
+
+    // Subdivisões Unicode de 1/8 a 7/8 de largura (U+258F até U+2589)
+    static const char *SUB_BLOCOS[8] = {
+        "",  // 0/8 (não desenhado)
+        "▏", // 1/8
+        "▎", // 2/8
+        "▍", // 3/8
+        "▌", // 4/8
+        "▋", // 5/8
+        "▊", // 6/8
+        "▉"  // 7/8
+    };
+
+    if (porcentagem > 100.0f) porcentagem = 100.0f;
+    if (porcentagem < 0.0f)   porcentagem = 0.0f;
+
+    // Total de oitavos preenchidos arredondado ao mais próximo
+    int total_oitavos = (int)((porcentagem * max_barra_width * 8.0f) / 100.0f + 0.5f);
+    if (total_oitavos > max_barra_width * 8) total_oitavos = max_barra_width * 8;
+
+    int blocos_cheios = total_oitavos / 8;
+    int resto_oitavos = total_oitavos % 8;
+
+    // Imprime o valor numérico formatado antes da barra
     mvwprintw(win, row, col, "[%6.2f%%] ", porcentagem);
-    
-    // Desenha os blocos preenchidos da barra
-    wattron(win, COLOR_PAIR(cor_par) | A_DIM | A_UNDERLINE | FLAGS);
-    for (int i = 0; i < num_blocos; i++) {
+
+    // 1. Blocos inteiros preenchidos
+    wattron(win, COLOR_PAIR(cor_par) | A_DIM | FLAGS);
+    for (int i = 0; i < blocos_cheios; i++) {
         wprintw(win, "█");
     }
+
+    // 2. Bloco fracionário de transição (se houver)
+    int colunas_usadas = blocos_cheios;
+    if (resto_oitavos > 0 && blocos_cheios < max_barra_width) {
+        wprintw(win, "%s", SUB_BLOCOS[resto_oitavos]);
+        colunas_usadas++;
+    }
     wattroff(win, COLOR_PAIR(cor_par) | A_DIM | FLAGS);
-    
-    // Desenha o fundo residual da barra (vazio)
-    wattron(win, COLOR_PAIR(10) | A_DIM | FLAGS);
-    for (int i = num_blocos; i < max_barra_width; i++) {
+
+    // 3. Fundo residual da barra (vazio)
+    wattron(win, COLOR_PAIR(10) | A_UNDERLINE | A_DIM | FLAGS);
+    for (int i = colunas_usadas; i < max_barra_width; i++) {
         wprintw(win, "░");
     }
-    wattroff(win, COLOR_PAIR(10) | A_DIM | A_UNDERLINE);
+    wattroff(win, COLOR_PAIR(10) | A_UNDERLINE | A_DIM | FLAGS);
 }
+
+
+
 
 
 
 // Função auxiliar para desenhar uma barra gráfica horizontal na interface
-void desenhar_barra_temperamento(WINDOW *win, int row, int col, int valor, int total, int cor_par) {
-    int max_barra_width = 30; // Tamanho máximo da barra em caracteres
-    int num_blocos = 0;
+// void desenhar_barra_temperamento(WINDOW *win, int row, int col, int valor, int total, int cor_par) {
+//     int max_barra_width = 30; // Tamanho máximo da barra em caracteres
+//     int num_blocos = 0;
     
-    if (total > 0) {
-        num_blocos = (valor * max_barra_width) / total;
+//     if (total > 0) {
+//         num_blocos = (valor * max_barra_width) / total;
+//     }
+    
+//     // Imprime o valor numérico antes da barra
+//     mvwprintw(win, row, col, "[%02d] ", valor);
+    
+//     // Liga a cor correspondente e desenha os blocos
+//     wattron(win, COLOR_PAIR(cor_par) | A_DIM | A_UNDERLINE | FLAGS);
+//     for (int i = 0; i < num_blocos; i++) {
+//         wprintw(win, "█");
+//     }
+//     // Fundo da barra
+//     wattroff(win, COLOR_PAIR(cor_par) | FLAGS);
+//     wattron(win, COLOR_PAIR(10) | A_DIM | FLAGS);
+//     for (int i = num_blocos; i < max_barra_width; i++) {
+//         wprintw(win, "░");
+//     }
+//     wattroff(win, COLOR_PAIR(10) | A_DIM | A_UNDERLINE | FLAGS);
+// }
+
+void desenhar_barra_temperamento(WINDOW *win, int row, int col, int valor, int total, int cor_par, int width) {
+    int max_barra_width = width; // 30 colunas * 8 subdivisões = 240 passos de precisão
+
+    // Subdivisões Unicode de 1/8 a 7/8 de largura (U+258F até U+2589)
+    static const char *SUB_BLOCOS[8] = {
+        "",  // 0/8
+        "▏", // 1/8
+        "▎", // 2/8
+        "▍", // 3/8
+        "▌", // 4/8
+        "▋", // 5/8
+        "▊", // 6/8
+        "▉"  // 7/8
+    };
+
+    int total_oitavos = 0;
+    if (total > 0 && valor > 0) {
+        if (valor >= total) {
+            total_oitavos = max_barra_width * 8;
+        } else {
+            // Arredonda ao oitavo mais próximo usando apenas inteiros
+            total_oitavos = ((valor * max_barra_width * 8) + (total / 2)) / total;
+        }
     }
-    
+
+    int blocos_cheios = total_oitavos / 8;
+    int resto_oitavos = total_oitavos % 8;
+
     // Imprime o valor numérico antes da barra
     mvwprintw(win, row, col, "[%02d] ", valor);
-    
-    // Liga a cor correspondente e desenha os blocos
+
+    // 1. Liga a cor correspondente e desenha os blocos inteiros
     wattron(win, COLOR_PAIR(cor_par) | A_DIM | A_UNDERLINE | FLAGS);
-    for (int i = 0; i < num_blocos; i++) {
+    for (int i = 0; i < blocos_cheios; i++) {
         wprintw(win, "█");
     }
-    // Fundo da barra
-    wattroff(win, COLOR_PAIR(cor_par) | FLAGS);
-    wattron(win, COLOR_PAIR(10) | A_DIM | FLAGS);
-    for (int i = num_blocos; i < max_barra_width; i++) {
+
+    // 2. Desenha o bloco fracionário de transição (se houver)
+    int colunas_usadas = blocos_cheios;
+    if (resto_oitavos > 0 && blocos_cheios < max_barra_width) {
+        wprintw(win, "%s", SUB_BLOCOS[resto_oitavos]);
+        colunas_usadas++;
+    }
+    wattroff(win, COLOR_PAIR(cor_par) | A_DIM | A_UNDERLINE | FLAGS);
+
+    // 3. Fundo da barra
+    wattron(win, COLOR_PAIR(10) | A_UNDERLINE | A_DIM | FLAGS);
+    for (int i = colunas_usadas; i < max_barra_width; i++) {
         wprintw(win, "░");
     }
-    wattroff(win, COLOR_PAIR(10) | A_DIM | A_UNDERLINE | FLAGS);
+    wattroff(win, COLOR_PAIR(10) | A_UNDERLINE | A_DIM | FLAGS);
 }
+
 
 void display_temperament(PlotObject *plots, AspectMatrix *aspecto_matrix, int fase_lunar, int estacao, int week_day, int planetary_hour) {
     // 1. EXTRAÇÃO DE COORDENADAS E IDs INICIAIS
@@ -534,20 +641,20 @@ void display_temperament(PlotObject *plots, AspectMatrix *aspecto_matrix, int fa
     // DESENHO DAS BARRAS GRÁFICAS
     int col_bars = 16;
     mvwprintw(table_win, 3, 4, _("Hot:"));
-    desenhar_barra_temperamento(table_win, 3, col_bars, score.total_quente, total_eixo_temp, 11); // Vermelho/Laranja
+    desenhar_barra_temperamento(table_win, 3, col_bars, score.total_quente, total_eixo_temp, 11, 60); // Vermelho/Laranja
 
     mvwprintw(table_win, 5, 4, _("Cold:  "));
-    desenhar_barra_temperamento(table_win, 5, col_bars, score.total_frio, total_eixo_temp, 8);   // Azul
+    desenhar_barra_temperamento(table_win, 5, col_bars, score.total_frio, total_eixo_temp, 8, 60);   // Azul
 
     wattron(table_win, COLOR_PAIR(10) | A_DIM);
     mvwprintw(table_win, 7, 4, "────────────────────────────────────────────────────────────────────────────────────");
     wattroff(table_win, COLOR_PAIR(10) | A_DIM);
 
     mvwprintw(table_win, 9, 4, _("Moist: "));
-    desenhar_barra_temperamento(table_win, 9, col_bars, score.total_umido, total_eixo_moist, 12);  // Ciano/Verde
+    desenhar_barra_temperamento(table_win, 9, col_bars, score.total_umido, total_eixo_moist, 12, 60);  // Ciano/Verde
 
     mvwprintw(table_win, 11, 4, _("Dry:  "));
-    desenhar_barra_temperamento(table_win, 11, col_bars, score.total_seco, total_eixo_moist, 40);  // Amarelo
+    desenhar_barra_temperamento(table_win, 11, col_bars, score.total_seco, total_eixo_moist, 40, 60);  // Amarelo
 
     wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 13, 4, "────────────────────────────────────────────────────────────────────────────────────");
@@ -616,7 +723,7 @@ void display_temperament(PlotObject *plots, AspectMatrix *aspecto_matrix, int fa
         wattroff(table_win, A_ITALIC);
         
         // Desenha a barra gráfica com o par de cores correto associado ao elemento
-        desenhar_barra_porcentagem(table_win, linha_atual, col_bars_pct, lista[i].porcentagem, lista[i].cor_par);
+        desenhar_barra_porcentagem(table_win, linha_atual, col_bars_pct, lista[i].porcentagem, lista[i].cor_par, 40);
 
         // --- LÓGICA DO TROFÉU 🏆 ---
         // Se a porcentagem atual for igual à maior de todas, coloca o troféu após a barra

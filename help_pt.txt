@@ -304,6 +304,8 @@ Pressione Q ou ESC para retornar ao menu principal.
 • Y - Estrelas Fixas Ativas & Delineação
 
 • 0 - Motivação Primária
+
+• L - Mansão Lunar
    
  
  
@@ -500,7 +502,7 @@ As caixas de seleção aparecem na seguinte sequência:
    A partir da versão v1.58.0, ao selecionar Português como idioma da interface, os nomes dos países estarão automaticamente grafados em português do Brasil para facilitar a busca e manter compatibilidade com o layout traduzido. Se usar a interface em inglês os nomes dos países serão exibidos em inglês.
 
 5. Cidade (Digite um fragmento do nome da localidade desejada e selecione da lista rolável que aparecerá em seguida, filtrada pelo fragmento de texto digitado; o Condado, quando aplicável, e o Estado/Província/Região são exibidos na 2ª coluna para ajudar a distinguir cidades homônimas).
-   Obs: Diferentemente dos países, o nome das cidades estão grafados de acordo com a escrita inglesa, mas incluindo-se os acentos diacríticos, quando for o caso. Por exemplo, se quiser gerar uma mapa para alguém nascido na Alemanha em Munique, procure Alemanha para o país e Munich para a cidade. Em países de língua cujo alfabeto seja diferente do latino, a localidade estará grafada de acordo com a devida transliteração.
+   Obs: Diferentemente dos países, o nome das cidades estão grafados de acordo com a escrita internacional, incluindo-se os acentos diacríticos, quando for o caso. Por exemplo, se quiser gerar uma mapa para alguém nascido na Alemanha em Munique, procure Alemanha para o país e Munich para a cidade. Em países de língua cujo alfabeto seja diferente do latino, a localidade estará grafada de acordo com a devida transliteração.
 
 6. Fuso Horário (TZ) (Exibe o fuso horário da cidade). Na verdade, isso é exibido apenas para referência, porque o programa sempre calcula o fuso horário correto para a cidade selecionada. (Esta opção tornou-se obsoleta da versão v1.40.0 em diante, e não será exibida).
 
@@ -2194,7 +2196,7 @@ Recursos e Telas do Módulo
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 28: Licenças
+Index 28: Mansão Lunar
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -2212,6 +2214,73 @@ Index 28: Licenças
 Press Q or ESC to return to the main menu.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 28
+
+• Mansão Lunar
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Mansões Lunares (Manāzil al-Qamar)
+
+O que são?
+
+As Mansões Lunares (Manāzil al-Qamar, na tradição árabe) representam uma divisão antiga do caminho da Lua ao redor da eclíptica em 28 setores iguais de 12°51'26" (360° ÷ 28), acompanhando o movimento médio diário da Lua ao longo de um mês sideral (~27,3 dias). Amplamente utilizadas na astrologia tradicional árabe e medieval (como no tratado Picatrix e nas obras de Al-Biruni e Agrippa), elas fornecem uma leitura detalhada da condição lunar para astrologia eletiva, horária, natal e magia talismânica.
+
+Como o módulo funciona
+
+O módulo determina em qual das 28 mansões a Lua se encontra no instante do mapa calculado, utilizando o zodíaco tropical contado a partir de 0° de Áries. A partir da efeméride lunar, o sistema realiza os seguintes cálculos:
+
+• Identificação e Correspondências: 
+
+Exibe o número da mansão (1 a 28), o nome transliterado e a grafia original em árabe, o significado do nome, a nomenclatura latina clássica, o regente planetário tradicional, a estrela fixa de referência, a natureza eletiva (Fortuna, Infortúnio ou Mista) e o significado tradicional detalhado.
+
+• Instantes Exatos de Transição: 
+
+Calcula por aproximação numérica de alta precisão os horários exatos em que a Lua ingressa e deixa a mansão atual, respeitando automaticamente o fuso horário dinâmico (Local, LMT ou UTC) e o corte histórico entre os calendários Juliano e Gregoriano.
+
+• Duração e Progresso: 
+
+Apresenta o tempo total de permanência da Lua na mansão (que varia entre ~21h e ~26h conforme a velocidade lunar), o tempo já decorrido, o tempo restante e uma barra visual de progresso em porcentagem.
+
+• Prévia da Próxima Mansão: 
+
+Mostra um resumo da mansão seguinte e o tempo que falta para a virada, auxiliando na escolha de momentos favoráveis (eleições) sem precisar alterar a data do mapa.
+
+Como interagir com o painel
+
+O módulo é apresentado em uma janela rolável para acomodar tanto os dados astronômicos quanto os textos tradicionais:
+
+• Rolagem vertical: 
+
+Utilize as teclas Seta para Cima (↑) e Seta para Baixo (↓) (ou clique sobre a barra de rolagem à direita) para percorrer todo o conteúdo, incluindo o significado tradicional completo e a prévia da próxima mansão.
+
+• Fechar / Retornar: 
+
+Pressione ESC ou q (ou clique sobre o botão [X]) para sair do painel e voltar à tela principal do mapa.
+
+
+
+
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Index 29: Licenças
+                    ▖  ▖        ▖ ▖▄▖▖▖TM           
+                    ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
+                    ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
+                                                    
+       ▄▄▄        ██████ ▄▄▄█████▓ ██▀███   ▒█████  
+      ▒████▄    ▒██    ▒ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒
+      ▒██  ▀█▄  ░ ▓██▄   ▒ ▓██░ ▒░▓██ ░▄█ ▒▒██░  ██▒
+      ░██▄▄▄▄██   ▒   ██▒░ ▓██▓ ░ ▒██▀▀█▄  ▒██   ██░
+       ▓█   ▓██▒▒██████▒▒  ▒██▒ ░ ░██▓ ▒██▒░ ████▓▒░
+       ▒▒   ▓▒█░▒ ▒▓▒ ▒ ░  ▒ ░░   ░ ▒▓ ░▒▓░░ ▒░▒░▒░ 
+        ▒   ▒▒ ░░ ░▒  ░ ░    ░      ░▒ ░ ▒░  ░ ▒ ▒░ 
+        ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
+            ░  ░      ░              ░         ░ ░  
+    
+Press Q or ESC to return to the main menu.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+29
 
 • Licenças
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
