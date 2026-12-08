@@ -16,3 +16,4 @@ build_rpm_tmp/
 *.saved
 *.inc
 *.tmp
+update-countries-tr.sh

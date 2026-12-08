@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 22:01-0300\n"
+"POT-Creation-Date: 2026-12-07 22:23-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -71,7 +71,7 @@ msgid "Night"
 msgstr "Noite"
 
 #: src/almuten.c:606 src/draw-chart.c:2459 src/draw-chart.c:5970
-#: src/draw-chart.c:5998 src/selections.c:6066
+#: src/draw-chart.c:5998 src/selections.c:6058
 msgid "Hour"
 msgstr "Hora"
 
@@ -1108,6 +1108,898 @@ msgstr " Matriz de Aspectos com Antiscia "
 #: src/aspects.c:3347
 msgid " Contrantiscia Aspect Matrix Grid "
 msgstr " Matriz de Aspectos com Contrantiscia "
+
+#: src/countries_i18n.c:4
+msgid "Afghanistan"
+msgstr ""
+
+#: src/countries_i18n.c:5
+msgid "Albania"
+msgstr ""
+
+#: src/countries_i18n.c:6
+msgid "Algeria"
+msgstr ""
+
+#: src/countries_i18n.c:7
+msgid "American Samoa"
+msgstr ""
+
+#: src/countries_i18n.c:8
+msgid "Andorra"
+msgstr ""
+
+#: src/countries_i18n.c:9
+msgid "Angola"
+msgstr ""
+
+#: src/countries_i18n.c:10
+msgid "Antigua and Barbuda"
+msgstr ""
+
+#: src/countries_i18n.c:11
+msgid "Argentina"
+msgstr ""
+
+#: src/countries_i18n.c:12
+msgid "Armenia"
+msgstr ""
+
+#: src/countries_i18n.c:13
+msgid "Aruba"
+msgstr ""
+
+#: src/countries_i18n.c:14
+msgid "Australia"
+msgstr ""
+
+#: src/countries_i18n.c:15
+msgid "Austria"
+msgstr ""
+
+#: src/countries_i18n.c:16
+msgid "Azerbaijan"
+msgstr ""
+
+#: src/countries_i18n.c:17
+msgid "Bahamas"
+msgstr ""
+
+#: src/countries_i18n.c:18
+msgid "Bahrain"
+msgstr ""
+
+#: src/countries_i18n.c:19
+msgid "Bangladesh"
+msgstr ""
+
+#: src/countries_i18n.c:20
+msgid "Barbados"
+msgstr ""
+
+#: src/countries_i18n.c:21
+msgid "Belarus"
+msgstr ""
+
+#: src/countries_i18n.c:22
+msgid "Belgium"
+msgstr ""
+
+#: src/countries_i18n.c:23
+msgid "Belize"
+msgstr ""
+
+#: src/countries_i18n.c:24
+msgid "Benin"
+msgstr ""
+
+#: src/countries_i18n.c:25
+msgid "Bermuda"
+msgstr ""
+
+#: src/countries_i18n.c:26
+msgid "Bhutan"
+msgstr ""
+
+#: src/countries_i18n.c:27
+msgid "Bolivia"
+msgstr ""
+
+#: src/countries_i18n.c:28
+msgid "Bonaire, Sint Eustatius and Saba"
+msgstr ""
+
+#: src/countries_i18n.c:29
+msgid "Bosnia and Herzegovina"
+msgstr ""
+
+#: src/countries_i18n.c:30
+msgid "Botswana"
+msgstr ""
+
+#: src/countries_i18n.c:31
+msgid "Brazil"
+msgstr ""
+
+#: src/countries_i18n.c:32
+msgid "Brunei Darussalam"
+msgstr ""
+
+#: src/countries_i18n.c:33
+msgid "Bulgaria"
+msgstr ""
+
+#: src/countries_i18n.c:34
+msgid "Burkina Faso"
+msgstr ""
+
+#: src/countries_i18n.c:35
+msgid "Burundi"
+msgstr ""
+
+#: src/countries_i18n.c:36
+msgid "Cabo Verde"
+msgstr ""
+
+#: src/countries_i18n.c:37
+msgid "Cambodia"
+msgstr ""
+
+#: src/countries_i18n.c:38
+msgid "Cameroon"
+msgstr ""
+
+#: src/countries_i18n.c:39
+msgid "Canada"
+msgstr ""
+
+#: src/countries_i18n.c:40
+msgid "Cayman Islands"
+msgstr ""
+
+#: src/countries_i18n.c:41
+msgid "Central African Republic"
+msgstr ""
+
+#: src/countries_i18n.c:42
+msgid "Chad"
+msgstr ""
+
+#: src/countries_i18n.c:43
+msgid "Chile"
+msgstr ""
+
+#: src/countries_i18n.c:44
+msgid "China"
+msgstr ""
+
+#: src/countries_i18n.c:45
+msgid "Colombia"
+msgstr ""
+
+#: src/countries_i18n.c:46
+msgid "Comoros"
+msgstr ""
+
+#: src/countries_i18n.c:47
+msgid "Congo"
+msgstr ""
+
+#: src/countries_i18n.c:48
+msgid "Congo, The Democratic Republic of the"
+msgstr ""
+
+#: src/countries_i18n.c:49
+msgid "Costa Rica"
+msgstr ""
+
+#: src/countries_i18n.c:50
+msgid "Croatia"
+msgstr ""
+
+#: src/countries_i18n.c:51
+msgid "Cuba"
+msgstr ""
+
+#: src/countries_i18n.c:52
+msgid "Cyprus"
+msgstr ""
+
+#: src/countries_i18n.c:53
+msgid "Czech Republic"
+msgstr ""
+
+#: src/countries_i18n.c:54
+msgid "Côte d'Ivoire"
+msgstr ""
+
+#: src/countries_i18n.c:55
+msgid "Denmark"
+msgstr ""
+
+#: src/countries_i18n.c:56
+msgid "Djibouti"
+msgstr ""
+
+#: src/countries_i18n.c:57
+msgid "Dominica"
+msgstr ""
+
+#: src/countries_i18n.c:58
+msgid "Dominican Republic"
+msgstr ""
+
+#: src/countries_i18n.c:59
+msgid "Ecuador"
+msgstr ""
+
+#: src/countries_i18n.c:60
+msgid "Egypt"
+msgstr ""
+
+#: src/countries_i18n.c:61
+msgid "El Salvador"
+msgstr ""
+
+#: src/countries_i18n.c:62
+msgid "Equatorial Guinea"
+msgstr ""
+
+#: src/countries_i18n.c:63
+msgid "Eritrea"
+msgstr ""
+
+#: src/countries_i18n.c:64
+msgid "Estonia"
+msgstr ""
+
+#: src/countries_i18n.c:65
+msgid "Eswatini"
+msgstr ""
+
+#: src/countries_i18n.c:66
+msgid "Ethiopia"
+msgstr ""
+
+#: src/countries_i18n.c:67
+msgid "Faroe Islands"
+msgstr ""
+
+#: src/countries_i18n.c:68
+msgid "Fiji"
+msgstr ""
+
+#: src/countries_i18n.c:69
+msgid "Finland"
+msgstr ""
+
+#: src/countries_i18n.c:70
+msgid "France"
+msgstr ""
+
+#: src/countries_i18n.c:71
+msgid "French Guiana"
+msgstr ""
+
+#: src/countries_i18n.c:72
+msgid "French Polynesia"
+msgstr ""
+
+#: src/countries_i18n.c:73
+msgid "French Southern Territories"
+msgstr ""
+
+#: src/countries_i18n.c:74
+msgid "Gabon"
+msgstr ""
+
+#: src/countries_i18n.c:75
+msgid "Gambia"
+msgstr ""
+
+#: src/countries_i18n.c:76
+msgid "Georgia"
+msgstr ""
+
+#: src/countries_i18n.c:77
+msgid "Germany"
+msgstr ""
+
+#: src/countries_i18n.c:78
+msgid "Ghana"
+msgstr ""
+
+#: src/countries_i18n.c:79
+msgid "Greece"
+msgstr ""
+
+#: src/countries_i18n.c:80
+msgid "Greenland"
+msgstr ""
+
+#: src/countries_i18n.c:81
+msgid "Grenada"
+msgstr ""
+
+#: src/countries_i18n.c:82
+msgid "Guadeloupe"
+msgstr ""
+
+#: src/countries_i18n.c:83
+msgid "Guam"
+msgstr ""
+
+#: src/countries_i18n.c:84
+msgid "Guatemala"
+msgstr ""
+
+#: src/countries_i18n.c:85
+msgid "Guernsey"
+msgstr ""
+
+#: src/countries_i18n.c:86
+msgid "Guinea"
+msgstr ""
+
+#: src/countries_i18n.c:87
+msgid "Guinea-Bissau"
+msgstr ""
+
+#: src/countries_i18n.c:88
+msgid "Guyana"
+msgstr ""
+
+#: src/countries_i18n.c:89
+msgid "Haiti"
+msgstr ""
+
+#: src/countries_i18n.c:90
+msgid "Honduras"
+msgstr ""
+
+#: src/countries_i18n.c:91
+msgid "Hong Kong"
+msgstr ""
+
+#: src/countries_i18n.c:92
+msgid "Hungary"
+msgstr ""
+
+#: src/countries_i18n.c:93
+msgid "Iceland"
+msgstr ""
+
+#: src/countries_i18n.c:94
+msgid "India"
+msgstr ""
+
+#: src/countries_i18n.c:95
+msgid "Indonesia"
+msgstr ""
+
+#: src/countries_i18n.c:96
+msgid "Iran, Islamic Republic of"
+msgstr ""
+
+#: src/countries_i18n.c:97
+msgid "Iraq"
+msgstr ""
+
+#: src/countries_i18n.c:98
+msgid "Ireland"
+msgstr ""
+
+#: src/countries_i18n.c:99
+msgid "Isle of Man"
+msgstr ""
+
+#: src/countries_i18n.c:100
+msgid "Israel"
+msgstr ""
+
+#: src/countries_i18n.c:101
+msgid "Italy"
+msgstr ""
+
+#: src/countries_i18n.c:102
+msgid "Jamaica"
+msgstr ""
+
+#: src/countries_i18n.c:103
+msgid "Japan"
+msgstr ""
+
+#: src/countries_i18n.c:104
+msgid "Jersey"
+msgstr ""
+
+#: src/countries_i18n.c:105
+msgid "Jordan"
+msgstr ""
+
+#: src/countries_i18n.c:106
+msgid "Kazakhstan"
+msgstr ""
+
+#: src/countries_i18n.c:107
+msgid "Kenya"
+msgstr ""
+
+#: src/countries_i18n.c:108
+msgid "Kiribati"
+msgstr ""
+
+#: src/countries_i18n.c:109
+msgid "Kuwait"
+msgstr ""
+
+#: src/countries_i18n.c:110
+msgid "Kyrgyzstan"
+msgstr ""
+
+#: src/countries_i18n.c:111
+msgid "Lao People's Democratic Republic"
+msgstr ""
+
+#: src/countries_i18n.c:112
+msgid "Latvia"
+msgstr ""
+
+#: src/countries_i18n.c:113
+msgid "Lebanon"
+msgstr ""
+
+#: src/countries_i18n.c:114
+msgid "Lesotho"
+msgstr ""
+
+#: src/countries_i18n.c:115
+msgid "Liberia"
+msgstr ""
+
+#: src/countries_i18n.c:116
+msgid "Libya"
+msgstr ""
+
+#: src/countries_i18n.c:117
+msgid "Liechtenstein"
+msgstr ""
+
+#: src/countries_i18n.c:118
+msgid "Lithuania"
+msgstr ""
+
+#: src/countries_i18n.c:119
+msgid "Luxembourg"
+msgstr ""
+
+#: src/countries_i18n.c:120
+msgid "Madagascar"
+msgstr ""
+
+#: src/countries_i18n.c:121
+msgid "Malawi"
+msgstr ""
+
+#: src/countries_i18n.c:122
+msgid "Malaysia"
+msgstr ""
+
+#: src/countries_i18n.c:123
+msgid "Maldives"
+msgstr ""
+
+#: src/countries_i18n.c:124
+msgid "Mali"
+msgstr ""
+
+#: src/countries_i18n.c:125
+msgid "Malta"
+msgstr ""
+
+#: src/countries_i18n.c:126
+msgid "Marshall Islands"
+msgstr ""
+
+#: src/countries_i18n.c:127
+msgid "Martinique"
+msgstr ""
+
+#: src/countries_i18n.c:128
+msgid "Mauritania"
+msgstr ""
+
+#: src/countries_i18n.c:129
+msgid "Mauritius"
+msgstr ""
+
+#: src/countries_i18n.c:130
+msgid "Mayotte"
+msgstr ""
+
+#: src/countries_i18n.c:131
+msgid "Mexico"
+msgstr ""
+
+#: src/countries_i18n.c:132
+msgid "Micronesia, Federated States of"
+msgstr ""
+
+#: src/countries_i18n.c:133
+msgid "Moldova"
+msgstr ""
+
+#: src/countries_i18n.c:134
+msgid "Monaco"
+msgstr ""
+
+#: src/countries_i18n.c:135
+msgid "Mongolia"
+msgstr ""
+
+#: src/countries_i18n.c:136
+msgid "Montenegro"
+msgstr ""
+
+#: src/countries_i18n.c:137
+msgid "Morocco"
+msgstr ""
+
+#: src/countries_i18n.c:138
+msgid "Mozambique"
+msgstr ""
+
+#: src/countries_i18n.c:139
+msgid "Myanmar"
+msgstr ""
+
+#: src/countries_i18n.c:140
+msgid "Namibia"
+msgstr ""
+
+#: src/countries_i18n.c:141
+msgid "Nauru"
+msgstr ""
+
+#: src/countries_i18n.c:142
+msgid "Nepal"
+msgstr ""
+
+#: src/countries_i18n.c:143
+msgid "Netherlands"
+msgstr ""
+
+#: src/countries_i18n.c:144
+msgid "New Caledonia"
+msgstr ""
+
+#: src/countries_i18n.c:145
+msgid "New Zealand"
+msgstr ""
+
+#: src/countries_i18n.c:146
+msgid "Nicaragua"
+msgstr ""
+
+#: src/countries_i18n.c:147
+msgid "Niger"
+msgstr ""
+
+#: src/countries_i18n.c:148
+msgid "Nigeria"
+msgstr ""
+
+#: src/countries_i18n.c:149
+msgid "North Korea"
+msgstr ""
+
+#: src/countries_i18n.c:150
+msgid "North Macedonia"
+msgstr ""
+
+#: src/countries_i18n.c:151
+msgid "Norway"
+msgstr ""
+
+#: src/countries_i18n.c:152
+msgid "Oman"
+msgstr ""
+
+#: src/countries_i18n.c:153
+msgid "Pakistan"
+msgstr ""
+
+#: src/countries_i18n.c:154
+msgid "Palau"
+msgstr ""
+
+#: src/countries_i18n.c:155
+msgid "Palestine, State of"
+msgstr "Palestina"
+
+#: src/countries_i18n.c:156
+msgid "Panama"
+msgstr ""
+
+#: src/countries_i18n.c:157
+msgid "Papua New Guinea"
+msgstr ""
+
+#: src/countries_i18n.c:158
+msgid "Paraguay"
+msgstr ""
+
+#: src/countries_i18n.c:159
+msgid "Peru"
+msgstr ""
+
+#: src/countries_i18n.c:160
+msgid "Philippines"
+msgstr ""
+
+#: src/countries_i18n.c:161
+msgid "Poland"
+msgstr ""
+
+#: src/countries_i18n.c:162
+msgid "Portugal"
+msgstr ""
+
+#: src/countries_i18n.c:163
+msgid "Puerto Rico"
+msgstr ""
+
+#: src/countries_i18n.c:164
+msgid "Qatar"
+msgstr ""
+
+#: src/countries_i18n.c:165
+msgid "Romania"
+msgstr ""
+
+#: src/countries_i18n.c:166
+msgid "Russian Federation"
+msgstr ""
+
+#: src/countries_i18n.c:167
+msgid "Rwanda"
+msgstr ""
+
+#: src/countries_i18n.c:168
+msgid "Réunion"
+msgstr ""
+
+#: src/countries_i18n.c:169
+msgid "Saint Barthélemy"
+msgstr ""
+
+#: src/countries_i18n.c:170
+msgid "Saint Kitts and Nevis"
+msgstr ""
+
+#: src/countries_i18n.c:171
+msgid "Saint Lucia"
+msgstr ""
+
+#: src/countries_i18n.c:172
+msgid "Saint Martin (French part)"
+msgstr ""
+
+#: src/countries_i18n.c:173
+msgid "Saint Pierre and Miquelon"
+msgstr ""
+
+#: src/countries_i18n.c:174
+msgid "Saint Vincent and the Grenadines"
+msgstr ""
+
+#: src/countries_i18n.c:175
+msgid "Samoa"
+msgstr ""
+
+#: src/countries_i18n.c:176
+msgid "San Marino"
+msgstr ""
+
+#: src/countries_i18n.c:177
+msgid "Sao Tome and Principe"
+msgstr ""
+
+#: src/countries_i18n.c:178
+msgid "Saudi Arabia"
+msgstr ""
+
+#: src/countries_i18n.c:179
+msgid "Senegal"
+msgstr ""
+
+#: src/countries_i18n.c:180
+msgid "Serbia"
+msgstr ""
+
+#: src/countries_i18n.c:181
+msgid "Seychelles"
+msgstr ""
+
+#: src/countries_i18n.c:182
+msgid "Sierra Leone"
+msgstr ""
+
+#: src/countries_i18n.c:183
+msgid "Singapore"
+msgstr ""
+
+#: src/countries_i18n.c:184
+msgid "Slovakia"
+msgstr ""
+
+#: src/countries_i18n.c:185
+msgid "Slovenia"
+msgstr ""
+
+#: src/countries_i18n.c:186
+msgid "Solomon Islands"
+msgstr ""
+
+#: src/countries_i18n.c:187
+msgid "Somalia"
+msgstr ""
+
+#: src/countries_i18n.c:188
+msgid "South Africa"
+msgstr ""
+
+#: src/countries_i18n.c:189
+msgid "South Korea"
+msgstr ""
+
+#: src/countries_i18n.c:190
+msgid "South Sudan"
+msgstr ""
+
+#: src/countries_i18n.c:191
+msgid "Spain"
+msgstr ""
+
+#: src/countries_i18n.c:192
+msgid "Sri Lanka"
+msgstr ""
+
+#: src/countries_i18n.c:193
+msgid "Sudan"
+msgstr ""
+
+#: src/countries_i18n.c:194
+msgid "Suriname"
+msgstr ""
+
+#: src/countries_i18n.c:195
+msgid "Sweden"
+msgstr ""
+
+#: src/countries_i18n.c:196
+msgid "Switzerland"
+msgstr ""
+
+#: src/countries_i18n.c:197
+msgid "Syrian Arab Republic"
+msgstr ""
+
+#: src/countries_i18n.c:198
+msgid "Taiwan"
+msgstr ""
+
+#: src/countries_i18n.c:199
+msgid "Tajikistan"
+msgstr ""
+
+#: src/countries_i18n.c:200
+msgid "Tanzania"
+msgstr ""
+
+#: src/countries_i18n.c:201
+msgid "Thailand"
+msgstr ""
+
+#: src/countries_i18n.c:202
+msgid "Timor-Leste"
+msgstr ""
+
+#: src/countries_i18n.c:203
+msgid "Togo"
+msgstr ""
+
+#: src/countries_i18n.c:204
+msgid "Tonga"
+msgstr ""
+
+#: src/countries_i18n.c:205
+msgid "Trinidad and Tobago"
+msgstr ""
+
+#: src/countries_i18n.c:206
+msgid "Tunisia"
+msgstr ""
+
+#: src/countries_i18n.c:207
+msgid "Turkmenistan"
+msgstr ""
+
+#: src/countries_i18n.c:208
+msgid "Tuvalu"
+msgstr ""
+
+#: src/countries_i18n.c:209
+msgid "Türkiye"
+msgstr ""
+
+#: src/countries_i18n.c:210
+msgid "Uganda"
+msgstr ""
+
+#: src/countries_i18n.c:211
+msgid "Ukraine"
+msgstr ""
+
+#: src/countries_i18n.c:212
+msgid "United Arab Emirates"
+msgstr ""
+
+#: src/countries_i18n.c:213
+msgid "United Kingdom"
+msgstr ""
+
+#: src/countries_i18n.c:214
+msgid "United States"
+msgstr ""
+
+#: src/countries_i18n.c:215
+msgid "Uruguay"
+msgstr ""
+
+#: src/countries_i18n.c:216
+msgid "Uzbekistan"
+msgstr ""
+
+#: src/countries_i18n.c:217
+msgid "Vanuatu"
+msgstr ""
+
+#: src/countries_i18n.c:218
+msgid "Venezuela"
+msgstr ""
+
+#: src/countries_i18n.c:219
+msgid "Vietnam"
+msgstr ""
+
+#: src/countries_i18n.c:220
+msgid "Virgin Islands, U.S."
+msgstr ""
+
+#: src/countries_i18n.c:221
+msgid "Wallis and Futuna"
+msgstr ""
+
+#: src/countries_i18n.c:222
+msgid "Western Sahara"
+msgstr ""
+
+#: src/countries_i18n.c:223
+msgid "Yemen"
+msgstr ""
+
+#: src/countries_i18n.c:224
+msgid "Zambia"
+msgstr ""
+
+#: src/countries_i18n.c:225
+msgid "Zimbabwe"
+msgstr ""
+
+#: src/countries_i18n.c:226
+msgid "Åland Islands"
+msgstr ""
 
 #: src/db-utils.c:659
 msgid "No city found in 50km!"
@@ -4515,9 +5407,8 @@ msgid "Select the date again?"
 msgstr "Selecionar a data novamente?"
 
 #: src/menu-box.c:951 src/menu-box.c:1185
-#, fuzzy
 msgid "The chosen year is not a leap year!"
-msgstr "O ano informado não é bissexto! Por favor, informe a data novamente!"
+msgstr "O ano informado não é bissexto!"
 
 #: src/menu-box.c:1029 src/menu-box.c:1267
 msgid "Invalid date! (It was suppressed during calendar transition)"
@@ -4598,15 +5489,15 @@ msgstr "┃ Data/Hora: "
 msgid "┃ Dst: "
 msgstr "┃ HDV: "
 
-#: src/menu-box.c:3257 src/selections.c:9024 src/selections.c:9174
+#: src/menu-box.c:3257 src/selections.c:9016 src/selections.c:9166
 msgid "Yes "
 msgstr "Sim "
 
-#: src/menu-box.c:3257 src/selections.c:9023 src/selections.c:9177
+#: src/menu-box.c:3257 src/selections.c:9015 src/selections.c:9169
 msgid "No  "
 msgstr "Não "
 
-#: src/menu-box.c:3257 src/selections.c:4802 src/selections.c:9022
+#: src/menu-box.c:3257 src/selections.c:4802 src/selections.c:9014
 msgid "Auto"
 msgstr "Auto"
 
@@ -5742,30 +6633,30 @@ msgstr "[ CONFIRMA ]"
 #: src/selections.c:5217 src/selections.c:5290 src/selections.c:5300
 #: src/selections.c:5435 src/selections.c:5502 src/selections.c:5511
 #: src/selections.c:5535 src/selections.c:5544 src/selections.c:5620
-#: src/selections.c:5630 src/selections.c:5764 src/selections.c:5835
-#: src/selections.c:5844 src/selections.c:5868 src/selections.c:5877
-#: src/selections.c:5957 src/selections.c:5967 src/selections.c:6092
-#: src/selections.c:6170 src/selections.c:6179 src/selections.c:6204
-#: src/selections.c:6213 src/selections.c:6289 src/selections.c:6299
-#: src/selections.c:6418 src/selections.c:6503 src/selections.c:6512
-#: src/selections.c:6536 src/selections.c:6545 src/selections.c:6621
-#: src/selections.c:6631 src/selections.c:6747 src/selections.c:6832
-#: src/selections.c:6841 src/selections.c:6865 src/selections.c:6874
-#: src/selections.c:6950 src/selections.c:6960 src/selections.c:7062
-#: src/selections.c:7205 src/selections.c:7215 src/selections.c:7275
-#: src/selections.c:7284 src/selections.c:7308 src/selections.c:7317
-#: src/selections.c:7448 src/selections.c:7591 src/selections.c:7601
-#: src/selections.c:7668 src/selections.c:7677 src/selections.c:7708
-#: src/selections.c:7717 src/selections.c:7854 src/selections.c:7997
-#: src/selections.c:8007 src/selections.c:8073 src/selections.c:8082
-#: src/selections.c:8112 src/selections.c:8121 src/selections.c:8257
-#: src/selections.c:8400 src/selections.c:8410 src/selections.c:8476
-#: src/selections.c:8485 src/selections.c:8515 src/selections.c:8524
-#: src/selections.c:9260 src/selections.c:9403 src/selections.c:9413
-#: src/selections.c:9473 src/selections.c:9482 src/selections.c:9506
-#: src/selections.c:9515 src/selections.c:9647 src/selections.c:9790
-#: src/selections.c:9800 src/selections.c:9860 src/selections.c:9869
-#: src/selections.c:9893 src/selections.c:9902
+#: src/selections.c:5630 src/selections.c:5764 src/selections.c:5831
+#: src/selections.c:5840 src/selections.c:5864 src/selections.c:5873
+#: src/selections.c:5949 src/selections.c:5959 src/selections.c:6084
+#: src/selections.c:6162 src/selections.c:6171 src/selections.c:6196
+#: src/selections.c:6205 src/selections.c:6281 src/selections.c:6291
+#: src/selections.c:6410 src/selections.c:6495 src/selections.c:6504
+#: src/selections.c:6528 src/selections.c:6537 src/selections.c:6613
+#: src/selections.c:6623 src/selections.c:6739 src/selections.c:6824
+#: src/selections.c:6833 src/selections.c:6857 src/selections.c:6866
+#: src/selections.c:6942 src/selections.c:6952 src/selections.c:7054
+#: src/selections.c:7197 src/selections.c:7207 src/selections.c:7267
+#: src/selections.c:7276 src/selections.c:7300 src/selections.c:7309
+#: src/selections.c:7440 src/selections.c:7583 src/selections.c:7593
+#: src/selections.c:7660 src/selections.c:7669 src/selections.c:7700
+#: src/selections.c:7709 src/selections.c:7846 src/selections.c:7989
+#: src/selections.c:7999 src/selections.c:8065 src/selections.c:8074
+#: src/selections.c:8104 src/selections.c:8113 src/selections.c:8249
+#: src/selections.c:8392 src/selections.c:8402 src/selections.c:8468
+#: src/selections.c:8477 src/selections.c:8507 src/selections.c:8516
+#: src/selections.c:9252 src/selections.c:9395 src/selections.c:9405
+#: src/selections.c:9465 src/selections.c:9474 src/selections.c:9498
+#: src/selections.c:9507 src/selections.c:9639 src/selections.c:9782
+#: src/selections.c:9792 src/selections.c:9852 src/selections.c:9861
+#: src/selections.c:9885 src/selections.c:9894
 msgid "[  CANCEL  ]"
 msgstr "[  CANCELA ]"
 
@@ -5927,13 +6818,13 @@ msgid "Use [↑/↓] to adjust. [Enter] to confirm."
 msgstr "Use [↑/↓] ajustar. [Enter] confirmar."
 
 #: src/selections.c:3838 src/selections.c:4145 src/selections.c:4515
-#: src/selections.c:4795 src/selections.c:5115 src/selections.c:7071
-#: src/selections.c:7457 src/selections.c:7863 src/selections.c:8266
-#: src/selections.c:9269 src/selections.c:9656
+#: src/selections.c:4795 src/selections.c:5115 src/selections.c:7063
+#: src/selections.c:7449 src/selections.c:7855 src/selections.c:8258
+#: src/selections.c:9261 src/selections.c:9648
 msgid "[ESC] to cancel."
 msgstr "[ESC] cancela."
 
-#: src/selections.c:4119 src/selections.c:8647
+#: src/selections.c:4119 src/selections.c:8639
 msgid " Elevation "
 msgstr " Elevação "
 
@@ -5946,22 +6837,22 @@ msgstr " Elevação "
 #: src/selections.c:5257 src/selections.c:5266 src/selections.c:5424
 #: src/selections.c:5472 src/selections.c:5481 src/selections.c:5586
 #: src/selections.c:5595 src/selections.c:5753 src/selections.c:5801
-#: src/selections.c:5810 src/selections.c:5919 src/selections.c:5928
-#: src/selections.c:6081 src/selections.c:6140 src/selections.c:6149
-#: src/selections.c:6255 src/selections.c:6264 src/selections.c:6407
-#: src/selections.c:6473 src/selections.c:6482 src/selections.c:6587
-#: src/selections.c:6596 src/selections.c:6736 src/selections.c:6802
-#: src/selections.c:6811 src/selections.c:6916 src/selections.c:6925
-#: src/selections.c:7051 src/selections.c:7173 src/selections.c:7182
-#: src/selections.c:7247 src/selections.c:7256 src/selections.c:7437
-#: src/selections.c:7559 src/selections.c:7568 src/selections.c:7640
-#: src/selections.c:7649 src/selections.c:7843 src/selections.c:7965
-#: src/selections.c:7974 src/selections.c:8045 src/selections.c:8054
-#: src/selections.c:8246 src/selections.c:8368 src/selections.c:8377
-#: src/selections.c:8448 src/selections.c:8457 src/selections.c:9249
-#: src/selections.c:9371 src/selections.c:9380 src/selections.c:9445
-#: src/selections.c:9454 src/selections.c:9636 src/selections.c:9758
-#: src/selections.c:9767 src/selections.c:9832 src/selections.c:9841
+#: src/selections.c:5810 src/selections.c:5915 src/selections.c:5924
+#: src/selections.c:6073 src/selections.c:6132 src/selections.c:6141
+#: src/selections.c:6247 src/selections.c:6256 src/selections.c:6399
+#: src/selections.c:6465 src/selections.c:6474 src/selections.c:6579
+#: src/selections.c:6588 src/selections.c:6728 src/selections.c:6794
+#: src/selections.c:6803 src/selections.c:6908 src/selections.c:6917
+#: src/selections.c:7043 src/selections.c:7165 src/selections.c:7174
+#: src/selections.c:7239 src/selections.c:7248 src/selections.c:7429
+#: src/selections.c:7551 src/selections.c:7560 src/selections.c:7632
+#: src/selections.c:7641 src/selections.c:7835 src/selections.c:7957
+#: src/selections.c:7966 src/selections.c:8037 src/selections.c:8046
+#: src/selections.c:8238 src/selections.c:8360 src/selections.c:8369
+#: src/selections.c:8440 src/selections.c:8449 src/selections.c:9241
+#: src/selections.c:9363 src/selections.c:9372 src/selections.c:9437
+#: src/selections.c:9446 src/selections.c:9628 src/selections.c:9750
+#: src/selections.c:9759 src/selections.c:9824 src/selections.c:9833
 msgid "[  CONFIRM  ]"
 msgstr "[ CONFIRMA  ]"
 
@@ -6069,13 +6960,13 @@ msgstr " Localidade Tipo: "
 msgid " Date "
 msgstr " Data "
 
-#: src/selections.c:5386 src/selections.c:5715 src/selections.c:6054
-#: src/selections.c:6380 src/selections.c:6709
+#: src/selections.c:5386 src/selections.c:5715 src/selections.c:6046
+#: src/selections.c:6372 src/selections.c:6701
 msgid "Use [←↓↑→] to ajust. [Enter] confirm."
 msgstr "[↑/↓] ajustar. [Enter] confirma."
 
-#: src/selections.c:5387 src/selections.c:5716 src/selections.c:6055
-#: src/selections.c:6381 src/selections.c:6710
+#: src/selections.c:5387 src/selections.c:5716 src/selections.c:6047
+#: src/selections.c:6373 src/selections.c:6702
 msgid "[ESC] Cancel."
 msgstr "[ESC] cancela."
 
@@ -6083,173 +6974,173 @@ msgstr "[ESC] cancela."
 msgid "Month"
 msgstr "Mês"
 
-#: src/selections.c:6050
+#: src/selections.c:6042
 msgid " Time "
 msgstr " Horário "
 
-#: src/selections.c:6067 src/selections.c:6393 src/selections.c:6722
+#: src/selections.c:6059 src/selections.c:6385 src/selections.c:6714
 msgid "Min"
 msgstr "Min"
 
-#: src/selections.c:6068 src/selections.c:6394 src/selections.c:6723
+#: src/selections.c:6060 src/selections.c:6386 src/selections.c:6715
 msgid "Sec"
 msgstr "Seg"
 
-#: src/selections.c:6376
+#: src/selections.c:6368
 msgid " Longitude "
 msgstr "Longitude "
 
-#: src/selections.c:6392 src/selections.c:6721
+#: src/selections.c:6384 src/selections.c:6713
 msgid "Degree"
 msgstr "Grau"
 
-#: src/selections.c:6705
+#: src/selections.c:6697
 msgid " Latitude "
 msgstr " Latitude "
 
-#: src/selections.c:7044
+#: src/selections.c:7036
 msgid "Search For City in"
 msgstr "Buscar Cidade em"
 
-#: src/selections.c:7074
+#: src/selections.c:7066
 msgid "Enter location's name or a fragment to search for:"
 msgstr "Digite o nome da localidade ou um fragmento para busca:"
 
-#: src/selections.c:7431
+#: src/selections.c:7423
 msgid " Location Name "
 msgstr " Nome da Localidade "
 
-#: src/selections.c:7460
+#: src/selections.c:7452
 msgid "Enter the Name of the Location"
 msgstr "Digite o Nome da Localidade"
 
-#: src/selections.c:7775
+#: src/selections.c:7767
 msgid "Somewhere"
 msgstr "Algum Lugar"
 
-#: src/selections.c:7837
+#: src/selections.c:7829
 msgid " State Name "
 msgstr " Nome do Estado "
 
-#: src/selections.c:7866
+#: src/selections.c:7858
 msgid "Enter the Name of the State"
 msgstr "Digite o Nome do Estado"
 
-#: src/selections.c:8178
+#: src/selections.c:8170
 msgid "Some State"
 msgstr "Um Estado"
 
-#: src/selections.c:8240
+#: src/selections.c:8232
 msgid " Country Name "
 msgstr " Nome do País "
 
-#: src/selections.c:8269
+#: src/selections.c:8261
 msgid "Enter the Name of the Country"
 msgstr "Digite o nome do País"
 
-#: src/selections.c:8582
+#: src/selections.c:8574
 msgid "Some Country"
 msgstr "País"
 
-#: src/selections.c:8658 src/selections.c:8872 src/selections.c:8874
+#: src/selections.c:8650 src/selections.c:8864 src/selections.c:8866
 msgid "Press [Enter] to save"
 msgstr "[ENTER] para salvar"
 
-#: src/selections.c:8660 src/selections.c:8877
+#: src/selections.c:8652 src/selections.c:8869
 msgid "Press [ESC] to cancel"
 msgstr "[ESC] para cancelar"
 
-#: src/selections.c:8661 src/selections.c:8878
+#: src/selections.c:8653 src/selections.c:8870
 msgid "Value: "
 msgstr "Valor: "
 
-#: src/selections.c:8856
+#: src/selections.c:8848
 msgid " Enter TZ Offset "
 msgstr " Fuso-Horário "
 
-#: src/selections.c:8870
+#: src/selections.c:8862
 msgid "Error: Max -12 to +14"
 msgstr "Erro: Máx -12 até +14"
 
-#: src/selections.c:9075
+#: src/selections.c:9067
 msgid " Select DST "
 msgstr " Horário de Verão? "
 
-#: src/selections.c:9243
+#: src/selections.c:9235
 msgid " Exporting To .csv File "
 msgstr " Exportando Para Arquivo .csv "
 
-#: src/selections.c:9272
+#: src/selections.c:9264
 msgid "Enter the File Name"
 msgstr "Digite o Nome do Arquivo"
 
-#: src/selections.c:9566
+#: src/selections.c:9558
 msgid "primary_directions"
 msgstr "direcoes_primarias"
 
-#: src/selections.c:9630
+#: src/selections.c:9622
 msgid " Chart's Name "
 msgstr " Nome do Mapa "
 
-#: src/selections.c:9659
+#: src/selections.c:9651
 msgid "Enter the Name for your Chart"
 msgstr "Digite um Nome para o seu Mapa"
 
-#: src/selections.c:9953
+#: src/selections.c:9945
 msgid "Unnamed Chart"
 msgstr "Mapa Sem Nome"
 
-#: src/selections.c:10192 src/selections.c:10339 src/selections.c:10411
-#: src/selections.c:10544
+#: src/selections.c:10184 src/selections.c:10331 src/selections.c:10403
+#: src/selections.c:10536
 msgid " Select a Topic "
 msgstr " Selecione um Tópico "
 
-#: src/selections.c:10813 src/selections.c:11145 src/selections.c:11319
-#: src/selections.c:11404 src/selections.c:11550
+#: src/selections.c:10805 src/selections.c:11137 src/selections.c:11311
+#: src/selections.c:11396 src/selections.c:11542
 msgid " Select Country "
 msgstr " Selecione o País "
 
-#: src/selections.c:10815 src/selections.c:11147 src/selections.c:11321
-#: src/selections.c:11406 src/selections.c:11552
+#: src/selections.c:10807 src/selections.c:11139 src/selections.c:11313
+#: src/selections.c:11398 src/selections.c:11544
 msgid "Country"
 msgstr "País"
 
-#: src/selections.c:11688
+#: src/selections.c:11680
 msgid "No city found for this search criterion:"
 msgstr "Nenhuma cidade encontrada por este critério de seleção:"
 
-#: src/selections.c:11752 src/selections.c:11952 src/selections.c:12063
-#: src/selections.c:12231
+#: src/selections.c:11744 src/selections.c:11944 src/selections.c:12055
+#: src/selections.c:12223
 msgid "Select City in"
 msgstr "Selecione uma Cidade em"
 
-#: src/selections.c:11754 src/selections.c:11954 src/selections.c:12065
-#: src/selections.c:12233
+#: src/selections.c:11746 src/selections.c:11946 src/selections.c:12057
+#: src/selections.c:12225
 msgid "City"
 msgstr "Cidade"
 
-#: src/selections.c:11754 src/selections.c:11954 src/selections.c:12065
-#: src/selections.c:12233
+#: src/selections.c:11746 src/selections.c:11946 src/selections.c:12057
+#: src/selections.c:12225
 msgid "County / State/Region/Province"
 msgstr "Condado / Estado/Região/Província"
 
-#: src/selections.c:12393
+#: src/selections.c:12385
 msgid "Failed to prepare statement:"
 msgstr "Falha ao preparar statement"
 
-#: src/selections.c:12448
+#: src/selections.c:12440
 msgid "Warning: City not found in database."
 msgstr "Aviso: Cidade não encontrada no banco de dados."
 
-#: src/selections.c:12500
+#: src/selections.c:12492
 msgid "Default city has not changed"
 msgstr "Cidade padrão não alterada"
 
-#: src/selections.c:12591
+#: src/selections.c:12583
 msgid "Default city has changed"
 msgstr "Cidade padrão alterada"
 
-#: src/selections.c:12594
+#: src/selections.c:12586
 msgid "City not found! Default city has not changed."
 msgstr "Cidade não encontrada! Cidade padrão não alterada."
 
@@ -7064,7 +7955,7 @@ msgid ""
 "\n"
 msgstr ""
 "Um ano de alianças e aspirações. Seu foco está voltado para projetos "
-"coletivos,amizades, benfeitores e a realização de esperanças há muito "
+"coletivos, amizades, benfeitores e a realização de esperanças há muito "
 "acalentadas.\n"
 "\n"
 "\n"
@@ -8522,39 +9413,39 @@ msgstr ""
 
 #: src/var.c:198
 msgid "Brunei"
-msgstr ""
+msgstr "Brunei"
 
 #: src/var.c:199
-msgid "DR Congo"
-msgstr ""
+msgid "Congo DR"
+msgstr "Congo RD"
 
 #: src/var.c:200
 msgid "Iran"
-msgstr ""
+msgstr "Iran"
 
 #: src/var.c:201
 msgid "Kosovo"
-msgstr ""
+msgstr "Kosovo"
 
 #: src/var.c:202
 msgid "Laos"
-msgstr ""
+msgstr "Laos"
 
 #: src/var.c:203
 msgid "Micronesia"
-msgstr ""
+msgstr "Micronésia"
 
 #: src/var.c:204
 msgid "Palestine"
-msgstr ""
+msgstr "Palestina"
 
 #: src/var.c:205
 msgid "Russia"
-msgstr ""
+msgstr "Rússia"
 
 #: src/var.c:206
 msgid "Syria"
-msgstr ""
+msgstr "Síria"
 
 #~ msgid "Continue?"
 #~ msgstr "Continuar?"

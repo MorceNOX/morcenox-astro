@@ -186,8 +186,8 @@ void update_interface_language() {
     textdomain(LANGUAGE);
 
     // 3. Configura o domínio ISO-3166-1 apontando sempre para o diretório do sistema
-    bindtextdomain("iso_3166-1", "/usr/share/locale");
-    bind_textdomain_codeset("iso_3166-1", "UTF-8");
+    //bindtextdomain("iso_3166-1", "/usr/share/locale");
+    //bind_textdomain_codeset("iso_3166-1", "UTF-8");
 }
 
 
@@ -207,23 +207,35 @@ static const ShortCountryMap SHORT_COUNTRIES[] = {
     { NULL, NULL }
 };
 
+// const char *translate_country(const char *country_en) {
+//     if (!country_en || country_en[0] == '\0') return "";
+
+//     // 1. Verifica se é um dos poucos países mapeados para forma curta no próprio app
+//     for (int i = 0; SHORT_COUNTRIES[i].db_name != NULL; i++) {
+//         if (strcmp(country_en, SHORT_COUNTRIES[i].db_name) == 0) {
+//             return _(SHORT_COUNTRIES[i].short_en);
+//         }
+//     }
+
+//     // 2. Busca no catálogo oficial do sistema (inclui name e common_name da ISO 3166-1)
+//     const char *translated = dgettext("iso_3166-1", country_en);
+
+//     // 3. Fallback de segurança para o domínio do aplicativo
+//     if (translated == country_en || strcmp(translated, country_en) == 0) {
+//         return _(country_en);
+//     }
+
+//     return translated;
+// }
+
 const char *translate_country(const char *country_en) {
     if (!country_en || country_en[0] == '\0') return "";
 
-    // 1. Verifica se é um dos poucos países mapeados para forma curta no próprio app
     for (int i = 0; SHORT_COUNTRIES[i].db_name != NULL; i++) {
         if (strcmp(country_en, SHORT_COUNTRIES[i].db_name) == 0) {
             return _(SHORT_COUNTRIES[i].short_en);
         }
     }
 
-    // 2. Busca no catálogo oficial do sistema (inclui name e common_name da ISO 3166-1)
-    const char *translated = dgettext("iso_3166-1", country_en);
-
-    // 3. Fallback de segurança para o domínio do aplicativo
-    if (translated == country_en || strcmp(translated, country_en) == 0) {
-        return _(country_en);
-    }
-
-    return translated;
+    return _(country_en);
 }

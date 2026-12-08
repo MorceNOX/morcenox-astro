@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 22:01-0300\n"
+"POT-Creation-Date: 2026-12-07 22:23-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -1108,6 +1108,898 @@ msgstr " Matriz de Aspectos com Antiscia "
 #: src/aspects.c:3347
 msgid " Contrantiscia Aspect Matrix Grid "
 msgstr " Matriz de Aspectos com Contrantiscia "
+
+#: src/countries_i18n.c:4
+msgid "Afghanistan"
+msgstr "Afeganistão"
+
+#: src/countries_i18n.c:5
+msgid "Albania"
+msgstr "Albânia"
+
+#: src/countries_i18n.c:6
+msgid "Algeria"
+msgstr "Argélia"
+
+#: src/countries_i18n.c:7
+msgid "American Samoa"
+msgstr "Samoa Americana"
+
+#: src/countries_i18n.c:8
+msgid "Andorra"
+msgstr "Andorra"
+
+#: src/countries_i18n.c:9
+msgid "Angola"
+msgstr "Angola"
+
+#: src/countries_i18n.c:10
+msgid "Antigua and Barbuda"
+msgstr "Antígua e Barbuda"
+
+#: src/countries_i18n.c:11
+msgid "Argentina"
+msgstr "Argentina"
+
+#: src/countries_i18n.c:12
+msgid "Armenia"
+msgstr "Armênia"
+
+#: src/countries_i18n.c:13
+msgid "Aruba"
+msgstr "Aruba"
+
+#: src/countries_i18n.c:14
+msgid "Australia"
+msgstr "Austrália"
+
+#: src/countries_i18n.c:15
+msgid "Austria"
+msgstr "Áustria"
+
+#: src/countries_i18n.c:16
+msgid "Azerbaijan"
+msgstr "Azerbaidjão"
+
+#: src/countries_i18n.c:17
+msgid "Bahamas"
+msgstr "Bahamas"
+
+#: src/countries_i18n.c:18
+msgid "Bahrain"
+msgstr "Barein"
+
+#: src/countries_i18n.c:19
+msgid "Bangladesh"
+msgstr "Bangladesh"
+
+#: src/countries_i18n.c:20
+msgid "Barbados"
+msgstr "Barbados"
+
+#: src/countries_i18n.c:21
+msgid "Belarus"
+msgstr "Bielo-Rússia"
+
+#: src/countries_i18n.c:22
+msgid "Belgium"
+msgstr "Bélgica"
+
+#: src/countries_i18n.c:23
+msgid "Belize"
+msgstr "Belize"
+
+#: src/countries_i18n.c:24
+msgid "Benin"
+msgstr "Benin"
+
+#: src/countries_i18n.c:25
+msgid "Bermuda"
+msgstr "Bermuda"
+
+#: src/countries_i18n.c:26
+msgid "Bhutan"
+msgstr "Butão"
+
+#: src/countries_i18n.c:27
+msgid "Bolivia"
+msgstr "Bolívia"
+
+#: src/countries_i18n.c:28
+msgid "Bonaire, Sint Eustatius and Saba"
+msgstr "Bonaire, Saba e Santo Eustáquio"
+
+#: src/countries_i18n.c:29
+msgid "Bosnia and Herzegovina"
+msgstr "Bósnia-Herzegóvina"
+
+#: src/countries_i18n.c:30
+msgid "Botswana"
+msgstr "Botsuana"
+
+#: src/countries_i18n.c:31
+msgid "Brazil"
+msgstr "Brasil"
+
+#: src/countries_i18n.c:32
+msgid "Brunei Darussalam"
+msgstr "Brunei"
+
+#: src/countries_i18n.c:33
+msgid "Bulgaria"
+msgstr "Bulgária"
+
+#: src/countries_i18n.c:34
+msgid "Burkina Faso"
+msgstr "Burquina"
+
+#: src/countries_i18n.c:35
+msgid "Burundi"
+msgstr "Burundi"
+
+#: src/countries_i18n.c:36
+msgid "Cabo Verde"
+msgstr "Cabo Verde"
+
+#: src/countries_i18n.c:37
+msgid "Cambodia"
+msgstr "Camboja"
+
+#: src/countries_i18n.c:38
+msgid "Cameroon"
+msgstr "Camarões"
+
+#: src/countries_i18n.c:39
+msgid "Canada"
+msgstr "Canadá"
+
+#: src/countries_i18n.c:40
+msgid "Cayman Islands"
+msgstr "Ilhas Cayman"
+
+#: src/countries_i18n.c:41
+msgid "Central African Republic"
+msgstr "República Centro-Africana"
+
+#: src/countries_i18n.c:42
+msgid "Chad"
+msgstr "Chade"
+
+#: src/countries_i18n.c:43
+msgid "Chile"
+msgstr "Chile"
+
+#: src/countries_i18n.c:44
+msgid "China"
+msgstr "China"
+
+#: src/countries_i18n.c:45
+msgid "Colombia"
+msgstr "Colômbia"
+
+#: src/countries_i18n.c:46
+msgid "Comoros"
+msgstr "Comores"
+
+#: src/countries_i18n.c:47
+msgid "Congo"
+msgstr "Congo"
+
+#: src/countries_i18n.c:48
+msgid "Congo, The Democratic Republic of the"
+msgstr "Congo, República Democrática do"
+
+#: src/countries_i18n.c:49
+msgid "Costa Rica"
+msgstr "Costa Rica"
+
+#: src/countries_i18n.c:50
+msgid "Croatia"
+msgstr "Croácia"
+
+#: src/countries_i18n.c:51
+msgid "Cuba"
+msgstr "Cuba"
+
+#: src/countries_i18n.c:52
+msgid "Cyprus"
+msgstr "Chipre"
+
+#: src/countries_i18n.c:53
+msgid "Czech Republic"
+msgstr "República Tcheca"
+
+#: src/countries_i18n.c:54
+msgid "Côte d'Ivoire"
+msgstr "Costa do Marfim"
+
+#: src/countries_i18n.c:55
+msgid "Denmark"
+msgstr "Dinamarca"
+
+#: src/countries_i18n.c:56
+msgid "Djibouti"
+msgstr "Djibuti"
+
+#: src/countries_i18n.c:57
+msgid "Dominica"
+msgstr "Domínica"
+
+#: src/countries_i18n.c:58
+msgid "Dominican Republic"
+msgstr "República Dominicana"
+
+#: src/countries_i18n.c:59
+msgid "Ecuador"
+msgstr "Equador"
+
+#: src/countries_i18n.c:60
+msgid "Egypt"
+msgstr "Egito"
+
+#: src/countries_i18n.c:61
+msgid "El Salvador"
+msgstr "El Salvador"
+
+#: src/countries_i18n.c:62
+msgid "Equatorial Guinea"
+msgstr "Guiné Equatorial"
+
+#: src/countries_i18n.c:63
+msgid "Eritrea"
+msgstr "Eritréia"
+
+#: src/countries_i18n.c:64
+msgid "Estonia"
+msgstr "Estônia"
+
+#: src/countries_i18n.c:65
+msgid "Eswatini"
+msgstr "Suazilândia"
+
+#: src/countries_i18n.c:66
+msgid "Ethiopia"
+msgstr "Etiópia"
+
+#: src/countries_i18n.c:67
+msgid "Faroe Islands"
+msgstr "Ilhas Faroe"
+
+#: src/countries_i18n.c:68
+msgid "Fiji"
+msgstr "Fiji"
+
+#: src/countries_i18n.c:69
+msgid "Finland"
+msgstr "Finlândia"
+
+#: src/countries_i18n.c:70
+msgid "France"
+msgstr "França"
+
+#: src/countries_i18n.c:71
+msgid "French Guiana"
+msgstr "Guiana Francesa"
+
+#: src/countries_i18n.c:72
+msgid "French Polynesia"
+msgstr "Polinésia Francesa"
+
+#: src/countries_i18n.c:73
+msgid "French Southern Territories"
+msgstr "Territórios Franceses do Sul"
+
+#: src/countries_i18n.c:74
+msgid "Gabon"
+msgstr "Gabão"
+
+#: src/countries_i18n.c:75
+msgid "Gambia"
+msgstr "Gâmbia"
+
+#: src/countries_i18n.c:76
+msgid "Georgia"
+msgstr "Geórgia"
+
+#: src/countries_i18n.c:77
+msgid "Germany"
+msgstr "Alemanha"
+
+#: src/countries_i18n.c:78
+msgid "Ghana"
+msgstr "Gana"
+
+#: src/countries_i18n.c:79
+msgid "Greece"
+msgstr "Grécia"
+
+#: src/countries_i18n.c:80
+msgid "Greenland"
+msgstr "Groenlândia"
+
+#: src/countries_i18n.c:81
+msgid "Grenada"
+msgstr "Granada"
+
+#: src/countries_i18n.c:82
+msgid "Guadeloupe"
+msgstr "Guadalupe"
+
+#: src/countries_i18n.c:83
+msgid "Guam"
+msgstr "Guam"
+
+#: src/countries_i18n.c:84
+msgid "Guatemala"
+msgstr "Guatemala"
+
+#: src/countries_i18n.c:85
+msgid "Guernsey"
+msgstr "Guernsey"
+
+#: src/countries_i18n.c:86
+msgid "Guinea"
+msgstr "Guiné"
+
+#: src/countries_i18n.c:87
+msgid "Guinea-Bissau"
+msgstr "Guiné-Bissau"
+
+#: src/countries_i18n.c:88
+msgid "Guyana"
+msgstr "Guiana"
+
+#: src/countries_i18n.c:89
+msgid "Haiti"
+msgstr "Haiti"
+
+#: src/countries_i18n.c:90
+msgid "Honduras"
+msgstr "Honduras"
+
+#: src/countries_i18n.c:91
+msgid "Hong Kong"
+msgstr "Hong Kong"
+
+#: src/countries_i18n.c:92
+msgid "Hungary"
+msgstr "Hungria"
+
+#: src/countries_i18n.c:93
+msgid "Iceland"
+msgstr "Islândia"
+
+#: src/countries_i18n.c:94
+msgid "India"
+msgstr "Índia"
+
+#: src/countries_i18n.c:95
+msgid "Indonesia"
+msgstr "Indonésia"
+
+#: src/countries_i18n.c:96
+msgid "Iran, Islamic Republic of"
+msgstr "Irã, República Islâmica do"
+
+#: src/countries_i18n.c:97
+msgid "Iraq"
+msgstr "Iraque"
+
+#: src/countries_i18n.c:98
+msgid "Ireland"
+msgstr "Irlanda"
+
+#: src/countries_i18n.c:99
+msgid "Isle of Man"
+msgstr "Ilha de Man"
+
+#: src/countries_i18n.c:100
+msgid "Israel"
+msgstr "Israel"
+
+#: src/countries_i18n.c:101
+msgid "Italy"
+msgstr "Itália"
+
+#: src/countries_i18n.c:102
+msgid "Jamaica"
+msgstr "Jamaica"
+
+#: src/countries_i18n.c:103
+msgid "Japan"
+msgstr "Japão"
+
+#: src/countries_i18n.c:104
+msgid "Jersey"
+msgstr "Jersey"
+
+#: src/countries_i18n.c:105
+msgid "Jordan"
+msgstr "Jordânia"
+
+#: src/countries_i18n.c:106
+msgid "Kazakhstan"
+msgstr "Cazaquistão"
+
+#: src/countries_i18n.c:107
+msgid "Kenya"
+msgstr "Quênia"
+
+#: src/countries_i18n.c:108
+msgid "Kiribati"
+msgstr "Kiribati"
+
+#: src/countries_i18n.c:109
+msgid "Kuwait"
+msgstr "Kuwait"
+
+#: src/countries_i18n.c:110
+msgid "Kyrgyzstan"
+msgstr "Quirguistão"
+
+#: src/countries_i18n.c:111
+msgid "Lao People's Democratic Republic"
+msgstr "República Popular Democrática do Laos"
+
+#: src/countries_i18n.c:112
+msgid "Latvia"
+msgstr "Letônia"
+
+#: src/countries_i18n.c:113
+msgid "Lebanon"
+msgstr "Líbano"
+
+#: src/countries_i18n.c:114
+msgid "Lesotho"
+msgstr "Lesoto"
+
+#: src/countries_i18n.c:115
+msgid "Liberia"
+msgstr "Libéria"
+
+#: src/countries_i18n.c:116
+msgid "Libya"
+msgstr "Líbia"
+
+#: src/countries_i18n.c:117
+msgid "Liechtenstein"
+msgstr "Liechtenstein"
+
+#: src/countries_i18n.c:118
+msgid "Lithuania"
+msgstr "Lituânia"
+
+#: src/countries_i18n.c:119
+msgid "Luxembourg"
+msgstr "Luxemburgo"
+
+#: src/countries_i18n.c:120
+msgid "Madagascar"
+msgstr "Madagascar"
+
+#: src/countries_i18n.c:121
+msgid "Malawi"
+msgstr "Malaui"
+
+#: src/countries_i18n.c:122
+msgid "Malaysia"
+msgstr "Malásia"
+
+#: src/countries_i18n.c:123
+msgid "Maldives"
+msgstr "Maldivas"
+
+#: src/countries_i18n.c:124
+msgid "Mali"
+msgstr "Mali"
+
+#: src/countries_i18n.c:125
+msgid "Malta"
+msgstr "Malta"
+
+#: src/countries_i18n.c:126
+msgid "Marshall Islands"
+msgstr "Ilhas Marshall"
+
+#: src/countries_i18n.c:127
+msgid "Martinique"
+msgstr "Martinica"
+
+#: src/countries_i18n.c:128
+msgid "Mauritania"
+msgstr "Mauritânia"
+
+#: src/countries_i18n.c:129
+msgid "Mauritius"
+msgstr "Maurício"
+
+#: src/countries_i18n.c:130
+msgid "Mayotte"
+msgstr "Maiote"
+
+#: src/countries_i18n.c:131
+msgid "Mexico"
+msgstr "México"
+
+#: src/countries_i18n.c:132
+msgid "Micronesia, Federated States of"
+msgstr "Micronésia, Estados Federados da"
+
+#: src/countries_i18n.c:133
+msgid "Moldova"
+msgstr "Moldávia"
+
+#: src/countries_i18n.c:134
+msgid "Monaco"
+msgstr "Mônaco"
+
+#: src/countries_i18n.c:135
+msgid "Mongolia"
+msgstr "Mongólia"
+
+#: src/countries_i18n.c:136
+msgid "Montenegro"
+msgstr "Montenegro"
+
+#: src/countries_i18n.c:137
+msgid "Morocco"
+msgstr "Marrocos"
+
+#: src/countries_i18n.c:138
+msgid "Mozambique"
+msgstr "Moçambique"
+
+#: src/countries_i18n.c:139
+msgid "Myanmar"
+msgstr "Myanmar"
+
+#: src/countries_i18n.c:140
+msgid "Namibia"
+msgstr "Namíbia"
+
+#: src/countries_i18n.c:141
+msgid "Nauru"
+msgstr "Nauru"
+
+#: src/countries_i18n.c:142
+msgid "Nepal"
+msgstr "Nepal"
+
+#: src/countries_i18n.c:143
+msgid "Netherlands"
+msgstr "Países Baixos"
+
+#: src/countries_i18n.c:144
+msgid "New Caledonia"
+msgstr "Nova Caledônia"
+
+#: src/countries_i18n.c:145
+msgid "New Zealand"
+msgstr "Nova Zelândia"
+
+#: src/countries_i18n.c:146
+msgid "Nicaragua"
+msgstr "Nicarágua"
+
+#: src/countries_i18n.c:147
+msgid "Niger"
+msgstr "Níger"
+
+#: src/countries_i18n.c:148
+msgid "Nigeria"
+msgstr "Nigéria"
+
+#: src/countries_i18n.c:149
+msgid "North Korea"
+msgstr "Coreia do Norte"
+
+#: src/countries_i18n.c:150
+msgid "North Macedonia"
+msgstr "Macedônia do Norte"
+
+#: src/countries_i18n.c:151
+msgid "Norway"
+msgstr "Noruega"
+
+#: src/countries_i18n.c:152
+msgid "Oman"
+msgstr "Omã"
+
+#: src/countries_i18n.c:153
+msgid "Pakistan"
+msgstr "Paquistão"
+
+#: src/countries_i18n.c:154
+msgid "Palau"
+msgstr "Palau"
+
+#: src/countries_i18n.c:155
+msgid "Palestine, State of"
+msgstr "Palestina"
+
+#: src/countries_i18n.c:156
+msgid "Panama"
+msgstr "Panamá"
+
+#: src/countries_i18n.c:157
+msgid "Papua New Guinea"
+msgstr "Papua-Nova Guiné"
+
+#: src/countries_i18n.c:158
+msgid "Paraguay"
+msgstr "Paraguai"
+
+#: src/countries_i18n.c:159
+msgid "Peru"
+msgstr "Peru"
+
+#: src/countries_i18n.c:160
+msgid "Philippines"
+msgstr "Filipinas"
+
+#: src/countries_i18n.c:161
+msgid "Poland"
+msgstr "Polônia"
+
+#: src/countries_i18n.c:162
+msgid "Portugal"
+msgstr "Portugal"
+
+#: src/countries_i18n.c:163
+msgid "Puerto Rico"
+msgstr "Porto Rico"
+
+#: src/countries_i18n.c:164
+msgid "Qatar"
+msgstr "Catar"
+
+#: src/countries_i18n.c:165
+msgid "Romania"
+msgstr "Romênia"
+
+#: src/countries_i18n.c:166
+msgid "Russian Federation"
+msgstr "Federação Russa"
+
+#: src/countries_i18n.c:167
+msgid "Rwanda"
+msgstr "Ruanda"
+
+#: src/countries_i18n.c:168
+msgid "Réunion"
+msgstr "Reunião"
+
+#: src/countries_i18n.c:169
+msgid "Saint Barthélemy"
+msgstr "São Bartolomeu"
+
+#: src/countries_i18n.c:170
+msgid "Saint Kitts and Nevis"
+msgstr "São Cristóvão e Névis"
+
+#: src/countries_i18n.c:171
+msgid "Saint Lucia"
+msgstr "Santa Lúcia"
+
+#: src/countries_i18n.c:172
+msgid "Saint Martin (French part)"
+msgstr "São Martim (parte francesa)"
+
+#: src/countries_i18n.c:173
+msgid "Saint Pierre and Miquelon"
+msgstr "São Pedro e Miquelon"
+
+#: src/countries_i18n.c:174
+msgid "Saint Vincent and the Grenadines"
+msgstr "São Vicente e Granadinas"
+
+#: src/countries_i18n.c:175
+msgid "Samoa"
+msgstr "Samoa"
+
+#: src/countries_i18n.c:176
+msgid "San Marino"
+msgstr "São Marino"
+
+#: src/countries_i18n.c:177
+msgid "Sao Tome and Principe"
+msgstr "São Tomé e Príncipe"
+
+#: src/countries_i18n.c:178
+msgid "Saudi Arabia"
+msgstr "Arábia Saudita"
+
+#: src/countries_i18n.c:179
+msgid "Senegal"
+msgstr "Senegal"
+
+#: src/countries_i18n.c:180
+msgid "Serbia"
+msgstr "Sérvia"
+
+#: src/countries_i18n.c:181
+msgid "Seychelles"
+msgstr "Seychelles"
+
+#: src/countries_i18n.c:182
+msgid "Sierra Leone"
+msgstr "Serra Leoa"
+
+#: src/countries_i18n.c:183
+msgid "Singapore"
+msgstr "Cingapura"
+
+#: src/countries_i18n.c:184
+msgid "Slovakia"
+msgstr "Eslováquia"
+
+#: src/countries_i18n.c:185
+msgid "Slovenia"
+msgstr "Eslovênia"
+
+#: src/countries_i18n.c:186
+msgid "Solomon Islands"
+msgstr "Ilhas Salomão"
+
+#: src/countries_i18n.c:187
+msgid "Somalia"
+msgstr "Somália"
+
+#: src/countries_i18n.c:188
+msgid "South Africa"
+msgstr "África do Sul"
+
+#: src/countries_i18n.c:189
+msgid "South Korea"
+msgstr "Coreia do Sul"
+
+#: src/countries_i18n.c:190
+msgid "South Sudan"
+msgstr "Sudão do Sul"
+
+#: src/countries_i18n.c:191
+msgid "Spain"
+msgstr "Espanha"
+
+#: src/countries_i18n.c:192
+msgid "Sri Lanka"
+msgstr "Sri Lanka"
+
+#: src/countries_i18n.c:193
+msgid "Sudan"
+msgstr "Sudão"
+
+#: src/countries_i18n.c:194
+msgid "Suriname"
+msgstr "Suriname"
+
+#: src/countries_i18n.c:195
+msgid "Sweden"
+msgstr "Suécia"
+
+#: src/countries_i18n.c:196
+msgid "Switzerland"
+msgstr "Suíça"
+
+#: src/countries_i18n.c:197
+msgid "Syrian Arab Republic"
+msgstr "República Árabe da Síria"
+
+#: src/countries_i18n.c:198
+msgid "Taiwan"
+msgstr "Taiwan"
+
+#: src/countries_i18n.c:199
+msgid "Tajikistan"
+msgstr "Tadjiquistão"
+
+#: src/countries_i18n.c:200
+msgid "Tanzania"
+msgstr "Tanzânia"
+
+#: src/countries_i18n.c:201
+msgid "Thailand"
+msgstr "Tailândia"
+
+#: src/countries_i18n.c:202
+msgid "Timor-Leste"
+msgstr "Timor Leste"
+
+#: src/countries_i18n.c:203
+msgid "Togo"
+msgstr "Togo"
+
+#: src/countries_i18n.c:204
+msgid "Tonga"
+msgstr "Tonga"
+
+#: src/countries_i18n.c:205
+msgid "Trinidad and Tobago"
+msgstr "Trinidade e Tobago"
+
+#: src/countries_i18n.c:206
+msgid "Tunisia"
+msgstr "Tunísia"
+
+#: src/countries_i18n.c:207
+msgid "Turkmenistan"
+msgstr "Turcomenistão"
+
+#: src/countries_i18n.c:208
+msgid "Tuvalu"
+msgstr "Tuvalu"
+
+#: src/countries_i18n.c:209
+msgid "Türkiye"
+msgstr "Turquia"
+
+#: src/countries_i18n.c:210
+msgid "Uganda"
+msgstr "Uganda"
+
+#: src/countries_i18n.c:211
+msgid "Ukraine"
+msgstr "Ucrânia"
+
+#: src/countries_i18n.c:212
+msgid "United Arab Emirates"
+msgstr "Emirados Árabes Unidos"
+
+#: src/countries_i18n.c:213
+msgid "United Kingdom"
+msgstr "Reino Unido"
+
+#: src/countries_i18n.c:214
+msgid "United States"
+msgstr "Estados Unidos"
+
+#: src/countries_i18n.c:215
+msgid "Uruguay"
+msgstr "Uruguai"
+
+#: src/countries_i18n.c:216
+msgid "Uzbekistan"
+msgstr "Uzbequistão"
+
+#: src/countries_i18n.c:217
+msgid "Vanuatu"
+msgstr "Vanuatu"
+
+#: src/countries_i18n.c:218
+msgid "Venezuela"
+msgstr "Venezuela"
+
+#: src/countries_i18n.c:219
+msgid "Vietnam"
+msgstr "Vietnã"
+
+#: src/countries_i18n.c:220
+msgid "Virgin Islands, U.S."
+msgstr "Ilhas Virgens dos Estados Unidos"
+
+#: src/countries_i18n.c:221
+msgid "Wallis and Futuna"
+msgstr "Wallis e Futuna"
+
+#: src/countries_i18n.c:222
+msgid "Western Sahara"
+msgstr "Saara Ocidental"
+
+#: src/countries_i18n.c:223
+msgid "Yemen"
+msgstr "Iêmen"
+
+#: src/countries_i18n.c:224
+msgid "Zambia"
+msgstr "Zâmbia"
+
+#: src/countries_i18n.c:225
+msgid "Zimbabwe"
+msgstr "Zimbábue"
+
+#: src/countries_i18n.c:226
+msgid "Åland Islands"
+msgstr "Ilhas Åland"
 
 #: src/db-utils.c:659
 msgid "No city found in 50km!"
@@ -4515,9 +5407,8 @@ msgid "Select the date again?"
 msgstr "Selecionar a data novamente?"
 
 #: src/menu-box.c:951 src/menu-box.c:1185
-#, fuzzy
 msgid "The chosen year is not a leap year!"
-msgstr "O ano informado não é bissexto! Por favor, informe a data novamente!"
+msgstr "O ano informado não é bissexto!"
 
 #: src/menu-box.c:1029 src/menu-box.c:1267
 msgid "Invalid date! (It was suppressed during calendar transition)"
@@ -7064,7 +7955,7 @@ msgid ""
 "\n"
 msgstr ""
 "Um ano de alianças e aspirações. Seu foco está voltado para projetos "
-"coletivos,amizades, benfeitores e a realização de esperanças há muito "
+"coletivos, amizades, benfeitores e a realização de esperanças há muito "
 "acalentadas.\n"
 "\n"
 "\n"
@@ -8522,39 +9413,39 @@ msgstr ""
 
 #: src/var.c:198
 msgid "Brunei"
-msgstr ""
+msgstr "Brunei"
 
 #: src/var.c:199
-msgid "DR Congo"
-msgstr ""
+msgid "Congo DR"
+msgstr "Congo RD"
 
 #: src/var.c:200
 msgid "Iran"
-msgstr ""
+msgstr "Iran"
 
 #: src/var.c:201
 msgid "Kosovo"
-msgstr ""
+msgstr "Kosovo"
 
 #: src/var.c:202
 msgid "Laos"
-msgstr ""
+msgstr "Laos"
 
 #: src/var.c:203
 msgid "Micronesia"
-msgstr ""
+msgstr "Micronésia"
 
 #: src/var.c:204
 msgid "Palestine"
-msgstr ""
+msgstr "Palestina"
 
 #: src/var.c:205
 msgid "Russia"
-msgstr ""
+msgstr "Rússia"
 
 #: src/var.c:206
 msgid "Syria"
-msgstr ""
+msgstr "Síria"
 
 #~ msgid "Continue?"
 #~ msgstr "Continuar?"
