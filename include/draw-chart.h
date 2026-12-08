@@ -62,6 +62,7 @@
 #define OBJ_DISPOSITOR 8
 
 #include "directions.h"
+#include "eclipse.h"
 
 // Estrutura para mapear cada fatia do termo
 typedef struct {
@@ -221,6 +222,11 @@ typedef struct {
     int tipo_time;
     char *tz_iana;
 
+    char *last_ecl_time;
+    CategoriaEclipse cat_eclipse_ant;
+    char *eclipse_mapa_string;
+    char *eclipse_san_string;
+
 } ContextoMenu;
 
 void open_menu_tables(ContextoMenu *ctx);
@@ -276,7 +282,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     char *sunrise_time, char *sunset_time, char *next_sunrise_time, char *city, const char *country, 
     double daytime_hour, double nighttime_hour, int week_day, int planetary_hour, 
     const char* phase, bool dark_mode, bool animated, int anim_interval, bool mapa_retorno,
-    char *chart_name, char house_system, int gender_id, bool house_div, int last_hr, int last_min, double last_sec, bool show_dec, Termo terms[12][5], bool show_terms, int gregflag);
+    char *chart_name, char house_system, int gender_id, bool house_div, int last_hr, int last_min, double last_sec, bool show_dec, Termo terms[12][5], bool show_terms, int gregflag, char *eclipse_mapa_string);
 
 
 int get_opposite_sign(int sign);
@@ -301,7 +307,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
 void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int tipo_time, char *tz_iana, double lat, double lon, double elev, PlotObject *plots, char *season,
     int sanYear, int sanMon, int sanDay, double sanHour, char *sunrise_time, char *sunset_time, char *next_sunrise_time,
     char *city, const char *country, const char* phase, char *temperament, double ramc, double vertex, double east_point,
-    int last_hr, int last_min, double last_sec, char *chart_name, int gender_id, double idade, int gregflag);
+    int last_hr, int last_min, double last_sec, char *chart_name, int gender_id, double idade, int gregflag, char *last_ecl_time, CategoriaEclipse cat_eclipse_ant, char *eclipse_mapa_string, char *eclipse_san_string);
 
 void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities *dig, int *strength_planets, double ramc, double lat, double jd, Promissor *fortuna_m);
 void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc, double lat, double jd, Promissor *fortuna_m);

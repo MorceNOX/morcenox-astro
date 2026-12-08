@@ -716,6 +716,8 @@ When a chart is loaded, the astrological wheel is calculated based on previously
 
 The chart information is displayed at the top left corner of the screen.
 
+If the chart was under eclipse, a visual alert will be displayed in this screen.
+
 The chart screen also displays detailed information while showing the wheel and your Horoscope in the center.
 
 Just below the main data, we can see the sunrise and sunset times, as well as the duration of daylight and nighttime hours.
@@ -937,7 +939,11 @@ Here you can see the basic information of your chart.
 
 • Vertex;
 
-• East Point.
+• East Point;
+
+• Last Eclipse;
+
+If the Chart or the SAN is under eclipse a visual alert will be displayed in this panel.
 
 
 

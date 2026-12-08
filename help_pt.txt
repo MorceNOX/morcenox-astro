@@ -710,6 +710,8 @@ Quando um mapa é carregado, a roda astrológica é calculada de acordo com os d
 
 Os dados principais do mapa são exibidos no canto superior esquerdo da tela.
 
+Se o mapa corrente estiver sob eclipse um alerta visual será disparado nesta tela.
+
 A tela do mapa também exibe informações detalhadas enquanto mostra a roda e o seu Horóscopo no centro.
 
 Logo abaixo dos dados principais podemos ver os horários do nascer e do pôr do sol, bem como a duração das horas diurna e noturna.
@@ -941,7 +943,11 @@ Aqui você pode ver as informações básicas do seu mapa.
 
 • Vértex;
 
-• Ponto Leste ou Ascendente Equatorial.
+• Ponto Leste ou Ascendente Equatorial;
+
+• Último eclipse;
+
+Se o mapa carregado ou a SAN estiverem sob eclipse um alerta visual será disparado neste painel.
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
