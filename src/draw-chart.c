@@ -2360,7 +2360,7 @@ void draw_terms(int radius_multiplier, int object_count,
 void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_ratio, float zoom_factor, float pan_x, float pan_y, 
                 int n, struct tm *local_time, int tipo_time, double lat, double lon, double elev, double tz_offset,
                 PlotObject *plots, double *cusps, int sanYear, int sanMon, int sanDay, double sanHour, 
-                char *sunrise_time, char *sunset_time, char *next_sunrise_time, char *city, char *country, 
+                char *sunrise_time, char *sunset_time, char *next_sunrise_time, char *city, const char *country, 
                 double daytime_hour, double nighttime_hour, int week_day, int planetary_hour, 
                 const char* phase, bool dark_mode, bool animated, int anim_interval, bool mapa_retorno,
                 char *chart_name, char house_system, int gender_id, bool house_div, int last_hr, int last_min, double last_sec, bool show_dec, Termo terms[12][5], bool show_terms, int gregflag) {
@@ -4281,7 +4281,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
 
 void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int tipo_time, char *tz_iana, double lat, double lon, double elev, PlotObject *plots, char *season,
     int sanYear, int sanMon, int sanDay, double sanHour, char *sunrise_time, char *sunset_time, char *next_sunrise_time,
-    char *city, char *country, const char* phase, char *temperament, double ramc, double vertex, double east_point,
+    char *city, const char *country, const char* phase, char *temperament, double ramc, double vertex, double east_point,
     int last_hr, int last_min, double last_sec, char *chart_name, int gender_id, double idade, int gregflag) {
     
     (void)next_sunrise_time;
@@ -10594,7 +10594,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
 
         // Draw the chart
         draw_chart(center_y, center_x, max_y, max_x, aspect_ratio, zoom_factor, pan_x, pan_y, n - 1, local_time, tipo_time, lat, lon, elev, tz_offset, plots, cusps,
-                   sanYear, sanMon, sanDay, sanHour, sunrise_time, sunset_time, next_sunrise_time, city, country, 
+                   sanYear, sanMon, sanDay, sanHour, sunrise_time, sunset_time, next_sunrise_time, city, translate_country(country), 
                    daytime_hour, nighttime_hour, week_day + 1, planetary_hour + 1, phase, 
                    dark_mode, animated, anim_interval, mapa_retorno, chart_name, house_system, gender_id, 
                    house_div, last_hr, last_min, last_sec, show_dec, 
@@ -11090,7 +11090,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 
                 display_table_data(
                     mapa_retorno, julian_day, local_time, tipo_time, tz_iana, lat, lon, elev, plots, season_fmt,
-                    sanYear, sanMon, sanDay, sanHour, sunrise_time, sunset_time, next_sunrise_time, city, country, 
+                    sanYear, sanMon, sanDay, sanHour, sunrise_time, sunset_time, next_sunrise_time, city, translate_country(country), 
                     phase, moon_temperament, armc, vertex, east_point, last_hr, last_min, last_sec, chart_name, gender_id, idade, gregflag
                 );
                 ativar_arrasto_mouse();
@@ -12215,7 +12215,7 @@ void open_menu_tables(ContextoMenu *ctx) {
         case 0:
             display_table_data(
                 ctx->mapa_retorno, ctx->julian_day, ctx->local_time, ctx->tipo_time, ctx->tz_iana, ctx->lat, ctx->lon, ctx->elev, ctx->plots, ctx->season_fmt,
-                ctx->sanYear, ctx->sanMon, ctx->sanDay, ctx->sanHour, ctx->sunrise_time, ctx->sunset_time, ctx->next_sunrise_time, ctx->city, ctx->country, 
+                ctx->sanYear, ctx->sanMon, ctx->sanDay, ctx->sanHour, ctx->sunrise_time, ctx->sunset_time, ctx->next_sunrise_time, ctx->city, translate_country(ctx->country), 
                 ctx->phase, ctx->moon_temperament, ctx->armc, ctx->vertex, ctx->east_point, ctx->last_hr, ctx->last_min, ctx->last_sec, ctx->chart_name, ctx->gender_id, ctx->idade, ctx->gregflag
             );
             break;

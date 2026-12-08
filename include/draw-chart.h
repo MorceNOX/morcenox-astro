@@ -273,7 +273,7 @@ void draw_decans(int display_center_y, int display_center_x, float current_scale
 void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_ratio, float zoom_factor, float pan_x, float pan_y, 
     int n, struct tm *local_time, int tipo_time, double lat, double lon, double elev, double tz_offset,
     PlotObject *plots, double *cusps, int sanYear, int sanMon, int sanDay, double sanHour, 
-    char *sunrise_time, char *sunset_time, char *next_sunrise_time, char *city, char *country, 
+    char *sunrise_time, char *sunset_time, char *next_sunrise_time, char *city, const char *country, 
     double daytime_hour, double nighttime_hour, int week_day, int planetary_hour, 
     const char* phase, bool dark_mode, bool animated, int anim_interval, bool mapa_retorno,
     char *chart_name, char house_system, int gender_id, bool house_div, int last_hr, int last_min, double last_sec, bool show_dec, Termo terms[12][5], bool show_terms, int gregflag);
@@ -300,7 +300,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
 
 void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int tipo_time, char *tz_iana, double lat, double lon, double elev, PlotObject *plots, char *season,
     int sanYear, int sanMon, int sanDay, double sanHour, char *sunrise_time, char *sunset_time, char *next_sunrise_time,
-    char *city, char *country, const char* phase, char *temperament, double ramc, double vertex, double east_point,
+    char *city, const char *country, const char* phase, char *temperament, double ramc, double vertex, double east_point,
     int last_hr, int last_min, double last_sec, char *chart_name, int gender_id, double idade, int gregflag);
 
 void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities *dig, int *strength_planets, double ramc, double lat, double jd, Promissor *fortuna_m);

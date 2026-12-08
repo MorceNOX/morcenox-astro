@@ -27,6 +27,7 @@
 #include <unistd.h>  // Para access() e F_OK
 
 #include "zonedetect.h"
+#include "fuso-horario.h"
 
 #include "var.h"
 
@@ -56,6 +57,7 @@ double ELEV = 774.0;
 
 bool USAR_COORDENADAS = false;
 bool QUICK_CHART = false;
+int CALENDAR_MODE = CAL_AUTO;
 
 char CHART_NAME[100] = "NewChart";
 char MESSAGE[100] = "";
@@ -142,12 +144,38 @@ int NUM_OBJECTS = 19;
 //     textdomain(LANGUAGE);
 // }
 
-void update_interface_language() {
-    setenv("LANGUAGE", LANGUAGE, 1);
-    setenv("LC_ALL", LANGUAGE, 1);
-    setlocale(LC_ALL, "");
+// void update_interface_language() {
+//     setenv("LANGUAGE", LANGUAGE, 1);
+//     setenv("LC_ALL", LANGUAGE, 1);
+//     setlocale(LC_ALL, "");
 
-    bindtextdomain(LANGUAGE, NULL);
+//     bindtextdomain(LANGUAGE, NULL);
+
+//     // Se estiver rodando da pasta de desenvolvimento (onde ./locale existe), usa ela.
+//     // Caso contrário (instalado via .rpm/.deb/make install), usa o LOCALEDIR do sistema.
+//     const char *active_locale_dir = (access("./locale", F_OK) == 0) ? "./locale" : LOCALEDIR;
+
+//     bindtextdomain(LANGUAGE, active_locale_dir);
+//     bind_textdomain_codeset(LANGUAGE, "UTF-8");
+//     textdomain(LANGUAGE);
+// }
+
+void update_interface_language() {
+    // 1. Configura a variável LANGUAGE com fallback para o sistema
+    // Se LANGUAGE no seu .env for "pt", passamos "pt_BR:pt" para o libintl achar
+    // tanto o seu "./locale/pt" quanto o "/usr/share/locale/pt_BR/LC_MESSAGES/iso_3166-1.mo"
+    if (strcmp(LANGUAGE, "pt") == 0) {
+        setenv("LANGUAGE", "pt_BR:pt", 1);
+        setenv("LC_ALL", "pt_BR.UTF-8", 1);
+    } else if (strcmp(LANGUAGE, "es") == 0) {
+        setenv("LANGUAGE", "es_ES:es", 1);
+        setenv("LC_ALL", "es_ES.UTF-8", 1);
+    } else {
+        setenv("LANGUAGE", LANGUAGE, 1);
+        setenv("LC_ALL", LANGUAGE, 1);
+    }
+
+    setlocale(LC_ALL, "");
 
     // Se estiver rodando da pasta de desenvolvimento (onde ./locale existe), usa ela.
     // Caso contrário (instalado via .rpm/.deb/make install), usa o LOCALEDIR do sistema.
@@ -156,4 +184,46 @@ void update_interface_language() {
     bindtextdomain(LANGUAGE, active_locale_dir);
     bind_textdomain_codeset(LANGUAGE, "UTF-8");
     textdomain(LANGUAGE);
+
+    // 3. Configura o domínio ISO-3166-1 apontando sempre para o diretório do sistema
+    bindtextdomain("iso_3166-1", "/usr/share/locale");
+    bind_textdomain_codeset("iso_3166-1", "UTF-8");
+}
+
+
+
+
+// Apenas os países onde a ISO 3166-1 só possui nome oficial longo (ou não existe, como Kosovo)
+static const ShortCountryMap SHORT_COUNTRIES[] = {
+    { "Brunei",                           N_("Brunei") },
+    { "Democratic Republic of the Congo", N_("DR Congo") },
+    { "Iran",                             N_("Iran") },
+    { "Kosovo",                           N_("Kosovo") },
+    { "Laos",                             N_("Laos") },
+    { "Micronesia",                       N_("Micronesia") },
+    { "Palestine",                        N_("Palestine") },
+    { "Russia",                           N_("Russia") },
+    { "Syria",                            N_("Syria") },
+    { NULL, NULL }
+};
+
+const char *translate_country(const char *country_en) {
+    if (!country_en || country_en[0] == '\0') return "";
+
+    // 1. Verifica se é um dos poucos países mapeados para forma curta no próprio app
+    for (int i = 0; SHORT_COUNTRIES[i].db_name != NULL; i++) {
+        if (strcmp(country_en, SHORT_COUNTRIES[i].db_name) == 0) {
+            return _(SHORT_COUNTRIES[i].short_en);
+        }
+    }
+
+    // 2. Busca no catálogo oficial do sistema (inclui name e common_name da ISO 3166-1)
+    const char *translated = dgettext("iso_3166-1", country_en);
+
+    // 3. Fallback de segurança para o domínio do aplicativo
+    if (translated == country_en || strcmp(translated, country_en) == 0) {
+        return _(country_en);
+    }
+
+    return translated;
 }

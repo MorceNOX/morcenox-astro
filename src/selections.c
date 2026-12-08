@@ -42,6 +42,7 @@
 #include "number_helper.h"
 #include "db-utils.h"
 #include "directions.h"
+#include "fuso-horario.h"
 
 
 int show_confirm_yesno(const char *name, const char *text) {
@@ -333,11 +334,338 @@ int show_confirm_yesno(const char *name, const char *text) {
     }
 
     // Limpa a tela antes de fechar o popup
+    werase(pop_shadow);
+    wnoutrefresh(pop_shadow);
+    werase(pop_win);
+    wnoutrefresh(pop_win);
+    
+    doupdate();
+    
     delwin(pop_win);
     delwin(pop_shadow);
-           
+
+    touchwin(stdscr);
+
+    refresh();
+               
     return confirmado;
 }
+
+
+
+
+int show_confirm_yesno_win(WINDOW *win, WINDOW *shadow, const char *name, const char *text) {
+
+    int term_w, term_h;
+    getmaxyx(stdscr, term_h, term_w);
+
+    int w1 = get_visual_width(name);
+    int w2 = get_visual_width(text);
+    int width = (w1 > w2 ? w1 + 4 : w2 + 4);
+
+    int pop_w = width + 4 > 54 ? width + 4 : 54;
+    int pop_h = 8;
+    int pop_x = (term_w - pop_w) / 2;
+    int pop_y = (term_h - pop_h) / 2;
+
+    WINDOW *pop_win = newwin(pop_h, pop_w, pop_y, pop_x);
+    WINDOW *pop_shadow = newwin(pop_h, pop_w, pop_y + 1, pop_x + 1);
+
+    nodelay(pop_win, FALSE);
+    keypad(pop_win, TRUE);
+    //curs_set(0);
+
+    // Desenha sombra
+    werase(pop_shadow);
+    wbkgd(pop_shadow, COLOR_PAIR(24));
+    wnoutrefresh(pop_shadow);
+
+    // Configura e desenha a estrutura fixa da janela principal
+    werase(pop_win);
+    wbkgd(pop_win, COLOR_PAIR(26) | FLAGS);
+    wattron(pop_win, COLOR_PAIR(27) | A_BOLD);
+    box(pop_win, 0, 0);
+
+    const char *title = _(" CONFIRM ");
+
+    mvwprintw(pop_win, 0, (pop_w - get_visual_width(title)) / 2, title);
+    wattroff(pop_win, COLOR_PAIR(27) | A_BOLD);
+
+    mvwprintw(pop_win, 2, 4, "%s", text);
+    mvwprintw(pop_win, 3, 4, "%s", name);
+
+    int botao_focado = 0; // 0 = Confirmar, 1 = Cancelar
+    int confirmado = 0;
+    int ch;
+
+    mousemask(BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
+    mouseinterval(100);
+
+    while (1) {
+        // Redesenha os botões dinamicamente com base no foco
+        // Botão CONFIRM
+        int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+        wattron(pop_win, attr_confirm);
+        mvwprintw(pop_win, 5, 8, _("    YES    "));
+        wattroff(pop_win, attr_confirm);
+
+        wattron(pop_win, COLOR_PAIR(26));
+        mvwprintw(pop_win, 5, 19, "▖");
+        mvwprintw(pop_win, 6, 9,    "▀▀▀▀▀▀▀▀▀▀▘");
+        wattroff(pop_win, COLOR_PAIR(26));
+
+        // Botão CANCEL
+        int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+        wattron(pop_win, attr_cancel);
+        mvwprintw(pop_win, 5, pop_w - 17, _("    NO    "));
+        wattroff(pop_win, attr_cancel);
+
+        wattron(pop_win, COLOR_PAIR(26));
+        mvwprintw(pop_win, 5, pop_w - 7, "▖");
+        mvwprintw(pop_win, 6, pop_w - 16,    "▀▀▀▀▀▀▀▀▀▘");
+        wattroff(pop_win, COLOR_PAIR(26));
+
+        wnoutrefresh(pop_win);
+        doupdate();
+
+        ch = wgetch(pop_win);
+
+        if (ch == KEY_LEFT || ch == KEY_RIGHT) {
+            // Alterna o foco entre os dois botões (0 vira 1, 1 vira 0)
+            botao_focado = 1 - botao_focado;
+        } 
+        else if (ch == 10) { // ENTER
+            // Se der Enter no Confirm, retorna 1. Se for no Cancel, retorna 0.
+            confirmado = (botao_focado == 0) ? 1 : 0;
+
+            if (confirmado) {
+                mvwprintw(pop_win, 5, 8, "            ");
+                            
+                int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+                wattron(pop_win, attr_confirm);
+                mvwprintw(pop_win, 6, 9, _("    YES    "));
+                wattroff(pop_win, attr_confirm);
+
+                wnoutrefresh(pop_win);                    
+                doupdate();
+                napms(125);
+
+                attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+                wattron(pop_win, attr_confirm);
+                mvwprintw(pop_win, 5, 8, _("    YES    "));
+                wattroff(pop_win, attr_confirm);
+        
+                wattron(pop_win, COLOR_PAIR(26));
+                mvwprintw(pop_win, 5, 19, "▖");
+                mvwprintw(pop_win, 6, 9,    "▀▀▀▀▀▀▀▀▀▀▘ ");
+                wattroff(pop_win, COLOR_PAIR(26));
+
+                wnoutrefresh(pop_win);                    
+                doupdate();
+                napms(125);
+            }
+            else {
+                mvwprintw(pop_win, 5, pop_w - 17, "           ");
+
+                int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+                wattron(pop_win, attr_cancel);
+                mvwprintw(pop_win, 6, pop_w - 16, _("    NO    "));
+                wattroff(pop_win, attr_cancel);
+
+                wnoutrefresh(pop_win);                    
+                doupdate();
+                napms(125);
+
+                attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+                wattron(pop_win, attr_cancel);
+                mvwprintw(pop_win, 5, pop_w - 17, _("    NO    "));
+                wattroff(pop_win, attr_cancel);
+
+                wattron(pop_win, COLOR_PAIR(26));
+                mvwprintw(pop_win, 5, pop_w - 7, "▖");
+                mvwprintw(pop_win, 6, pop_w -16,    "▀▀▀▀▀▀▀▀▀▘ ");
+                wattroff(pop_win, COLOR_PAIR(26));
+        
+                wnoutrefresh(pop_win);                    
+                doupdate();
+                napms(125);
+
+                
+            }
+            break;
+        } 
+        else if (ch == 'n' || ch == 'N' || ch == 27) { // Atalhos para cancelar direto
+            mvwprintw(pop_win, 5, pop_w - 17, "           ");
+
+            int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+            wattron(pop_win, attr_cancel);
+            mvwprintw(pop_win, 6, pop_w - 16, _("    NO    "));
+            wattroff(pop_win, attr_cancel);
+
+            wnoutrefresh(pop_win);                    
+            doupdate();
+            napms(125);
+
+            attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+            wattron(pop_win, attr_cancel);
+            mvwprintw(pop_win, 5, pop_w - 17, _("    NO    "));
+            wattroff(pop_win, attr_cancel);
+
+            wattron(pop_win, COLOR_PAIR(26));
+            mvwprintw(pop_win, 5, pop_w - 7, "▖");
+            mvwprintw(pop_win, 6, pop_w -16,    "▀▀▀▀▀▀▀▀▀▘ ");
+            wattroff(pop_win, COLOR_PAIR(26));
+    
+            wnoutrefresh(pop_win);                    
+            doupdate();
+            napms(125);
+
+            confirmado = 0;
+            break;
+        }
+        else if (ch == 'y' || ch == 'Y') { // Atalho para confirmar direto
+            mvwprintw(pop_win, 5, 8, "            ");
+                            
+            int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+            wattron(pop_win, attr_confirm);
+            mvwprintw(pop_win, 6, 9, _("    YES    "));
+            wattroff(pop_win, attr_confirm);
+
+            wnoutrefresh(pop_win);                    
+            doupdate();
+            napms(125);
+
+            attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+            wattron(pop_win, attr_confirm);
+            mvwprintw(pop_win, 5, 8, _("    YES    "));
+            wattroff(pop_win, attr_confirm);
+    
+            wattron(pop_win, COLOR_PAIR(26));
+            mvwprintw(pop_win, 5, 19, "▖");
+            mvwprintw(pop_win, 6, 9,    "▀▀▀▀▀▀▀▀▀▀▘ ");
+            wattroff(pop_win, COLOR_PAIR(26));
+
+            wnoutrefresh(pop_win);                    
+            doupdate();
+            napms(125);
+
+            confirmado = 1;
+            break;
+        }
+        else if (ch == KEY_MOUSE) {
+            MEVENT event;
+            if (getmouse(&event) == OK) {
+                // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA pop_win
+                int linha_clique_janela = event.y - getbegy(pop_win);
+                int col_clique_janela = event.x - getbegx(pop_win);
+                
+                // 2. Define matematicamente as coordenadas exatas onde o botão "OK" reside
+                int linha_botao = 5;
+                int col_inicio_botao_ok = 9;
+                int col_fim_botao_ok = col_inicio_botao_ok + 11;
+                
+                int col_inicio_botao_cancel = pop_w - 17;
+                int col_fim_botao_cancel = col_inicio_botao_cancel + 11;
+
+                // 3. Verifica se o clique acertou a "caixa" (bounding box) do botão OK
+                if (linha_clique_janela == linha_botao) {
+                    
+                    // 🌟 CASO 1: Clicou exatamente no YES
+                    if (col_clique_janela >= col_inicio_botao_ok && col_clique_janela < col_fim_botao_ok) {                        
+                        botao_focado = 0;
+                        if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
+                            mvwprintw(pop_win, 5, 8, "            ");
+                            
+                            int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+                            wattron(pop_win, attr_confirm);
+                            mvwprintw(pop_win, 6, 9, _("    YES    "));
+                            wattroff(pop_win, attr_confirm);
+
+                            wnoutrefresh(pop_win);                    
+                            doupdate();
+                            napms(125);
+
+                            attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+                            wattron(pop_win, attr_confirm);
+                            mvwprintw(pop_win, 5, 8, _("    YES    "));
+                            wattroff(pop_win, attr_confirm);
+                    
+                            wattron(pop_win, COLOR_PAIR(26));
+                            mvwprintw(pop_win, 5, 19, "▖");
+                            mvwprintw(pop_win, 6, 9,    "▀▀▀▀▀▀▀▀▀▀▘ ");
+                            wattroff(pop_win, COLOR_PAIR(26));
+
+                            wnoutrefresh(pop_win);                    
+                            doupdate();
+                            napms(125);
+
+                            confirmado = 1;
+                            break; 
+                        }
+                    }
+                    // 🌟 CASO 2: Clicou exatamente no NO
+                    else if (col_clique_janela >= col_inicio_botao_cancel && col_clique_janela < col_fim_botao_cancel) {                        
+                        botao_focado = 1;
+                        if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
+                            mvwprintw(pop_win, 5, pop_w - 17, "           ");
+
+                            int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+                            wattron(pop_win, attr_cancel);
+                            mvwprintw(pop_win, 6, pop_w - 16, _("    NO    "));
+                            wattroff(pop_win, attr_cancel);
+
+                            wnoutrefresh(pop_win);                    
+                            doupdate();
+                            napms(125);
+
+                            attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(36) | A_REVERSE | A_BOLD) : (COLOR_PAIR(23));
+                            wattron(pop_win, attr_cancel);
+                            mvwprintw(pop_win, 5, pop_w - 17, _("    NO    "));
+                            wattroff(pop_win, attr_cancel);
+
+                            wattron(pop_win, COLOR_PAIR(26));
+                            mvwprintw(pop_win, 5, pop_w - 7, "▖");
+                            mvwprintw(pop_win, 6, pop_w -16,    "▀▀▀▀▀▀▀▀▀▘ ");
+                            wattroff(pop_win, COLOR_PAIR(26));
+                    
+                            wnoutrefresh(pop_win);                    
+                            doupdate();
+                            napms(125);
+
+                            confirmado = 0;
+                            break; 
+                        }
+                    }
+                    // Se clicar na linha 5 mas no espaço vazio, o código ignora e não fecha o pop-up!
+                }
+            }                
+        }
+    }
+
+    // Limpa a tela antes de fechar o popup
+    werase(pop_shadow);
+    wnoutrefresh(pop_shadow);
+    werase(pop_win);
+    wnoutrefresh(pop_win);
+    
+    doupdate();
+    
+    delwin(pop_win);
+    delwin(pop_shadow);
+
+    touchwin(stdscr);
+    refresh();
+
+    touchwin(shadow);
+    wrefresh(shadow);
+    touchwin(win);
+    wrefresh(win);
+               
+    return confirmado;
+}
+
+
+
 
 
 
@@ -626,8 +954,19 @@ int show_confirm_delete_popup(const char *name) {
     }
 
     // Limpa a tela antes de fechar o popup
+    werase(pop_shadow);
+    wnoutrefresh(pop_shadow);
+    werase(pop_win);
+    wnoutrefresh(pop_win);
+    
+    doupdate();
+
     delwin(pop_win);
     delwin(pop_shadow);
+
+    touchwin(stdscr);
+
+    refresh();
            
     return confirmado;
 }
@@ -774,9 +1113,19 @@ void show_alert_popup(const char *txt_line1, const char *txt_line2) {
 
         
     }
+    werase(pop_shadow);
+    wnoutrefresh(pop_shadow);
+    werase(pop_win);
+    wnoutrefresh(pop_win);
+    
+    doupdate();
 
     delwin(pop_win);
     delwin(pop_shadow);
+
+    touchwin(stdscr);
+
+    refresh();
            
 }
 
@@ -4380,6 +4729,286 @@ int select_gender() {
 
 
 
+
+int select_calendar_mode() {
+    int cal_id = CAL_AUTO;
+    int confirmado = 0;
+    int key;
+
+    unsigned short term_w = 80, term_h = 24;
+    getmaxyx(stdscr, term_h, term_w);
+    
+    int w_width = 50, w_height = 10;
+    WINDOW *win = newwin(w_height, w_width, (term_h - w_height)/2, (term_w - w_width)/2);
+    WINDOW *shadow = newwin(w_height, w_width, (term_h - w_height)/2 + 1, (term_w - w_width)/2 + 1);
+    
+    keypad(win, TRUE);
+    curs_set(0); // Oculta o cursor piscante
+
+    int botao_focado = 0;
+
+    mousemask(BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
+    mouseinterval(100);
+
+    while (!confirmado) {
+        // Renderiza sombra (Usando seu par de cor 4 ou 9 dependendo do seu setup)
+        werase(shadow);
+        wattron(shadow, COLOR_PAIR(24)); 
+        box(shadow, 0, 0);
+        wattroff(shadow, COLOR_PAIR(24));
+        wnoutrefresh(shadow);
+
+        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
+        werase(win);
+        wattron(win, COLOR_PAIR(22));
+        wbkgd(win, COLOR_PAIR(22) | FLAGS);
+        box(win, 0, 0);
+        
+        wattron(win, A_BOLD);
+        const char *title = _(" Calendar Selection ");
+        mvwprintw(win, 0, (w_width - get_visual_width(title)) / 2, title);
+        wattroff(win, A_BOLD);
+
+        int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+        wattron(win, attr_confirm);
+        mvwprintw(win, 6, 9, _("[  CONFIRM  ]"));
+        wattroff(win, attr_confirm);
+
+        wattron(win, COLOR_PAIR(57));
+        mvwprintw(win, 6, 22, "▖");
+        mvwprintw(win, 7, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+        wattroff(win, COLOR_PAIR(57));
+
+        // Botão CANCEL
+        int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+        wattron(win, attr_cancel);
+        mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
+        wattroff(win, attr_cancel);
+
+        wattron(win, COLOR_PAIR(57));
+        mvwprintw(win, 6, 40, "▖");
+        mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+        wattroff(win, COLOR_PAIR(57));
+        
+        
+        mvwprintw(win, w_height - 2, 3, _("Use [↑/↓] to adjust. [Enter] to confirm."));
+        mvwprintw(win, w_height - 1, 3, _("[ESC] to cancel."));
+        wattroff(win, COLOR_PAIR(22));
+
+        // Renderiza o campo gênero destacado (Pares de cor 3 ou 8)
+        wattron(win, COLOR_PAIR(23) | A_BOLD | A_REVERSE);
+
+        const char *cal_text = _("Calendar");
+        mvwprintw(win, 2, 14, "  %s: %3s  ", cal_text, (cal_id == CAL_AUTO)?_("Auto"):((cal_id == CAL_GREGORIANO)?_("Gregorian"):_("Julian")));
+        wattroff(win, COLOR_PAIR(23) | A_BOLD | A_REVERSE);
+
+        wnoutrefresh(win);
+
+        doupdate();
+
+        key = wgetch(win);
+
+        switch (key) {
+            case KEY_LEFT:
+            case KEY_RIGHT:
+                botao_focado = 1 - botao_focado;
+                break;
+            case KEY_UP:
+                if (cal_id < 3) cal_id++;
+                if (cal_id > 2) cal_id = 0;
+                break;
+            case KEY_DOWN:
+                cal_id--;
+                if (cal_id < 0) cal_id = 2;
+                break;
+            case 10: // ENTER
+                if (botao_focado == 0) {
+                    mvwprintw(win, 6, 9, "              ");
+                    int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                    wattron(win, attr_confirm);
+                    mvwprintw(win, 7, 10, _("[  CONFIRM  ]"));
+                    wattroff(win, attr_confirm);
+
+                    wnoutrefresh(win);
+                    doupdate();
+                    napms(125);
+
+                    attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                    wattron(win, attr_confirm);
+                    mvwprintw(win, 6, 9, _("[  CONFIRM  ]"));
+                    wattroff(win, attr_confirm);
+        
+                    wattron(win, COLOR_PAIR(57));
+                    mvwprintw(win, 6, 22, "▖");
+                    mvwprintw(win, 7, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+                    wattroff(win, COLOR_PAIR(57));
+
+                    wnoutrefresh(win);
+                    doupdate();
+                    napms(125);
+
+                    confirmado = 1;
+                } else {
+                    mvwprintw(win, 6, 28, "             ");
+                                
+                    int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                    wattron(win, attr_cancel);
+                    mvwprintw(win, 7, 29, _("[  CANCEL  ]"));
+                    wattroff(win, attr_cancel);
+
+                    wnoutrefresh(win);
+                    doupdate();
+                    napms(125);
+
+                    attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                    wattron(win, attr_cancel);
+                    mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
+                    wattroff(win, attr_cancel);
+        
+                    wattron(win, COLOR_PAIR(57));
+                    mvwprintw(win, 6, 40, "▖");
+                    mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                    wattroff(win, COLOR_PAIR(57));
+
+                    wnoutrefresh(win);
+                    doupdate();
+                    napms(125);
+
+                    delwin(win);
+                    delwin(shadow);
+                    return -1;
+                }
+                break;
+            case 27: // ESC
+                mvwprintw(win, 6, 28, "             ");
+                                    
+                int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                wattron(win, attr_cancel);
+                mvwprintw(win, 7, 29, _("[  CANCEL  ]"));
+                wattroff(win, attr_cancel);
+
+                wnoutrefresh(win);
+                doupdate();
+                napms(125);
+
+                attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                wattron(win, attr_cancel);
+                mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
+                wattroff(win, attr_cancel);
+
+                wattron(win, COLOR_PAIR(57));
+                mvwprintw(win, 6, 40, "▖");
+                mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                wattroff(win, COLOR_PAIR(57));
+
+                wnoutrefresh(win);
+                doupdate();
+                napms(125);
+
+                delwin(win);
+                delwin(shadow);
+                return -1;
+            case KEY_MOUSE:
+                MEVENT event;
+                if (getmouse(&event) == OK) {
+                    // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
+                    int linha_clique_janela = event.y - getbegy(win);
+                    int col_clique_janela = event.x - getbegx(win);
+                    
+                    // 2. Define matematicamente as coordenadas exatas onde o botão "OK" reside
+                    int linha_botao = 6;
+                    int col_inicio_botao_ok = 9;
+                    int col_fim_botao_ok = col_inicio_botao_ok + 13;
+                    
+                    int col_inicio_botao_cancel = 28;
+                    int col_fim_botao_cancel = col_inicio_botao_cancel + 12;
+
+                    // 3. Verifica se o clique acertou a "caixa" (bounding box) do botão OK
+                    if (linha_clique_janela == linha_botao) {
+                        
+                        // 🌟 CASO 1: Clicou exatamente no YES
+                        if (col_clique_janela >= col_inicio_botao_ok && col_clique_janela < col_fim_botao_ok) {                        
+                            botao_focado = 0;
+                            if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
+                                mvwprintw(win, 6, 9, "              ");
+                                int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                                wattron(win, attr_confirm);
+                                mvwprintw(win, 7, 10, _("[  CONFIRM  ]"));
+                                wattroff(win, attr_confirm);
+
+                                wnoutrefresh(win);
+                                doupdate();
+                                napms(125);
+
+                                attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                                wattron(win, attr_confirm);
+                                mvwprintw(win, 6, 9, _("[  CONFIRM  ]"));
+                                wattroff(win, attr_confirm);
+                    
+                                wattron(win, COLOR_PAIR(57));
+                                mvwprintw(win, 6, 22, "▖");
+                                mvwprintw(win, 7, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+                                wattroff(win, COLOR_PAIR(57));
+
+                                wnoutrefresh(win);
+                                doupdate();
+                                napms(125);
+
+
+                                confirmado = 1;
+                                break; 
+                            }
+                        }
+                        // 🌟 CASO 2: Clicou exatamente no NO
+                        else if (col_clique_janela >= col_inicio_botao_cancel && col_clique_janela < col_fim_botao_cancel) { 
+                            if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) { 
+                                mvwprintw(win, 6, 28, "             ");
+                                
+                                int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                                wattron(win, attr_cancel);
+                                mvwprintw(win, 7, 29, _("[  CANCEL  ]"));
+                                wattroff(win, attr_cancel);
+
+                                wnoutrefresh(win);
+                                doupdate();
+                                napms(125);
+
+
+                                attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                                wattron(win, attr_cancel);
+                                mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
+                                wattroff(win, attr_cancel);
+                    
+                                wattron(win, COLOR_PAIR(57));
+                                mvwprintw(win, 6, 40, "▖");
+                                mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                                wattroff(win, COLOR_PAIR(57));
+
+                                wnoutrefresh(win);
+                                doupdate();
+                                napms(125);
+
+                                delwin(win);
+                                delwin(shadow);
+                                return -1;
+                            }
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    delwin(win);
+    delwin(shadow);
+    return cal_id;
+}
+
+
+
+
+
+
 int select_location_type(char *type) {
     int type_id = 2;
     int confirmado = 0;
@@ -4759,10 +5388,18 @@ DateEdition selecionar_data() {
         wattroff(win, COLOR_PAIR(22));
 
         // Validação simples de ano bissexto para o mês de Fevereiro
-        if ((dt.ano % 4 == 0 && dt.ano % 100 != 0) || (dt.ano % 400 == 0)) {
-            max_dias[1] = 29;
+        if (dt.ano <= 1923) {
+            if ((dt.ano % 4 == 0)) {
+                max_dias[1] = 29;
+            } else {
+                max_dias[1] = 28;
+            }
         } else {
-            max_dias[1] = 28;
+            if ((dt.ano % 4 == 0 && dt.ano % 100 != 0) || (dt.ano % 400 == 0)) {
+                max_dias[1] = 29;
+            } else {
+                max_dias[1] = 28;
+            }
         }
         if (dt.dia > max_dias[dt.mes - 1]) dt.dia = max_dias[dt.mes - 1];
 
@@ -5021,6 +5658,342 @@ DateEdition selecionar_data() {
 }
 
 
+
+
+
+DateEdition select_chart_date(int calendar_mode) {
+    //DataNascimento dt = {1850, 3, 15}; // Padrão inicial histórico
+    DataNascimento dt = {YY, MM, DD};
+    DataNascimento dt_prev = {YY, MM, DD};
+
+    DateEdition ed;
+    ed.date = dt;
+    ed.changed = 0;
+    
+    int campo_atual = 0; // 0=Ano, 1=Mês, 2=Dia
+    int key;
+    int data_confirmada = 0;
+
+    unsigned short term_w = 80, term_h = 24;
+    getmaxyx(stdscr, term_h, term_w); // Captura o tamanho do terminal atual
+    
+    int w_width = 50, w_height = 10;
+    WINDOW *win = newwin(w_height, w_width, (term_h - w_height)/2, (term_w - w_width)/2);
+    WINDOW *shadow = newwin(w_height, w_width, (term_h - w_height)/2 + 1, (term_w - w_width)/2 + 1);
+
+    werase(shadow);
+    wattron(shadow, COLOR_PAIR(24));
+    box(shadow, 0, 0);
+    wattroff(shadow, COLOR_PAIR(24));
+    wnoutrefresh(shadow);
+
+    wbkgd(win, COLOR_PAIR(22) | FLAGS);
+
+    keypad(win, TRUE);
+    nodelay(win, FALSE);
+
+    mousemask(BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
+    mouseinterval(100);
+
+    int botao_focado = 0;
+
+    //curs_set(0); // Oculta o cursor piscante para navegação visual
+
+    int max_dias[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    while (!data_confirmada) {
+        
+        werase(win);
+        wattron(win, COLOR_PAIR(22));
+        box(win, 0, 0);
+        
+        wattron(win, A_BOLD);
+        const char *title = _(" Date ");
+        mvwprintw(win, 0, (w_width - get_visual_width(title)) / 2, title);
+        wattroff(win, A_BOLD);
+        
+        mvwprintw(win, w_height - 2, 2, _("Use [←↓↑→] to ajust. [Enter] confirm."));
+        mvwprintw(win, w_height - 1, 2, _("[ESC] Cancel."));
+        wattroff(win, COLOR_PAIR(22));
+
+        // Validação simples de ano bissexto para o mês de Fevereiro
+        if ((dt.ano <= 1923 && calendar_mode == CAL_AUTO) || calendar_mode == CAL_JULIANO) {
+            if ((dt.ano % 4 == 0)) {
+                max_dias[1] = 29;
+            } else {
+                max_dias[1] = 28;
+            }
+        } else {
+            if ((dt.ano % 4 == 0 && dt.ano % 100 != 0) || (dt.ano % 400 == 0)) {
+                max_dias[1] = 29;
+            } else {
+                max_dias[1] = 28;
+            }
+        }
+        if (dt.dia > max_dias[dt.mes - 1]) dt.dia = max_dias[dt.mes - 1];
+
+        // Renderização dos campos com destaque no selecionado
+        for (int i = 0; i < 3; i++) {
+            if (i == campo_atual) wattron(win, COLOR_PAIR(23) | A_BOLD | A_REVERSE);
+            else wattron(win, COLOR_PAIR(22));
+
+            const char *yt = _("Year");
+            const char *mt = _("Month");
+            const char *dayt = _("Day");
+
+            if (i == 0) mvwprintw(win, 2, 5, " %s: %04d ", yt, dt.ano);
+            if (i == 1) mvwprintw(win, 2, 18, " %s: %02d ", mt, dt.mes);
+            if (i == 2) mvwprintw(win, 2, 29, " %s: %02d ", dayt, dt.dia);
+
+            if (i == campo_atual) wattroff(win, COLOR_PAIR(23) | A_BOLD | A_REVERSE);
+            else wattroff(win, COLOR_PAIR(22));
+
+            int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+            wattron(win, attr_confirm);
+            mvwprintw(win, 5, 9, _("[  CONFIRM  ]"));
+            wattroff(win, attr_confirm);
+
+            wattron(win, COLOR_PAIR(57));
+            mvwprintw(win, 5, 22, "▖");
+            mvwprintw(win, 6, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+            wattroff(win, COLOR_PAIR(57));
+
+            // Botão CANCEL
+            int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+            wattron(win, attr_cancel);
+            mvwprintw(win, 5, 28, _("[  CANCEL  ]"));
+            wattroff(win, attr_cancel);
+
+            wattron(win, COLOR_PAIR(57));
+            mvwprintw(win, 5, 40, "▖");
+            mvwprintw(win, 6, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+            wattroff(win, COLOR_PAIR(57));
+        }
+
+        wnoutrefresh(win);
+
+        doupdate();
+
+        key = wgetch(win);
+
+        switch (key) {
+            case KEY_LEFT:
+                campo_atual = (campo_atual - 1 + 3) % 3;
+                break;
+            case KEY_RIGHT:
+                campo_atual = (campo_atual + 1) % 3;
+                break;
+            case KEY_UP:
+                if (campo_atual == 0) dt.ano++;
+                if (campo_atual == 1) { dt.mes++; if(dt.mes > 12) dt.mes = 1; }
+                if (campo_atual == 2) { dt.dia++; if(dt.dia > max_dias[dt.mes - 1]) dt.dia = 1; }
+                break;
+            case KEY_DOWN:
+                if (campo_atual == 0) dt.ano--;
+                if (campo_atual == 1) { dt.mes--; if(dt.mes < 1) dt.mes = 12; }
+                if (campo_atual == 2) { dt.dia--; if(dt.dia < 1) dt.dia = max_dias[dt.mes - 1]; }
+                break;
+            case 10: // Enter
+                if (botao_focado == 0) {
+                    mvwprintw(win, 5, 9, "              ");
+                    int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                    wattron(win, attr_confirm);
+                    mvwprintw(win, 6, 10, _("[  CONFIRM  ]"));
+                    wattroff(win, attr_confirm);
+
+                    wnoutrefresh(win);
+                    doupdate();
+                    napms(125);
+
+                    attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                    wattron(win, attr_confirm);
+                    mvwprintw(win, 5, 9, _("[  CONFIRM  ]"));
+                    wattroff(win, attr_confirm);
+        
+                    wattron(win, COLOR_PAIR(57));
+                    mvwprintw(win, 5, 22, "▖");
+                    mvwprintw(win, 6, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+                    wattroff(win, COLOR_PAIR(57));
+
+                    wnoutrefresh(win);
+                    doupdate();
+                    napms(125);
+
+                    data_confirmada = 1;
+                    ed.date = dt;
+                    ed.changed = 1;
+                }
+                else {
+                    mvwprintw(win, 5, 28, "             ");
+                                
+                    int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                    wattron(win, attr_cancel);
+                    mvwprintw(win, 6, 29, _("[  CANCEL  ]"));
+                    wattroff(win, attr_cancel);
+
+                    wnoutrefresh(win);
+                    doupdate();
+                    napms(125);
+
+                    attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                    wattron(win, attr_cancel);
+                    mvwprintw(win, 5, 28, _("[  CANCEL  ]"));
+                    wattroff(win, attr_cancel);
+        
+                    wattron(win, COLOR_PAIR(57));
+                    mvwprintw(win, 5, 40, "▖");
+                    mvwprintw(win, 6, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                    wattroff(win, COLOR_PAIR(57));
+
+                    wnoutrefresh(win);
+                    doupdate();
+                    napms(125);
+
+                    delwin(win);
+                    delwin(shadow);
+                    ed.changed = -1;
+                    ed.date = dt_prev;
+                    return ed;  
+                }
+                break;
+            case 27: // ESC
+                mvwprintw(win, 5, 28, "             ");
+                                    
+                int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                wattron(win, attr_cancel);
+                mvwprintw(win, 6, 29, _("[  CANCEL  ]"));
+                wattroff(win, attr_cancel);
+
+                wnoutrefresh(win);
+                doupdate();
+                napms(125);
+
+                attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                wattron(win, attr_cancel);
+                mvwprintw(win, 5, 28, _("[  CANCEL  ]"));
+                wattroff(win, attr_cancel);
+
+                wattron(win, COLOR_PAIR(57));
+                mvwprintw(win, 5, 40, "▖");
+                mvwprintw(win, 6, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                wattroff(win, COLOR_PAIR(57));
+
+                wnoutrefresh(win);
+                doupdate();
+                napms(125);
+
+                delwin(win);
+                delwin(shadow);
+                ed.changed = -1;
+                ed.date = dt_prev;
+                return ed;
+            case KEY_MOUSE:
+                MEVENT event;
+                if (getmouse(&event) == OK) {
+                    // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
+                    int linha_clique_janela = event.y - getbegy(win);
+                    int col_clique_janela = event.x - getbegx(win);
+                    
+                    // 2. Define matematicamente as coordenadas exatas onde o botão "OK" reside
+                    int linha_botao = 5;
+                    int col_inicio_botao_ok = 9;
+                    int col_fim_botao_ok = col_inicio_botao_ok + 13;
+                    
+                    int col_inicio_botao_cancel = 28;
+                    int col_fim_botao_cancel = col_inicio_botao_cancel + 11;
+
+                    // 3. Verifica se o clique acertou a "caixa" (bounding box) do botão OK
+                    if (linha_clique_janela == linha_botao) {
+                        
+                        // 🌟 CASO 1: Clicou exatamente no YES
+                        if (col_clique_janela >= col_inicio_botao_ok && col_clique_janela < col_fim_botao_ok) {                        
+                            botao_focado = 0;
+                            if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
+                                mvwprintw(win, 5, 9, "              ");
+                                int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                                wattron(win, attr_confirm);
+                                mvwprintw(win, 6, 10, _("[  CONFIRM  ]"));
+                                wattroff(win, attr_confirm);
+
+                                wnoutrefresh(win);
+                                doupdate();
+                                napms(125);
+
+                                attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                                wattron(win, attr_confirm);
+                                mvwprintw(win, 5, 9, _("[  CONFIRM  ]"));
+                                wattroff(win, attr_confirm);
+                    
+                                wattron(win, COLOR_PAIR(57));
+                                mvwprintw(win, 5, 22, "▖");
+                                mvwprintw(win, 6, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+                                wattroff(win, COLOR_PAIR(57));
+
+                                wnoutrefresh(win);
+                                doupdate();
+                                napms(125);
+
+                                data_confirmada = 1;
+                                ed.date = dt;
+                                ed.changed = 1;
+                                break;
+                            }
+                        }
+                        // 🌟 CASO 2: Clicou exatamente no NO
+                        else if (col_clique_janela >= col_inicio_botao_cancel && col_clique_janela < col_fim_botao_cancel) { 
+                            if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) { 
+                                mvwprintw(win, 5, 28, "             ");
+                                
+                                int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                                wattron(win, attr_cancel);
+                                mvwprintw(win, 6, 29, _("[  CANCEL  ]"));
+                                wattroff(win, attr_cancel);
+
+                                wnoutrefresh(win);
+                                doupdate();
+                                napms(125);
+
+
+                                attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
+                                wattron(win, attr_cancel);
+                                mvwprintw(win, 5, 28, _("[  CANCEL  ]"));
+                                wattroff(win, attr_cancel);
+                    
+                                wattron(win, COLOR_PAIR(57));
+                                mvwprintw(win, 5, 40, "▖");
+                                mvwprintw(win, 6, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                                wattroff(win, COLOR_PAIR(57));
+
+                                wnoutrefresh(win);
+                                doupdate();
+                                napms(125);
+
+                                delwin(win);
+                                delwin(shadow);
+                                ed.changed = -1;
+                                ed.date = dt_prev;
+                                return ed;
+                            }
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    delwin(win);
+    delwin(shadow);
+    return ed;
+}
+
+
+
+
+
+
+
+
+
 HoraEdition selecionar_hora() {
     Hora hn = {HH, MIN, SEC};
     Hora hr_prev = {HH, MIN, SEC};
@@ -5038,7 +6011,7 @@ HoraEdition selecionar_hora() {
     getmaxyx(stdscr, term_h, term_w);
     
     // Dimensões da janela centralizada
-    int w_width = 50, w_height = 9;
+    int w_width = 50, w_height = 10;
     WINDOW *win = newwin(w_height, w_width, (term_h - w_height)/2, (term_w - w_width)/2);
     WINDOW *shadow = newwin(w_height, w_width, (term_h - w_height)/2 + 1, (term_w - w_width)/2 + 1);
 
@@ -9759,7 +10732,7 @@ int select_country(char *country_chart) {
     }
     
     // Get list of countries
-    char **countries = NULL;
+    CountryItem *countries = NULL;
     int country_count = 0;
     get_countries_from_db(&countries, &country_count);
     
@@ -9855,7 +10828,7 @@ int select_country(char *country_chart) {
             if (item_index < country_count) {
                 int attr = (item_index == selected_country_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                 wattron(country_win, attr);
-                mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index], 83 - get_visual_width(countries[item_index]), "");
+                mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index].display_name, 83 - get_visual_width(countries[item_index].display_name), "");
                 wattroff(country_win, attr);
             }
         }
@@ -9874,7 +10847,7 @@ int select_country(char *country_chart) {
         
         // Handle letter jumping
         if (isalpha(key)) {
-            int new_index = find_first_item_with_letter((const char**)countries, country_count, selected_country_index, key);
+            int new_index = find_first_country_with_letter(countries, country_count, selected_country_index, key);
             if (new_index != selected_country_index) {
                 selected_country_index = new_index;
                 // Adjust scroll offset to keep selected item visible
@@ -9948,7 +10921,8 @@ int select_country(char *country_chart) {
                     // ========================================================
                     if (linha_clique_janela == 0 && col_clique_janela >= col_inicio_fechar && col_clique_janela < col_fim_fechar) {
                         if (event.bstate & (BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_DOUBLE_CLICKED)) {
-                            free_string_array(countries, country_count);
+                            //free_string_array(countries, country_count);
+                            free_countries(countries, country_count);
                             delwin(country_win);
                             delwin(country_shadow);
                             close_database(db);
@@ -10049,7 +11023,8 @@ int select_country(char *country_chart) {
                 break;
             case 27: // ESC
                 // Cleanup and return
-                free_string_array(countries, country_count);
+                //free_string_array(countries, country_count);
+                free_countries(countries, country_count);
                 delwin(country_win);
                 delwin(country_shadow);
                 close_database(db);
@@ -10060,12 +11035,14 @@ int select_country(char *country_chart) {
     }
     
     // Get the selected country
-    const char *selected_country_name = countries[selected_country_index];
+    const char *selected_country_name = countries[selected_country_index].db_name;
+    
     snprintf(country_chart, 100, "%s", selected_country_name);
     
     close_database(db);
     
-    free_string_array(countries, country_count);
+    //free_string_array(countries, country_count);
+    free_countries(countries, country_count);
     delwin(country_win);
     delwin(country_shadow);
 
@@ -10085,7 +11062,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     }
     
     // Get list of countries
-    char **countries = NULL;
+    CountryItem *countries = NULL;
     int country_count = 0;
     get_countries_from_db(&countries, &country_count);
     
@@ -10184,7 +11161,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
             if (item_index < country_count) {
                 int attr = (item_index == selected_country_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                 wattron(country_win, attr);
-                mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index], menu_width - 5 - get_visual_width(countries[item_index]) - 1, "");
+                mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index].display_name, menu_width - 5 - get_visual_width(countries[item_index].display_name) - 1, "");
                 wattroff(country_win, attr);
             }
         }
@@ -10208,7 +11185,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         
         // Handle letter jumping
         if (isalpha(key)) {
-            int new_index = find_first_item_with_letter((const char**)countries, country_count, selected_country_index, key);
+            int new_index = find_first_country_with_letter(countries, country_count, selected_country_index, key);
             if (new_index != selected_country_index) {
                 selected_country_index = new_index;
                 // Adjust scroll offset to keep selected item visible
@@ -10282,7 +11259,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                     // ========================================================
                     if (linha_clique_janela == 0 && col_clique_janela >= col_inicio_fechar && col_clique_janela < col_fim_fechar) {
                         if (event.bstate & (BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_DOUBLE_CLICKED)) {
-                            free_string_array(countries, country_count);
+                            //free_string_array(countries, country_count);
+                            free_countries(countries, country_count);
                             delwin(country_win);
                             delwin(country_shadow);
                             close_database(db);
@@ -10357,7 +11335,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                         if (item_index < country_count) {
                                             int attr = (item_index == selected_country_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                             wattron(country_win, attr);
-                                            mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index], menu_width - 5 - get_visual_width(countries[item_index]) - 1, "");
+                                            mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index].display_name, menu_width - 5 - get_visual_width(countries[item_index].display_name) - 1, "");
                                             wattroff(country_win, attr);
                                         }
                                     }
@@ -10442,7 +11420,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                         if (item_index < country_count) {
                                             int attr = (item_index == selected_country_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                             wattron(country_win, attr);
-                                            mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index], menu_width - 5 - get_visual_width(countries[item_index]) - 1, "");
+                                            mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index].display_name, menu_width - 5 - get_visual_width(countries[item_index].display_name) - 1, "");
                                             wattroff(country_win, attr);
                                         }
                                     }
@@ -10588,7 +11566,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                         if (item_index < country_count) {
                                             int attr = (item_index == selected_country_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
                                             wattron(country_win, attr);
-                                            mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index], menu_width - 5 - get_visual_width(countries[item_index]) - 1, "");
+                                            mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index].display_name, menu_width - 5 - get_visual_width(countries[item_index].display_name) - 1, "");
                                             wattroff(country_win, attr);
                                         }
                                     }
@@ -10664,7 +11642,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                 break;
             case 27: // ESC
                 // Cleanup and return
-                free_string_array(countries, country_count);
+                //free_string_array(countries, country_count);
+                free_countries(countries, country_count);
                 delwin(country_win);
                 delwin(country_shadow);
                 close_database(db);
@@ -10679,7 +11658,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     drag_and_drop_off();
     
     // Get the selected country
-    const char *selected_country_name = countries[selected_country_index];
+    const char *selected_country_name = countries[selected_country_index].db_name;
+    const char *selected_country_display = countries[selected_country_index].display_name;
     
     //snprintf(country_chart, 100, "%s", selected_country_name);
 
@@ -10692,14 +11672,15 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     char location[100];
     memset(location, 0, 100);
 
-    set_location_filter(location, 100, selected_country_name);
+    set_location_filter(location, 100, selected_country_display);
     get_cities_from_db_filter(selected_country_name, &cities, &counties, &states, &city_count, location);
     
     if (city_count == 0) {
 
         show_alert_popup(_("No city found for this search criterion:"), location);
 
-        free_string_array(countries, country_count);
+        //free_string_array(countries, country_count);
+        free_countries(countries, country_count);
         free_string_array(cities, city_count);
         free_string_array(states, city_count);
         free_string_array(counties, city_count);
@@ -10905,7 +11886,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                     // ========================================================
                     if (linha_clique_janela == 0 && col_clique_janela >= col_inicio_fechar && col_clique_janela < col_fim_fechar) {
                         if (event.bstate & (BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_DOUBLE_CLICKED)) {
-                            free_string_array(countries, country_count);
+                            //free_string_array(countries, country_count);
+                            free_countries(countries, country_count);
                             free_string_array(cities, city_count);
                             free_string_array(states, city_count);
                             free_string_array(counties, city_count);
@@ -11363,7 +12345,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                 break;
             case 27: // ESC
                 // Cleanup and return                               
-                free_string_array(countries, country_count);
+                //free_string_array(countries, country_count);
+                free_countries(countries, country_count);
                 free_string_array(cities, city_count);
                 free_string_array(states, city_count);
                 free_string_array(counties, city_count);
@@ -11402,7 +12385,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         show_alert_popup(_("Failed to prepare statement:"), sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
         close_database(db);
-        free_string_array(countries, country_count);
+        //free_string_array(countries, country_count);
+        free_countries(countries, country_count);
         free_string_array(cities, city_count);
         free_string_array(states, city_count);
         free_string_array(counties, city_count);
@@ -11438,7 +12422,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         snprintf(tz_iana, sizeof(tz_iana), "%s", sqlite3_column_text(stmt, 7));
 
         snprintf(city_chart, 100, "%s", selected_city_name);
-        snprintf(country_chart, 100, "%s", country);
+        snprintf(country_chart, 100, "%s", translate_country(country));
+        //snprintf(country_chart, 100, "%s", country);
         snprintf(state_chart, 100, "%s", state);
         snprintf(county_chart, 100, "%s", county);
         snprintf(tz_iana_chart, 100, "%s", tz_iana);
@@ -11453,7 +12438,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
 
     if (!found) {
         show_alert_popup(_("Warning: City not found in database."), selected_city_name);
-        free_string_array(countries, country_count);
+        //free_string_array(countries, country_count);
+        free_countries(countries, country_count);
         free_string_array(cities, city_count);
         free_string_array(states, city_count);
         free_string_array(counties, city_count);
@@ -11470,7 +12456,8 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     sqlite3_finalize(stmt);
     close_database(db);
     
-    free_string_array(countries, country_count);
+    //free_string_array(countries, country_count);
+    free_countries(countries, country_count);
     free_string_array(cities, city_count);
     free_string_array(states, city_count);
     free_string_array(counties, city_count);

@@ -1026,51 +1026,127 @@ int get_sign_properties(int sign, PrimitiveProperties *props) {
 
 
 
-void get_countries_from_db(char ***countries, int *count) {
-     
-    sqlite3 *db;
-    int rc;
-    
-    db = open_database();
+static int compare_country_items(const void *a, const void *b) {
+    const CountryItem *item_a = (const CountryItem *)a;
+    const CountryItem *item_b = (const CountryItem *)b;
+    return strcoll(item_a->display_name, item_b->display_name);
+}
+
+void get_countries_from_db(CountryItem **countries, int *count) {
+    sqlite3 *db = open_database();
     if (!db) {
         fprintf(stderr, "Failed to open database in get_countries_from_db\n");
+        *count = 0;
+        *countries = NULL;
         return;
     }
-    
-    const char *sql_select = "SELECT DISTINCT country FROM cities ORDER BY country;";
+
+    const char *sql_select = "SELECT DISTINCT country FROM cities;";
     sqlite3_stmt *stmt;
-    rc = sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL);
-    
-    if (rc != SQLITE_OK) {
+    if (sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL) != SQLITE_OK) {
         close_database(db);
         *count = 0;
+        *countries = NULL;
         return;
     }
-    
-    // First pass: count rows
+
+    // 1. Conta quantos países distintos existem
     int row_count = 0;
     while (sqlite3_step(stmt) == SQLITE_ROW) {
         row_count++;
     }
-    
-    // Reset statement
+
     sqlite3_reset(stmt);
-    
-    // Allocate array
+
     *count = row_count;
-    *countries = malloc(row_count * sizeof(char*));
-    
-    // Second pass: fill array
+    if (row_count == 0) {
+        *countries = NULL;
+        sqlite3_finalize(stmt);
+        close_database(db);
+        return;
+    }
+
+    *countries = malloc(row_count * sizeof(CountryItem));
+
+    // 2. Preenche ambos os campos
     int index = 0;
     while (sqlite3_step(stmt) == SQLITE_ROW) {
-        const char *country = (const char*)sqlite3_column_text(stmt, 0);
-        (*countries)[index] = strdup(country);
+        const char *country_en = (const char *)sqlite3_column_text(stmt, 0);
+        const char *country_tr = translate_country(country_en);
+
+        (*countries)[index].db_name      = strdup(country_en ? country_en : "");
+        (*countries)[index].display_name = strdup(country_tr ? country_tr : "");
         index++;
     }
-    
+
     sqlite3_finalize(stmt);
     close_database(db);
+
+    // 3. Ordena pelo nome traduzido respeitando acentuação do locale ativo
+    if (row_count > 1) {
+        qsort(*countries, row_count, sizeof(CountryItem), compare_country_items);
+    }
 }
+
+void free_countries(CountryItem *countries, int count) {
+    if (!countries) return;
+    for (int i = 0; i < count; i++) {
+        free(countries[i].db_name);
+        free(countries[i].display_name);
+    }
+    free(countries);
+}
+
+
+
+
+
+
+// void get_countries_from_db(char ***countries, int *count) {
+     
+//     sqlite3 *db;
+//     int rc;
+    
+//     db = open_database();
+//     if (!db) {
+//         fprintf(stderr, "Failed to open database in get_countries_from_db\n");
+//         return;
+//     }
+    
+//     const char *sql_select = "SELECT DISTINCT country FROM cities ORDER BY country;";
+//     sqlite3_stmt *stmt;
+//     rc = sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL);
+    
+//     if (rc != SQLITE_OK) {
+//         close_database(db);
+//         *count = 0;
+//         return;
+//     }
+    
+//     // First pass: count rows
+//     int row_count = 0;
+//     while (sqlite3_step(stmt) == SQLITE_ROW) {
+//         row_count++;
+//     }
+    
+//     // Reset statement
+//     sqlite3_reset(stmt);
+    
+//     // Allocate array
+//     *count = row_count;
+//     *countries = malloc(row_count * sizeof(char*));
+    
+//     // Second pass: fill array
+//     int index = 0;
+//     while (sqlite3_step(stmt) == SQLITE_ROW) {
+//         const char *country = (const char*)sqlite3_column_text(stmt, 0);
+//         (*countries)[index] = strdup(country);
+//         index++;
+//     }
+    
+//     sqlite3_finalize(stmt);
+//     close_database(db);
+// }
 
 
 

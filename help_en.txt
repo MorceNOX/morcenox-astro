@@ -492,8 +492,10 @@ The selection boxes appear in the following sequence:
 3. The gender of the native; or neuter for non personal charts.
 
 4. Country (Select from the scrolling list).
+   From version v1.58.0 onwards, the Country name will be displayed according to the selected language for the interface. 
 
 5. City (Select from the scrolling list; the County, when exists, and the State/Province/Region are displayed in the 2nd column to help you distinguish homonymous cities).
+   Note: Unlike country names, city names are presented using English-language spelling, while retaining any original diacritical marks where applicable. For example, if you wish to generate a map for someone born in Munich, Germany, select "Germany" for the country and "Munich" for the city. For countries where the language uses an alphabet other than the Latin script, the location is provided according to its standard transliteration.
 
 6. Timezone (TZ) (Displays the timezone from the cities database; you may confirm or manually type a new one). Actually this is shown only for reference, because the program always calculates the correct timezone for the selected city (From version v1.40.0 onwards it is automatically selected and the dialog does not appear aanymore). (Deprecated since version v1.40.0).
 

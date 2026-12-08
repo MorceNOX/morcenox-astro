@@ -22,6 +22,11 @@
 #ifndef HELPER_H
 #define HELPER_H
 
+typedef struct {
+    char *db_name;       // Nome original
+    char *display_name;  // Nome traduzido (ex: "Alemanha") -> vai para a tela e qsort
+} CountryItem;
+
 
 typedef enum {
     SCROLLBAR_YES,
@@ -98,6 +103,7 @@ unsigned short get_terminal_height(void);
 void draw_centered_text(WINDOW *win, int y, int x, int available_width, const char *text, int attr);
 void trim(char *str);
 int find_first_item_with_letter(const char **items, int count, int start_index, char letter);
+int find_first_country_with_letter(CountryItem *items, int count, int start_index, char letter);
 int find_first_item_with_letter_offset(const char **items, int count, int start_index, char letter, int offset);
 int calculate_max_display_items(int menu_height);
 void draw_scrolled_menu(WINDOW *win, const char **items, int count, int selected, int start_index, int max_items);

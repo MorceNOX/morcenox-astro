@@ -497,10 +497,10 @@ As caixas de seleção aparecem na seguinte sequência:
 3. O gênero do nativo; ou neutro para mapas não pessoais.
 
 4. País (Selecione da lista rolável).
-   Obs: Para facilitar a internacionalização dos bancos de dados de localidades, os nomes dos países estão em inglês. Portanto, se quiser, por exemplo, gerar uma mapa para alguém nascido na Alemanha, procure por Germany; se no Reino Unido, procure por United Kingdom, etc.
+   A partir da versão v1.58.0, ao selecionar Português como idioma da interface, os nomes dos países estarão automaticamente grafados em português do Brasil para facilitar a busca e manter compatibilidade com o layout traduzido. Se usar a interface em inglês os nomes dos países serão exibidos em inglês.
 
 5. Cidade (Digite um fragmento do nome da localidade desejada e selecione da lista rolável que aparecerá em seguida, filtrada pelo fragmento de texto digitado; o Condado, quando aplicável, e o Estado/Província/Região são exibidos na 2ª coluna para ajudar a distinguir cidades homônimas).
-   Obs: Diferentemente dos países, o nome das cidades, condados e estados estão grafados de acordo com a pronúncia local, incluindo-se os acentos diacríticos quando for o caso. Por exemplo, se quiser gerar uma mapa para alguém nascido na Polônia em Varsóvia, procure Poland para o país e Warsaw para a cidade. Em países de língua cujo alfabeto seja diferente do latino, a localidade estará grafada de acordo com a devida transliteração.
+   Obs: Diferentemente dos países, o nome das cidades estão grafados de acordo com a escrita inglesa, mas incluindo-se os acentos diacríticos, quando for o caso. Por exemplo, se quiser gerar uma mapa para alguém nascido na Alemanha em Munique, procure Alemanha para o país e Munich para a cidade. Em países de língua cujo alfabeto seja diferente do latino, a localidade estará grafada de acordo com a devida transliteração.
 
 6. Fuso Horário (TZ) (Exibe o fuso horário da cidade). Na verdade, isso é exibido apenas para referência, porque o programa sempre calcula o fuso horário correto para a cidade selecionada. (Esta opção tornou-se obsoleta da versão v1.40.0 em diante, e não será exibida).
 
@@ -1226,7 +1226,7 @@ A tabela mostra a distância em graus, permitindo que você meça a força de ca
 
 Uma letra 'a' ou 's' é mostrada no lado direito do símbolo do aspecto, indicando se o aspecto é aplicativo ou separativo. Se o aspecto é exato (partil) nenhuma letra é exibida e o símbolo do aspecto aparece destacado.
 
-A codificação por cores indica a qualidade do aspecto: Verde (favorável: trígono, sextil e conjunção com benéficos), vermelho (desfavorável: oposição, quadratura e conjunção com benéficos) ou magenta (fatores específicos: conjunção).
+A codificação por cores indica a qualidade do aspecto: Verde (favorável: trígono, sextil e conjunção com benéficos), vermelho (desfavorável: oposição, quadratura e conjunção com maléficos) ou magenta (fatores específicos: conjunção).
 
 Nota 1: Você pode controlar o orbe planetário no menu "Configurações".
 

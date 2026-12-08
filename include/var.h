@@ -22,6 +22,7 @@
 #include <sqlite3.h>
 #include <libintl.h>
 #include <stdbool.h>
+#include <ncursesw/curses.h>
 #include "zonedetect.h"
 
 #ifndef LOCALEDIR
@@ -30,7 +31,7 @@
 
 
 
-#define CURRENT_DB_SCHEMA_VERSION 3
+#define CURRENT_DB_SCHEMA_VERSION 4
 
 
 
@@ -49,6 +50,13 @@
 #define TIME_KEY_KEPLER                            6
 #define TIME_KEY_TRUE_SOLAR_ARC_RA                 7
 #define TIME_KEY_TRUE_SOLAR_ARC_RA_BIRTHDAY        8
+
+
+
+typedef struct {
+    const char *db_name;
+    const char *short_en;
+} ShortCountryMap;
 
 
 typedef enum {
@@ -98,6 +106,8 @@ extern double ELEV;
 
 extern bool USAR_COORDENADAS;
 extern bool QUICK_CHART;
+
+extern int CALENDAR_MODE;
 
 extern char CHART_NAME[100];
 extern char MESSAGE[100];
@@ -151,6 +161,10 @@ extern int STAR_PROM;
 extern const double MAX_ORB_PARAN;
 extern const double ORB_PARAN_EXACT;
 
+extern WINDOW *shadow_bar;
+extern WINDOW *bar_win;
+
 void update_interface_language();
+const char *translate_country(const char *country_en);
 
 #endif

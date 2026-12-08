@@ -34,6 +34,8 @@ typedef struct {
 } CidadeVizinha;
 
 
+
+
 void save_ram_to_disk(sqlite3 *mem_db);
 sqlite3* open_database();
 void persistir_no_disco();
@@ -53,13 +55,15 @@ int buscar_cidade_mais_proxima_pais(double lat_busca, double lon_busca, double r
 int get_data_from_nearest_city(double lat_busca, double lon_busca, char *pais, CidadeVizinha *resultado);
 int get_country_code(char *country, char *country_code);
 void free_string_array(char **array, int count);
+void free_countries(CountryItem *countries, int count);
 int save_city();
 int get_coordinates(char *city, char *country, char *state,char *county, double *lat, double *lon, double *elev, double *tz_offset, char *tz_iana);
 int get_sign_properties(int sign, PrimitiveProperties *props);
 int get_planet_properties(int id, PrimitiveProperties *props);
 void get_cities_from_db(const char *country, char ***cities, char ***counties, char ***states, int *count);
 void get_cities_from_db_filter(const char *country, char ***cities, char ***counties, char ***states, int *count, char *location);
-void get_countries_from_db(char ***countries, int *count);
+//void get_countries_from_db(char ***countries, int *count);
+void get_countries_from_db(CountryItem **countries, int *count);
 int get_planet_orbis(int planet_ids[], double planet_orbis[], char planet_symbols[][10], int max_planets);
 int get_rulers(char *sign_symbol, int *n_ruler, int *n_exalted, int *n_exile, int *n_fall, int *n_tri1, int *n_tri2, int *n_tri3);
 int get_planet_symbol(int id, char **symbol);

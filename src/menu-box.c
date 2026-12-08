@@ -648,8 +648,8 @@ void run_database_migrations(const char *db_path) {
             break;
         }
 
-        compactar_e_otimizar_banco(global_db);
-        save_ram_to_disk(global_db);
+        //compactar_e_otimizar_banco(global_db);
+        //save_ram_to_disk(global_db);
         
         free(sql_buf);
     }
@@ -664,6 +664,43 @@ void run_database_migrations(const char *db_path) {
 
 
 
+typedef enum {
+    DATA_VALIDA = 0,
+    ERRO_BISSEXTO_GREGORIANO, // Ex: 29/02/1900 em país já gregoriano
+    ERRO_DIA_SUPRIMIDO_REFORMA // Ex: 10/10/1582 em país católico ou 10/09/1752 em Londres
+} StatusValidacaoData;
+
+StatusValidacaoData validar_data_com_localidade(int ano, int mes, int dia, int corte_aaaammdd, int modo_calendar) {
+    int gregflag = determinar_calendario_swe(ano, mes, dia, modo_calendar, corte_aaaammdd);
+
+    // 1. Valida 29 de fevereiro com o calendário real daquela localidade
+    if (mes == 2 && dia == 29) {
+        bool bissexto = (gregflag == SE_JUL_CAL)
+            ? (ano % 4 == 0)
+            : ((ano % 4 == 0 && ano % 100 != 0) || (ano % 400 == 0));
+
+        if (!bissexto) {
+            return ERRO_BISSEXTO_GREGORIANO;
+        }
+    }
+
+    // 2. Valida o "buraco" da reforma (apenas no modo automático)
+    // Como a reforma sempre pulou de 10 a 13 dias, qualquer data no calendário Gregoriano
+    // dentro dos primeiros dias do corte cujo equivalente juliano ainda estava no passado
+    // (ou vice-versa) pode ser detectada via Swiss Ephemeris:
+    if (modo_calendar == CAL_AUTO) {
+        double jd = swe_julday(ano, mes, dia, 12.0, gregflag);
+        // Converte de volta no calendário que deveria estar vigente naquele JD
+        double corte_jd = corte_aaaammdd_para_jd(corte_aaaammdd);
+        int flag_real_no_jd = (jd < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+
+        if (flag_real_no_jd != gregflag) {
+            return ERRO_DIA_SUPRIMIDO_REFORMA;
+        }
+    }
+
+    return DATA_VALIDA;
+}
 
 
 
@@ -684,10 +721,14 @@ void set_data() {
     char location[100];
     char country_code[10];
 
-    DataNascimento dt;
-    DateEdition ed = selecionar_data();
+    //int calendar_mode = select_calendar_mode();
+    //if (calendar_mode < 0) return;
+    int calendar_mode = CAL_AUTO;
 
-    if (!ed.changed) {
+    DataNascimento dt;
+    DateEdition ed = select_chart_date(calendar_mode);
+
+    if (!ed.changed || ed.changed < 0) {
         ativar_arrasto_mouse();
         flushinp();
         return;
@@ -895,11 +936,174 @@ void set_data() {
                     touchwin(bar_win);
                     wnoutrefresh(bar_win);
                     doupdate();
+
+
+
+                    int corte = obter_corte_gregoriano_por_tz(TZ_IANA);
+                    int gregflag = determinar_calendario_swe(YY, MM, DD, CAL_AUTO, corte);
+
+                    if (MM == 2 && DD == 29) {
+                        bool bissexto = (gregflag == SE_JUL_CAL)
+                            ? (YY % 4 == 0)
+                            : ((YY % 4 == 0 && YY % 100 != 0) || (YY % 400 == 0));
+                
+                        while ((MM == 2 && DD == 29) && !bissexto) {
+                            if (!show_confirm_yesno_win(bar_win, shadow_bar, _("Select the date again?"), _("The chosen year is not a leap year!"))) {
+                                                                                               
+                                touchwin(stdscr);
+                                wnoutrefresh(stdscr);
+                                doupdate();
+
+                                touchwin(shadow_bar);
+                                wnoutrefresh(shadow_bar);
+                                touchwin(bar_win);
+                                wnoutrefresh(bar_win);
+                                doupdate(); 
+
+                                strncpy(CITY, city_bkp, 100);
+                                strncpy(COUNTRY, country_bkp, 100);
+                                strncpy(STATE, state_bkp, 100);
+                                strncpy(COUNTY, county_bkp, 100);
+                                strncpy(TZ_IANA, tz_iana_bkp, 100);
+                                TZ_OFFSET = tz_offset_bkp;
+                                YY = yy_bkp;
+                                MM = mm_bkp;
+                                DD = dd_bkp;
+                                HH = hh_bkp;
+                                MIN = min_bkp;
+                                SEC = sec_bkp;
+                                GENDER = gender_bkp;
+                                snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Data have not been changed."));
+            
+                                return;
+                            }
+                            gregflag = determinar_calendario_swe(YY, MM, DD, CAL_AUTO, corte);
+                            ed = select_chart_date(gregflag == SE_GREG_CAL ? CAL_GREGORIANO : CAL_JULIANO);
+                            if (ed.changed < 0) {
+                                strncpy(CITY, city_bkp, 100);
+                                strncpy(COUNTRY, country_bkp, 100);
+                                strncpy(STATE, state_bkp, 100);
+                                strncpy(COUNTY, county_bkp, 100);
+                                strncpy(TZ_IANA, tz_iana_bkp, 100);
+                                TZ_OFFSET = tz_offset_bkp;
+                                YY = yy_bkp;
+                                MM = mm_bkp;
+                                DD = dd_bkp;
+                                HH = hh_bkp;
+                                MIN = min_bkp;
+                                SEC = sec_bkp;
+                                GENDER = gender_bkp;
+                                snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Data have not been changed."));
+
+                                touchwin(stdscr);
+                                wnoutrefresh(stdscr);
+                                doupdate();
+                                
+                                touchwin(shadow_bar);
+                                wnoutrefresh(shadow_bar);
+                                touchwin(bar_win);
+                                wnoutrefresh(bar_win);
+                                doupdate(); 
+            
+                                return;
+                            }
+                            if (ed.changed) {
+                                dt = ed.date;
+
+                                DD = dt.dia;
+                                MM = dt.mes;
+                                YY = dt.ano;
+
+                                bissexto = (gregflag == SE_JUL_CAL)
+                                            ? (YY % 4 == 0)
+                                            : ((YY % 4 == 0 && YY % 100 != 0) || (YY % 400 == 0));
+                            }
+                        }
+                    }
+                    if (calendar_mode == CAL_AUTO) {
+                        double jd = swe_julday(YY, MM, DD, 12.0, gregflag);                        
+                        double corte_jd = corte_aaaammdd_para_jd(corte);
+                        int flag_real_no_jd = (jd < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+                
+                        while (flag_real_no_jd != gregflag) {
+                            if (!show_confirm_yesno_win(bar_win, shadow_bar, _("Select the date again?"), _("Invalid date! (It was suppressed during calendar transition)"))) {
+                                
+                                touchwin(stdscr);
+                                wnoutrefresh(stdscr);
+                                doupdate();
+                                
+                                touchwin(shadow_bar);
+                                wnoutrefresh(shadow_bar);
+                                touchwin(bar_win);
+                                wnoutrefresh(bar_win);
+
+                                doupdate();
+
+                                strncpy(CITY, city_bkp, 100);
+                                strncpy(COUNTRY, country_bkp, 100);
+                                strncpy(STATE, state_bkp, 100);
+                                strncpy(COUNTY, county_bkp, 100);
+                                strncpy(TZ_IANA, tz_iana_bkp, 100);
+                                TZ_OFFSET = tz_offset_bkp;
+                                YY = yy_bkp;
+                                MM = mm_bkp;
+                                DD = dd_bkp;
+                                HH = hh_bkp;
+                                MIN = min_bkp;
+                                SEC = sec_bkp;
+                                GENDER = gender_bkp;
+                                snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Data have not been changed."));
+            
+                                return;
+                            }
+                            ed = select_chart_date(gregflag == SE_GREG_CAL ? CAL_GREGORIANO : CAL_JULIANO);
+                            if (ed.changed < 0) {
+                                strncpy(CITY, city_bkp, 100);
+                                strncpy(COUNTRY, country_bkp, 100);
+                                strncpy(STATE, state_bkp, 100);
+                                strncpy(COUNTY, county_bkp, 100);
+                                strncpy(TZ_IANA, tz_iana_bkp, 100);
+                                TZ_OFFSET = tz_offset_bkp;
+                                YY = yy_bkp;
+                                MM = mm_bkp;
+                                DD = dd_bkp;
+                                HH = hh_bkp;
+                                MIN = min_bkp;
+                                SEC = sec_bkp;
+                                GENDER = gender_bkp;
+                                snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Data have not been changed."));
+
+                                touchwin(stdscr);
+                                wnoutrefresh(stdscr);
+                                touchwin(shadow_bar);
+                                wnoutrefresh(shadow_bar);
+                                touchwin(bar_win);
+                                wnoutrefresh(bar_win);
+                                doupdate(); 
+            
+                                return;
+                            }
+                            if (ed.changed) {
+                                dt = ed.date;
+
+                                DD = dt.dia;
+                                MM = dt.mes;
+                                YY = dt.ano;
+                            
+                                jd = swe_julday(YY, MM, DD, 12.0, gregflag);                        
+                                corte_jd = corte_aaaammdd_para_jd(corte);
+                                flag_real_no_jd = (jd < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+                            }
+                        }
+                    }
+
     
                     set_chart_name(chart_name, sizeof(chart_name));
-                    
+
                     touchwin(stdscr);
                     wnoutrefresh(stdscr);
+                    doupdate();
+                    
                     touchwin(shadow_bar);
                     wnoutrefresh(shadow_bar);
                     touchwin(bar_win);
@@ -969,11 +1173,179 @@ void set_data() {
        
     }
     else {
+        int corte = obter_corte_gregoriano_por_tz(TZ_IANA);
+        int gregflag = determinar_calendario_swe(YY, MM, DD, CAL_AUTO, corte);
+
+        if (MM == 2 && DD == 29) {
+            bool bissexto = (gregflag == SE_JUL_CAL)
+                ? (YY % 4 == 0)
+                : ((YY % 4 == 0 && YY % 100 != 0) || (YY % 400 == 0));
+    
+            while ((MM == 2 && DD == 29) && !bissexto) {
+                if (!show_confirm_yesno_win(bar_win, shadow_bar, _("Select the date again?"), _("The chosen year is not a leap year!"))) {
+                    
+                    touchwin(stdscr);
+                    wnoutrefresh(stdscr);
+                    doupdate();
+                    
+                    touchwin(shadow_bar);
+                    wnoutrefresh(shadow_bar);
+                    touchwin(bar_win);
+                    wnoutrefresh(bar_win);
+                    doupdate();
+
+                    strncpy(CITY, city_bkp, 100);
+                    strncpy(COUNTRY, country_bkp, 100);
+                    strncpy(STATE, state_bkp, 100);
+                    strncpy(COUNTY, county_bkp, 100);
+                    strncpy(TZ_IANA, tz_iana_bkp, 100);
+                    TZ_OFFSET = tz_offset_bkp;
+                    YY = yy_bkp;
+                    MM = mm_bkp;
+                    DD = dd_bkp;
+                    HH = hh_bkp;
+                    MIN = min_bkp;
+                    SEC = sec_bkp;
+                    GENDER = gender_bkp;
+                    snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Data have not been changed."));
+
+                    return;
+                }
+                gregflag = determinar_calendario_swe(YY, MM, DD, CAL_AUTO, corte);
+                ed = select_chart_date(gregflag == SE_GREG_CAL ? CAL_GREGORIANO : CAL_JULIANO);
+
+                if (ed.changed < 0) {
+                    strncpy(CITY, city_bkp, 100);
+                    strncpy(COUNTRY, country_bkp, 100);
+                    strncpy(STATE, state_bkp, 100);
+                    strncpy(COUNTY, county_bkp, 100);
+                    strncpy(TZ_IANA, tz_iana_bkp, 100);
+                    TZ_OFFSET = tz_offset_bkp;
+                    YY = yy_bkp;
+                    MM = mm_bkp;
+                    DD = dd_bkp;
+                    HH = hh_bkp;
+                    MIN = min_bkp;
+                    SEC = sec_bkp;
+                    GENDER = gender_bkp;
+                    snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Data have not been changed."));
+
+                    wclear(stdscr);
+                    wrefresh(stdscr);
+
+                    touchwin(stdscr);
+                    wnoutrefresh(stdscr);
+                    doupdate();
+                                
+                    touchwin(shadow_bar);
+                    wnoutrefresh(shadow_bar);
+                    touchwin(bar_win);
+                    wnoutrefresh(bar_win);
+                    doupdate();
+
+                    return;
+                }
+                if (ed.changed) {
+                    dt = ed.date;
+
+                    DD = dt.dia;
+                    MM = dt.mes;
+                    YY = dt.ano;
+
+                    bissexto = (gregflag == SE_JUL_CAL)
+                                ? (YY % 4 == 0)
+                                : ((YY % 4 == 0 && YY % 100 != 0) || (YY % 400 == 0));
+                }
+            }
+        }
+        if (calendar_mode == CAL_AUTO) {
+            double jd = swe_julday(YY, MM, DD, 12.0, gregflag);                        
+            double corte_jd = corte_aaaammdd_para_jd(corte);
+            int flag_real_no_jd = (jd < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+    
+            while (flag_real_no_jd != gregflag) {
+                if (!show_confirm_yesno_win(bar_win, shadow_bar, _("Select the date again?"), _("Invalid date! (It was suppressed during calendar transition)"))) {
+                    
+                    touchwin(stdscr);
+                    wnoutrefresh(stdscr);
+                    doupdate();
+                                
+                    touchwin(shadow_bar);
+                    wnoutrefresh(shadow_bar);
+                    touchwin(bar_win);
+                    wnoutrefresh(bar_win);
+                    doupdate();
+
+                    strncpy(CITY, city_bkp, 100);
+                    strncpy(COUNTRY, country_bkp, 100);
+                    strncpy(STATE, state_bkp, 100);
+                    strncpy(COUNTY, county_bkp, 100);
+                    strncpy(TZ_IANA, tz_iana_bkp, 100);
+                    TZ_OFFSET = tz_offset_bkp;
+                    YY = yy_bkp;
+                    MM = mm_bkp;
+                    DD = dd_bkp;
+                    HH = hh_bkp;
+                    MIN = min_bkp;
+                    SEC = sec_bkp;
+                    GENDER = gender_bkp;
+                    snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Data have not been changed."));
+
+                    return;
+                }
+                gregflag = determinar_calendario_swe(YY, MM, DD, CAL_AUTO, corte);
+                ed = select_chart_date(gregflag == SE_GREG_CAL ? CAL_GREGORIANO : CAL_JULIANO);
+
+                if (ed.changed < 0) {
+                    strncpy(CITY, city_bkp, 100);
+                    strncpy(COUNTRY, country_bkp, 100);
+                    strncpy(STATE, state_bkp, 100);
+                    strncpy(COUNTY, county_bkp, 100);
+                    strncpy(TZ_IANA, tz_iana_bkp, 100);
+                    TZ_OFFSET = tz_offset_bkp;
+                    YY = yy_bkp;
+                    MM = mm_bkp;
+                    DD = dd_bkp;
+                    HH = hh_bkp;
+                    MIN = min_bkp;
+                    SEC = sec_bkp;
+                    GENDER = gender_bkp;
+                    snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Data have not been changed."));
+
+                    touchwin(stdscr);
+                    wnoutrefresh(stdscr);
+                    doupdate();
+                                
+                    touchwin(shadow_bar);
+                    wnoutrefresh(shadow_bar);
+                    touchwin(bar_win);
+                    wnoutrefresh(bar_win);
+                    doupdate();
+
+                    return;
+                }
+                if (ed.changed) {
+                    dt = ed.date;
+
+                    DD = dt.dia;
+                    MM = dt.mes;
+                    YY = dt.ano;
+                
+                    jd = swe_julday(YY, MM, DD, 12.0, gregflag);                        
+                    corte_jd = corte_aaaammdd_para_jd(corte);
+                    flag_real_no_jd = (jd < corte_jd) ? SE_JUL_CAL : SE_GREG_CAL;
+                }
+            }
+        }
+
+
         set_chart_name(chart_name, sizeof(chart_name));
         snprintf(CHART_NAME, sizeof(CHART_NAME), "%s", chart_name);
 
         touchwin(stdscr);
         wnoutrefresh(stdscr);
+        doupdate();
+                                
         touchwin(shadow_bar);
         wnoutrefresh(shadow_bar);
         touchwin(bar_win);

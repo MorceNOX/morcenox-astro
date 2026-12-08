@@ -75,6 +75,7 @@ typedef struct {
     int changed;
 } OptionsEdition;
 
+int show_confirm_yesno_win(WINDOW *win, WINDOW *shadow, const char *name, const char *text);
 int show_confirm_yesno(const char *name, const char *text);
 int show_confirm_delete_popup(const char *name);
 void show_alert_popup(const char *txt_line1, const char *txt_line2);
@@ -86,6 +87,8 @@ int set_elev();
 int set_elevation();
 int set_tz();
 int set_dst();
+int select_calendar_mode();
+DateEdition select_chart_date(int calendar_mode);
 int select_location_type(char *type);
 int set_location_filter(char *name, size_t max_length, const char *country);
 int set_location_name(char *chart_name, size_t max_length);

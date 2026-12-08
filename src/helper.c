@@ -41,6 +41,7 @@
 #include "planet_table.h"
 #include "directions.h"
 #include "fixed_stars.h"
+#include "db-utils.h"
 
 
 
@@ -1187,6 +1188,26 @@ int find_first_item_with_letter(const char **items, int count, int start_index, 
     for (int i = 0; i < start_index; i++) {
         if (items[i] && items[i][0] && 
             (tolower(items[i][0]) == tolower(letter))) {
+            return i;
+        }
+    }
+    return start_index; // Return current index if no match found
+}
+
+
+
+int find_first_country_with_letter(CountryItem *items, int count, int start_index, char letter) {
+    // Search from start_index onwards
+    for (int i = start_index; i < count; i++) {
+        if (items[i].display_name && items[i].display_name[0] && 
+            (tolower(items[i].display_name[0]) == tolower(letter))) {
+            return i;
+        }
+    }
+    // If not found from start_index, search from beginning
+    for (int i = 0; i < start_index; i++) {
+        if (items[i].display_name && items[i].display_name[0] && 
+            (tolower(items[i].display_name[0]) == tolower(letter))) {
             return i;
         }
     }
