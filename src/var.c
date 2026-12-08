@@ -195,15 +195,15 @@ void update_interface_language() {
 
 // Apenas os países onde a ISO 3166-1 só possui nome oficial longo (ou não existe, como Kosovo)
 static const ShortCountryMap SHORT_COUNTRIES[] = {
-    { "Brunei",                           N_("Brunei") },
-    { "Democratic Republic of the Congo", N_("DR Congo") },
-    { "Iran",                             N_("Iran") },
-    { "Kosovo",                           N_("Kosovo") },
-    { "Laos",                             N_("Laos") },
-    { "Micronesia",                       N_("Micronesia") },
-    { "Palestine",                        N_("Palestine") },
-    { "Russia",                           N_("Russia") },
-    { "Syria",                            N_("Syria") },
+    { "Brunei",                                  N_("Brunei") },
+    { "Congo, Democratic Republic of the",       N_("Congo DR") },
+    { "Iran",                                    N_("Iran") },
+    { "Kosovo",                                  N_("Kosovo") },
+    { "Laos",                                    N_("Laos") },
+    { "Micronesia",                              N_("Micronesia") },
+    { "Palestine",                               N_("Palestine") },
+    { "Russia",                                  N_("Russia") },
+    { "Syria",                                   N_("Syria") },
     { NULL, NULL }
 };
 
