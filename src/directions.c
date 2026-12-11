@@ -3596,7 +3596,6 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
     int max_linhas_exibicao = (table_height / 2) * 2 - 14;
     WINDOW *scroll_pad = newpad(3200, table_width - 8); 
 
-    // Desenha sombra e frame fixo de fundo
     wattron(shadow_win, COLOR_PAIR(9));
     box(shadow_win, 0, 0); 
     wattroff(shadow_win, COLOR_PAIR(9));
@@ -3605,15 +3604,14 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
     wbkgd(table_win, COLOR_PAIR(13) | FLAGS);
     wbkgd(scroll_pad, COLOR_PAIR(13) | FLAGS); 
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(table_win) - 4;
 
-    wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 0, col_fechar, "[");
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(table_win);
@@ -4560,6 +4558,7 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
     
     delwin(shadow_win);
     delwin(table_win);
+    delwin(scroll_pad);
     touchwin(stdscr);
     refresh();
 
@@ -5651,6 +5650,7 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
     
     delwin(shadow_win);
     delwin(table_win);
+    delwin(scroll_pad);
     touchwin(stdscr);
     refresh();
 

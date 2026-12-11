@@ -632,7 +632,7 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
         mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
     }
     
-    prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+    pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
     doupdate();
 
@@ -697,7 +697,7 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     }
 
@@ -729,7 +729,7 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     } else {
                                         break;
@@ -799,7 +799,7 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
                                     desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(aspects_win);
-                                    prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                    pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                     doupdate();
                                 }
     
@@ -838,7 +838,7 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
         wnoutrefresh(aspects_win);
     
         // Atualiza os frames da PAD na tela após o movimento de subida/descida
-        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
         doupdate();
     }
         
@@ -1045,7 +1045,7 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
     mvwaddstr(aspects_win, 3, table_width - 2, "▲");
     mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
     
-    prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+    pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
     doupdate();
 
@@ -1110,7 +1110,7 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     }
 
@@ -1142,7 +1142,7 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     } else {
                                         break;
@@ -1212,7 +1212,7 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
                                     desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(aspects_win);
-                                    prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                    pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                     doupdate();
                                 }
     
@@ -1251,7 +1251,7 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
         wnoutrefresh(aspects_win);
     
         // Atualiza os frames da PAD na tela após o movimento de subida/descida
-        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
         doupdate();
     }
         
@@ -1467,7 +1467,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
         mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
     }
 
-    prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+    pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
     doupdate();
 
@@ -1482,7 +1482,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
             wnoutrefresh(aspects_shadow);
             touchwin(aspects_win);  // Marca a janela da tabela para atualização total
             wnoutrefresh(aspects_win);
-            prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+            pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
             
             doupdate();
 
@@ -1498,7 +1498,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
             wnoutrefresh(aspects_shadow);
             touchwin(aspects_win);
             wnoutrefresh(aspects_win);
-            prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+            pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
             doupdate();
 
             drag_and_drop_on();
@@ -1514,7 +1514,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
             touchwin(aspects_win);
             wnoutrefresh(aspects_win);
 
-            prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+            pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
             
             doupdate();
 
@@ -1530,7 +1530,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
             wnoutrefresh(aspects_shadow);
             touchwin(aspects_win);
             wnoutrefresh(aspects_win);
-            prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+            pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
             
             doupdate();
 
@@ -1594,7 +1594,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
                                             desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                             wnoutrefresh(aspects_win);
-                                            prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                            pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                             doupdate();
                                         }
 
@@ -1626,7 +1626,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
                                             desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                             wnoutrefresh(aspects_win);
-                                            prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                            pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                             doupdate();
                                         } else {
                                             break;
@@ -1696,7 +1696,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     }
         
@@ -1735,7 +1735,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
             wnoutrefresh(aspects_win);
         
             // Atualiza os frames da PAD na tela após o movimento de subida/descida
-            prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+            pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
             doupdate();
         }
     }
@@ -2116,7 +2116,7 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
     mvwaddstr(aspects_win, 3, table_width - 2, "▲");
     mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
     
-    prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+    pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
     doupdate();
 
@@ -2181,7 +2181,7 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     }
 
@@ -2213,7 +2213,7 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     } else {
                                         break;
@@ -2283,7 +2283,7 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
                                     desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(aspects_win);
-                                    prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                    pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                     doupdate();
                                 }
     
@@ -2322,7 +2322,7 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
         wnoutrefresh(aspects_win);
     
         // Atualiza os frames da PAD na tela após o movimento de subida/descida
-        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
         doupdate();
     }
         
@@ -2531,7 +2531,7 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
         mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
     }
     
-    prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+    pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
     doupdate();
 
@@ -2596,7 +2596,7 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     }
 
@@ -2628,7 +2628,7 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     } else {
                                         break;
@@ -2698,7 +2698,7 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
                                     desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(aspects_win);
-                                    prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                    pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                     doupdate();
                                 }
     
@@ -2737,7 +2737,7 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
         wnoutrefresh(aspects_win);
     
         // Atualiza os frames da PAD na tela após o movimento de subida/descida
-        prefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+        pnoutrefresh(pad, offset_y + 1, 0, start_y + 4, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
         doupdate();
     }
         
@@ -3095,7 +3095,7 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
         mvwaddstr(aspects_win, 4 + altura_barra, table_width - 2, "▼");
     }
     
-    prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+    pnoutrefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
     doupdate();
 
@@ -3160,7 +3160,7 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     }
 
@@ -3192,7 +3192,7 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     } else {
                                         break;
@@ -3262,7 +3262,7 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
                                     desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(aspects_win);
-                                    prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                    pnoutrefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                     doupdate();
                                 }
     
@@ -3301,7 +3301,7 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
         wnoutrefresh(aspects_win);
     
         // Atualiza os frames da PAD na tela após o movimento de subida/descida
-        prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+        pnoutrefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
         doupdate();
     }
         
@@ -3530,7 +3530,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
     }
     
     
-    prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+    pnoutrefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
 
     doupdate();
 
@@ -3595,7 +3595,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     }
 
@@ -3627,7 +3627,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
                                         desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(aspects_win);
-                                        prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                         doupdate();
                                     } else {
                                         break;
@@ -3697,7 +3697,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
                                     desenhar_scrollbar3(aspects_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(aspects_win);
-                                    prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+                                    pnoutrefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
                                     doupdate();
                                 }
     
@@ -3736,7 +3736,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
         wnoutrefresh(aspects_win);
     
         // Atualiza os frames da PAD na tela após o movimento de subida/descida
-        prefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
+        pnoutrefresh(pad, offset_y + 2, 0, start_y + 5, start_x + 2, start_y + table_height - 4, start_x + table_width - 3);
         doupdate();
     }
         

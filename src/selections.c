@@ -9804,7 +9804,12 @@ int set_chart_name(char *name, size_t max_length) {
                                     w_buffer[0] = L'\0';
                                     w_len = 0;
                                     confirmado = 1;
-                                    break;
+
+                                    delwin(win);
+                                    delwin(shadow);
+                                    curs_set(0);
+
+                                    return 0;
                                 }
                             }
                         }
@@ -9873,7 +9878,12 @@ int set_chart_name(char *name, size_t max_length) {
                         w_buffer[0] = L'\0';
                         w_len = 0;
                         confirmado = 1;
-                        break;
+
+                        delwin(win);
+                        delwin(shadow);
+                        curs_set(0);
+
+                        return 0;
                     }
                     break;
                     
@@ -9906,6 +9916,13 @@ int set_chart_name(char *name, size_t max_length) {
                     w_buffer[0] = L'\0';
                     w_len = 0;
                     confirmado = 1;
+
+                    delwin(win);
+                    delwin(shadow);
+                    curs_set(0);
+
+                    return 0;
+
                     break;
                     
                 case 127: // Backspace emulado como DEL por terminais modernos

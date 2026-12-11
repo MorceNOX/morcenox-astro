@@ -25,7 +25,6 @@
 #include <math.h>
 #include <locale.h>
 #include <wchar.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
@@ -3091,7 +3090,7 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
     mvwaddstr(table_win, 3, table_width - 2, "▲");
     mvwaddstr(table_win, 4 + altura_barra, table_width - 2, "▼");
     
-    prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+    pnoutrefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
 
     doupdate();
 
@@ -3157,7 +3156,7 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
                                         desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(table_win);
-                                        prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                         doupdate();
                                     }
 
@@ -3190,7 +3189,7 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
                                         desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(table_win);
-                                        prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                         doupdate();
                                     } else {
                                         break;
@@ -3261,7 +3260,7 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
                                     desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(table_win);
-                                    prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+                                    pnoutrefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                     doupdate();
                                 }
     
@@ -3300,7 +3299,7 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
         wnoutrefresh(table_win);
     
         // Atualiza os frames da PAD na tela após o movimento de subida/descida
-        prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+        pnoutrefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
         doupdate();
     }
         
@@ -3444,7 +3443,7 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
     mvwaddstr(table_win, 3, table_width - 2, "▲");
     mvwaddstr(table_win, 4 + altura_barra, table_width - 2, "▼");
     
-    prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+    pnoutrefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
 
     doupdate();
 
@@ -3510,7 +3509,7 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
                                         desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(table_win);
-                                        prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                         doupdate();
                                     }
 
@@ -3543,7 +3542,7 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
                                         desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(table_win);
-                                        prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+                                        pnoutrefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                         doupdate();
                                     } else {
                                         break;
@@ -3614,7 +3613,7 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
                                     desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                     wnoutrefresh(table_win);
-                                    prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+                                    pnoutrefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                     doupdate();
                                 }
     
@@ -3653,7 +3652,7 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
         wnoutrefresh(table_win);
     
         // Atualiza os frames da PAD na tela após o movimento de subida/descida
-        prefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+        pnoutrefresh(pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
         doupdate();
     }
         
@@ -4030,7 +4029,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
     mvwaddstr(table_win, 3, table_width - 2, "▲");
     mvwaddstr(table_win, 4 + altura_barra, table_width - 2, "▼");
     
-    prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+    pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
 
     doupdate();
 
@@ -4051,11 +4050,10 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
             wnoutrefresh(shadow_win);
             touchwin(table_win);  
             wnoutrefresh(table_win);
-
-            doupdate();
-            
+                       
             // REDESENHO CRÍTICO DA PAD
-            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+            doupdate();
             drag_and_drop_on();
         }
         else if (ch == KEY_F(4)) {
@@ -4067,11 +4065,10 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
             wnoutrefresh(shadow_win);
             touchwin(table_win);  
             wnoutrefresh(table_win);
-
-            doupdate();
-            
+                      
             // REDESENHO CRÍTICO DA PAD
-            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+            doupdate();
             drag_and_drop_on();
         }
         else {
@@ -4137,7 +4134,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
                                             desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                             wnoutrefresh(table_win);
-                                            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+                                            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                             doupdate();
                                         }
 
@@ -4169,7 +4166,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
                                             desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
                                             
                                             wnoutrefresh(table_win);
-                                            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+                                            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                             doupdate();
                                         } else {
                                             break;
@@ -4239,7 +4236,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
                                         desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
                                             
                                         wnoutrefresh(table_win);
-                                        prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+                                        pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                         doupdate();
                                     }
         
@@ -4279,7 +4276,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
             wattroff(table_win, COLOR_PAIR(28) | flag);
             wnoutrefresh(table_win);
             
-            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
             doupdate();
         }
     }
@@ -4627,21 +4624,21 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
     mvwprintw(table_win, 2, 66, _("Gen/Sect/Quad"));
     mvwprintw(table_win, 2, 81, _("Orient"));
 
-    wattron(table_win, COLOR_PAIR(40) | A_DIM);
+    wattron(table_win, COLOR_PAIR(62) | A_BOLD);
     mvwprintw(table_win, 2, 89, _("Dec"));
-    wattroff(table_win, COLOR_PAIR(40) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(62) | A_BOLD);
 
-    wattron(table_win, COLOR_PAIR(12) | A_DIM);
+    wattron(table_win, COLOR_PAIR(12) | A_BOLD);
     mvwprintw(table_win, 2, 94, _("Term"));
-    wattroff(table_win, COLOR_PAIR(12) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(12) | A_BOLD);
 
-    wattron(table_win, COLOR_PAIR(7) | A_DIM);
+    wattron(table_win, COLOR_PAIR(84) | A_BOLD);
     mvwprintw(table_win, 2, 101, _("Trip"));
-    wattroff(table_win, COLOR_PAIR(7) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(84) | A_BOLD);
 
-    wattron(table_win, COLOR_PAIR(8) | A_DIM);        
+    wattron(table_win, COLOR_PAIR(8) | A_BOLD);        
     mvwprintw(table_win, 2, 109, _("Dom/Ex"));
-    wattroff(table_win, COLOR_PAIR(8) | A_DIM);        
+    wattroff(table_win, COLOR_PAIR(8) | A_BOLD);        
 
     mvwprintw(table_win, 2, 117, _("Mut.Rec"));
     wattroff(table_win, A_BOLD);
@@ -4742,9 +4739,9 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
         wattroff(scroll_pad, COLOR_PAIR(data.dignity_color_pair));
 
         // 7. Conformidade de Gênero / Seita / Quadrante
-        if (data.gender_match)   mvwprintw(scroll_pad, row_pad, c_sq, "✅");
-        if (data.sect_match)     mvwprintw(scroll_pad, row_pad, c_sq + 4, "✅");
-        if (data.quadrant_match) mvwprintw(scroll_pad, row_pad, c_sq + 8, "✅");
+        if (data.gender_match)   mvwprintw(scroll_pad, row_pad, c_sq, "✔️");
+        if (data.sect_match)     mvwprintw(scroll_pad, row_pad, c_sq + 4, "✔️");
+        if (data.quadrant_match) mvwprintw(scroll_pad, row_pad, c_sq + 8, "✔️");
 
         // 8. Orientalidade
         if (i > 0 && i < 12 - object_diff) {
@@ -4754,21 +4751,21 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
         }
 
         // 9. Sub-Regências
-        wattron(scroll_pad, COLOR_PAIR(40) | A_DIM);
+        wattron(scroll_pad, COLOR_PAIR(62) | A_BOLD);
         mvwprintw(scroll_pad, row_pad, c_dec_t + 1, "%s", data.decan);
-        wattroff(scroll_pad, COLOR_PAIR(40) | A_DIM);
+        wattroff(scroll_pad, COLOR_PAIR(62) | A_BOLD);
 
-        wattron(scroll_pad, COLOR_PAIR(12) | A_DIM);
+        wattron(scroll_pad, COLOR_PAIR(12) | A_BOLD);
         mvwprintw(scroll_pad, row_pad, c_trm + 2, "%s", data.term);
-        wattroff(scroll_pad, COLOR_PAIR(12) | A_DIM);
+        wattroff(scroll_pad, COLOR_PAIR(12) | A_BOLD);
 
-        wattron(scroll_pad, COLOR_PAIR(7) | A_DIM);
+        wattron(scroll_pad, COLOR_PAIR(84) | A_BOLD);
         mvwprintw(scroll_pad, row_pad, c_tri + 2, "%s", data.tri);
-        wattroff(scroll_pad, COLOR_PAIR(7) | A_DIM);
+        wattroff(scroll_pad, COLOR_PAIR(84) | A_BOLD);
 
-        wattron(scroll_pad, COLOR_PAIR(8) | A_DIM);
+        wattron(scroll_pad, COLOR_PAIR(8) | A_BOLD);
         mvwprintw(scroll_pad, row_pad, c_rul + 2, "%s", data.rulers_str);
-        wattroff(scroll_pad, COLOR_PAIR(8) | A_DIM);
+        wattroff(scroll_pad, COLOR_PAIR(8) | A_BOLD);
 
         mvwprintw(scroll_pad, row_pad, c_mut + 1, "%s", data.mutual_reception);
         
@@ -4803,7 +4800,7 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
     mvwaddstr(table_win, 3, table_width - 2, "▲");
     mvwaddstr(table_win, 4 + altura_barra, table_width - 2, "▼");
     
-    prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+    pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
 
     doupdate();
 
@@ -4824,10 +4821,8 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
             touchwin(table_win);  
             wnoutrefresh(table_win);
 
+            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
             doupdate();
-
-            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
-
             drag_and_drop_on();
         }
         else if (ch == KEY_F(3)) {
@@ -4840,9 +4835,8 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
             touchwin(table_win);  
             wnoutrefresh(table_win);
 
+            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
             doupdate();
-
-            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
             drag_and_drop_on();
         }
         else if (ch == KEY_F(4)) {
@@ -4854,10 +4848,9 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
             wnoutrefresh(shadow_win);
             touchwin(table_win);  
             wnoutrefresh(table_win);
-
+                      
+            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
             doupdate();
-            
-            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
             drag_and_drop_on();
         }
         else if (ch == KEY_F(5)) {
@@ -4869,10 +4862,9 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
             wnoutrefresh(shadow_win);
             touchwin(table_win);  
             wnoutrefresh(table_win);
-
+                       
+            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
             doupdate();
-            
-            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
             drag_and_drop_on();
         }
         else {
@@ -4939,7 +4931,7 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
                                             desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                             wnoutrefresh(table_win);
-                                            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+                                            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                             doupdate();
                                         }
 
@@ -4971,7 +4963,7 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
                                             desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
                                             
                                             wnoutrefresh(table_win);
-                                            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+                                            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                             doupdate();
                                         } else {
                                             break;
@@ -5041,7 +5033,7 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
                                         desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
                                             
                                         wnoutrefresh(table_win);
-                                        prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+                                        pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
                                         doupdate();
                                     }
         
@@ -5081,7 +5073,7 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
             wnoutrefresh(table_win);
                     
             // Atualiza os frames da PAD na tela após o movimento de subida/descida
-            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
+            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 3, start_x + table_width - 3);
             doupdate();
         }
     }
@@ -5432,7 +5424,7 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
     mvwaddstr(table_win, 3, table_width - 2, "▲");
     mvwaddstr(table_win, 4 + altura_barra, table_width - 2, "▼");
     
-    prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+    pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
 
     doupdate();
 
@@ -5503,7 +5495,7 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
                                         desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                         wnoutrefresh(table_win);
-                                        prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+                                        pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                         doupdate();
                                     }
 
@@ -5535,7 +5527,7 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
                                         desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
                                         
                                         wnoutrefresh(table_win);
-                                        prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+                                        pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                         doupdate();
                                     } else {
                                         break;
@@ -5605,7 +5597,7 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
                                     desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
                                         
                                     wnoutrefresh(table_win);
-                                    prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+                                    pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                     doupdate();
                                 }
     
@@ -5644,7 +5636,7 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
         wattroff(table_win, COLOR_PAIR(28) | flag);
         wnoutrefresh(table_win);
 
-        prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+        pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
         doupdate();
     }
     
@@ -6597,8 +6589,8 @@ void abrir_janela_interpretacao_horas(int regente_dia, int regente_hora, const c
 
         // --- 2. ENVIAR JANELAS PARA O BUFFER (Ordem correta de renderização) ---
         wnoutrefresh(border_win); 
-        // prefresh envia os dados do pad diretamente para a tela virtual
-        prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
+        // pnoutrefresh envia os dados do pad diretamente para a tela virtual
+        pnoutrefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
         doupdate(); // Executa a pintura unificada na tela física
 
         // --- 3. CAPTURA DE INPUT (Na border_win, não no pad) ---
@@ -6670,7 +6662,7 @@ void abrir_janela_interpretacao_horas(int regente_dia, int regente_hora, const c
                                         wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(border_win);
-                                        prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
+                                        pnoutrefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
                                         doupdate();
                                     }
 
@@ -6706,7 +6698,7 @@ void abrir_janela_interpretacao_horas(int regente_dia, int regente_hora, const c
                                         wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                         wnoutrefresh(border_win);
-                                        prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
+                                        pnoutrefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
                                         doupdate();
                                     } else {
                                         break;
@@ -6778,7 +6770,7 @@ void abrir_janela_interpretacao_horas(int regente_dia, int regente_hora, const c
                                     wattroff(border_win, COLOR_PAIR(28) | flag);
 
                                     wnoutrefresh(border_win);
-                                    prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
+                                    pnoutrefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
                                     doupdate();
                                 }
     
@@ -7879,7 +7871,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(37, COLOR_MAGENTA, 15);
         init_pair(38, 18, COLOR_WHITE);
         init_pair(39, 28, 211); // verde, magenta
-        init_pair(40, COLOR_YELLOW, TABLE_BKGD);
+        init_pair(40, 130, TABLE_BKGD); // amarelo escuro
         init_pair(41, 87, COLOR_BACK_2); // verde bem clarinho
 
         init_pair(51, 139, COLOR_BACK_1);
@@ -10994,11 +10986,28 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 break;
             case 'd':
             case 'D':
-                    show_dec = !show_dec;
-                    if (show_dec) {
-                        show_terms = false;
-                    }
-                    break;
+                show_dec = !show_dec;
+                if (show_dec) {
+                    show_terms = false;
+                }
+                break;
+            case 'e':
+            case 'E':
+                desativar_arrasto_mouse();
+                if (animated) {
+                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    wnoutrefresh(stdscr);
+                }
+                
+                LinhaTabelaEclipse lista_eclipse[50];
+                memset(lista_eclipse, 0, sizeof(lista_eclipse));
+
+                int total_itens_ecl = gerar_lista_eclipses_tabela(julian_day, jdSAN, geopos, cusps, 7, 7, lista_eclipse, 15);
+                display_tabela_eclipses(lista_eclipse, total_itens_ecl, TZ_IANA, corte, lon);
+
+                ativar_arrasto_mouse();
+                flushinp();
+                break;
             case 'h':
             case 'H':
                     house_div = !house_div;
@@ -11907,7 +11916,6 @@ void open_menu_tables(ContextoMenu *ctx) {
         mvwprintw(win, 0, col_fechar + 1, "✖");
         wattroff(win, COLOR_PAIR(color_pair) | A_BOLD);
         
-        // Draw options items with proper scrolling (idêntico ao seu loop do chart)
         for (int i = 0; i < max_display_items; i++) {
             int item_index = i + scroll_offset;
             if (item_index < total_opcoes) {
@@ -12042,7 +12050,7 @@ void open_menu_tables(ContextoMenu *ctx) {
                                     mvwprintw(win, 0, col_fechar + 1, "✖");
                                     wattroff(win, COLOR_PAIR(color_pair) | A_BOLD);
                                     
-                                    // Draw options items with proper scrolling (idêntico ao seu loop do chart)
+                                    // Draw options items with proper scrolling (idêntico ao loop do chart)
                                     for (int i = 0; i < max_display_items; i++) {
                                         int item_index = i + scroll_offset;
                                         if (item_index < total_opcoes) {

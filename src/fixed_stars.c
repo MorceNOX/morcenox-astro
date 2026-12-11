@@ -785,7 +785,7 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
         }
 
         wnoutrefresh(table_win);
-        prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+        pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
         doupdate();
 
         keypad(table_win, TRUE);
@@ -951,7 +951,7 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                                             wnoutrefresh(table_win);
 
                                             wnoutrefresh(table_win);
-                                            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+                                            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                             doupdate();
                                         } else {
                                             break;
@@ -1001,7 +1001,7 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                                             desenhar_scrollbar3(table_win, offset_y, row_pad, max_linhas_dados_visiveis, altura_barra, 3);
 
                                             wnoutrefresh(table_win);
-                                            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+                                            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                             doupdate();
                                         } else {
                                             break;
@@ -1068,7 +1068,7 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                                         }
                                     
                                         wnoutrefresh(table_win);
-                                        prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+                                        pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                         doupdate();
                                     }
                                     if ((event.bstate & BUTTON1_CLICKED) && !modo_arrasto_trilho) {
@@ -1104,7 +1104,7 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
                 wattroff(table_win, COLOR_PAIR(28) | flag);
                 
                 wnoutrefresh(table_win);
-                prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+                pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                 doupdate();
             }
         }
@@ -1626,7 +1626,7 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
             draw_heliacal_footer(table_win, table_height, table_width, offset_y, itens_visiveis, row_count);
 
             wnoutrefresh(table_win);
-            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
             doupdate();
 
             ch = wgetch(table_win);
@@ -1705,7 +1705,7 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
                                             wnoutrefresh(table_win);
 
                                             wnoutrefresh(table_win);
-                                            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+                                            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                             doupdate();
                                         } else {
                                             break;
@@ -1737,7 +1737,7 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
                                         
                                             wnoutrefresh(table_win);
 
-                                            prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+                                            pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                             doupdate();
                                         } else {
                                             break;
@@ -1789,7 +1789,7 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
                                         draw_heliacal_footer(table_win, table_height, table_width, offset_y, itens_visiveis, row_count);
 
                                         wnoutrefresh(table_win);
-                                        prefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
+                                        pnoutrefresh(scroll_pad, offset_y, 0, start_y + 4, start_x + 2, start_y + table_height - 5, start_x + table_width - 3);
                                         doupdate();
                                     }
                                     if ((event.bstate & BUTTON1_CLICKED) && !modo_arrasto_trilho) {
@@ -2251,7 +2251,7 @@ void abrir_janela_interpretacao_estrelas(
         mvwaddstr(border_win, 2 + visible_height, i_width - 2, "▼");
 
         wnoutrefresh(border_win);
-        prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
+        pnoutrefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
         doupdate();
 
         ch = wgetch(border_win);
@@ -2312,7 +2312,7 @@ void abrir_janela_interpretacao_estrelas(
                                         desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
 
                                         wnoutrefresh(border_win);
-                                        prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
+                                        pnoutrefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
                                         doupdate();
                                     } else {
                                         break;
@@ -2338,7 +2338,7 @@ void abrir_janela_interpretacao_estrelas(
                                         desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
 
                                         wnoutrefresh(border_win);
-                                        prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
+                                        pnoutrefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
                                         doupdate();
                                     } else {
                                         break;
@@ -2392,7 +2392,7 @@ void abrir_janela_interpretacao_estrelas(
                                     desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
 
                                     wnoutrefresh(border_win);
-                                    prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
+                                    pnoutrefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 2, i_start_x + i_width - 4);
                                     doupdate();
                                 }
 

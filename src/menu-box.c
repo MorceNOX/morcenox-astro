@@ -1390,7 +1390,10 @@ void save_chart() {
         return;
     }
 
-    set_chart_name(CHART_NAME, sizeof(CHART_NAME));                                
+    if (!set_chart_name(CHART_NAME, sizeof(CHART_NAME))) {
+        snprintf(MESSAGE, sizeof(MESSAGE), _("Chart not saved!"));
+        return;
+    }                                
 
     int confirm = show_confirm_yesno(CHART_NAME, _("Are you sure you want to SAVE the chart"));
     if (!confirm) {

@@ -320,6 +320,7 @@ void display_rising_times(PlotObject *plots, double tz_offset, int tipo_time);
 
 double get_hours_from_jd(double jd, double offset, int gregflag);
 void format_event_time(double jd, double offset, char *dest, size_t size_of_dest, int gregflag);
+void format_event_date_time(double jd, double offset, char *dest, size_t size_of_dest, int gregflag, int tipo_time);
 double calc_solar_time(double julian_day, double ut_hours, double lon);
 struct tm julian_day_para_struct_tm2(double jd, double corte);
 struct tm julian_day_para_struct_tm(double jd_retorno, int gregflag);

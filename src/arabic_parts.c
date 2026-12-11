@@ -703,9 +703,9 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
         mvwaddstr(table_win, 6 + max_linhas_exibicao + 1, table_width - 2, "▼");
         
         wnoutrefresh(table_win);
-        doupdate();
+        pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
 
-        prefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
+        doupdate();
 
         int ch = wgetch(table_win);
         switch (ch) {
@@ -837,7 +837,7 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                                         // Redesenho imediato
                                         desenhar_scrollbar(table_win, scroll_offset, row_pad, max_linhas_exibicao, 6);
                                         wnoutrefresh(table_win);
-                                        prefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
+                                        pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
                                         doupdate();
                                     } else {
                                         scroll_offset = 0;
@@ -880,7 +880,7 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                                         // Redesenho imediato
                                         desenhar_scrollbar(table_win, scroll_offset, row_pad, max_linhas_exibicao, 6);
                                         wnoutrefresh(table_win);
-                                        prefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
+                                        pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
                                         doupdate();
                                     } else {
                                         scroll_offset = max_scroll_y;
@@ -954,7 +954,7 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                                     }
                                     desenhar_scrollbar(table_win, scroll_offset, row_pad, max_linhas_exibicao, 6);
                                     wnoutrefresh(table_win);
-                                    prefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
+                                    pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
                                     doupdate();
                                 }
                                 if ((event.bstate & BUTTON1_CLICKED) && !modo_arrasto_trilho) {
@@ -978,6 +978,63 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                                 }
                             }
                             nodelay(table_win, FALSE);
+                        }
+                    }
+                    else {
+                        int pad_top_y    = start_y + 7;
+                        int pad_bottom_y = start_y + 7 + max_linhas_exibicao - 2;
+                        int pad_left_x   = start_x + 2;
+                        int pad_right_x  = start_x + table_width - 5;
+
+                        if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | BUTTON1_PRESSED)) {
+                            if (event.y >= pad_top_y && event.y <= pad_bottom_y &&
+                                event.x >= pad_left_x && event.x <= pad_right_x) {
+                                
+                                // Converte Y da tela para a linha interna do scroll_pad
+                                int linha_no_pad = scroll_offset + (event.y - pad_top_y);
+                                
+                                if (qtd_partes > 0) {
+                                    for (int i = 0; i < qtd_partes; i++) {
+                                        
+                                        int x = linha_inicio_registro[i];
+                                        
+                                        if (i + 1 < qtd_partes) {
+                                            x = linha_inicio_registro[i+1];
+                                        }
+
+                                        if (linha_inicio_registro[i] <= linha_no_pad && (x > linha_no_pad)) {
+                                            seletor_linha_atual = i;
+                                            break;
+                                        } else {
+                                            seletor_linha_atual = qtd_partes - 1;
+                                        }
+                                    }
+                                }
+                                //int idx_clicado  = linha_no_pad / 2;
+
+                                
+                
+                                //if (idx_clicado >= 0 && idx_clicado < qtd_partes) {
+                                    //seletor_linha_atual = idx_clicado;
+
+                                    // if (qtd_partes > 0) {
+                                    //     for (int i = 0; i < qtd_partes; i++) {
+    
+                                    //         if (linha_inicio_registro[i] >= scroll_offset) {
+                                    //             seletor_linha_atual = i;
+                                    //             break;
+                                    //         }
+                                    //     }
+                                    // }
+                
+                                    // Opcional: se clicar duas vezes (ou clicar em uma linha que JÁ estava selecionada), abre os detalhes
+                                    if (event.bstate & BUTTON1_DOUBLE_CLICKED) {
+                                        // if (!(lista[seletor_linha_atual].flags_ref & REF_MARCADOR_MAPA)) {
+                                        //     //abrir_janela_detalhes_eclipse(&lista[seletor_linha_atual]);
+                                        // }
+                                    }
+                                //}
+                            }
                         }
                     }
                 }
@@ -1221,10 +1278,10 @@ void display_arabic_parts_solar_natal_confrontation(ChartObject *obj, double *cu
         mvwaddstr(table_win, 6 + max_linhas_exibicao + 1, table_width - 2, "▼");
         
         wnoutrefresh(table_win);
+        pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
 
         doupdate();
 
-        prefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
 
         int ch = wgetch(table_win);
         switch (ch) {
@@ -1309,7 +1366,7 @@ void display_arabic_parts_solar_natal_confrontation(ChartObject *obj, double *cu
                                         // Redesenho imediato
                                         desenhar_scrollbar(table_win, scroll_offset, row_pad, max_linhas_exibicao, 6);
                                         wnoutrefresh(table_win);
-                                        prefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
+                                        pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
                                         doupdate();
                                     } else {
                                         scroll_offset = 0;
@@ -1352,7 +1409,7 @@ void display_arabic_parts_solar_natal_confrontation(ChartObject *obj, double *cu
                                         // Redesenho imediato
                                         desenhar_scrollbar(table_win, scroll_offset, row_pad, max_linhas_exibicao, 6);
                                         wnoutrefresh(table_win);
-                                        prefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
+                                        pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
                                         doupdate();
                                     } else {
                                         scroll_offset = max_scroll_y;
@@ -1426,7 +1483,7 @@ void display_arabic_parts_solar_natal_confrontation(ChartObject *obj, double *cu
                                     }
                                     desenhar_scrollbar(table_win, scroll_offset, row_pad, max_linhas_exibicao, 6);
                                     wnoutrefresh(table_win);
-                                    prefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
+                                    pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
                                     doupdate();
                                 }
                                 if ((event.bstate & BUTTON1_CLICKED) && !modo_arrasto_trilho) {
@@ -1450,6 +1507,33 @@ void display_arabic_parts_solar_natal_confrontation(ChartObject *obj, double *cu
                                 }
                             }
                             nodelay(table_win, FALSE);
+                        }
+                    }
+                    else {
+                        int pad_top_y    = start_y + 7;
+                        int pad_bottom_y = start_y + 7 + max_linhas_exibicao - 2;
+                        int pad_left_x   = start_x + 2;
+                        int pad_right_x  = start_x + table_width - 5;
+
+                        if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | BUTTON1_PRESSED)) {
+                            if (event.y >= pad_top_y && event.y <= pad_bottom_y &&
+                                event.x >= pad_left_x && event.x <= pad_right_x) {
+                                
+                                // Converte Y da tela para a linha interna do scroll_pad
+                                int linha_no_pad = scroll_offset + (event.y - pad_top_y);
+                                int idx_clicado  = linha_no_pad / 2;
+                
+                                if (idx_clicado >= 0 && idx_clicado < qtd_partes) {
+                                    seletor_linha_atual = idx_clicado;
+                
+                                    // Opcional: se clicar duas vezes (ou clicar em uma linha que JÁ estava selecionada), abre os detalhes
+                                    if (event.bstate & BUTTON1_DOUBLE_CLICKED) {
+                                        // if (!(lista[seletor_linha_atual].flags_ref & REF_MARCADOR_MAPA)) {
+                                        //     //abrir_janela_detalhes_eclipse(&lista[seletor_linha_atual]);
+                                        // }
+                                    }
+                                }
+                            }
                         }
                     }
                 }

@@ -712,7 +712,7 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon) {
         mvwaddstr(table_win, 2 + visible_height, table_width - 2, "▼");
 
         // prefresh envia os dados do pad diretamente para a tela virtual
-        prefresh(pad, pad_line_pos, 0, start_y + 1, start_x + 3, start_y + table_height - 3, start_x + table_width - 5);
+        pnoutrefresh(pad, pad_line_pos, 0, start_y + 1, start_x + 3, start_y + table_height - 3, start_x + table_width - 5);
         doupdate(); // Executa a pintura unificada na tela física
 
         // --- 3. CAPTURA DE INPUT (Na table_win, não no pad) ---
@@ -780,7 +780,7 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon) {
                                         desenhar_scrollbar(table_win, pad_line_pos, row_pad, visible_height, 1);
 
                                         wnoutrefresh(table_win);
-                                        prefresh(pad, pad_line_pos, 0, start_y + 1, start_x + 3, start_y + table_height - 3, start_x + table_width - 4);
+                                        pnoutrefresh(pad, pad_line_pos, 0, start_y + 1, start_x + 3, start_y + table_height - 3, start_x + table_width - 4);
                                         doupdate();
                                     }
 
@@ -813,7 +813,7 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon) {
                                         desenhar_scrollbar(table_win, pad_line_pos, row_pad, visible_height, 1);
 
                                         wnoutrefresh(table_win);
-                                        prefresh(pad, pad_line_pos, 0, start_y + 1, start_x + 3, start_y + table_height - 3, start_x + table_width - 4);
+                                        pnoutrefresh(pad, pad_line_pos, 0, start_y + 1, start_x + 3, start_y + table_height - 3, start_x + table_width - 4);
                                         doupdate();
                                     } else {
                                         break;
@@ -882,7 +882,7 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon) {
                                     desenhar_scrollbar(table_win, pad_line_pos, row_pad, visible_height, 1);
 
                                     wnoutrefresh(table_win);
-                                    prefresh(pad, pad_line_pos, 0, start_y + 1, start_x + 3, start_y + table_height - 3, start_x + table_width - 4);
+                                    pnoutrefresh(pad, pad_line_pos, 0, start_y + 1, start_x + 3, start_y + table_height - 3, start_x + table_width - 4);
                                     doupdate();
                                 }
     

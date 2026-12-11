@@ -306,6 +306,8 @@ Pressione Q ou ESC para retornar ao menu principal.
 • 0 - Motivação Primária
 
 • L - Mansão Lunar
+
+• E - Eclipses
    
  
  
@@ -1444,7 +1446,7 @@ Index 15: Almuten
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 15
 
@@ -1495,7 +1497,7 @@ Index 16: Temperamento
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 16
 
@@ -1558,7 +1560,7 @@ Index 17: Profecções Anuais
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 17
 
@@ -1598,7 +1600,7 @@ Index 18: Firdária
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 18
 
@@ -1638,7 +1640,7 @@ Index 19: Cronocratas Vitais: Hyleg & Alcochoden
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 19
 
@@ -1678,7 +1680,7 @@ Index 20: Ameaças Vitais: O Anareta
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 20
 
@@ -1712,7 +1714,7 @@ Index 21: Direções Primárias
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 21
 
@@ -1865,7 +1867,7 @@ Index 22: Partes Árabes
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 22
 
@@ -1930,7 +1932,7 @@ Index 23: Mente Natal & Análise Psicológica
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 23
 
@@ -1962,7 +1964,7 @@ Index 24: Retorno Solar
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 24
 
@@ -2066,7 +2068,7 @@ Index 25: Confronto Retorno Solar-Radix de Partes Árabes
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 25
 
@@ -2096,7 +2098,7 @@ Index 26: Motivação Primária
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 26
 
@@ -2217,12 +2219,14 @@ Index 28: Mansão Lunar
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 28
 
 • Mansão Lunar
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pressione [L] para abrir o módulo.
 
 Mansões Lunares (Manāzil al-Qamar)
 
@@ -2265,11 +2269,8 @@ Pressione ESC ou q (ou clique sobre o botão [X]) para sair do painel e voltar �
 
 
 
-
-
-
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 29: Licenças
+Index 29: Eclipses
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -2284,9 +2285,47 @@ Index 29: Licenças
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Pressione Q ou ESC para retornar ao menu principal.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 29
+
+• Eclipses
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pression [E] para abrir a tabela de Eclipses.
+  
+Neste módulo, você pode visualizar a data e o horário dos últimos eclipses e dos próximos, bem como verificar se o mapa atual corresponde a um eclipse.
+
+O painel também indica se a SAN coincidiu com um eclipse.
+
+O horário exibido refere-se ao momento do eclipse máximo.
+
+A tabela também mostra se o eclipse foi ou será visível no local do corrente mapa e, se o eclipse for solar, o seu percentual de obscurecimento.
+
+As cores permitem distinguir entre eclipses solares e lunares.
+
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Index 30: Licenças
+                    ▖  ▖        ▖ ▖▄▖▖▖TM           
+                    ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
+                    ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
+                                                    
+       ▄▄▄        ██████ ▄▄▄█████▓ ██▀███   ▒█████  
+      ▒████▄    ▒██    ▒ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒
+      ▒██  ▀█▄  ░ ▓██▄   ▒ ▓██░ ▒░▓██ ░▄█ ▒▒██░  ██▒
+      ░██▄▄▄▄██   ▒   ██▒░ ▓██▓ ░ ▒██▀▀█▄  ▒██   ██░
+       ▓█   ▓██▒▒██████▒▒  ▒██▒ ░ ░██▓ ▒██▒░ ████▓▒░
+       ▒▒   ▓▒█░▒ ▒▓▒ ▒ ░  ▒ ░░   ░ ▒▓ ░▒▓░░ ▒░▒░▒░ 
+        ▒   ▒▒ ░░ ░▒  ░ ░    ░      ░▒ ░ ▒░  ░ ▒ ▒░ 
+        ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
+            ░  ░      ░              ░         ░ ░  
+    
+Pressione Q ou ESC para retornar ao menu principal.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+30
 
 • Licenças
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

@@ -672,6 +672,7 @@ void exibir_janela_tabela_profecoes(LinhaProfecao *cronograma_prof, int qtd_prof
     
     delwin(shadow_win);
     delwin(table_win);
+    delwin(scroll_pad);
     touchwin(stdscr);
     refresh();
 
