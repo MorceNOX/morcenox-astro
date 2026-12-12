@@ -50,7 +50,6 @@ typedef struct {
     double jd_fim_parcial;       // Último contato global
     double jd_inicio_total;      // Início da totalidade/anularidade
     double jd_fim_total;         // Fim da totalidade/anularidade
-
     // Dados de Visibilidade Local (para a coordenada do mapa)
     int visivel_no_local;        // 1 se visível no horizonte da cidade, 0 se apenas global
     double jd_maximo_local;      // Ápice do eclipse na cidade do mapa
@@ -77,6 +76,16 @@ typedef struct {
     // Campos pré-calculados para exibição rápida na tabela e nos detalhes
     int signo_eclipse;           // 0 a 11 (Áries a Peixes) - Sol no Solar, Lua no Lunar
     double grau_no_signo;        // 0.0 a 29.999...
+    int degree;
+    int min;
+    int seg;
+    char sign_str[10];
+    char dt_ini_parcial[32];
+    char dt_fim_parcial[32];
+    char dt_ini_total[32];
+    char dt_fim_total[32];
+    char dt_max_global[32];
+    char dt_max_local[32];
     int casa_principal;          // 1 a 12 (Casa do Sol no Solar; Casa da Lua no Lunar)
     int casa_oposta;             // 1 a 12 (Usada nos Eclipses Lunares para a casa do Sol)
 } LinhaTabelaEclipse;
@@ -119,9 +128,14 @@ int gerar_lista_eclipses_tabela(
     int qtd_anteriores,          // Ex: 5 eclipses antes do mapa
     int qtd_futuros,             // Ex: 5 eclipses depois do mapa
     LinhaTabelaEclipse *lista_out,
-    int max_itens
+    int max_itens,
+    int corte, 
+    char *tz_iana, 
+    double lon
 );
 int obter_eclipse_mais_proximo(double tjd_ut, int backward, const double geopos[3], DadosEclipse *resultado);
 int verificar_jd_e_eclipse(double jd_alvo, double tolerancia_dias, const double geopos[3], DadosEclipse *out);
-void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, char *tz_iana, int corte, double lon);
+void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, AspectMatrix *matrix, PlotObject *plots);
+void abrir_janela_detalhes_eclipse(LinhaTabelaEclipse *e, AspectMatrix *matrix, PlotObject *plots);
+void exportar_eclipses_to_csv(LinhaTabelaEclipse *lista, int qtd_eclipses);
 #endif

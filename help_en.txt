@@ -2419,6 +2419,10 @@ The table also shows whether the eclipse was or will be visible at the location 
 
 The colors distinguish between solar and lunar eclipses.
 
+You can press [P] to export the eclipses table to a .csv file, and open it in any electronic sheet table software.
+
+Pressing [ENTER] you can open the Eclipse Details window, and there you can see details of the selected eclipse.
+
 
 
 

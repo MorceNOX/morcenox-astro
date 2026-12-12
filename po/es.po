@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 19:27-0300\n"
+"POT-Creation-Date: 2026-12-11 16:25-0300\n"
 "PO-Revision-Date: 2026-08-12 22:00-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -51,7 +51,7 @@ msgstr ""
 msgid "Previous Syzygy"
 msgstr ""
 
-#: src/almuten.c:586
+#: src/almuten.c:586 src/eclipse.c:1207
 msgid "Tie"
 msgstr ""
 
@@ -676,7 +676,7 @@ msgid "Position"
 msgstr ""
 
 #: src/arabic_parts.c:529 src/arabic_parts.c:1161 src/draw-chart.c:2564
-#: src/draw-chart.c:3733 src/draw-chart.c:4620 src/eclipse.c:402
+#: src/draw-chart.c:3733 src/draw-chart.c:4620 src/eclipse.c:484
 #: src/profections.c:342 src/profections.c:801
 msgid "House"
 msgstr ""
@@ -2124,7 +2124,7 @@ msgstr ""
 
 #: src/directions.c:4178 src/directions.c:4379 src/directions.c:4424
 #: src/directions.c:4506 src/directions.c:5269 src/directions.c:5470
-#: src/directions.c:5515 src/directions.c:5597 src/eclipse.c:569
+#: src/directions.c:5515 src/directions.c:5597 src/eclipse.c:617
 #: src/profections.c:381 src/profections.c:500 src/profections.c:544
 #: src/profections.c:623
 msgid "Showing"
@@ -2132,7 +2132,7 @@ msgstr ""
 
 #: src/directions.c:4181 src/directions.c:4382 src/directions.c:4427
 #: src/directions.c:4509 src/directions.c:5272 src/directions.c:5473
-#: src/directions.c:5518 src/directions.c:5600 src/eclipse.c:572
+#: src/directions.c:5518 src/directions.c:5600 src/eclipse.c:620
 #: src/profections.c:384 src/profections.c:503 src/profections.c:547
 #: src/profections.c:626
 msgid "of"
@@ -2158,7 +2158,7 @@ msgid ""
 "[3] (☌ □ △ ☍ ∥ ∦ R∥ R∦) │ [4] (☌ ⚹ □ △ ☍ )"
 msgstr ""
 
-#: src/directions.c:4193 src/directions.c:5284 src/eclipse.c:578
+#: src/directions.c:4193 src/directions.c:5284
 msgid "Press ESC to return to chart ─ [P] Print to File"
 msgstr ""
 
@@ -2178,11 +2178,11 @@ msgstr ""
 msgid "Regio"
 msgstr ""
 
-#: src/directions.c:5691 src/profections.c:163
+#: src/directions.c:5691 src/eclipse.c:984 src/profections.c:163
 msgid "File already exists! Overwrite it?"
 msgstr ""
 
-#: src/directions.c:5695 src/profections.c:167
+#: src/directions.c:5695 src/eclipse.c:988 src/profections.c:167
 msgid "Please, choose a name different than"
 msgstr ""
 
@@ -2404,12 +2404,12 @@ msgstr ""
 msgid "Aspect: / *| Speed: ]/[ | Quit: Q "
 msgstr ""
 
-#: src/draw-chart.c:2482 src/draw-chart.c:11605 src/draw-chart.c:11616
+#: src/draw-chart.c:2482 src/draw-chart.c:11608 src/draw-chart.c:11619
 msgid "[    MENU    ]"
 msgstr ""
 
 #: src/draw-chart.c:2495
-msgid " Action: F1..F12, 0..9, I,X,L,V,S,F,Y "
+msgid " Action: F1..F12, 0..9, I,X,L,V,S,F,Y,E "
 msgstr ""
 
 #: src/draw-chart.c:2496
@@ -2424,17 +2424,17 @@ msgstr ""
 msgid "▶️  Running"
 msgstr ""
 
-#: src/draw-chart.c:2502 src/draw-chart.c:10959 src/draw-chart.c:10998
-#: src/draw-chart.c:11019 src/draw-chart.c:11032 src/draw-chart.c:11045
-#: src/draw-chart.c:11059 src/draw-chart.c:11072 src/draw-chart.c:11112
-#: src/draw-chart.c:11125 src/draw-chart.c:11139 src/draw-chart.c:11220
-#: src/draw-chart.c:11235 src/draw-chart.c:11248 src/draw-chart.c:11259
-#: src/draw-chart.c:11270 src/draw-chart.c:11281 src/draw-chart.c:11292
-#: src/draw-chart.c:11304 src/draw-chart.c:11317 src/draw-chart.c:11330
-#: src/draw-chart.c:11344 src/draw-chart.c:11358 src/draw-chart.c:11372
-#: src/draw-chart.c:11386 src/draw-chart.c:11399 src/draw-chart.c:11412
-#: src/draw-chart.c:11434 src/draw-chart.c:11461 src/draw-chart.c:11473
-#: src/draw-chart.c:11504 src/draw-chart.c:11526 src/draw-chart.c:11599
+#: src/draw-chart.c:2502 src/draw-chart.c:10962 src/draw-chart.c:11001
+#: src/draw-chart.c:11022 src/draw-chart.c:11035 src/draw-chart.c:11048
+#: src/draw-chart.c:11062 src/draw-chart.c:11075 src/draw-chart.c:11115
+#: src/draw-chart.c:11128 src/draw-chart.c:11142 src/draw-chart.c:11223
+#: src/draw-chart.c:11238 src/draw-chart.c:11251 src/draw-chart.c:11262
+#: src/draw-chart.c:11273 src/draw-chart.c:11284 src/draw-chart.c:11295
+#: src/draw-chart.c:11307 src/draw-chart.c:11320 src/draw-chart.c:11333
+#: src/draw-chart.c:11347 src/draw-chart.c:11361 src/draw-chart.c:11375
+#: src/draw-chart.c:11389 src/draw-chart.c:11402 src/draw-chart.c:11415
+#: src/draw-chart.c:11437 src/draw-chart.c:11464 src/draw-chart.c:11476
+#: src/draw-chart.c:11507 src/draw-chart.c:11529 src/draw-chart.c:11602
 msgid "⏸️  Stopped"
 msgstr ""
 
@@ -2716,11 +2716,11 @@ msgstr ""
 msgid "Last Eclipse: "
 msgstr ""
 
-#: src/draw-chart.c:4500 src/eclipse.c:493
+#: src/draw-chart.c:4500 src/eclipse.c:540 src/eclipse.c:1030
 msgid "Solar"
 msgstr ""
 
-#: src/draw-chart.c:4500 src/eclipse.c:493
+#: src/draw-chart.c:4500 src/eclipse.c:540 src/eclipse.c:1030
 msgid "Lunar"
 msgstr ""
 
@@ -2794,7 +2794,7 @@ msgstr ""
 msgid " Speculum "
 msgstr ""
 
-#: src/draw-chart.c:5149 src/eclipse.c:401
+#: src/draw-chart.c:5149 src/eclipse.c:483
 msgid "Zod. Long."
 msgstr ""
 
@@ -3606,274 +3606,478 @@ msgstr ""
 msgid "Cusp %d"
 msgstr ""
 
-#: src/draw-chart.c:11078 src/draw-chart.c:11145 src/draw-chart.c:11479
-#: src/draw-chart.c:11510 src/draw-chart.c:12481 src/draw-chart.c:12496
-#: src/draw-chart.c:12530 src/fixed_stars.c:241 src/fixed_stars.c:430
+#: src/draw-chart.c:11081 src/draw-chart.c:11148 src/draw-chart.c:11482
+#: src/draw-chart.c:11513 src/draw-chart.c:12486 src/draw-chart.c:12501
+#: src/draw-chart.c:12535 src/fixed_stars.c:241 src/fixed_stars.c:430
 msgid "Check if 'sefstars.txt' is inside your ephe folder."
 msgstr ""
 
-#: src/draw-chart.c:11079 src/draw-chart.c:11146 src/draw-chart.c:11480
-#: src/draw-chart.c:11511 src/draw-chart.c:12482 src/draw-chart.c:12497
-#: src/draw-chart.c:12531 src/fixed_stars.c:242 src/fixed_stars.c:431
+#: src/draw-chart.c:11082 src/draw-chart.c:11149 src/draw-chart.c:11483
+#: src/draw-chart.c:11514 src/draw-chart.c:12487 src/draw-chart.c:12502
+#: src/draw-chart.c:12536 src/fixed_stars.c:242 src/fixed_stars.c:431
 msgid "Fixed Stars catalog not loaded!"
 msgstr ""
 
-#: src/draw-chart.c:11760 src/draw-chart.c:11798
+#: src/draw-chart.c:11763 src/draw-chart.c:11802
 msgid "01. Chart Data Panel"
 msgstr ""
 
-#: src/draw-chart.c:11761 src/draw-chart.c:11799
+#: src/draw-chart.c:11764 src/draw-chart.c:11803
 msgid "02. Speculum"
 msgstr ""
 
-#: src/draw-chart.c:11762 src/draw-chart.c:11800
+#: src/draw-chart.c:11765 src/draw-chart.c:11804
 msgid "03. Dignities & Rulerships"
 msgstr ""
 
-#: src/draw-chart.c:11763 src/draw-chart.c:11801
+#: src/draw-chart.c:11766 src/draw-chart.c:11805
 msgid "04. Accidental Dignities"
 msgstr ""
 
-#: src/draw-chart.c:11764 src/draw-chart.c:11802
+#: src/draw-chart.c:11767 src/draw-chart.c:11806
 msgid "05. Strength of the Planets"
 msgstr ""
 
-#: src/draw-chart.c:11765 src/draw-chart.c:11803
+#: src/draw-chart.c:11768 src/draw-chart.c:11807
 msgid "06. Planetary Energy Profile"
 msgstr ""
 
-#: src/draw-chart.c:11766 src/draw-chart.c:11804
+#: src/draw-chart.c:11769 src/draw-chart.c:11808
 msgid "07. Houses"
 msgstr ""
 
-#: src/draw-chart.c:11767 src/draw-chart.c:11805
+#: src/draw-chart.c:11770 src/draw-chart.c:11809
 msgid "08. Aspects"
 msgstr ""
 
-#: src/draw-chart.c:11768 src/draw-chart.c:11806
+#: src/draw-chart.c:11771 src/draw-chart.c:11810
 msgid "09. Declination Aspects"
 msgstr ""
 
-#: src/draw-chart.c:11769 src/draw-chart.c:11807
+#: src/draw-chart.c:11772 src/draw-chart.c:11811
 msgid "10. Aspects by Sign"
 msgstr ""
 
-#: src/draw-chart.c:11770 src/draw-chart.c:11808
+#: src/draw-chart.c:11773 src/draw-chart.c:11812
 msgid "11. Aspects to Antiscia"
 msgstr ""
 
-#: src/draw-chart.c:11771 src/draw-chart.c:11809
+#: src/draw-chart.c:11774 src/draw-chart.c:11813
 msgid "12. Aspects to Contrantiscia"
 msgstr ""
 
-#: src/draw-chart.c:11772 src/draw-chart.c:11810
+#: src/draw-chart.c:11775 src/draw-chart.c:11814
 msgid "13. Conjunctions with Fixed Stars"
 msgstr ""
 
-#: src/draw-chart.c:11773 src/draw-chart.c:11811
+#: src/draw-chart.c:11776 src/draw-chart.c:11815
 msgid "14. Declination Aspects with Fixed Stars"
 msgstr ""
 
-#: src/draw-chart.c:11774 src/draw-chart.c:11812
+#: src/draw-chart.c:11777 src/draw-chart.c:11816
 msgid "15. Rising, Setting & Culmination Times"
 msgstr ""
 
-#: src/draw-chart.c:11775 src/draw-chart.c:11813
+#: src/draw-chart.c:11778 src/draw-chart.c:11817
 msgid "16. Hylegiacal & Figuris Almuten"
 msgstr ""
 
-#: src/draw-chart.c:11776
+#: src/draw-chart.c:11779
 msgid "17. Temperament Analysis"
 msgstr ""
 
-#: src/draw-chart.c:11777
+#: src/draw-chart.c:11780
 msgid "18. Mind Analysis"
 msgstr ""
 
-#: src/draw-chart.c:11778
+#: src/draw-chart.c:11781
 msgid "19. Primary Motivation"
 msgstr ""
 
-#: src/draw-chart.c:11779
+#: src/draw-chart.c:11782
 msgid "20. Planetary Hours"
 msgstr ""
 
-#: src/draw-chart.c:11780
+#: src/draw-chart.c:11783
 msgid "21. Arabic Parts"
 msgstr ""
 
-#: src/draw-chart.c:11781
+#: src/draw-chart.c:11784
 msgid "22. Annual Profections"
 msgstr ""
 
-#: src/draw-chart.c:11782
+#: src/draw-chart.c:11785
 msgid "23. Firdaria"
 msgstr ""
 
-#: src/draw-chart.c:11783
+#: src/draw-chart.c:11786
 msgid "24. Vital Chronocrators: Life Givers"
 msgstr ""
 
-#: src/draw-chart.c:11784
+#: src/draw-chart.c:11787
 msgid "25. Vital Threats: The Anareta"
 msgstr ""
 
-#: src/draw-chart.c:11785
+#: src/draw-chart.c:11788
 msgid "26. Primary Directions"
 msgstr ""
 
-#: src/draw-chart.c:11786
+#: src/draw-chart.c:11789
 msgid "27. Prymary Directions to Arabic Parts"
 msgstr ""
 
-#: src/draw-chart.c:11787
+#: src/draw-chart.c:11790
 msgid "28. Solar Revolution"
 msgstr ""
 
-#: src/draw-chart.c:11788
+#: src/draw-chart.c:11791
 msgid "29. Fixed Stars Parans"
 msgstr ""
 
-#: src/draw-chart.c:11789
+#: src/draw-chart.c:11792
 msgid "30. Heliacal Phases & Stars Visibility"
 msgstr ""
 
-#: src/draw-chart.c:11790
+#: src/draw-chart.c:11793
 msgid "31. Activated Fixed Stars & Delineation"
 msgstr ""
 
-#: src/draw-chart.c:11791
+#: src/draw-chart.c:11794
 msgid "32. Aspects to House Cusps"
 msgstr ""
 
-#: src/draw-chart.c:11792
+#: src/draw-chart.c:11795
 msgid "33. Lunar Mansion"
 msgstr ""
 
-#: src/draw-chart.c:11814
-msgid "17. Planetary Hours"
-msgstr ""
-
-#: src/draw-chart.c:11815
-msgid "18. Arabic Parts"
-msgstr ""
-
-#: src/draw-chart.c:11816
-msgid "19. Arabic Parts Solar Return Radix Confrontation"
-msgstr ""
-
-#: src/draw-chart.c:11817
-msgid "20. Radix Confrontation: Solar Return Integration"
+#: src/draw-chart.c:11796
+msgid "34. Eclipses"
 msgstr ""
 
 #: src/draw-chart.c:11818
-msgid "21. Annual Transits & Radical Projections"
+msgid "17. Planetary Hours"
 msgstr ""
 
 #: src/draw-chart.c:11819
-msgid "22. Fixed Stars Parans"
+msgid "18. Arabic Parts"
 msgstr ""
 
 #: src/draw-chart.c:11820
-msgid "23. Heliacal Phases & Stars Visibility"
+msgid "19. Arabic Parts Solar Return Radix Confrontation"
 msgstr ""
 
 #: src/draw-chart.c:11821
-msgid "24. Activated Stars On Solar Revolution"
+msgid "20. Radix Confrontation: Solar Return Integration"
 msgstr ""
 
 #: src/draw-chart.c:11822
-msgid "25. Activated Fixed Stars in SR & Delineation"
+msgid "21. Annual Transits & Radical Projections"
 msgstr ""
 
 #: src/draw-chart.c:11823
-msgid "26. Aspects to House Cusps"
+msgid "22. Fixed Stars Parans"
 msgstr ""
 
 #: src/draw-chart.c:11824
+msgid "23. Heliacal Phases & Stars Visibility"
+msgstr ""
+
+#: src/draw-chart.c:11825
+msgid "24. Activated Stars On Solar Revolution"
+msgstr ""
+
+#: src/draw-chart.c:11826
+msgid "25. Activated Fixed Stars in SR & Delineation"
+msgstr ""
+
+#: src/draw-chart.c:11827
+msgid "26. Aspects to House Cusps"
+msgstr ""
+
+#: src/draw-chart.c:11828
 msgid "27. Lunar Mansion"
 msgstr ""
 
-#: src/draw-chart.c:11904 src/draw-chart.c:12038 src/draw-chart.c:12112
-#: src/draw-chart.c:12248
+#: src/draw-chart.c:11829
+msgid "28. Eclipses"
+msgstr ""
+
+#: src/draw-chart.c:11909 src/draw-chart.c:12043 src/draw-chart.c:12117
+#: src/draw-chart.c:12253
 msgid " Select a Module or Action "
 msgstr ""
 
-#: src/eclipse.c:196 src/eclipse.c:493 src/firdaria.c:106 src/hyleg.c:353
-#: src/hyleg.c:354 src/hyleg.c:720 src/hyleg.c:889
+#: src/eclipse.c:275 src/eclipse.c:540 src/eclipse.c:1030 src/eclipse.c:1288
+#: src/firdaria.c:106 src/hyleg.c:353 src/hyleg.c:354 src/hyleg.c:720
+#: src/hyleg.c:889
 msgid "None"
 msgstr ""
 
-#: src/eclipse.c:197
+#: src/eclipse.c:276
 msgid "Total"
 msgstr ""
 
-#: src/eclipse.c:198
+#: src/eclipse.c:277
 msgid "Anular"
 msgstr ""
 
-#: src/eclipse.c:199
+#: src/eclipse.c:278
 msgid "Partial"
 msgstr ""
 
-#: src/eclipse.c:200
+#: src/eclipse.c:279
 msgid "Hybrid"
 msgstr ""
 
-#: src/eclipse.c:201
+#: src/eclipse.c:280
 msgid "Penumbral"
 msgstr ""
 
-#: src/eclipse.c:372
+#: src/eclipse.c:454
 msgid " Eclipses "
 msgstr ""
 
-#: src/eclipse.c:397
+#: src/eclipse.c:479
 msgid "Type"
 msgstr ""
 
-#: src/eclipse.c:398
+#: src/eclipse.c:480
 msgid "Subtype"
 msgstr ""
 
-#: src/eclipse.c:399
+#: src/eclipse.c:481
 msgid "Date/Time (Apex)"
 msgstr ""
 
-#: src/eclipse.c:400
+#: src/eclipse.c:482
 msgid "Obscuration"
 msgstr ""
 
-#: src/eclipse.c:403
+#: src/eclipse.c:485
 msgid "Local?"
 msgstr ""
 
-#: src/eclipse.c:404
+#: src/eclipse.c:486
 msgid "Ref"
 msgstr ""
 
-#: src/eclipse.c:430
+#: src/eclipse.c:512
 msgid "No Eclipses found."
 msgstr ""
 
-#: src/eclipse.c:521
+#: src/eclipse.c:569 src/eclipse.c:1022
 msgid "[SAN]"
 msgstr ""
 
-#: src/eclipse.c:522
+#: src/eclipse.c:570 src/eclipse.c:1023
 msgid "Previous"
 msgstr ""
 
-#: src/eclipse.c:523
+#: src/eclipse.c:571 src/eclipse.c:1024
 msgid "Future"
 msgstr ""
 
-#: src/eclipse.c:524
+#: src/eclipse.c:572 src/eclipse.c:1025
 msgid "[This Chart]"
 msgstr ""
 
-#: src/eclipse.c:525
+#: src/eclipse.c:573 src/eclipse.c:1026
 msgid "[This Chart / No Eclipse]"
+msgstr ""
+
+#: src/eclipse.c:626
+msgid " Press ESC to return to chart ─ [P] Print to File ─ [ENTER] Details "
+msgstr ""
+
+#: src/eclipse.c:965 src/profections.c:144
+msgid "Nothing to Print!"
+msgstr ""
+
+#: src/eclipse.c:965 src/profections.c:144
+msgid "No file created!"
+msgstr ""
+
+#: src/eclipse.c:974 src/eclipse.c:989
+msgid "eclipses_table"
+msgstr ""
+
+#: src/eclipse.c:999
+msgid "Error attempting to save eclipses to file!"
+msgstr ""
+
+#: src/eclipse.c:1005
+#, c-format
+msgid "Category;Subtype;Start_Date_Time_Partial;End_Date_Time_Partial;Start_Date_Time_Total;End_Date_Time_Total;Apex_Date_Time_Global;Apex_Date_Time_Local;Magnitude;Obscuration;Zodiacal_Longitude;Main_House;Opposite_House;Local?;Ref\n"
+msgstr ""
+
+#: src/eclipse.c:1029
+#, c-format
+msgid "%s;%s;%s;%s;%s;%s;%s;%s;%f;%f%%;%d°%s%d'%d\";%s;%s;%s;%s\n"
+msgstr ""
+
+#: src/eclipse.c:1046 src/eclipse.c:1447
+msgid "Yes"
+msgstr ""
+
+#: src/eclipse.c:1046 src/eclipse.c:1447
+msgid "No"
+msgstr ""
+
+#: src/eclipse.c:1058
+msgid "Eclipses File:"
+msgstr ""
+
+#: src/eclipse.c:1235
+msgid " Eclipse Details "
+msgstr ""
+
+#: src/eclipse.c:1256
+msgid " [↓↑|JK]: Scroll │ Q|ESC: Return "
+msgstr ""
+
+#: src/eclipse.c:1274
+msgid "Type:\n"
+msgstr ""
+
+#: src/eclipse.c:1285
+msgid "Category:"
+msgstr ""
+
+#: src/eclipse.c:1288
+msgid "Eclipse Solar"
+msgstr ""
+
+#: src/eclipse.c:1288
+msgid "Eclipse Lunar"
+msgstr ""
+
+#: src/eclipse.c:1293
+msgid "Subtype:"
+msgstr ""
+
+#: src/eclipse.c:1302
+msgid "Traditional Analysis:\n"
+msgstr ""
+
+#: src/eclipse.c:1310
+msgid "Zodiacal Longitude:"
+msgstr ""
+
+#: src/eclipse.c:1318
+msgid "House:"
+msgstr ""
+
+#: src/eclipse.c:1327
+msgid "Caput Draconis (☊)"
+msgstr ""
+
+#: src/eclipse.c:1327
+msgid "Cauda Draconis (☋)"
+msgstr ""
+
+#: src/eclipse.c:1328
+#, fuzzy
+msgid "North"
+msgstr "Corea del Norte"
+
+#: src/eclipse.c:1328
+#, fuzzy
+msgid "South"
+msgstr "Corea del Sur"
+
+#: src/eclipse.c:1329
+msgid "Aplying"
+msgstr ""
+
+#: src/eclipse.c:1329
+msgid "Separative"
+msgstr ""
+
+#: src/eclipse.c:1332
+msgid "Lunar Node:"
+msgstr ""
+
+#: src/eclipse.c:1337
+#, c-format
+msgid " %s to %.2f° (%s)"
+msgstr ""
+
+#: src/eclipse.c:1340
+msgid "Moon's Latitude:"
+msgstr ""
+
+#: src/eclipse.c:1345
+#, c-format
+msgid " %+.2f° (%s of Ecliptic)"
+msgstr ""
+
+#: src/eclipse.c:1348
+msgid "Almuten:"
+msgstr ""
+
+#: src/eclipse.c:1357
+msgid "Chronology:\n"
+msgstr ""
+
+#: src/eclipse.c:1366
+msgid "Start Date/Time Parcial:"
+msgstr ""
+
+#: src/eclipse.c:1374
+msgid "End Date/Time Parcial:"
+msgstr ""
+
+#: src/eclipse.c:1382
+msgid "Start Date/Time Total:"
+msgstr ""
+
+#: src/eclipse.c:1390
+msgid "End Date/Time Total:"
+msgstr ""
+
+#: src/eclipse.c:1399
+msgid "Date/Time Apex Global:"
+msgstr ""
+
+#: src/eclipse.c:1408
+msgid "Phenomenon Duration:"
+msgstr ""
+
+#: src/eclipse.c:1417
+msgid "Efects Duration (Ptolemy):"
+msgstr ""
+
+#: src/eclipse.c:1425
+msgid "Scheduled Start:"
+msgstr ""
+
+#: src/eclipse.c:1430
+#, c-format
+msgid " Between %d and %d months after the Eclipse"
+msgstr ""
+
+#: src/eclipse.c:1436
+msgid "Local:\n"
+msgstr ""
+
+#: src/eclipse.c:1444
+msgid "Visible in the Location?"
+msgstr ""
+
+#: src/eclipse.c:1453
+msgid "Date/Time Apex Local:"
+msgstr ""
+
+#: src/eclipse.c:1461
+msgid "Magnitude:"
+msgstr ""
+
+#: src/eclipse.c:1470
+msgid "Obscuration:"
+msgstr ""
+
+#: src/eclipse.c:1503
+msgid "  [END] - Press 'Q' or ESC to return.\n"
 msgstr ""
 
 #: src/firdaria.c:244
@@ -6447,14 +6651,6 @@ msgstr ""
 msgid ""
 "The ruler is not cadent. Therefore, he/she can produce or create things. "
 "Your Motivation is supposed to be fullfilled by production or creation."
-msgstr ""
-
-#: src/profections.c:144
-msgid "Nothing to Print!"
-msgstr ""
-
-#: src/profections.c:144
-msgid "No file created!"
 msgstr ""
 
 #: src/profections.c:153 src/profections.c:168

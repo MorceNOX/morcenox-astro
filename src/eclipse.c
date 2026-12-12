@@ -33,6 +33,8 @@
 #include "number_helper.h"
 #include "fuso-horario.h"
 #include "draw-chart.h"
+#include "selections.h"
+#include "almuten.h"
 
 #include "var.h"
 #include "eclipse.h"
@@ -168,7 +170,7 @@ int verificar_jd_e_eclipse(double jd_alvo, double tolerancia_dias, const double 
 
 
 // Helper: preenche signo, grau e casas a partir da longitude do eclipse
-static void preencher_dados_astrologicos_linha(LinhaTabelaEclipse *item, double cusps[13]) {
+static void preencher_dados_astrologicos_linha(LinhaTabelaEclipse *item, double cusps[13], int corte, char *tz_iana, double lon) {
     // No eclipse solar, o foco é o grau da conjunção (Sol/Lua).
     // No eclipse lunar, o foco é o grau da Lua eclipsada (em oposição ao Sol).
     double lon_foco = (item->dados.categoria == ECL_SOLAR)
@@ -187,6 +189,83 @@ static void preencher_dados_astrologicos_linha(LinhaTabelaEclipse *item, double 
     } else {
         item->casa_oposta = item->casa_principal;
     }
+
+    int degree = (int)item->grau_no_signo;
+    double minutos_decimais = (item->grau_no_signo - degree) * 60.0;
+    int min = (int)minutos_decimais;
+    
+    double segundos_decimais = (minutos_decimais - min) * 60.0;
+    int seg = (int)round(segundos_decimais);
+
+    if (seg >= 60) {
+        seg = 0;
+        min++;
+        if (min >= 60) {
+            min = 0;
+            degree++;
+            
+            if (degree >= 30) {
+                degree = 29;
+                min = 59;
+                seg = 59;
+            }
+        }
+    }
+
+    snprintf(item->sign_str, sizeof(item->sign_str), "%s", get_sign(item->signo_eclipse));
+
+    item->degree = degree;
+    item->min = min;
+    item->seg = seg;
+
+    struct tm t_eclipse0 = {0};
+    t_eclipse0 = julian_day_para_struct_tm2(item->dados.jd_maximo, corte);
+    int tipo_time_ecl = TZ_TIME;
+    int gregflag_ecl = determinar_calendario_swe(t_eclipse0.tm_year + 1900, t_eclipse0.tm_mon + 1, t_eclipse0.tm_mday, CAL_AUTO, corte);
+    double offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse0.tm_year + 1900, t_eclipse0.tm_mon + 1, t_eclipse0.tm_mday, t_eclipse0.tm_hour, t_eclipse0.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
+
+    format_event_date_time(item->dados.jd_maximo, offset_ecl, item->dt_max_global, 32, gregflag_ecl, tipo_time_ecl);
+
+    struct tm t_eclipse1 = {0};
+    t_eclipse1 = julian_day_para_struct_tm2(item->dados.jd_inicio_parcial, corte);
+    tipo_time_ecl = TZ_TIME;
+    gregflag_ecl = determinar_calendario_swe(t_eclipse1.tm_year + 1900, t_eclipse1.tm_mon + 1, t_eclipse1.tm_mday, CAL_AUTO, corte);
+    offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse1.tm_year + 1900, t_eclipse1.tm_mon + 1, t_eclipse1.tm_mday, t_eclipse1.tm_hour, t_eclipse1.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
+
+    format_event_date_time(item->dados.jd_inicio_parcial, offset_ecl, item->dt_ini_parcial, 32, gregflag_ecl, tipo_time_ecl);
+
+    struct tm t_eclipse2 = {0};
+    t_eclipse2 = julian_day_para_struct_tm2(item->dados.jd_fim_parcial, corte);
+    tipo_time_ecl = TZ_TIME;
+    gregflag_ecl = determinar_calendario_swe(t_eclipse2.tm_year + 1900, t_eclipse2.tm_mon + 1, t_eclipse2.tm_mday, CAL_AUTO, corte);
+    offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse2.tm_year + 1900, t_eclipse2.tm_mon + 1, t_eclipse2.tm_mday, t_eclipse2.tm_hour, t_eclipse2.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
+
+    format_event_date_time(item->dados.jd_fim_parcial, offset_ecl, item->dt_fim_parcial, 32, gregflag_ecl, tipo_time_ecl);
+
+    struct tm t_eclipse3 = {0};
+    t_eclipse3 = julian_day_para_struct_tm2(item->dados.jd_inicio_total, corte);
+    tipo_time_ecl = TZ_TIME;
+    gregflag_ecl = determinar_calendario_swe(t_eclipse3.tm_year + 1900, t_eclipse3.tm_mon + 1, t_eclipse3.tm_mday, CAL_AUTO, corte);
+    offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse3.tm_year + 1900, t_eclipse3.tm_mon + 1, t_eclipse3.tm_mday, t_eclipse3.tm_hour, t_eclipse3.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
+
+    format_event_date_time(item->dados.jd_inicio_total, offset_ecl, item->dt_ini_total, 32, gregflag_ecl, tipo_time_ecl);
+
+    struct tm t_eclipse4 = {0};
+    t_eclipse4 = julian_day_para_struct_tm2(item->dados.jd_fim_total, corte);
+    tipo_time_ecl = TZ_TIME;
+    gregflag_ecl = determinar_calendario_swe(t_eclipse4.tm_year + 1900, t_eclipse4.tm_mon + 1, t_eclipse4.tm_mday, CAL_AUTO, corte);
+    offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse4.tm_year + 1900, t_eclipse4.tm_mon + 1, t_eclipse4.tm_mday, t_eclipse4.tm_hour, t_eclipse4.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
+
+    format_event_date_time(item->dados.jd_fim_total, offset_ecl, item->dt_fim_total, 32, gregflag_ecl, tipo_time_ecl);
+
+    struct tm t_eclipse5 = {0};
+    t_eclipse5 = julian_day_para_struct_tm2(item->dados.jd_maximo_local, corte);
+    tipo_time_ecl = TZ_TIME;
+    gregflag_ecl = determinar_calendario_swe(t_eclipse5.tm_year + 1900, t_eclipse5.tm_mon + 1, t_eclipse5.tm_mday, CAL_AUTO, corte);
+    offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse5.tm_year + 1900, t_eclipse5.tm_mon + 1, t_eclipse5.tm_mday, t_eclipse5.tm_hour, t_eclipse5.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
+
+    format_event_date_time(item->dados.jd_maximo_local, offset_ecl, item->dt_max_local, 32, gregflag_ecl, tipo_time_ecl);
+
 }
 
 
@@ -218,7 +297,10 @@ int gerar_lista_eclipses_tabela(
     int qtd_anteriores,
     int qtd_futuros,
     LinhaTabelaEclipse *lista_out,
-    int max_itens
+    int max_itens,
+    int corte,
+    char *tz_iana,
+    double lon
 ) {
     if (!lista_out || max_itens <= 0) return 0;
 
@@ -271,7 +353,7 @@ int gerar_lista_eclipses_tabela(
             linha->flags_ref |= REF_ECL_SAN;
         }
 
-        preencher_dados_astrologicos_linha(linha, cusps);
+        preencher_dados_astrologicos_linha(linha, cusps, corte, tz_iana, lon);
     }
 
     // -------------------------------------------------------------------------
@@ -298,7 +380,7 @@ int gerar_lista_eclipses_tabela(
         linha->dados     = ecl;
         linha->flags_ref = REF_ECL_FUTURO;
 
-        preencher_dados_astrologicos_linha(linha, cusps);
+        preencher_dados_astrologicos_linha(linha, cusps, corte, tz_iana, lon);
         cursor = ecl.jd_maximo + 1.0; // Avança 1 dia para buscar o próximo
     }
 
@@ -307,7 +389,7 @@ int gerar_lista_eclipses_tabela(
 
 
 
-void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, char *tz_iana, int corte, double lon) {
+void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, AspectMatrix *matrix, PlotObject *plots) {
     int max_y, max_x;
     getmaxyx(stdscr, max_y, max_x);
     
@@ -357,7 +439,7 @@ void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, char *t
     // Ative os bits do Botão 4 e Botão 5 (Scroll Wheel) na sua máscara
     // 002000000000 é o bit bruto do BUTTON5_PRESSED se ele não estiver definido
     mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION | BUTTON4_PRESSED | 002000000000, NULL);
-    mouseinterval(100);
+    mouseinterval(125);
 
     drag_and_drop_on();
 
@@ -437,45 +519,10 @@ void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, char *t
 
                 LinhaTabelaEclipse *e = &lista[i];
 
-                struct tm t_eclipse = {0};
-                t_eclipse = julian_day_para_struct_tm2(e->dados.jd_maximo, corte);
+                char ecl_time_max[32] = "";
 
-                int tipo_time_ecl = TZ_TIME;
-                int gregflag_ecl = determinar_calendario_swe(t_eclipse.tm_year + 1900, t_eclipse.tm_mon + 1, t_eclipse.tm_mday, CAL_AUTO, corte);
-                double offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse.tm_year + 1900, t_eclipse.tm_mon + 1, t_eclipse.tm_mday, t_eclipse.tm_hour, t_eclipse.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
-        
-                char last_ecl_time[32] = "--/--/---- --:--:--";        
-                format_event_date_time(e->dados.jd_maximo, offset_ecl, last_ecl_time, 32, gregflag_ecl, tipo_time_ecl);
-         
-
-                int degree = (int)e->grau_no_signo;
-                double minutos_decimais = (e->grau_no_signo - degree) * 60.0;
-                int min = (int)minutos_decimais;
-                
-                double segundos_decimais = (minutos_decimais - min) * 60.0;
-                int seg = (int)round(segundos_decimais);
-
-                if (seg >= 60) {
-                    seg = 0;
-                    min++;
-                    if (min >= 60) {
-                        min = 0;
-                        degree++;
-                        
-                        // TRAVA EXTRA DE BORDA DO SIGNO:
-                        // Se o arredondamento jogou o planeta para 30°, nós seguramos ele em 29°59'59"
-                        // para não exibir "30°" na tela e não dessincronizar com a string do signo natal.
-                        if (degree >= 30) {
-                            degree = 29;
-                            min = 59;
-                            seg = 59;
-                        }
-                    }
-                }
-                char sign_str[10];
-                snprintf(sign_str, sizeof(sign_str), "%s", get_sign(e->signo_eclipse));
-
-
+                snprintf(ecl_time_max, 32, "%s", e->dados.visivel_no_local ? e->dt_max_local : e->dt_max_global);
+                       
                 int color_pair = e->dados.categoria == ECL_SOLAR ? 84 : (e->dados.categoria == ECL_LUNAR ? 62 : 12);
                 int attr = (e->flags_ref & REF_MARCADOR_MAPA || e->flags_ref & REF_ECL_SAN || e->flags_ref & REF_ECL_MAPA_ATUAL) ? A_BOLD | A_ITALIC : A_BOLD;
 
@@ -492,7 +539,8 @@ void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, char *t
 
                 mvwprintw(scroll_pad, row_pad, col_type, "%s", e->dados.categoria == ECL_SOLAR ? _("Solar") : (e->dados.categoria == ECL_LUNAR ? _("Lunar") : _("None")));
                 mvwprintw(scroll_pad, row_pad, col_sub_type, "%s", get_subtipo_ecl(e->dados.subtipo));
-                mvwprintw(scroll_pad, row_pad, col_dt_time, "%s", last_ecl_time);
+                
+                mvwprintw(scroll_pad, row_pad, col_dt_time, "%s", ecl_time_max);
                 
                 if (!(e->flags_ref & REF_MARCADOR_MAPA)) {                    
                     if (e->dados.visivel_no_local && e->dados.categoria == ECL_SOLAR) {
@@ -500,7 +548,7 @@ void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, char *t
                     } else {
                         mvwprintw(scroll_pad, row_pad, col_mag, "    %s", "-");
                     }
-                    mvwprintw(scroll_pad, row_pad, col_zod, "%02d°%s%02d'%02d\"", degree, sign_str, min, seg);
+                    mvwprintw(scroll_pad, row_pad, col_zod, "%02d°%s%02d'%02d\"", e->degree, e->sign_str, e->min, e->seg);
                     char *hc1 = intToRoman(e->casa_principal);
                     char *hc2 = intToRoman(e->casa_oposta);
 
@@ -575,7 +623,7 @@ void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, char *t
             wattroff(table_win, COLOR_PAIR(8) | A_BOLD);                
         }
         wattroff(table_win, A_DIM);
-        mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart ─ [P] Print to File"));
+        mvwprintw(table_win, table_height - 1, 2, _(" Press ESC to return to chart ─ [P] Print to File ─ [ENTER] Details "));
 
 
         int altura_barra = max_linhas_exibicao - 1;
@@ -606,23 +654,37 @@ void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, char *t
                     seletor_linha_atual--;
                 }
                 break;
+            case 'p':
+            case 'P':
+                if (total_itens > 0) {
+                    exportar_eclipses_to_csv(lista, total_itens);
+
+                    touchwin(shadow_win);
+                    wnoutrefresh(shadow_win);
+                    touchwin(table_win);
+                    wnoutrefresh(table_win);
+                    doupdate();
+
+                    drag_and_drop_on();
+                }
+                break;
             case 10: 
             case 13:
             case KEY_ENTER:
                 if (total_itens > 0) {
                     
                     if (!(lista[seletor_linha_atual].flags_ref & REF_MARCADOR_MAPA)) {
-                        //abrir_janela_detalhes_eclipse(&lista_eclipses[item_selecionado]);
+                        abrir_janela_detalhes_eclipse(&lista[seletor_linha_atual], matrix, plots);
                     }
                                        
                     touchwin(shadow_win);
                     wnoutrefresh(shadow_win);
                     touchwin(table_win);
                     wnoutrefresh(table_win);
-
-
-
+                    //pnoutrefresh(scroll_pad);
                     doupdate();
+
+                    drag_and_drop_on();
                 }
                 break;
             case KEY_MOUSE: {
@@ -847,32 +909,33 @@ void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, char *t
                         }
                         
                     }
-                    else {
+                    else if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | BUTTON1_PRESSED)) {
                         int pad_top_y    = start_y + 7;
                         int pad_bottom_y = start_y + 7 + max_linhas_exibicao - 2;
                         int pad_left_x   = start_x + 2;
                         int pad_right_x  = start_x + table_width - 5;
 
-                        if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | BUTTON1_PRESSED)) {
-                            if (event.y >= pad_top_y && event.y <= pad_bottom_y &&
-                                event.x >= pad_left_x && event.x <= pad_right_x) {
-                                
-                                // Converte Y da tela para a linha interna do scroll_pad
-                                int linha_no_pad = scroll_offset + (event.y - pad_top_y);
-                                int idx_clicado  = linha_no_pad / 2;
-                
-                                if (idx_clicado >= 0 && idx_clicado < total_itens) {
-                                    seletor_linha_atual = idx_clicado;
-                
-                                    // Opcional: se clicar duas vezes (ou clicar em uma linha que JÁ estava selecionada), abre os detalhes
-                                    if (event.bstate & BUTTON1_DOUBLE_CLICKED) {
-                                        if (!(lista[seletor_linha_atual].flags_ref & REF_MARCADOR_MAPA)) {
-                                            //abrir_janela_detalhes_eclipse(&lista[seletor_linha_atual]);
-                                        }
+                        
+                        if (event.y >= pad_top_y && event.y <= pad_bottom_y &&
+                            event.x >= pad_left_x && event.x <= pad_right_x) {
+                            
+                            // Converte Y da tela para a linha interna do scroll_pad
+                            int linha_no_pad = scroll_offset + (event.y - pad_top_y);
+                            int idx_clicado  = linha_no_pad / 2;
+            
+                            if (idx_clicado >= 0 && idx_clicado < total_itens) {
+                                seletor_linha_atual = idx_clicado;
+            
+                                // Opcional: se clicar duas vezes (ou clicar em uma linha que JÁ estava selecionada), abre os detalhes
+                                if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
+                                    if (!(lista[seletor_linha_atual].flags_ref & REF_MARCADOR_MAPA)) {
+                                        abrir_janela_detalhes_eclipse(&lista[seletor_linha_atual], matrix, plots);
+                                        drag_and_drop_on();
                                     }
                                 }
                             }
                         }
+                        
                     }
                 }
                 break;
@@ -894,6 +957,111 @@ void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, char *t
     drag_and_drop_off();
 
 }
+
+
+
+void exportar_eclipses_to_csv(LinhaTabelaEclipse *lista, int qtd_eclipses) {
+    if (lista == NULL || qtd_eclipses <= 0) {
+        show_alert_popup(_("Nothing to Print!"), _("No file created!"));
+        return;
+    }
+
+    desativar_arrasto_mouse();
+
+    char file_name[120];
+    memset(file_name, 0, sizeof(file_name));
+
+    snprintf(file_name, 120, "%s_%s", CHART_NAME, _("eclipses_table"));
+
+    set_file_name(file_name, sizeof(file_name));    
+    char file_path[512];
+    snprintf(file_path, sizeof(file_path), "%s/export/%s.csv", CONFIG_PATH, file_name);
+
+    bool overwrite = false;
+    int count = 1;
+
+    while (path_exists(file_path)) {
+        if (show_confirm_yesno(file_name, _("File already exists! Overwrite it?"))) {
+            overwrite = true;
+            break;
+        } else {
+            show_alert_popup(_("Please, choose a name different than"), file_name);
+            snprintf(file_name, 120, "%s_%s_%d", CHART_NAME, _("eclipses_table"), count);
+            set_file_name(file_name, sizeof(file_name));
+            snprintf(file_path, sizeof(file_path), "%s/export/%s.csv", CONFIG_PATH, file_name);
+
+            count++;
+        }        
+    }
+
+    FILE *file = fopen(file_path, overwrite ? "w" : "wx");
+    if (file == NULL) {
+        show_alert_popup(_("Error attempting to save eclipses to file!"), file_path);
+        ativar_arrasto_mouse();
+        flushinp();
+        return;
+    }
+
+    fprintf(file, _("Category;Subtype;Start_Date_Time_Partial;End_Date_Time_Partial;Start_Date_Time_Total;End_Date_Time_Total;Apex_Date_Time_Global;Apex_Date_Time_Local;Magnitude;Obscuration;Zodiacal_Longitude;Main_House;Opposite_House;Local?;Ref\n"));
+
+    // 2. Varredura do Array Gravando as Linhas
+    for (int i = 0; i < qtd_eclipses; i++) {
+       
+        const LinhaTabelaEclipse *e = &lista[i];
+
+        if (e->flags_ref & REF_MARCADOR_MAPA) {
+            continue;
+        }
+
+        char *hc1 = intToRoman(e->casa_principal);
+        char *hc2 = intToRoman(e->casa_oposta);
+
+        char ref_str[50];
+        memset(ref_str, 0, sizeof(ref_str));
+
+        if (e->flags_ref & REF_ECL_SAN)                snprintf(ref_str, 50, "%s", _("[SAN]"));
+        else if (e->flags_ref & REF_ECL_ANTERIOR)      snprintf(ref_str, 50, "%s", _("Previous"));
+        else if (e->flags_ref & REF_ECL_FUTURO)        snprintf(ref_str, 50, "%s", _("Future"));
+        else if (e->flags_ref & REF_ECL_MAPA_ATUAL)    snprintf(ref_str, 50, "%s", _("[This Chart]"));
+        else if (e->flags_ref & REF_MARCADOR_MAPA)     snprintf(ref_str, 50, "%s", _("[This Chart / No Eclipse]"));
+
+        
+        fprintf(file, _("%s;%s;%s;%s;%s;%s;%s;%s;%f;%f%%;%d°%s%d'%d\";%s;%s;%s;%s\n"),
+            e->dados.categoria == ECL_SOLAR ? _("Solar") : (e->dados.categoria == ECL_LUNAR ? _("Lunar") : _("None")),
+            get_subtipo_ecl(e->dados.subtipo),
+            (e->dados.subtipo == SUBTIPO_PENUMBRAL ? "-" : e->dt_ini_parcial),
+            (e->dados.subtipo == SUBTIPO_PENUMBRAL ? "-" : e->dt_fim_parcial),
+            (e->dados.subtipo == SUBTIPO_PARCIAL || e->dados.subtipo == SUBTIPO_PENUMBRAL ? "-" : e->dt_ini_total),
+            (e->dados.subtipo == SUBTIPO_PARCIAL || e->dados.subtipo == SUBTIPO_PENUMBRAL ? "-" : e->dt_fim_total),
+            e->dt_max_global,
+            e->dados.visivel_no_local ? e->dt_max_local : "-",
+            e->dados.visivel_no_local ? e->dados.magnitude : 0.0,
+            e->dados.visivel_no_local ? e->dados.obscurecimento * 100 : 0.0,
+            e->degree,
+            e->sign_str,
+            e->min,
+            e->seg,
+            hc1,
+            e->dados.categoria == ECL_LUNAR ? hc2 : "-",
+            e->dados.visivel_no_local ? _("Yes") : _("No"),
+            ref_str
+        );
+
+        free(hc1);
+        free(hc2);
+    }
+
+    fclose(file);
+
+    char file_csv[128];
+    snprintf(file_csv, sizeof(file_csv), "%s.csv", file_name);
+    show_alert_popup(_("Eclipses File:"), file_csv);
+
+    ativar_arrasto_mouse();
+    flushinp();
+}
+
+
 
 
 // Calcula a menor distância angular entre duas longitudes (0.0 a 180.0)
@@ -999,8 +1167,8 @@ void calcular_analise_tradicional_eclipse(
         // Verifica se a Lua está se aproximando ou se afastando do nodo:
         // Se a distância angular daqui a 10 minutos (1/144 dia) for menor, é aplicativo.
         double xx_lua_f[6], xx_nodo_f[6];
-        if (swe_calc_ut(ecl->jd_maximo + (1.0 / 144.0), SE_MOON, SEFLG_SWIEPH, xx_lua_f, serr) >= 0 &&
-            swe_calc_ut(ecl->jd_maximo + (1.0 / 144.0), tipo_nodo, SEFLG_SWIEPH, xx_nodo_f, serr) >= 0) {
+        if (swe_calc_ut(ecl->jd_maximo + (1.0 / 144.0), SE_MOON, SEFLG_SWIEPH | SEFLG_TOPOCTR, xx_lua_f, serr) >= 0 &&
+            swe_calc_ut(ecl->jd_maximo + (1.0 / 144.0), tipo_nodo, SEFLG_SWIEPH | SEFLG_TOPOCTR, xx_nodo_f, serr) >= 0) {
             
             double lon_alvo_f = out->nodo_norte_mais_proximo 
                                 ? xx_nodo_f[0] 
@@ -1011,3 +1179,565 @@ void calcular_analise_tradicional_eclipse(
     }
 }
 
+
+void abrir_janela_detalhes_eclipse(LinhaTabelaEclipse *e, AspectMatrix *matrix, PlotObject *plots) {
+
+    AnaliseTradicionalEclipse trad;
+    calcular_analise_tradicional_eclipse(&e->dados, e->casa_principal, 1, &trad);
+
+    int object_diff = show_modern_planets ? 0 : 3;
+
+    PontosHylegiacos pontos_calculados = {
+    plots[P_SOL].longitude,
+    plots[P_LUNA].longitude,
+    plots[P_ASC - object_diff].longitude,
+    plots[P_FORTUNA - object_diff].longitude,
+    plots[P_SAN - object_diff].longitude
+    };
+
+    double ponto = e->dados.categoria == ECL_SOLAR ? e->dados.lon_sol : (e->dados.categoria == ECL_LUNAR ? e->dados.lon_lua : -1.0);
+    int res_almuten[12] = {0};
+    int qtd = get_almuten(ponto, res_almuten, matrix, pontos_calculados, plots);
+
+    char almuten_str[50] = "";
+    if (qtd == 1) {
+        snprintf(almuten_str, sizeof(almuten_str), "%s", obter_glifo_planeta_por_id(res_almuten[0]));
+    } else {
+        snprintf(almuten_str, sizeof(almuten_str), "%s / %s (%s)", 
+                    obter_glifo_planeta_por_id(res_almuten[0]), obter_glifo_planeta_por_id(res_almuten[1]), _("Tie"));
+    }
+
+       
+    
+    int p_max_y, p_max_x;
+    getmaxyx(stdscr, p_max_y, p_max_x); 
+
+    int i_height = p_max_y - 6;
+    if (i_height > 24) i_height = 24; 
+    int i_width = p_max_x - 12;
+    if (i_width > 102) i_width = 102;   
+
+    int i_start_y = (p_max_y - i_height) / 2;
+    int i_start_x = (p_max_x - i_width) / 2;
+
+    WINDOW *shadow_win = newwin(i_height, i_width, i_start_y + 1, i_start_x + 1);
+    werase(shadow_win);
+    wattron(shadow_win, COLOR_PAIR(9));
+    box(shadow_win, 0, 0);
+    wattroff(shadow_win, COLOR_PAIR(9));
+    wnoutrefresh(shadow_win);
+
+    WINDOW *border_win = newwin(i_height, i_width, i_start_y, i_start_x);
+    wbkgd(border_win, COLOR_PAIR(13) | FLAGS);
+    box(border_win, 0, 0);
+    
+    wattron(border_win, A_BOLD);
+    const char *title = _(" Eclipse Details ");
+    mvwprintw(border_win, 0, (i_width - get_visual_width(title)) / 2, title);
+    wattroff(border_win, A_BOLD);
+    
+
+    int col_fechar = getmaxx(border_win) - 4;
+
+    wattron(border_win, COLOR_PAIR(13));
+    mvwprintw(border_win, 0, col_fechar, "[");
+    mvwprintw(border_win, 0, col_fechar + 2, "]");
+    wattroff(border_win, COLOR_PAIR(13));
+
+    wattron(border_win, COLOR_PAIR(13) | A_BOLD);
+    mvwprintw(border_win, 0, col_fechar + 1, "✖");
+    wattroff(border_win, COLOR_PAIR(13) | A_BOLD);
+
+    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+    mouseinterval(100);
+
+    drag_and_drop_on();
+
+    mvwprintw(border_win, i_height - 1, (i_width - 44) / 2, _(" [↓↑|JK]: Scroll │ Q|ESC: Return "));
+    wnoutrefresh(border_win);
+
+    doupdate();
+
+    int pad_lines = 150;
+    int pad_cols = i_width - 6;
+    WINDOW *pad = newpad(pad_lines, pad_cols);
+    wbkgd(pad, COLOR_PAIR(13) | FLAGS);
+    keypad(pad, TRUE);
+    idlok(pad, TRUE);
+    scrollok(pad, TRUE);
+
+    wprintw(pad, "\n");
+
+    int line_count = 1;
+
+    wattron(pad, A_BOLD);
+    mvwprintw(pad, line_count, 4, _("Type:\n"));
+    line_count++;
+
+    wattroff(pad, A_BOLD);
+    wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+    line_count += 2;
+
+    int dur_h = (int)floor(trad.duracao_fenomeno_horas);
+    int dur_m = (int)round((trad.duracao_fenomeno_horas - dur_h) * 60.0);
+
+    wattron(pad, COLOR_PAIR(15) | A_BOLD);
+    mvwprintw(pad, line_count, 4, "%35s", _("Category:"));
+    wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+    wprintw(pad, " %s", e->dados.categoria == ECL_SOLAR ? _("Eclipse Solar") : (e->dados.categoria == ECL_LUNAR ? _("Eclipse Lunar") : _("None")));
+
+    line_count++;
+
+    wattron(pad, COLOR_PAIR(15) | A_BOLD);
+    mvwprintw(pad, line_count, 4, "%35s", _("Subtype:"));
+    wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+    wprintw(pad, " %s", get_subtipo_ecl(e->dados.subtipo));
+
+    line_count += 2;
+
+
+    wattron(pad, A_BOLD);
+    mvwprintw(pad, line_count, 4, _("Traditional Analysis:\n"));
+    line_count++;
+
+    wattroff(pad, A_BOLD);
+    wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+    line_count += 2;
+
+    wattron(pad, COLOR_PAIR(15) | A_BOLD);
+    mvwprintw(pad, line_count, 4, "%35s", _("Zodiacal Longitude:"));
+    wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+    wprintw(pad, " %02d°%s%02d'%02d\"", e->degree, e->sign_str, e->min, e->seg);
+
+    line_count += 1;
+
+    wattron(pad, COLOR_PAIR(15) | A_BOLD);
+    mvwprintw(pad, line_count, 4, "%35s", _("House:"));
+    wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+    char *hc = intToRoman(e->casa_principal);
+    wprintw(pad, " %s", hc);
+    free(hc);
+
+    line_count += 2;
+
+    const char *nome_nodo = trad.nodo_norte_mais_proximo ? _("Caput Draconis (☊)") : _("Cauda Draconis (☋)");
+    const char *hemisferio = (trad.latitude_lua >= 0.0) ? _("North") : _("South");
+    const char *movimento = trad.aplicacao_ao_nodo ? _("Aplying") : _("Separative");
+
+    wattron(pad, COLOR_PAIR(15) | A_BOLD);
+    mvwprintw(pad, line_count, 4, "%35s", _("Lunar Node:"));
+    wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+    line_count += 1;
+
+    wprintw(pad, _(" %s to %.2f° (%s)"), nome_nodo, trad.distancia_nodo, movimento);
+
+    wattron(pad, COLOR_PAIR(15) | A_BOLD);
+    mvwprintw(pad, line_count, 4, "%35s", _("Moon's Latitude:"));
+    wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+    line_count += 1;
+
+    wprintw(pad, _(" %+.2f° (%s of Ecliptic)"), trad.latitude_lua, hemisferio);
+
+    wattron(pad, COLOR_PAIR(15) | A_BOLD);
+    mvwprintw(pad, line_count, 4, "%35s", _("Almuten:"));
+    wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+    wprintw(pad, " %s", almuten_str);
+    
+    line_count += 2;
+
+
+    wattron(pad, A_BOLD);
+    mvwprintw(pad, line_count, 4, _("Chronology:\n"));
+    line_count++;
+
+    wattroff(pad, A_BOLD);
+    wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+    line_count += 2;
+
+    if (e->dados.subtipo != SUBTIPO_PENUMBRAL) {
+        wattron(pad, COLOR_PAIR(15) | A_BOLD);
+        mvwprintw(pad, line_count, 4, "%35s", _("Start Date/Time Parcial:"));
+        wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+        wprintw(pad, " %s", e->dt_ini_parcial);
+
+        line_count++;
+
+        wattron(pad, COLOR_PAIR(15) | A_BOLD);
+        mvwprintw(pad, line_count, 4, "%35s", _("End Date/Time Parcial:"));
+        wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+        wprintw(pad, " %s", e->dt_fim_parcial);
+
+        line_count += 2;
+        if (e->dados.subtipo != SUBTIPO_PARCIAL) {
+            wattron(pad, COLOR_PAIR(15) | A_BOLD);
+            mvwprintw(pad, line_count, 4, "%35s", _("Start Date/Time Total:"));
+            wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+            wprintw(pad, " %s", e->dt_ini_total);
+
+            line_count++;
+
+            wattron(pad, COLOR_PAIR(15) | A_BOLD);
+            mvwprintw(pad, line_count, 4, "%35s", _("End Date/Time Total:"));
+            wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+        
+            wprintw(pad, " %s", e->dt_fim_total);
+
+            line_count += 2;
+        }
+    }
+    wattron(pad, COLOR_PAIR(15) | A_BOLD);
+    mvwprintw(pad, line_count, 4, "%35s", _("Date/Time Apex Global:"));
+    wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+    wprintw(pad, " %s", e->dt_max_global);
+
+    line_count += 2;
+
+    if (e->dados.subtipo != SUBTIPO_PENUMBRAL) {
+        wattron(pad, COLOR_PAIR(15) | A_BOLD);
+        mvwprintw(pad, line_count, 4, "%35s", _("Phenomenon Duration:"));
+        wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+        wprintw(pad, " %02dh %02dm", dur_h, dur_m);
+
+        line_count += 2;
+
+
+        wattron(pad, COLOR_PAIR(15) | A_BOLD);
+        mvwprintw(pad, line_count, 4, "%35s", _("Efects Duration (Ptolemy):"));
+        wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+        wprintw(pad, " %da %02dm %02dd", trad.efeito_anos, trad.efeito_meses, trad.efeito_dias);
+
+        line_count += 1;
+
+        wattron(pad, COLOR_PAIR(15) | A_BOLD);
+        mvwprintw(pad, line_count, 4, "%35s", _("Scheduled Start:"));
+        wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+        line_count += 1;
+
+        wprintw(pad, _(" Between %d and %d months after the Eclipse"), trad.inicio_efeito_mes_min, trad.inicio_efeito_mes_max);
+
+        line_count += 2;
+    }
+
+    wattron(pad, A_BOLD);
+    mvwprintw(pad, line_count, 4, _("Local:\n"));
+    line_count++;
+
+    wattroff(pad, A_BOLD);
+    wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+    line_count += 2;
+
+    wattron(pad, COLOR_PAIR(15) | A_BOLD);
+    mvwprintw(pad, line_count, 4, "%35s", _("Visible in the Location?"));
+    wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+    wprintw(pad, " %s", e->dados.visivel_no_local ? _("Yes") : _("No"));
+
+    line_count += 2;
+
+    if (e->dados.visivel_no_local) {
+        wattron(pad, COLOR_PAIR(15) | A_BOLD);
+        mvwprintw(pad, line_count, 4, "%35s", _("Date/Time Apex Local:"));
+        wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+        wprintw(pad, " %s", e->dt_max_local);
+
+        line_count += 2;
+
+        wattron(pad, COLOR_PAIR(15) | A_BOLD);
+        mvwprintw(pad, line_count, 4, "%35s", _("Magnitude:"));
+        wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+        wprintw(pad, " %.4f", e->dados.magnitude);
+
+        line_count += 1;
+
+        if (e->dados.categoria == ECL_SOLAR) {
+            wattron(pad, COLOR_PAIR(15) | A_BOLD);
+            mvwprintw(pad, line_count, 4, "%35s", _("Obscuration:"));
+            wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+
+            wprintw(pad, " %.4f %%", e->dados.obscurecimento * 100);
+
+            line_count += 2;
+        }
+
+    }
+
+
+   
+        
+    // if (balanced_temperament) {
+    //     wattron(pad, COLOR_PAIR(11) | A_BOLD | A_ITALIC); 
+    //     wprintw(pad, "\n\n");
+    //     wprintw(pad, _("Your temperament is virtually an ABSOLUTE BALANCE (Quadripartite).\n"));
+    //     line_count += print_split_lines(pad, _("Even so, there are dominant characteristics, but all the properties exert a significant influence on the final temperament."), MAX_LINE_WIDTH);
+    //     wprintw(pad, "\n\n");
+    //     wattroff(pad, COLOR_PAIR(11) | A_BOLD | A_ITALIC); 
+    // }
+
+    //line_count += 5;
+
+    
+    
+    
+    wprintw(pad, "\n\n");
+    line_count += 3;
+
+
+    wattron(pad, A_DIM);
+    wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+    wprintw(pad, _("  [END] - Press 'Q' or ESC to return.\n"));
+    wattroff(pad, A_DIM);
+
+    line_count += 3;
+
+    // 6. LOOP DE INTERAÇÃO E REDESENHO CONSTANTE DA PAD
+    int pad_line_pos = 0;
+    int ch;
+    
+    // Altura visível real onde o texto do pad aparece na tela
+    int visible_height = (i_start_y + i_height - 4) - (i_start_y + 1) + 1;
+    
+    // Habilita as setas do teclado na janela de borda para o wgetch capturar corretamente
+    keypad(border_win, TRUE);
+
+    
+
+    int running = 1;
+    while (running) {
+        int flag = 0;
+        if (DARK_MODE) flag |= A_DIM | A_REVERSE;
+        wattron(border_win, COLOR_PAIR(28) | flag);
+        desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
+        wattroff(border_win, COLOR_PAIR(28) | flag);
+
+        mvwaddstr(border_win, 1, i_width - 2, "▲");
+        mvwaddstr(border_win, 2 + visible_height, i_width - 2, "▼");
+
+        // --- 2. ENVIAR JANELAS PARA O BUFFER (Ordem correta de renderização) ---
+        wnoutrefresh(border_win); 
+        // prefresh envia os dados do pad diretamente para a tela virtual
+        prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
+        doupdate(); // Executa a pintura unificada na tela física
+
+        // --- 3. CAPTURA DE INPUT (Na border_win, não no pad) ---
+        ch = wgetch(border_win);
+        if (ch == 27 || ch == 'q' || ch == 'Q') {
+            break;
+        }
+
+        // --- 4. TRATAMENTO DA ROLAGEM ---
+        switch (ch) {
+            case KEY_UP: case 'k': case 'K': 
+                if (pad_line_pos > 0) pad_line_pos--; 
+                break;
+            case KEY_DOWN: case 'j': case 'J': 
+                // Não permite rolar além da última página de texto visível
+                if (pad_line_pos < (line_count - visible_height)) pad_line_pos++; 
+                break;
+            case KEY_MOUSE: {
+                MEVENT event;
+                if (getmouse(&event) == OK) {
+                    // Coordenadas do clique convertidas para o plano local da janela
+                    int linha_clique_janela = event.y - getbegy(border_win);
+                    int col_clique_janela = event.x - getbegx(border_win);
+                    
+                    // Define matematicamente a caixa de clique do botão fechar
+                    int col_inicio_fechar = getmaxx(border_win) - 4;
+                    int col_fim_fechar = col_inicio_fechar + 3; // Abrange '[X]'
+
+                    // ========================================================
+                    // NOVO ROTEAMENTO: O clique acertou o botão [X]?
+                    // ========================================================
+                    if (linha_clique_janela == 0 && col_clique_janela >= col_inicio_fechar && col_clique_janela < col_fim_fechar) {
+                        if (event.bstate & (BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_DOUBLE_CLICKED)) {
+                            running = 0;
+                            break; // Sai do switch do mouse e fecha a janela
+                        }
+                    }
+
+                    // 1. Descobre a coluna onde a barra é desenhada
+                    int col_scrollbar_absoluta = getbegx(border_win) + (getmaxx(border_win) - 2);
+
+                    // 2. Verifica se o clique do mouse ocorreu exatamente na coluna da barra de rolagem
+                    if (event.x == col_scrollbar_absoluta) {
+                        
+                        // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
+                        int linha_seta_cima = 1;
+                        int offset_inicio_barra = 2; 
+                        int linha_seta_baixo = offset_inicio_barra + visible_height; // Linha logo após o canal
+
+                        int max_scroll_y = line_count - visible_height;
+                        if (max_scroll_y < 0) max_scroll_y = 0;
+
+                        // ========================================================
+                        // A: CLIQUE NA SETA PARA CIMA (▲) - ROLAGEM CONTÍNUA
+                        // ========================================================
+                        if (linha_clique_janela == linha_seta_cima) {
+                            if (event.bstate & BUTTON1_PRESSED) {
+                                nodelay(border_win, TRUE);
+                                while (1) {
+                                    if (pad_line_pos > 0) {
+                                        pad_line_pos--;
+
+                                        // Redesenho imediato do Pad e da Scrollbar
+                                        
+                                        desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
+
+                                        wnoutrefresh(border_win);
+                                        prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
+                                        doupdate();
+                                    }
+
+                                    napms(80); // Velocidade confortável das setas
+
+                                    int ch_check = wgetch(border_win);
+                                    if (ch_check == KEY_MOUSE) {
+                                        MEVENT check_event;
+                                        if (getmouse(&check_event) == OK && (check_event.bstate & BUTTON1_RELEASED)) {
+                                            break;
+                                        }
+                                    }
+                                }
+                                nodelay(border_win, FALSE);
+                            }
+                        }
+
+                        // ========================================================
+                        // B: CLIQUE NA SETA PARA BAIXO (▼) - ROLAGEM CONTÍNUA
+                        // ========================================================
+                        else if (linha_clique_janela == linha_seta_baixo) {
+                            if (event.bstate & BUTTON1_PRESSED) {
+                                nodelay(border_win, TRUE);
+                                while (1) {
+                                    if (pad_line_pos < max_scroll_y) {
+                                        pad_line_pos++;
+
+                                        // Redesenho imediato do Pad e da Scrollbar
+                                        
+                                        desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
+
+                                        wnoutrefresh(border_win);
+                                        prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
+                                        doupdate();
+                                    } else {
+                                        break;
+                                    }
+
+                                    napms(80);
+
+                                    int ch_check = wgetch(border_win);
+                                    if (ch_check == KEY_MOUSE) {
+                                        MEVENT check_event;
+                                        if (getmouse(&check_event) == OK && (check_event.bstate & BUTTON1_RELEASED)) {
+                                            break;
+                                        }
+                                    }
+                                }
+                                nodelay(border_win, FALSE);
+                            }
+                        }
+
+                        // ========================================================
+                        // C: TRILHO DO PAD (CLIQUE E ARRASTO SEM SALTO)
+                        // ========================================================
+                        else if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
+                            nodelay(border_win, TRUE);
+
+                            // Calcula de forma reversa a posição visual exata do indicador do trilho
+                            int linha_trilho_atual = 0;
+                            if (max_scroll_y > 0 && (visible_height - 1) > 0) {
+                                linha_trilho_atual = (pad_line_pos * (visible_height - 1)) / max_scroll_y;
+                            }
+                            int linha_trilho_janela = linha_trilho_atual + offset_inicio_barra;
+
+                            // Se clicou sobre o trilho existente, ativa o modo de arrasto relativo
+                            int modo_arrasto_trilho = (linha_clique_janela == linha_trilho_janela);
+                            int linha_inicial_mouse = linha_clique_janela;
+                            int pad_line_pos_original = pad_line_pos;
+
+                            while (1) {
+                                int novo_offset = pad_line_pos;
+                                int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
+
+                                if (modo_arrasto_trilho) {
+                                    // Arrasto relativo baseado na movimentação da mão
+                                    int delta_mouse = linha_clique_janela - linha_inicial_mouse;
+                                    if ((visible_height - 1) > 0 && max_scroll_y > 0) {
+                                        int delta_scroll = (delta_mouse * max_scroll_y) / (visible_height - 1);
+                                        novo_offset = pad_line_pos_original + delta_scroll;
+                                    }
+                                } else {
+                                    // Clique absoluto fora do trilho (teleporte de página)
+                                    if (linha_clique_barra >= 0 && linha_clique_barra < visible_height) {
+                                        if ((visible_height - 1) > 0 && max_scroll_y > 0) {
+                                            novo_offset = (linha_clique_barra * max_scroll_y) / (visible_height - 1);
+                                        }
+                                    }
+                                }
+
+                                if (novo_offset < 0) novo_offset = 0;
+                                if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
+
+                                if (pad_line_pos != novo_offset) {
+                                    pad_line_pos = novo_offset;
+                                    
+                                    // Redesenho imediato
+                                    
+                                    desenhar_scrollbar(border_win, pad_line_pos, line_count, visible_height, 1);
+
+                                    wnoutrefresh(border_win);
+                                    prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
+                                    doupdate();
+                                }
+    
+    
+                                // Se for um clique estático fora do trilho, encerra o loop na hora
+                                if ((event.bstate & BUTTON1_CLICKED) && !modo_arrasto_trilho) {
+                                    break;
+                                }
+                                napms(10); // Rastreamento fino de arrasto
+                                int ch_check = wgetch(border_win);
+                                if (ch_check == KEY_MOUSE) {
+                                    MEVENT check_event;
+                                    if (getmouse(&check_event) == OK) {
+                                        if (check_event.bstate & BUTTON1_RELEASED) {
+                                            break;
+                                        }
+                                        linha_clique_janela = check_event.y - getbegy(border_win);
+                                    }
+                                } else if (ch_check != ERR) {
+                                    ungetch(ch_check);
+                                    break;
+                                }
+                            }
+                            nodelay(border_win, FALSE);
+                        }
+                    }
+                }
+                break;
+            }
+        }
+    }
+
+    // 7. DESTRUIÇÃO E LIMPEZA
+    delwin(pad);
+    delwin(border_win);
+    delwin(shadow_win);
+
+    drag_and_drop_off();
+}

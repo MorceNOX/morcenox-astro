@@ -2304,6 +2304,10 @@ A tabela também mostra se o eclipse foi ou será visível no local do corrente 
 
 As cores permitem distinguir entre eclipses solares e lunares.
 
+Ao pressionar [P] você pode exportar a taabela de eclipses para um arquivo .csv e abrir em qualquer software de planilha eletrônica.
+
+Pressionando-se [ENTER], abre-se a janela de detalhes do eclipse selecionado.
+
 
 
 

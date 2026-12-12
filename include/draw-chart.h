@@ -226,6 +226,9 @@ typedef struct {
     CategoriaEclipse cat_eclipse_ant;
     char *eclipse_mapa_string;
     char *eclipse_san_string;
+    double *geopos;
+    double jdSAN;
+    int corte;
 
 } ContextoMenu;
 

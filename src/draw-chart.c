@@ -2492,7 +2492,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
         else attroff(COLOR_PAIR(55));
 
 
-        mvprintw(LINES - 4, max_x - 39, _(" Action: F1..F12, 0..9, I,X,L,V,S,F,Y "));
+        mvprintw(LINES - 4, max_x - 41, _(" Action: F1..F12, 0..9, I,X,L,V,S,F,Y,E "));
         mvprintw(LINES - 3, max_x - 35, _(" Houses: H | Terms: B | Decans: D "));
         mvprintw(LINES - 2, max_x - 28, "%s%.4f",_("      Aspect Ratio: "), aspect_ratio);
 
@@ -10859,6 +10859,9 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         ctx.cat_eclipse_ant = cat_eclipse_ant;
         ctx.eclipse_mapa_string = eclipse_mapa_string;
         ctx.eclipse_san_string = eclipse_san_string;
+        ctx.geopos = geopos;
+        ctx.jdSAN = jdSAN;
+        ctx.corte = corte;
 
 
 
@@ -11002,8 +11005,8 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 LinhaTabelaEclipse lista_eclipse[50];
                 memset(lista_eclipse, 0, sizeof(lista_eclipse));
 
-                int total_itens_ecl = gerar_lista_eclipses_tabela(julian_day, jdSAN, geopos, cusps, 7, 7, lista_eclipse, 15);
-                display_tabela_eclipses(lista_eclipse, total_itens_ecl, TZ_IANA, corte, lon);
+                int total_itens_ecl = gerar_lista_eclipses_tabela(julian_day, jdSAN, geopos, cusps, 7, 7, lista_eclipse, 15, corte, TZ_IANA, lon);
+                display_tabela_eclipses(lista_eclipse, total_itens_ecl, &matrix, plots);
 
                 ativar_arrasto_mouse();
                 flushinp();
@@ -11789,7 +11792,8 @@ void open_menu_tables(ContextoMenu *ctx) {
         _("30. Heliacal Phases & Stars Visibility"),
         _("31. Activated Fixed Stars & Delineation"),
         _("32. Aspects to House Cusps"),
-        _("33. Lunar Mansion")  
+        _("33. Lunar Mansion"),
+        _("34. Eclipses")
     };
     // Calcula automaticamente o total de opções adicionadas ao array
     int total_opcoes1 = sizeof(opcoes1) / sizeof(opcoes1[0]);
@@ -11821,7 +11825,8 @@ void open_menu_tables(ContextoMenu *ctx) {
         _("24. Activated Stars On Solar Revolution"),
         _("25. Activated Fixed Stars in SR & Delineation"),
         _("26. Aspects to House Cusps"),
-        _("27. Lunar Mansion")
+        _("27. Lunar Mansion"),
+        _("28. Eclipses")
     };
     // Calcula automaticamente o total de opções adicionadas ao array
     int total_opcoes2 = sizeof(opcoes2) / sizeof(opcoes2[0]);
@@ -12629,6 +12634,13 @@ void open_menu_tables(ContextoMenu *ctx) {
                     saiu_retorno = true;
                 }              
             }
+            else {
+                LinhaTabelaEclipse lista_eclipse[50];
+                memset(lista_eclipse, 0, sizeof(lista_eclipse));
+
+                int total_itens_ecl = gerar_lista_eclipses_tabela(ctx->julian_day, ctx->jdSAN, ctx->geopos, ctx->cusps, 7, 7, lista_eclipse, 15, ctx->corte, ctx->tz_iana, ctx->lon);
+                display_tabela_eclipses(lista_eclipse, total_itens_ecl, &ctx->matrix, ctx->plots);
+            }
             break;
         case 28:
             if (!ctx->mapa_retorno) {
@@ -12726,6 +12738,14 @@ void open_menu_tables(ContextoMenu *ctx) {
                 display_mansion(ctx->plots[1].longitude, ctx->julian_day, ctx->tz_iana, ctx->lon);               
             }
             break;
+        case 33:
+            if (!ctx->mapa_retorno) {
+                LinhaTabelaEclipse lista_eclipse[50];
+                memset(lista_eclipse, 0, sizeof(lista_eclipse));
+
+                int total_itens_ecl = gerar_lista_eclipses_tabela(ctx->julian_day, ctx->jdSAN, ctx->geopos, ctx->cusps, 7, 7, lista_eclipse, 15, ctx->corte, ctx->tz_iana, ctx->lon);
+                display_tabela_eclipses(lista_eclipse, total_itens_ecl, &ctx->matrix, ctx->plots);
+            }
         default:
             break;
     }
