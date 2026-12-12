@@ -181,6 +181,9 @@ void exportar_profecoes_to_csv(LinhaProfecao *tabela_prof, int qtd_profecoes) {
         return;
     }
 
+    // 1. Grava o BOM UTF-8 nos primeiros 3 bytes do arquivo
+    fprintf(file, "\xEF\xBB\xBF");
+
     fprintf(file, _("Age;Year;Activated_House;Activated_Sign_Pos;Sign_Name;Profected_Asc_Long;Lord_of_Year_Glyph;Lord_of_Year_Name\n"));
 
     // 2. Varredura do Array Gravando as Linhas

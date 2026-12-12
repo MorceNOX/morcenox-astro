@@ -93,6 +93,11 @@ static void preencher_struct_eclipse(DadosEclipse *out, CategoriaEclipse cat, in
     out->jd_inicio_total   = tret[4];
     out->jd_fim_total      = tret[5];
 
+    if (cat == ECL_LUNAR) {
+        out->jd_inicio_penumbral = tret[6];
+        out->jd_fim_penumbral    = tret[7];
+    }
+
     if (ret_flags & SE_ECL_TOTAL)              out->subtipo = SUBTIPO_TOTAL;
     else if (ret_flags & SE_ECL_ANNULAR)       out->subtipo = SUBTIPO_ANULAR;
     else if (ret_flags & SE_ECL_ANNULAR_TOTAL) out->subtipo = SUBTIPO_HIBRIDO;
@@ -168,6 +173,25 @@ int verificar_jd_e_eclipse(double jd_alvo, double tolerancia_dias, const double 
 }
 
 
+static void formatar_jd_eclipse_seguro(double jd, char *buf, size_t tam, int corte, const char *tz_iana, double lon) {
+    if (jd <= 0.0) {
+        snprintf(buf, tam, "-");
+        return;
+    }
+    struct tm t_ecl = julian_day_para_struct_tm2(jd, corte);
+    int tipo_time = TZ_TIME;
+    int gregflag = determinar_calendario_swe(t_ecl.tm_year + 1900, t_ecl.tm_mon + 1, t_ecl.tm_mday, CAL_AUTO, corte);
+    double offset = (double)obter_offset_total_segundos(
+        tz_iana, lon,
+        t_ecl.tm_year + 1900, t_ecl.tm_mon + 1, t_ecl.tm_mday,
+        t_ecl.tm_hour, t_ecl.tm_min,
+        gregflag, &tipo_time
+    ) / 3600.0;
+
+    format_event_date_time(jd, offset, buf, (int)tam, gregflag, tipo_time);
+}
+
+
 
 // Helper: preenche signo, grau e casas a partir da longitude do eclipse
 static void preencher_dados_astrologicos_linha(LinhaTabelaEclipse *item, double cusps[13], int corte, char *tz_iana, double lon) {
@@ -218,53 +242,14 @@ static void preencher_dados_astrologicos_linha(LinhaTabelaEclipse *item, double 
     item->min = min;
     item->seg = seg;
 
-    struct tm t_eclipse0 = {0};
-    t_eclipse0 = julian_day_para_struct_tm2(item->dados.jd_maximo, corte);
-    int tipo_time_ecl = TZ_TIME;
-    int gregflag_ecl = determinar_calendario_swe(t_eclipse0.tm_year + 1900, t_eclipse0.tm_mon + 1, t_eclipse0.tm_mday, CAL_AUTO, corte);
-    double offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse0.tm_year + 1900, t_eclipse0.tm_mon + 1, t_eclipse0.tm_mday, t_eclipse0.tm_hour, t_eclipse0.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
-
-    format_event_date_time(item->dados.jd_maximo, offset_ecl, item->dt_max_global, 32, gregflag_ecl, tipo_time_ecl);
-
-    struct tm t_eclipse1 = {0};
-    t_eclipse1 = julian_day_para_struct_tm2(item->dados.jd_inicio_parcial, corte);
-    tipo_time_ecl = TZ_TIME;
-    gregflag_ecl = determinar_calendario_swe(t_eclipse1.tm_year + 1900, t_eclipse1.tm_mon + 1, t_eclipse1.tm_mday, CAL_AUTO, corte);
-    offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse1.tm_year + 1900, t_eclipse1.tm_mon + 1, t_eclipse1.tm_mday, t_eclipse1.tm_hour, t_eclipse1.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
-
-    format_event_date_time(item->dados.jd_inicio_parcial, offset_ecl, item->dt_ini_parcial, 32, gregflag_ecl, tipo_time_ecl);
-
-    struct tm t_eclipse2 = {0};
-    t_eclipse2 = julian_day_para_struct_tm2(item->dados.jd_fim_parcial, corte);
-    tipo_time_ecl = TZ_TIME;
-    gregflag_ecl = determinar_calendario_swe(t_eclipse2.tm_year + 1900, t_eclipse2.tm_mon + 1, t_eclipse2.tm_mday, CAL_AUTO, corte);
-    offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse2.tm_year + 1900, t_eclipse2.tm_mon + 1, t_eclipse2.tm_mday, t_eclipse2.tm_hour, t_eclipse2.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
-
-    format_event_date_time(item->dados.jd_fim_parcial, offset_ecl, item->dt_fim_parcial, 32, gregflag_ecl, tipo_time_ecl);
-
-    struct tm t_eclipse3 = {0};
-    t_eclipse3 = julian_day_para_struct_tm2(item->dados.jd_inicio_total, corte);
-    tipo_time_ecl = TZ_TIME;
-    gregflag_ecl = determinar_calendario_swe(t_eclipse3.tm_year + 1900, t_eclipse3.tm_mon + 1, t_eclipse3.tm_mday, CAL_AUTO, corte);
-    offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse3.tm_year + 1900, t_eclipse3.tm_mon + 1, t_eclipse3.tm_mday, t_eclipse3.tm_hour, t_eclipse3.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
-
-    format_event_date_time(item->dados.jd_inicio_total, offset_ecl, item->dt_ini_total, 32, gregflag_ecl, tipo_time_ecl);
-
-    struct tm t_eclipse4 = {0};
-    t_eclipse4 = julian_day_para_struct_tm2(item->dados.jd_fim_total, corte);
-    tipo_time_ecl = TZ_TIME;
-    gregflag_ecl = determinar_calendario_swe(t_eclipse4.tm_year + 1900, t_eclipse4.tm_mon + 1, t_eclipse4.tm_mday, CAL_AUTO, corte);
-    offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse4.tm_year + 1900, t_eclipse4.tm_mon + 1, t_eclipse4.tm_mday, t_eclipse4.tm_hour, t_eclipse4.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
-
-    format_event_date_time(item->dados.jd_fim_total, offset_ecl, item->dt_fim_total, 32, gregflag_ecl, tipo_time_ecl);
-
-    struct tm t_eclipse5 = {0};
-    t_eclipse5 = julian_day_para_struct_tm2(item->dados.jd_maximo_local, corte);
-    tipo_time_ecl = TZ_TIME;
-    gregflag_ecl = determinar_calendario_swe(t_eclipse5.tm_year + 1900, t_eclipse5.tm_mon + 1, t_eclipse5.tm_mday, CAL_AUTO, corte);
-    offset_ecl = (double)obter_offset_total_segundos(tz_iana, lon, t_eclipse5.tm_year + 1900, t_eclipse5.tm_mon + 1, t_eclipse5.tm_mday, t_eclipse5.tm_hour, t_eclipse5.tm_min, gregflag_ecl, &tipo_time_ecl) / 3600.0;
-
-    format_event_date_time(item->dados.jd_maximo_local, offset_ecl, item->dt_max_local, 32, gregflag_ecl, tipo_time_ecl);
+    formatar_jd_eclipse_seguro(item->dados.jd_maximo,           item->dt_max_global,    32, corte, tz_iana, lon);
+    formatar_jd_eclipse_seguro(item->dados.jd_maximo_local,     item->dt_max_local,     32, corte, tz_iana, lon);
+    formatar_jd_eclipse_seguro(item->dados.jd_inicio_parcial,   item->dt_ini_parcial,   32, corte, tz_iana, lon);
+    formatar_jd_eclipse_seguro(item->dados.jd_fim_parcial,      item->dt_fim_parcial,   32, corte, tz_iana, lon);
+    formatar_jd_eclipse_seguro(item->dados.jd_inicio_total,     item->dt_ini_total,     32, corte, tz_iana, lon);
+    formatar_jd_eclipse_seguro(item->dados.jd_fim_total,        item->dt_fim_total,     32, corte, tz_iana, lon);
+    formatar_jd_eclipse_seguro(item->dados.jd_inicio_penumbral, item->dt_ini_penumbral, 32, corte, tz_iana, lon);
+    formatar_jd_eclipse_seguro(item->dados.jd_fim_penumbral,    item->dt_fim_penumbral, 32, corte, tz_iana, lon);
 
 }
 
@@ -971,9 +956,9 @@ void exportar_eclipses_to_csv(LinhaTabelaEclipse *lista, int qtd_eclipses) {
     char file_name[120];
     memset(file_name, 0, sizeof(file_name));
 
-    snprintf(file_name, 120, "%s_%s", CHART_NAME, _("eclipses_table"));
+    snprintf(file_name, sizeof(file_name), "%s_%s", CHART_NAME, _("eclipses_table"));
+    set_file_name(file_name, sizeof(file_name));
 
-    set_file_name(file_name, sizeof(file_name));    
     char file_path[512];
     snprintf(file_path, sizeof(file_path), "%s/export/%s.csv", CONFIG_PATH, file_name);
 
@@ -986,12 +971,11 @@ void exportar_eclipses_to_csv(LinhaTabelaEclipse *lista, int qtd_eclipses) {
             break;
         } else {
             show_alert_popup(_("Please, choose a name different than"), file_name);
-            snprintf(file_name, 120, "%s_%s_%d", CHART_NAME, _("eclipses_table"), count);
+            snprintf(file_name, sizeof(file_name), "%s_%s_%d", CHART_NAME, _("eclipses_table"), count);
             set_file_name(file_name, sizeof(file_name));
             snprintf(file_path, sizeof(file_path), "%s/export/%s.csv", CONFIG_PATH, file_name);
-
             count++;
-        }        
+        }
     }
 
     FILE *file = fopen(file_path, overwrite ? "w" : "wx");
@@ -1002,11 +986,21 @@ void exportar_eclipses_to_csv(LinhaTabelaEclipse *lista, int qtd_eclipses) {
         return;
     }
 
-    fprintf(file, _("Category;Subtype;Start_Date_Time_Partial;End_Date_Time_Partial;Start_Date_Time_Total;End_Date_Time_Total;Apex_Date_Time_Global;Apex_Date_Time_Local;Magnitude;Obscuration;Zodiacal_Longitude;Main_House;Opposite_House;Local?;Ref\n"));
+    // 1. Grava o BOM UTF-8 nos primeiros 3 bytes do arquivo
+    fprintf(file, "\xEF\xBB\xBF");
 
-    // 2. Varredura do Array Gravando as Linhas
+    // Cabeçalho atualizado incluindo fases penumbrais
+    fprintf(file, "%s\n", _(
+        "Category;Subtype;"
+        "Start_Date_Time_Penumbral;End_Date_Time_Penumbral;"
+        "Start_Date_Time_Partial;End_Date_Time_Partial;"
+        "Start_Date_Time_Total;End_Date_Time_Total;"
+        "Apex_Date_Time_Global;Apex_Date_Time_Local;"
+        "Magnitude;Obscuration;Zodiacal_Longitude;"
+        "Main_House;Opposite_House;Local?;Ref"
+    ));
+
     for (int i = 0; i < qtd_eclipses; i++) {
-       
         const LinhaTabelaEclipse *e = &lista[i];
 
         if (e->flags_ref & REF_MARCADOR_MAPA) {
@@ -1016,31 +1010,53 @@ void exportar_eclipses_to_csv(LinhaTabelaEclipse *lista, int qtd_eclipses) {
         char *hc1 = intToRoman(e->casa_principal);
         char *hc2 = intToRoman(e->casa_oposta);
 
-        char ref_str[50];
-        memset(ref_str, 0, sizeof(ref_str));
+        // Monta a referência permitindo combinar tags (ex: [SAN] [This Chart])
+        char ref_str[64] = {0};
+        if (e->flags_ref & REF_ECL_SAN) {
+            strncat(ref_str, _("[SAN] "), sizeof(ref_str) - strlen(ref_str) - 1);
+        }
+        if (e->flags_ref & REF_ECL_MAPA_ATUAL) {
+            strncat(ref_str, _("[This Chart] "), sizeof(ref_str) - strlen(ref_str) - 1);
+        }
+        if (ref_str[0] == '\0') {
+            if (e->flags_ref & REF_ECL_ANTERIOR)    snprintf(ref_str, sizeof(ref_str), "%s", _("Previous"));
+            else if (e->flags_ref & REF_ECL_FUTURO) snprintf(ref_str, sizeof(ref_str), "%s", _("Future"));
+        } else {
+            // Remove espaço extra no final
+            size_t len = strlen(ref_str);
+            if (len > 0 && ref_str[len - 1] == ' ') ref_str[len - 1] = '\0';
+        }
 
-        if (e->flags_ref & REF_ECL_SAN)                snprintf(ref_str, 50, "%s", _("[SAN]"));
-        else if (e->flags_ref & REF_ECL_ANTERIOR)      snprintf(ref_str, 50, "%s", _("Previous"));
-        else if (e->flags_ref & REF_ECL_FUTURO)        snprintf(ref_str, 50, "%s", _("Future"));
-        else if (e->flags_ref & REF_ECL_MAPA_ATUAL)    snprintf(ref_str, 50, "%s", _("[This Chart]"));
-        else if (e->flags_ref & REF_MARCADOR_MAPA)     snprintf(ref_str, 50, "%s", _("[This Chart / No Eclipse]"));
+        // Formata Magnitude e Obscurecimento como texto limpo (exibindo '-' quando não aplicável)
+        char mag_str[24] = "-";
+        char obs_str[24] = "-";
+        if (e->dados.visivel_no_local) {
+            snprintf(mag_str, sizeof(mag_str), "%.4f", e->dados.magnitude);
+            if (e->dados.categoria == ECL_SOLAR) {
+                snprintf(obs_str, sizeof(obs_str), "%.2f%%", e->dados.obscurecimento * 100.0);
+            }
+        }
 
-        
-        fprintf(file, _("%s;%s;%s;%s;%s;%s;%s;%s;%f;%f%%;%d°%s%d'%d\";%s;%s;%s;%s\n"),
+        // Escapa aspas duplas do símbolo de segundos (") para compatibilidade total com Excel/Calc
+        char lon_csv[48];
+        snprintf(lon_csv, sizeof(lon_csv), "\"%02d°%s%02d'%02d\"\"\"",
+                 e->degree, e->sign_str, e->min, e->seg);
+
+        // Não use _() na string de formatação pura do fprintf
+        fprintf(file, "%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s\n",
             e->dados.categoria == ECL_SOLAR ? _("Solar") : (e->dados.categoria == ECL_LUNAR ? _("Lunar") : _("None")),
             get_subtipo_ecl(e->dados.subtipo),
-            (e->dados.subtipo == SUBTIPO_PENUMBRAL ? "-" : e->dt_ini_parcial),
-            (e->dados.subtipo == SUBTIPO_PENUMBRAL ? "-" : e->dt_fim_parcial),
-            (e->dados.subtipo == SUBTIPO_PARCIAL || e->dados.subtipo == SUBTIPO_PENUMBRAL ? "-" : e->dt_ini_total),
-            (e->dados.subtipo == SUBTIPO_PARCIAL || e->dados.subtipo == SUBTIPO_PENUMBRAL ? "-" : e->dt_fim_total),
+            (e->dados.categoria == ECL_LUNAR && e->dados.jd_inicio_penumbral > 0.0) ? e->dt_ini_penumbral : "-",
+            (e->dados.categoria == ECL_LUNAR && e->dados.jd_fim_penumbral > 0.0)    ? e->dt_fim_penumbral : "-",
+            (e->dados.jd_inicio_parcial > 0.0) ? e->dt_ini_parcial : "-",
+            (e->dados.jd_fim_parcial > 0.0)    ? e->dt_fim_parcial : "-",
+            (e->dados.jd_inicio_total > 0.0)   ? e->dt_ini_total   : "-",
+            (e->dados.jd_fim_total > 0.0)      ? e->dt_fim_total   : "-",
             e->dt_max_global,
             e->dados.visivel_no_local ? e->dt_max_local : "-",
-            e->dados.visivel_no_local ? e->dados.magnitude : 0.0,
-            e->dados.visivel_no_local ? e->dados.obscurecimento * 100 : 0.0,
-            e->degree,
-            e->sign_str,
-            e->min,
-            e->seg,
+            mag_str,
+            obs_str,
+            lon_csv,
             hc1,
             e->dados.categoria == ECL_LUNAR ? hc2 : "-",
             e->dados.visivel_no_local ? _("Yes") : _("No"),
@@ -1180,6 +1196,27 @@ void calcular_analise_tradicional_eclipse(
 }
 
 
+// Helper local para imprimir uma linha padronizada (Rótulo alinhado à direita em 35 cols + Valor)
+#define PRINT_CAMPO(pad, linha, rotulo, fmt, ...) do { \
+    wattron((pad), COLOR_PAIR(15) | A_BOLD); \
+    mvwprintw((pad), (linha), 4, "%35s", (rotulo)); \
+    wattroff((pad), COLOR_PAIR(15) | A_BOLD); \
+    wprintw((pad), " " fmt, ##__VA_ARGS__); \
+    (linha)++; \
+} while (0)
+
+#define PRINT_SECAO(pad, linha, titulo) do { \
+    wattron((pad), A_BOLD); \
+    mvwprintw((pad), (linha)++, 4, "%s", (titulo)); \
+    wattroff((pad), A_BOLD); \
+    mvwhline((pad), (linha)++, 4, ACS_HLINE, 88); \
+    (linha)++; \
+} while (0)
+
+
+
+
+
 void abrir_janela_detalhes_eclipse(LinhaTabelaEclipse *e, AspectMatrix *matrix, PlotObject *plots) {
 
     AnaliseTradicionalEclipse trad;
@@ -1271,11 +1308,11 @@ void abrir_janela_detalhes_eclipse(LinhaTabelaEclipse *e, AspectMatrix *matrix, 
     int line_count = 1;
 
     wattron(pad, A_BOLD);
-    mvwprintw(pad, line_count, 4, _("Type:\n"));
+    mvwprintw(pad, line_count, 4, "%s", _("Type:"));
+    wattroff(pad, A_BOLD);
     line_count++;
 
-    wattroff(pad, A_BOLD);
-    wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+    mvwhline(pad, line_count, 4, ACS_HLINE, 88);
     line_count += 2;
 
     int dur_h = (int)floor(trad.duracao_fenomeno_horas);
@@ -1284,198 +1321,197 @@ void abrir_janela_detalhes_eclipse(LinhaTabelaEclipse *e, AspectMatrix *matrix, 
     wattron(pad, COLOR_PAIR(15) | A_BOLD);
     mvwprintw(pad, line_count, 4, "%35s", _("Category:"));
     wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
     wprintw(pad, " %s", e->dados.categoria == ECL_SOLAR ? _("Eclipse Solar") : (e->dados.categoria == ECL_LUNAR ? _("Eclipse Lunar") : _("None")));
-
     line_count++;
 
     wattron(pad, COLOR_PAIR(15) | A_BOLD);
     mvwprintw(pad, line_count, 4, "%35s", _("Subtype:"));
     wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
     wprintw(pad, " %s", get_subtipo_ecl(e->dados.subtipo));
-
     line_count += 2;
 
-
+    // =========================================================================
+    // ANÁLISE TRADICIONAL
+    // =========================================================================
     wattron(pad, A_BOLD);
-    mvwprintw(pad, line_count, 4, _("Traditional Analysis:\n"));
+    mvwprintw(pad, line_count, 4, "%s", _("Traditional Analysis:"));
+    wattroff(pad, A_BOLD);
     line_count++;
 
-    wattroff(pad, A_BOLD);
-    wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+    mvwhline(pad, line_count, 4, ACS_HLINE, 88);
     line_count += 2;
 
     wattron(pad, COLOR_PAIR(15) | A_BOLD);
     mvwprintw(pad, line_count, 4, "%35s", _("Zodiacal Longitude:"));
     wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
     wprintw(pad, " %02d°%s%02d'%02d\"", e->degree, e->sign_str, e->min, e->seg);
-
-    line_count += 1;
+    line_count++;
 
     wattron(pad, COLOR_PAIR(15) | A_BOLD);
     mvwprintw(pad, line_count, 4, "%35s", _("House:"));
     wattroff(pad, COLOR_PAIR(15) | A_BOLD);
 
     char *hc = intToRoman(e->casa_principal);
-    wprintw(pad, " %s", hc);
+    if (e->dados.categoria == ECL_LUNAR && e->casa_oposta != e->casa_principal) {
+        char *hc_sol = intToRoman(e->casa_oposta);
+        wprintw(pad, _(" %s (Sun in %s)"), hc, hc_sol);
+        free(hc_sol);
+    } else {
+        wprintw(pad, " %s", hc);
+    }
     free(hc);
-
     line_count += 2;
 
-    const char *nome_nodo = trad.nodo_norte_mais_proximo ? _("Caput Draconis (☊)") : _("Cauda Draconis (☋)");
-    const char *hemisferio = (trad.latitude_lua >= 0.0) ? _("North") : _("South");
-    const char *movimento = trad.aplicacao_ao_nodo ? _("Aplying") : _("Separative");
+    const char *nome_nodo  = trad.nodo_norte_mais_proximo ? _("Caput Draconis (☊)") : _("Cauda Draconis (☋)");
+    const char *hemisferio = (trad.latitude_lua >= 0.0)   ? _("North") : _("South");
+    const char *movimento  = trad.aplicacao_ao_nodo       ? _("Applying") : _("Separative");
 
     wattron(pad, COLOR_PAIR(15) | A_BOLD);
     mvwprintw(pad, line_count, 4, "%35s", _("Lunar Node:"));
     wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
-    line_count += 1;
-
-    wprintw(pad, _(" %s to %.2f° (%s)"), nome_nodo, trad.distancia_nodo, movimento);
+    wprintw(pad, _(" %s at %.2f° (%s)"), nome_nodo, trad.distancia_nodo, movimento);
+    line_count++;
 
     wattron(pad, COLOR_PAIR(15) | A_BOLD);
     mvwprintw(pad, line_count, 4, "%35s", _("Moon's Latitude:"));
     wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
-    line_count += 1;
-
     wprintw(pad, _(" %+.2f° (%s of Ecliptic)"), trad.latitude_lua, hemisferio);
+    line_count++;
 
     wattron(pad, COLOR_PAIR(15) | A_BOLD);
     mvwprintw(pad, line_count, 4, "%35s", _("Almuten:"));
     wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
     wprintw(pad, " %s", almuten_str);
-    
     line_count += 2;
 
-
+    // =========================================================================
+    // CRONOLOGIA E DURAÇÃO
+    // =========================================================================
     wattron(pad, A_BOLD);
-    mvwprintw(pad, line_count, 4, _("Chronology:\n"));
+    mvwprintw(pad, line_count, 4, "%s", _("Chronology:"));
+    wattroff(pad, A_BOLD);
     line_count++;
 
-    wattroff(pad, A_BOLD);
-    wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+    mvwhline(pad, line_count, 4, ACS_HLINE, 88);
     line_count += 2;
 
-    if (e->dados.subtipo != SUBTIPO_PENUMBRAL) {
+    // Fases Penumbrais (apenas Eclipses Lunares)
+    if (e->dados.categoria == ECL_LUNAR && e->dados.jd_inicio_penumbral > 0.0) {
         wattron(pad, COLOR_PAIR(15) | A_BOLD);
-        mvwprintw(pad, line_count, 4, "%35s", _("Start Date/Time Parcial:"));
+        mvwprintw(pad, line_count, 4, "%35s", _("Start Date/Time Penumbral:"));
         wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
-        wprintw(pad, " %s", e->dt_ini_parcial);
-
+        wprintw(pad, " %s", e->dt_ini_penumbral);
         line_count++;
 
         wattron(pad, COLOR_PAIR(15) | A_BOLD);
-        mvwprintw(pad, line_count, 4, "%35s", _("End Date/Time Parcial:"));
+        mvwprintw(pad, line_count, 4, "%35s", _("End Date/Time Penumbral:"));
         wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
-        wprintw(pad, " %s", e->dt_fim_parcial);
-
+        wprintw(pad, " %s", e->dt_fim_penumbral);
         line_count += 2;
-        if (e->dados.subtipo != SUBTIPO_PARCIAL) {
-            wattron(pad, COLOR_PAIR(15) | A_BOLD);
-            mvwprintw(pad, line_count, 4, "%35s", _("Start Date/Time Total:"));
-            wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
-            wprintw(pad, " %s", e->dt_ini_total);
-
-            line_count++;
-
-            wattron(pad, COLOR_PAIR(15) | A_BOLD);
-            mvwprintw(pad, line_count, 4, "%35s", _("End Date/Time Total:"));
-            wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-        
-            wprintw(pad, " %s", e->dt_fim_total);
-
-            line_count += 2;
-        }
     }
+
+    // Fases Parciais (Solares e Lunares Parciais/Totais)
+    if (e->dados.jd_inicio_parcial > 0.0) {
+        wattron(pad, COLOR_PAIR(15) | A_BOLD);
+        mvwprintw(pad, line_count, 4, "%35s", _("Start Date/Time Partial:"));
+        wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+        wprintw(pad, " %s", e->dt_ini_parcial);
+        line_count++;
+
+        wattron(pad, COLOR_PAIR(15) | A_BOLD);
+        mvwprintw(pad, line_count, 4, "%35s", _("End Date/Time Partial:"));
+        wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+        wprintw(pad, " %s", e->dt_fim_parcial);
+        line_count += 2;
+    }
+
+    // Fase Central (Totalidade, Anularidade ou Híbrido)
+    if (e->dados.jd_inicio_total > 0.0) {
+        const char *lbl_ini = (e->dados.subtipo == SUBTIPO_ANULAR) ? _("Start Date/Time Annular:") : _("Start Date/Time Total:");
+        const char *lbl_fim = (e->dados.subtipo == SUBTIPO_ANULAR) ? _("End Date/Time Annular:")   : _("End Date/Time Total:");
+
+        wattron(pad, COLOR_PAIR(15) | A_BOLD);
+        mvwprintw(pad, line_count, 4, "%35s", lbl_ini);
+        wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+        wprintw(pad, " %s", e->dt_ini_total);
+        line_count++;
+
+        wattron(pad, COLOR_PAIR(15) | A_BOLD);
+        mvwprintw(pad, line_count, 4, "%35s", lbl_fim);
+        wattroff(pad, COLOR_PAIR(15) | A_BOLD);
+        wprintw(pad, " %s", e->dt_fim_total);
+        line_count += 2;
+    }
+
     wattron(pad, COLOR_PAIR(15) | A_BOLD);
     mvwprintw(pad, line_count, 4, "%35s", _("Date/Time Apex Global:"));
     wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
     wprintw(pad, " %s", e->dt_max_global);
-
     line_count += 2;
 
-    if (e->dados.subtipo != SUBTIPO_PENUMBRAL) {
+    if (trad.duracao_fenomeno_horas > 0.0) {
         wattron(pad, COLOR_PAIR(15) | A_BOLD);
         mvwprintw(pad, line_count, 4, "%35s", _("Phenomenon Duration:"));
         wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
         wprintw(pad, " %02dh %02dm", dur_h, dur_m);
-
         line_count += 2;
 
-
         wattron(pad, COLOR_PAIR(15) | A_BOLD);
-        mvwprintw(pad, line_count, 4, "%35s", _("Efects Duration (Ptolemy):"));
+        mvwprintw(pad, line_count, 4, "%35s", _("Effects Duration (Ptolemy):"));
         wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
         wprintw(pad, " %da %02dm %02dd", trad.efeito_anos, trad.efeito_meses, trad.efeito_dias);
-
-        line_count += 1;
+        line_count++;
 
         wattron(pad, COLOR_PAIR(15) | A_BOLD);
         mvwprintw(pad, line_count, 4, "%35s", _("Scheduled Start:"));
         wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
-        line_count += 1;
-
         wprintw(pad, _(" Between %d and %d months after the Eclipse"), trad.inicio_efeito_mes_min, trad.inicio_efeito_mes_max);
-
         line_count += 2;
     }
 
+    // =========================================================================
+    // VISIBILIDADE LOCAL
+    // =========================================================================
     wattron(pad, A_BOLD);
-    mvwprintw(pad, line_count, 4, _("Local:\n"));
+    mvwprintw(pad, line_count, 4, "%s", _("Local:"));
+    wattroff(pad, A_BOLD);
     line_count++;
 
-    wattroff(pad, A_BOLD);
-    wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+    mvwhline(pad, line_count, 4, ACS_HLINE, 88);
     line_count += 2;
 
     wattron(pad, COLOR_PAIR(15) | A_BOLD);
     mvwprintw(pad, line_count, 4, "%35s", _("Visible in the Location?"));
     wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
     wprintw(pad, " %s", e->dados.visivel_no_local ? _("Yes") : _("No"));
-
     line_count += 2;
 
     if (e->dados.visivel_no_local) {
         wattron(pad, COLOR_PAIR(15) | A_BOLD);
         mvwprintw(pad, line_count, 4, "%35s", _("Date/Time Apex Local:"));
         wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
         wprintw(pad, " %s", e->dt_max_local);
-
         line_count += 2;
 
         wattron(pad, COLOR_PAIR(15) | A_BOLD);
         mvwprintw(pad, line_count, 4, "%35s", _("Magnitude:"));
         wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
         wprintw(pad, " %.4f", e->dados.magnitude);
-
-        line_count += 1;
+        line_count++;
 
         if (e->dados.categoria == ECL_SOLAR) {
             wattron(pad, COLOR_PAIR(15) | A_BOLD);
             mvwprintw(pad, line_count, 4, "%35s", _("Obscuration:"));
             wattroff(pad, COLOR_PAIR(15) | A_BOLD);
-
-            wprintw(pad, " %.4f %%", e->dados.obscurecimento * 100);
-
+            wprintw(pad, " %.2f %%", e->dados.obscurecimento * 100.0);
             line_count += 2;
+        } else {
+            line_count++;
         }
-
     }
+
+
+    
 
 
    

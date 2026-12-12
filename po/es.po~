@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 16:25-0300\n"
+"POT-Creation-Date: 2026-12-12 01:09-0300\n"
 "PO-Revision-Date: 2026-08-12 22:00-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -51,7 +51,7 @@ msgstr ""
 msgid "Previous Syzygy"
 msgstr ""
 
-#: src/almuten.c:586 src/eclipse.c:1206
+#: src/almuten.c:586 src/eclipse.c:1244
 msgid "Tie"
 msgstr ""
 
@@ -676,7 +676,7 @@ msgid "Position"
 msgstr ""
 
 #: src/arabic_parts.c:529 src/arabic_parts.c:1161 src/draw-chart.c:2564
-#: src/draw-chart.c:3733 src/draw-chart.c:4620 src/eclipse.c:483
+#: src/draw-chart.c:3733 src/draw-chart.c:4620 src/eclipse.c:469
 #: src/profections.c:342 src/profections.c:801
 msgid "House"
 msgstr ""
@@ -2124,7 +2124,7 @@ msgstr ""
 
 #: src/directions.c:4178 src/directions.c:4379 src/directions.c:4424
 #: src/directions.c:4506 src/directions.c:5269 src/directions.c:5470
-#: src/directions.c:5515 src/directions.c:5597 src/eclipse.c:616
+#: src/directions.c:5515 src/directions.c:5597 src/eclipse.c:602
 #: src/profections.c:381 src/profections.c:500 src/profections.c:544
 #: src/profections.c:623
 msgid "Showing"
@@ -2132,7 +2132,7 @@ msgstr ""
 
 #: src/directions.c:4181 src/directions.c:4382 src/directions.c:4427
 #: src/directions.c:4509 src/directions.c:5272 src/directions.c:5473
-#: src/directions.c:5518 src/directions.c:5600 src/eclipse.c:619
+#: src/directions.c:5518 src/directions.c:5600 src/eclipse.c:605
 #: src/profections.c:384 src/profections.c:503 src/profections.c:547
 #: src/profections.c:626
 msgid "of"
@@ -2178,11 +2178,11 @@ msgstr ""
 msgid "Regio"
 msgstr ""
 
-#: src/directions.c:5691 src/eclipse.c:983 src/profections.c:163
+#: src/directions.c:5691 src/eclipse.c:969 src/profections.c:163
 msgid "File already exists! Overwrite it?"
 msgstr ""
 
-#: src/directions.c:5695 src/eclipse.c:987 src/profections.c:167
+#: src/directions.c:5695 src/eclipse.c:973 src/profections.c:167
 msgid "Please, choose a name different than"
 msgstr ""
 
@@ -2716,11 +2716,11 @@ msgstr ""
 msgid "Last Eclipse: "
 msgstr ""
 
-#: src/draw-chart.c:4500 src/eclipse.c:539 src/eclipse.c:1029
+#: src/draw-chart.c:4500 src/eclipse.c:525 src/eclipse.c:1047
 msgid "Solar"
 msgstr ""
 
-#: src/draw-chart.c:4500 src/eclipse.c:539 src/eclipse.c:1029
+#: src/draw-chart.c:4500 src/eclipse.c:525 src/eclipse.c:1047
 msgid "Lunar"
 msgstr ""
 
@@ -2794,7 +2794,7 @@ msgstr ""
 msgid " Speculum "
 msgstr ""
 
-#: src/draw-chart.c:5149 src/eclipse.c:482
+#: src/draw-chart.c:5149 src/eclipse.c:468
 msgid "Zod. Long."
 msgstr ""
 
@@ -3807,276 +3807,299 @@ msgstr ""
 msgid " Select a Module or Action "
 msgstr ""
 
-#: src/eclipse.c:274 src/eclipse.c:539 src/eclipse.c:1029 src/eclipse.c:1287
+#: src/eclipse.c:260 src/eclipse.c:525 src/eclipse.c:1047 src/eclipse.c:1324
 #: src/firdaria.c:106 src/hyleg.c:353 src/hyleg.c:354 src/hyleg.c:720
 #: src/hyleg.c:889
 msgid "None"
 msgstr ""
 
-#: src/eclipse.c:275
+#: src/eclipse.c:261
 msgid "Total"
 msgstr ""
 
-#: src/eclipse.c:276
+#: src/eclipse.c:262
 msgid "Anular"
 msgstr ""
 
-#: src/eclipse.c:277
+#: src/eclipse.c:263
 msgid "Partial"
 msgstr ""
 
-#: src/eclipse.c:278
+#: src/eclipse.c:264
 msgid "Hybrid"
 msgstr ""
 
-#: src/eclipse.c:279
+#: src/eclipse.c:265
 msgid "Penumbral"
 msgstr ""
 
-#: src/eclipse.c:453
+#: src/eclipse.c:439
 msgid " Eclipses "
 msgstr ""
 
-#: src/eclipse.c:478
+#: src/eclipse.c:464
 msgid "Type"
 msgstr ""
 
-#: src/eclipse.c:479
+#: src/eclipse.c:465
 msgid "Subtype"
 msgstr ""
 
-#: src/eclipse.c:480
+#: src/eclipse.c:466
 msgid "Date/Time (Apex)"
 msgstr ""
 
-#: src/eclipse.c:481
+#: src/eclipse.c:467
 msgid "Obscuration"
 msgstr ""
 
-#: src/eclipse.c:484
+#: src/eclipse.c:470
 msgid "Local?"
 msgstr ""
 
-#: src/eclipse.c:485
+#: src/eclipse.c:471
 msgid "Ref"
 msgstr ""
 
-#: src/eclipse.c:511
+#: src/eclipse.c:497
 msgid "No Eclipses found."
 msgstr ""
 
-#: src/eclipse.c:568 src/eclipse.c:1021
+#: src/eclipse.c:554
 msgid "[SAN]"
 msgstr ""
 
-#: src/eclipse.c:569 src/eclipse.c:1022
+#: src/eclipse.c:555 src/eclipse.c:1022
 msgid "Previous"
 msgstr ""
 
-#: src/eclipse.c:570 src/eclipse.c:1023
+#: src/eclipse.c:556 src/eclipse.c:1023
 msgid "Future"
 msgstr ""
 
-#: src/eclipse.c:571 src/eclipse.c:1024
+#: src/eclipse.c:557
 msgid "[This Chart]"
 msgstr ""
 
-#: src/eclipse.c:572 src/eclipse.c:1025
+#: src/eclipse.c:558
 msgid "[This Chart / No Eclipse]"
 msgstr ""
 
-#: src/eclipse.c:625
+#: src/eclipse.c:611
 msgid " Press ESC to return to chart ─ [P] Print to File ─ [ENTER] Details "
 msgstr ""
 
-#: src/eclipse.c:964 src/profections.c:144
+#: src/eclipse.c:950 src/profections.c:144
 msgid "Nothing to Print!"
 msgstr ""
 
-#: src/eclipse.c:964 src/profections.c:144
+#: src/eclipse.c:950 src/profections.c:144
 msgid "No file created!"
 msgstr ""
 
-#: src/eclipse.c:973 src/eclipse.c:988
+#: src/eclipse.c:959 src/eclipse.c:974
 msgid "eclipses_table"
 msgstr ""
 
-#: src/eclipse.c:998
+#: src/eclipse.c:983
 msgid "Error attempting to save eclipses to file!"
 msgstr ""
 
-#: src/eclipse.c:1004
-#, c-format
-msgid "Category;Subtype;Start_Date_Time_Partial;End_Date_Time_Partial;Start_Date_Time_Total;End_Date_Time_Total;Apex_Date_Time_Global;Apex_Date_Time_Local;Magnitude;Obscuration;Zodiacal_Longitude;Main_House;Opposite_House;Local?;Ref\n"
+#: src/eclipse.c:994
+msgid "Category;Subtype;Start_Date_Time_Penumbral;End_Date_Time_Penumbral;Start_Date_Time_Partial;End_Date_Time_Partial;Start_Date_Time_Total;End_Date_Time_Total;Apex_Date_Time_Global;Apex_Date_Time_Local;Magnitude;Obscuration;Zodiacal_Longitude;Main_House;Opposite_House;Local?;Ref"
 msgstr ""
 
-#: src/eclipse.c:1028
-#, c-format
-msgid "%s;%s;%s;%s;%s;%s;%s;%s;%f;%f%%;%d°%s%d'%d\";%s;%s;%s;%s\n"
+#: src/eclipse.c:1016
+msgid "[SAN] "
 msgstr ""
 
-#: src/eclipse.c:1045 src/eclipse.c:1446
+#: src/eclipse.c:1019
+msgid "[This Chart] "
+msgstr ""
+
+#: src/eclipse.c:1062 src/eclipse.c:1486
 msgid "Yes"
 msgstr ""
 
-#: src/eclipse.c:1045 src/eclipse.c:1446
+#: src/eclipse.c:1062 src/eclipse.c:1486
 msgid "No"
 msgstr ""
 
-#: src/eclipse.c:1057
+#: src/eclipse.c:1074
 msgid "Eclipses File:"
 msgstr ""
 
-#: src/eclipse.c:1234
+#: src/eclipse.c:1272
 msgid " Eclipse Details "
 msgstr ""
 
-#: src/eclipse.c:1255
+#: src/eclipse.c:1293
 msgid " [↓↑|JK]: Scroll │ Q|ESC: Return "
 msgstr ""
 
-#: src/eclipse.c:1273
-msgid "Type:\n"
+#: src/eclipse.c:1311
+msgid "Type:"
 msgstr ""
 
-#: src/eclipse.c:1284
+#: src/eclipse.c:1322
 msgid "Category:"
 msgstr ""
 
-#: src/eclipse.c:1287
+#: src/eclipse.c:1324
 msgid "Eclipse Solar"
 msgstr ""
 
-#: src/eclipse.c:1287
+#: src/eclipse.c:1324
 msgid "Eclipse Lunar"
 msgstr ""
 
-#: src/eclipse.c:1292
+#: src/eclipse.c:1328
 msgid "Subtype:"
 msgstr ""
 
-#: src/eclipse.c:1301
-msgid "Traditional Analysis:\n"
+#: src/eclipse.c:1337
+msgid "Traditional Analysis:"
 msgstr ""
 
-#: src/eclipse.c:1309
+#: src/eclipse.c:1345
 msgid "Zodiacal Longitude:"
 msgstr ""
 
-#: src/eclipse.c:1317
+#: src/eclipse.c:1351
 msgid "House:"
 msgstr ""
 
-#: src/eclipse.c:1326
+#: src/eclipse.c:1357
+#, c-format
+msgid " %s (Sun in %s)"
+msgstr ""
+
+#: src/eclipse.c:1365
 msgid "Caput Draconis (☊)"
 msgstr ""
 
-#: src/eclipse.c:1326
+#: src/eclipse.c:1365
 msgid "Cauda Draconis (☋)"
 msgstr ""
 
-#: src/eclipse.c:1327
+#: src/eclipse.c:1366
 #, fuzzy
 msgid "North"
 msgstr "Corea del Norte"
 
-#: src/eclipse.c:1327
+#: src/eclipse.c:1366
 #, fuzzy
 msgid "South"
 msgstr "Corea del Sur"
 
-#: src/eclipse.c:1328
-msgid "Aplying"
+#: src/eclipse.c:1367
+msgid "Applying"
 msgstr ""
 
-#: src/eclipse.c:1328
+#: src/eclipse.c:1367
 msgid "Separative"
 msgstr ""
 
-#: src/eclipse.c:1331
+#: src/eclipse.c:1370
 msgid "Lunar Node:"
 msgstr ""
 
-#: src/eclipse.c:1336
+#: src/eclipse.c:1372
 #, c-format
-msgid " %s to %.2f° (%s)"
+msgid " %s at %.2f° (%s)"
 msgstr ""
 
-#: src/eclipse.c:1339
+#: src/eclipse.c:1376
 msgid "Moon's Latitude:"
 msgstr ""
 
-#: src/eclipse.c:1344
+#: src/eclipse.c:1378
 #, c-format
 msgid " %+.2f° (%s of Ecliptic)"
 msgstr ""
 
-#: src/eclipse.c:1347
+#: src/eclipse.c:1382
 msgid "Almuten:"
 msgstr ""
 
-#: src/eclipse.c:1356
-msgid "Chronology:\n"
+#: src/eclipse.c:1391
+msgid "Chronology:"
 msgstr ""
 
-#: src/eclipse.c:1365
-msgid "Start Date/Time Parcial:"
-msgstr ""
-
-#: src/eclipse.c:1373
-msgid "End Date/Time Parcial:"
-msgstr ""
-
-#: src/eclipse.c:1381
-msgid "Start Date/Time Total:"
-msgstr ""
-
-#: src/eclipse.c:1389
-msgid "End Date/Time Total:"
-msgstr ""
-
-#: src/eclipse.c:1398
-msgid "Date/Time Apex Global:"
+#: src/eclipse.c:1401
+msgid "Start Date/Time Penumbral:"
 msgstr ""
 
 #: src/eclipse.c:1407
-msgid "Phenomenon Duration:"
+msgid "End Date/Time Penumbral:"
 msgstr ""
 
 #: src/eclipse.c:1416
-msgid "Efects Duration (Ptolemy):"
+msgid "Start Date/Time Partial:"
 msgstr ""
 
-#: src/eclipse.c:1424
+#: src/eclipse.c:1422
+msgid "End Date/Time Partial:"
+msgstr ""
+
+#: src/eclipse.c:1430
+msgid "Start Date/Time Annular:"
+msgstr ""
+
+#: src/eclipse.c:1430
+msgid "Start Date/Time Total:"
+msgstr ""
+
+#: src/eclipse.c:1431
+msgid "End Date/Time Annular:"
+msgstr ""
+
+#: src/eclipse.c:1431
+msgid "End Date/Time Total:"
+msgstr ""
+
+#: src/eclipse.c:1447
+msgid "Date/Time Apex Global:"
+msgstr ""
+
+#: src/eclipse.c:1454
+msgid "Phenomenon Duration:"
+msgstr ""
+
+#: src/eclipse.c:1460
+msgid "Effects Duration (Ptolemy):"
+msgstr ""
+
+#: src/eclipse.c:1466
 msgid "Scheduled Start:"
 msgstr ""
 
-#: src/eclipse.c:1429
+#: src/eclipse.c:1468
 #, c-format
 msgid " Between %d and %d months after the Eclipse"
 msgstr ""
 
-#: src/eclipse.c:1435
-msgid "Local:\n"
+#: src/eclipse.c:1476
+msgid "Local:"
 msgstr ""
 
-#: src/eclipse.c:1443
+#: src/eclipse.c:1484
 msgid "Visible in the Location?"
 msgstr ""
 
-#: src/eclipse.c:1452
+#: src/eclipse.c:1491
 msgid "Date/Time Apex Local:"
 msgstr ""
 
-#: src/eclipse.c:1460
+#: src/eclipse.c:1497
 msgid "Magnitude:"
 msgstr ""
 
-#: src/eclipse.c:1469
+#: src/eclipse.c:1504
 msgid "Obscuration:"
 msgstr ""
 
-#: src/eclipse.c:1502
+#: src/eclipse.c:1539
 msgid "  [END] - Press 'Q' or ESC to return.\n"
 msgstr ""
 

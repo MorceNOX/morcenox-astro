@@ -5709,6 +5709,9 @@ void print_directions_to_csv(LinhaDirecao *dir, int qtd_direcoes, MetodoDirecaoG
         return;
     }
 
+    // 1. Grava o BOM UTF-8 nos primeiros 3 bytes do arquivo
+    fprintf(file, "\xEF\xBB\xBF");
+
     fprintf(file, _("Age;Date;Promissor Type;Promissor Glyph;Promissor Name;Event;Significator Glyph;Significator Name;Arc;Sphere;Motion;Divisor Glyph;Divisor Name\n"));
 
     for (int i = 0; i < qtd_direcoes; i++) {

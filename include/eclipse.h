@@ -50,6 +50,8 @@ typedef struct {
     double jd_fim_parcial;       // Último contato global
     double jd_inicio_total;      // Início da totalidade/anularidade
     double jd_fim_total;         // Fim da totalidade/anularidade
+    double jd_inicio_penumbral;
+    double jd_fim_penumbral;
     // Dados de Visibilidade Local (para a coordenada do mapa)
     int visivel_no_local;        // 1 se visível no horizonte da cidade, 0 se apenas global
     double jd_maximo_local;      // Ápice do eclipse na cidade do mapa
@@ -86,6 +88,8 @@ typedef struct {
     char dt_fim_total[32];
     char dt_max_global[32];
     char dt_max_local[32];
+    char dt_ini_penumbral[32];
+    char dt_fim_penumbral[32];
     int casa_principal;          // 1 a 12 (Casa do Sol no Solar; Casa da Lua no Lunar)
     int casa_oposta;             // 1 a 12 (Usada nos Eclipses Lunares para a casa do Sol)
 } LinhaTabelaEclipse;
