@@ -146,12 +146,12 @@ extern "C" {
 ** [sqlite3_libversion_number()], [sqlite3_sourceid()],
 ** [sqlite_version()] and [sqlite_source_id()].
 */
-#define SQLITE_VERSION        "3.55.0"
-#define SQLITE_VERSION_NUMBER 3055000
-#define SQLITE_SOURCE_ID      "2026-12-07 00:13:51 49390d534d319afa518491282a688640e65ef61649772cf2eb89979acb31ad75"
+#define SQLITE_VERSION        "3.56.0"
+#define SQLITE_VERSION_NUMBER 3056000
+#define SQLITE_SOURCE_ID      "2026-12-13 22:28:34 8b89c6bb096739963f49d7d21480604c2fe16ff5d7dd936bb052e3cebf605b00"
 #define SQLITE_SCM_BRANCH     "trunk"
 #define SQLITE_SCM_TAGS       ""
-#define SQLITE_SCM_DATETIME   "2026-12-07T00:13:51.443Z"
+#define SQLITE_SCM_DATETIME   "2026-12-13T22:28:34.235Z"
 
 /*
 ** CAPI3REF: Run-Time Library Version Numbers
@@ -2682,15 +2682,16 @@ struct sqlite3_mem_methods {
 **
 ** [[SQLITE_DBCONFIG_FP_DIGITS]]
 ** <dt>SQLITE_DBCONFIG_FP_DIGITS</dt>
-** <dd>The configuration settings is a no-op as of 2026-11-20 (first
-** release 3.55.0). Originally, the SQLITE_DBCONFIG_FP_DIGITS
+** <dd>The configuration settings is a no-op as of version 3.55.0
+** ([dateof:3.55.0]).  Originally, the SQLITE_DBCONFIG_FP_DIGITS
 ** setting was is a small integer that determines the number of significant
-** digits that SQLite will attempt to preserve when converting floating point
-** numbers (IEEE 754 "doubles") into text.  However, later discovered
-** that changing this value from its default can cause stale indexes.  For
-** that reason, the setting was removed.  There is still a test-control that
-** can be used to change the value for testing purposes, but as with all
-** test-controls, it should not be used by ordinary application.
+** digits that SQLite wwould attempt to preserve when converting floating point
+** numbers (IEEE 754 "doubles") into text.  Third-party LLM-assisted bug
+** hunters later discovered that changing this value from its default can
+** create stale indexes.  For that reason, the setting has been removed. There
+** is still a test-control that can be used to change the value for testing
+** purposes, but as with all test-controls, it should not be used by ordinary
+** application.
 **
 ** [[SQLITE_DBCONFIG_VDBE_TRACE]]
 ** <dt>SQLITE_DBCONFIG_VDBE_TRACE</dt>
@@ -4652,6 +4653,11 @@ SQLITE_API int sqlite3_limit(sqlite3*, int id, int newVal);
 ** always used to do, [sqlite3_step()] will automatically recompile the SQL
 ** statement and try to run it again. As many as [SQLITE_MAX_SCHEMA_RETRY]
 ** retries will occur before sqlite3_step() gives up and returns an error.
+** ^A statement is only recompiled and restarted if it has not yet
+** returned any rows during the current run.  ^If the schema is reset
+** after the statement has returned one or more rows, the statement
+** is not restarted, since that would return the same rows a second time.
+** Instead, a later call to [sqlite3_step()] might return [SQLITE_SCHEMA].
 ** </li>
 **
 ** <li>
@@ -5365,6 +5371,20 @@ SQLITE_API const void *sqlite3_column_decltype16(sqlite3_stmt*,int);
 ** can be obtained by calling [sqlite3_reset()] on the
 ** [prepared statement].  ^In the "v2" interface,
 ** the more specific error code is returned directly by sqlite3_step().
+**
+** [SQLITE_SCHEMA] is usually returned, if at all, by the first call to
+** sqlite3_step() of a run, and with the "v2" interfaces only after the
+** statement has been automatically recompiled [SQLITE_MAX_SCHEMA_RETRY]
+** times.  ^However, if the schema is reset while a statement is paused
+** between rows, then a later call to sqlite3_step() for that statement
+** might return [SQLITE_SCHEMA] instead of [SQLITE_ROW] or [SQLITE_DONE].
+** This can happen when the same [database connection] runs
+** [PRAGMA writable_schema=RESET] or a DDL statement that fails partway
+** through, either directly or from within an application-defined SQL
+** function or virtual table method, while the statement is paused.
+** ^The statement is not automatically restarted in that case, because
+** the rows it has already returned would be returned again.  The
+** application should call [sqlite3_reset()] and start over, if desired.
 **
 ** [SQLITE_MISUSE] means that this routine was called inappropriately.
 ** Perhaps it was called on a [prepared statement] that has

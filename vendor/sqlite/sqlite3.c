@@ -1,6 +1,6 @@
 /******************************************************************************
 ** This file is an amalgamation of many separate C source files from SQLite
-** version 3.55.0.  By combining all the individual C code files into this
+** version 3.56.0.  By combining all the individual C code files into this
 ** single large file, the entire code can be compiled as a single translation
 ** unit.  This allows many compilers to do optimizations that would not be
 ** possible if the files were compiled separately.  Performance improvements
@@ -18,7 +18,7 @@
 ** separate file. This file contains only code for the core SQLite library.
 **
 ** The content in this amalgamation comes from Fossil check-in
-** 49390d534d319afa518491282a688640e65e with changes in files:
+** 8b89c6bb096739963f49d7d21480604c2fe1 with changes in files:
 **
 **    
 */
@@ -122,6 +122,7 @@
 #pragma warning(disable : 4306)
 #pragma warning(disable : 4702)
 #pragma warning(disable : 4706)
+#pragma warning(disable : 4815)
 #endif /* defined(_MSC_VER) */
 
 #if defined(_MSC_VER) && !defined(_WIN64)
@@ -467,12 +468,12 @@ extern "C" {
 ** [sqlite3_libversion_number()], [sqlite3_sourceid()],
 ** [sqlite_version()] and [sqlite_source_id()].
 */
-#define SQLITE_VERSION        "3.55.0"
-#define SQLITE_VERSION_NUMBER 3055000
-#define SQLITE_SOURCE_ID      "2026-12-07 00:13:51 49390d534d319afa518491282a688640e65ef61649772cf2eb89979acb31ad75"
+#define SQLITE_VERSION        "3.56.0"
+#define SQLITE_VERSION_NUMBER 3056000
+#define SQLITE_SOURCE_ID      "2026-12-13 22:28:34 8b89c6bb096739963f49d7d21480604c2fe16ff5d7dd936bb052e3cebf605b00"
 #define SQLITE_SCM_BRANCH     "trunk"
 #define SQLITE_SCM_TAGS       ""
-#define SQLITE_SCM_DATETIME   "2026-12-07T00:13:51.443Z"
+#define SQLITE_SCM_DATETIME   "2026-12-13T22:28:34.235Z"
 
 /*
 ** CAPI3REF: Run-Time Library Version Numbers
@@ -3003,15 +3004,16 @@ struct sqlite3_mem_methods {
 **
 ** [[SQLITE_DBCONFIG_FP_DIGITS]]
 ** <dt>SQLITE_DBCONFIG_FP_DIGITS</dt>
-** <dd>The configuration settings is a no-op as of 2026-11-20 (first
-** release 3.55.0). Originally, the SQLITE_DBCONFIG_FP_DIGITS
+** <dd>The configuration settings is a no-op as of version 3.55.0
+** ([dateof:3.55.0]).  Originally, the SQLITE_DBCONFIG_FP_DIGITS
 ** setting was is a small integer that determines the number of significant
-** digits that SQLite will attempt to preserve when converting floating point
-** numbers (IEEE 754 "doubles") into text.  However, later discovered
-** that changing this value from its default can cause stale indexes.  For
-** that reason, the setting was removed.  There is still a test-control that
-** can be used to change the value for testing purposes, but as with all
-** test-controls, it should not be used by ordinary application.
+** digits that SQLite wwould attempt to preserve when converting floating point
+** numbers (IEEE 754 "doubles") into text.  Third-party LLM-assisted bug
+** hunters later discovered that changing this value from its default can
+** create stale indexes.  For that reason, the setting has been removed. There
+** is still a test-control that can be used to change the value for testing
+** purposes, but as with all test-controls, it should not be used by ordinary
+** application.
 **
 ** [[SQLITE_DBCONFIG_VDBE_TRACE]]
 ** <dt>SQLITE_DBCONFIG_VDBE_TRACE</dt>
@@ -4973,6 +4975,11 @@ SQLITE_API int sqlite3_limit(sqlite3*, int id, int newVal);
 ** always used to do, [sqlite3_step()] will automatically recompile the SQL
 ** statement and try to run it again. As many as [SQLITE_MAX_SCHEMA_RETRY]
 ** retries will occur before sqlite3_step() gives up and returns an error.
+** ^A statement is only recompiled and restarted if it has not yet
+** returned any rows during the current run.  ^If the schema is reset
+** after the statement has returned one or more rows, the statement
+** is not restarted, since that would return the same rows a second time.
+** Instead, a later call to [sqlite3_step()] might return [SQLITE_SCHEMA].
 ** </li>
 **
 ** <li>
@@ -5686,6 +5693,20 @@ SQLITE_API const void *sqlite3_column_decltype16(sqlite3_stmt*,int);
 ** can be obtained by calling [sqlite3_reset()] on the
 ** [prepared statement].  ^In the "v2" interface,
 ** the more specific error code is returned directly by sqlite3_step().
+**
+** [SQLITE_SCHEMA] is usually returned, if at all, by the first call to
+** sqlite3_step() of a run, and with the "v2" interfaces only after the
+** statement has been automatically recompiled [SQLITE_MAX_SCHEMA_RETRY]
+** times.  ^However, if the schema is reset while a statement is paused
+** between rows, then a later call to sqlite3_step() for that statement
+** might return [SQLITE_SCHEMA] instead of [SQLITE_ROW] or [SQLITE_DONE].
+** This can happen when the same [database connection] runs
+** [PRAGMA writable_schema=RESET] or a DDL statement that fails partway
+** through, either directly or from within an application-defined SQL
+** function or virtual table method, while the statement is paused.
+** ^The statement is not automatically restarted in that case, because
+** the rows it has already returned would be returned again.  The
+** application should call [sqlite3_reset()] and start over, if desired.
 **
 ** [SQLITE_MISUSE] means that this routine was called inappropriately.
 ** Perhaps it was called on a [prepared statement] that has
@@ -19742,6 +19763,30 @@ struct VTable {
 #define SQLITE_VTABRISK_High         2
 
 /*
+** Each Table object contains a hash for column name (in Table.aHx).
+** Increasing the size of this hash helps column lookups by name run
+** faster, at the cost of increasing the size of each Table object.
+** So there is a trade-off.  The following compile-time option can be
+** used to adjust that trade-off on individual builds.  The range is
+** bounded between 8 and 256.  The column name cache is disabled if
+** the value is less than 8.  For best results, the value should be
+** a power of two.
+**
+** Prior to 3.56.0 (2026-12-08) the value was hard-coded at 16.
+*/
+#ifndef SQLITE_TABLE_COLUMN_HASH_SZ
+# define SQLITE_TABLE_COLUMN_HASH_SZ 256
+#endif
+#if SQLITE_TABLE_COLUMN_HASH_SZ>256
+# undef SQLITE_TABLE_COLUMN_HASH_SZ
+# define SQLITE_TABLE_COLUMN_HASH_SZ 256
+#endif
+#if SQLITE_TABLE_COLUMN_HASH_SZ<8
+# undef SQLITE_TABLE_COLUMN_HASH_SZ
+# define SQLITE_TABLE_COLUMN_HASH_SZ 0
+#endif
+
+/*
 ** The schema for each SQL table, virtual table, and view is represented
 ** in memory by an instance of the following structure.
 */
@@ -19783,7 +19828,10 @@ struct Table {
   } u;
   Trigger *pTrigger;   /* List of triggers on this object */
   Schema *pSchema;     /* Schema that contains this table */
-  u8 aHx[16];          /* Column aHt[K%sizeof(aHt)] might have hash K */
+#if SQLITE_TABLE_COLUMN_HASH_SZ
+  u8 aHx[SQLITE_TABLE_COLUMN_HASH_SZ];    /* Column aHt[K%sizeof(aHt)] might
+                                          ** have hash K */
+#endif
 };
 
 /*
@@ -21272,6 +21320,8 @@ struct Parse {
   TriggerPrg *pTriggerPrg;  /* Linked list of coded triggers */
   ParseCleanup *pCleanup;   /* List of cleanup operations to run after parse */
   Trigger *pTrigCoded;      /* Trigger whose sub-program is being coded */
+  u8 *aVarRep;              /* VAR_REPREP_* flags for each parameter */
+  int nVarRep;              /* Number of entries in aVarRep[] */
 
   /**************************************************************************
   ** Fields above must be initialized to zero.  The fields that follow,
@@ -22905,6 +22955,7 @@ SQLITE_PRIVATE void sqlite3AlterSetNotNull(Parse*, SrcList*, Token*, Token*);
 SQLITE_PRIVATE i64 sqlite3GetToken(const unsigned char *, int *);
 SQLITE_PRIVATE void sqlite3NestedParse(Parse*, const char*, ...);
 SQLITE_PRIVATE void sqlite3ExpirePreparedStatements(sqlite3*, int);
+SQLITE_PRIVATE void sqlite3ExpireRunningStatements(sqlite3*);
 SQLITE_PRIVATE void sqlite3ExpireStmtsUsingSchema(sqlite3*, int, Vdbe*);
 SQLITE_PRIVATE void sqlite3CodeRhsOfIN(Parse*, Expr*, int, int);
 SQLITE_PRIVATE int sqlite3CodeSubselect(Parse*, Expr*);
@@ -24986,7 +25037,14 @@ struct VdbeFrame {
 ** Internally, the vdbe manipulates nearly all SQL values as Mem
 ** structures. Each Mem struct may cache multiple representations (string,
 ** integer etc.) of the same value.
-*/
+**
+** uTemp    This field is used for two completely different things depending
+**          on whether the Mem object is used in Vdbe.aMem[] or Vdbe.aVar[].
+**          In aMem[], uTemp is used for temporary storage by the
+**          OP_MakeRecord.  In aVar[], uTemp is a bitmask used to control
+**          expire-on-bind behavior.
+**
+**     vvvvvvvvvvvvv---- Formerly "Mem". "Mem" is still typedef-ed to this */
 struct sqlite3_value {
   union MemValue {
     double r;           /* Real value used when MEM_Real is set in flags */
@@ -25003,7 +25061,7 @@ struct sqlite3_value {
   /* ShallowCopy only needs to copy the information above */
   sqlite3 *db;        /* The associated database connection */
   int szMalloc;       /* Size of the zMalloc allocation */
-  u32 uTemp;          /* Transient storage for serial_type in OP_MakeRecord */
+  u32 uTemp;          /* OP_MakeRecord serial type, or VAR_REPREP_* in aVar[] */
   char *zMalloc;      /* Space to hold MEM_Str or MEM_Blob if szMalloc>0 */
   void (*xDel)(void*);/* Destructor for Mem.z - only valid if MEM_Dyn */
 #ifdef SQLITE_DEBUG
@@ -25018,6 +25076,16 @@ struct sqlite3_value {
 ** follows.
 */
 #define MEMCELLSIZE offsetof(Mem,db)
+
+/*
+** Bits of Mem.uTemp for the parameters in Vdbe.aVar[].  They say whether
+** or not a new binding for the parameter means that the statement should
+** be reprepared, because the value of the binding affects the query plan.
+** If uTemp is zero, the binding never causes a reprepare.
+*/
+#define VAR_REPREP_ANY    0x01  /* Reprepare after any change to the binding */
+#define VAR_REPREP_SMALL  0x02  /* Reprepare on change to/from integer 0 or 1 */
+#define VAR_REPREP_WAS01  0x04  /* Was integer 0 or 1 when last prepared */
 
 /* One or more of the following flags are set to indicate the
 ** representations of the value stored in the Mem struct.
@@ -25265,6 +25333,7 @@ struct Vdbe {
   bft readOnly:1;         /* True for statements that do not write */
   bft bIsReader:1;        /* True for statements that read */
   bft haveEqpOps:1;       /* Bytecode supports EXPLAIN QUERY PLAN */
+  bft bInExec:1;          /* True while sqlite3VdbeExec() is running */
   yDbMask btreeMask;      /* Bitmask of db->aDb[] entries referenced */
   yDbMask lockMask;       /* Subset of btreeMask that requires a lock */
   u32 aCounter[9];        /* Counters used by sqlite3_stmt_status() */
@@ -25277,9 +25346,6 @@ struct Vdbe {
   VdbeFrame *pFrame;      /* Parent frame */
   VdbeFrame *pDelFrame;   /* List of frame objects to free on VM reset */
   int nFrame;             /* Number of frames in pFrame list */
-  u32 expmask;            /* Binding to these vars might invalidate VM */
-  u32 smimask;            /* Only invalid if changing to/from small integer */
-                          /* Note: smimask is always a subset of expmask */
   SubProgram *pProgram;   /* Linked list of all sub-programs used by VM */
   AuxData *pAuxData;      /* Linked list of auxdata allocations */
 #ifdef SQLITE_ENABLE_STMT_SCANSTATUS
@@ -31695,13 +31761,16 @@ SQLITE_PRIVATE sqlite3_mutex_methods const *sqlite3DefaultMutex(void){
 /*
 ** Include the primary Windows SDK header file.
 */
+#ifndef _WIN32_WINNT
+# define _WIN32_WINNT _WIN32_WINNT_VISTA
+#endif
 #include "windows.h"
+#include <errno.h> /* amalgamator: dontcache */
 
 #ifdef __CYGWIN__
 # include <sys/cygwin.h>
 # include <sys/stat.h> /* amalgamator: dontcache */
 # include <unistd.h> /* amalgamator: dontcache */
-# include <errno.h> /* amalgamator: dontcache */
 #endif
 
 /*
@@ -33006,6 +33075,14 @@ SQLITE_PRIVATE int sqlite3ApiExit(sqlite3* db, int rc){
 ** SQLite.
 */
 /* #include "sqliteInt.h" */
+
+/*
+** Use strchrnul() if it is available.  Glibc provides it when _GNU_SOURCE
+** is defined, which sqliteInt.h does for GCC and clang.
+*/
+#if !defined(HAVE_STRCHRNUL) && defined(__GLIBC__) && defined(_GNU_SOURCE)
+# define HAVE_STRCHRNUL 1
+#endif
 
 /*
 ** Conversion types fall into various categories as defined by the
@@ -44270,14 +44347,22 @@ static int unixClose(sqlite3_file *id){
   */
   assert( pFile->pInode->nLock>0 || pFile->pInode->bProcessLock==0 );
   sqlite3_mutex_enter(pInode->pLockMutex);
-  if( pInode->nLock && pFile->h>=0 ){
-    /* If there are outstanding locks, do not actually close the file just
-    ** yet because that would clear those locks.  Instead, add the file
-    ** descriptor to pInode->pUnused list.  It will be automatically closed
-    ** when the last lock is cleared.  Skip this if the file descriptor
-    ** was already closed by SQLITE_FCNTL_NULL_IO.
-    */
-    setPendingFd(pFile);
+  if( pFile->h>=0 ){       /* h<0 if already closed by SQLITE_FCNTL_NULL_IO */
+    if( pInode->nLock ){
+      /* If there are outstanding locks, do not actually close the file just
+      ** yet because that would clear those locks.  Instead, add the file
+      ** descriptor to pInode->pUnused list.  It will be automatically closed
+      ** when the last lock is cleared.
+      */
+      setPendingFd(pFile);
+    }else{
+      /* Close the file while still holding pLockMutex.  Otherwise another
+      ** connection in this process might take a lock on the same file
+      ** before the close(), and the close() would silently release it.
+      */
+      robust_close(pFile, pFile->h, __LINE__);
+      pFile->h = -1;
+    }
   }
   sqlite3_mutex_leave(pInode->pLockMutex);
   releaseInodeInfo(pFile);
@@ -45309,13 +45394,22 @@ static int afpClose(sqlite3_file *id) {
   if( pFile->pInode ){
     unixInodeInfo *pInode = pFile->pInode;
     sqlite3_mutex_enter(pInode->pLockMutex);
-    if( pInode->nLock ){
-      /* If there are outstanding locks, do not actually close the file just
-      ** yet because that would clear those locks.  Instead, add the file
-      ** descriptor to pInode->aPending.  It will be automatically closed when
-      ** the last lock is cleared.
-      */
-      setPendingFd(pFile);
+    if( pFile->h>=0 ){     /* h<0 if already closed by SQLITE_FCNTL_NULL_IO */
+      if( pInode->nLock ){
+        /* If there are outstanding locks, do not actually close the file
+        ** just yet because that would clear those locks.  Instead, add the
+        ** file descriptor to pInode->pUnused.  It will be automatically
+        ** closed when the last lock is cleared.
+        */
+        setPendingFd(pFile);
+      }else{
+        /* Close the file while still holding pLockMutex.  Otherwise another
+        ** connection in this process might take a lock on the same file
+        ** before the close(), and the close() would silently release it.
+        */
+        robust_close(pFile, pFile->h, __LINE__);
+        pFile->h = -1;
+      }
     }
     sqlite3_mutex_leave(pInode->pLockMutex);
   }
@@ -51179,42 +51273,42 @@ static struct win_syscall {
 #else
   { "getenv",                   (SYSCALL)0,                      0 },
 #endif
-#define osGetenv ((const char *(*)(const char *))aSyscall[53].pCurrent)
+#define cygGetenv ((const char *(*)(const char *))aSyscall[53].pCurrent)
 
 #ifndef _WIN32
   { "getcwd",                   (SYSCALL)getcwd,                 0 },
 #else
   { "getcwd",                   (SYSCALL)0,                      0 },
 #endif
-#define osGetcwd ((char*(*)(char*,size_t))aSyscall[54].pCurrent)
+#define cygGetcwd ((char*(*)(char*,size_t))aSyscall[54].pCurrent)
 
 #ifndef _WIN32
   { "readlink",                 (SYSCALL)readlink,               0 },
 #else
   { "readlink",                 (SYSCALL)0,                      0 },
 #endif
-#define osReadlink ((ssize_t(*)(const char*,char*,size_t))aSyscall[55].pCurrent)
+#define cygReadlink ((ptrdiff_t(*)(const char*,char*,size_t))aSyscall[55].pCurrent)
 
 #ifndef _WIN32
   { "lstat",                    (SYSCALL)lstat,                  0 },
 #else
   { "lstat",                    (SYSCALL)0,                      0 },
 #endif
-#define osLstat ((int(*)(const char*,struct stat*))aSyscall[56].pCurrent)
+#define cygLstat ((int(*)(const char*,struct stat*))aSyscall[56].pCurrent)
 
 #ifndef _WIN32
   { "__errno",                  (SYSCALL)__errno,                0 },
 #else
   { "__errno",                  (SYSCALL)0,                      0 },
 #endif
-#define osErrno (*((int*(*)(void))aSyscall[57].pCurrent)())
+#define cygErrno (*((int*(*)(void))aSyscall[57].pCurrent)())
 
 #ifndef _WIN32
   { "cygwin_conv_path",         (SYSCALL)cygwin_conv_path,       0 },
 #else
   { "cygwin_conv_path",         (SYSCALL)0,                      0 },
 #endif
-#define osCygwin_conv_path ((size_t(*)(unsigned int, \
+#define cygConvPath ((size_t(*)(unsigned int, \
     const void *, void *, size_t))aSyscall[58].pCurrent)
 
   { "GetDriveTypeW",            (SYSCALL)GetDriveTypeW,          0 },
@@ -53388,12 +53482,12 @@ static LPWSTR winConvertFromUtf8Filename(const char *zFilename){
 #ifdef __CYGWIN__
   int nChar;
 
-  if( osCygwin_conv_path && !(winIsDriveLetterAndColon(zFilename)
+  if( cygConvPath && !(winIsDriveLetterAndColon(zFilename)
       && winIsDirSep(zFilename[2])) ){
     i64 nByte;
     int convertflag = CCP_POSIX_TO_WIN_W;
     if( !strchr(zFilename, '/') ) convertflag |= CCP_RELATIVE;
-    nByte = (i64)osCygwin_conv_path(convertflag,
+    nByte = (i64)cygConvPath(convertflag,
         zFilename, 0, 0);
     if( nByte>0 ){
       zConverted = sqlite3MallocZero(12+(u64)nByte);
@@ -53402,7 +53496,7 @@ static LPWSTR winConvertFromUtf8Filename(const char *zFilename){
       }
       /* Filenames should be prefixed, except when converted
        * full path already starts with "\\?\". */
-      if( osCygwin_conv_path(convertflag, zFilename,
+      if( cygConvPath(convertflag, zFilename,
                            zConverted+4, nByte)==0 ){
         if( (convertflag&CCP_RELATIVE) ){
           memmove(zConverted, zConverted+4, nByte);
@@ -54458,6 +54552,11 @@ static int winFetch(sqlite3_file *fd, i64 iOff, int nAmt, void **pp){
       pFd->nFetchOut++;
     }
   }
+#else
+  UNUSED_PARAMETER(fd);
+  UNUSED_PARAMETER(iOff);
+  UNUSED_PARAMETER(nAmt);
+  UNUSED_PARAMETER(pp);
 #endif
 
   OSTRACE(("FETCH pid=%lu, pFile=%p, pp=%p, *pp=%p, rc=SQLITE_OK\n",
@@ -54501,6 +54600,10 @@ static int winUnfetch(sqlite3_file *fd, i64 iOff, void *p){
   }
 
   assert( pFd->nFetchOut>=0 );
+#else
+  UNUSED_PARAMETER(fd);
+  UNUSED_PARAMETER(iOff);
+  UNUSED_PARAMETER(p);
 #endif
 
   OSTRACE(("UNFETCH pid=%lu, pFile=%p, rc=SQLITE_OK\n",
@@ -54597,7 +54700,7 @@ static int winMakeEndInDirSep(int nBuf, char *zBuf){
       if( winIsDirSep(zBuf[nLen-1]) ){
         return 1;
       }else if( nLen+1<nBuf ){
-        if( !osGetenv ){
+        if( !cygGetenv ){
           zBuf[nLen] = winGetDirSep();
         }else if( winIsDriveLetterAndColon(zBuf) && winIsDirSep(zBuf[2]) ){
           zBuf[nLen] = '\\';
@@ -54682,7 +54785,7 @@ static int winGetTempname(sqlite3_vfs *pVfs, char **pzBuf){
   }
 
 #if defined(__CYGWIN__)
-  else if( osGetenv!=NULL ){
+  else if( cygGetenv!=NULL ){
     static const char *azDirs[] = {
        0, /* getenv("SQLITE_TMPDIR") */
        0, /* getenv("TMPDIR") */
@@ -54698,11 +54801,11 @@ static int winGetTempname(sqlite3_vfs *pVfs, char **pzBuf){
     unsigned int i;
     const char *zDir = 0;
 
-    if( !azDirs[0] ) azDirs[0] = osGetenv("SQLITE_TMPDIR");
-    if( !azDirs[1] ) azDirs[1] = osGetenv("TMPDIR");
-    if( !azDirs[2] ) azDirs[2] = osGetenv("TMP");
-    if( !azDirs[3] ) azDirs[3] = osGetenv("TEMP");
-    if( !azDirs[4] ) azDirs[4] = osGetenv("USERPROFILE");
+    if( !azDirs[0] ) azDirs[0] = cygGetenv("SQLITE_TMPDIR");
+    if( !azDirs[1] ) azDirs[1] = cygGetenv("TMPDIR");
+    if( !azDirs[2] ) azDirs[2] = cygGetenv("TMP");
+    if( !azDirs[3] ) azDirs[3] = cygGetenv("TEMP");
+    if( !azDirs[4] ) azDirs[4] = cygGetenv("USERPROFILE");
     for(i=0; i<sizeof(azDirs)/sizeof(azDirs[0]); zDir=azDirs[i++]){
       LPWSTR zConverted;
       if( zDir==0 ) continue;
@@ -54711,20 +54814,18 @@ static int winGetTempname(sqlite3_vfs *pVfs, char **pzBuf){
       ** it must be converted to a native Win32 path via the Cygwin API
       ** prior to using it.
       */
-      {
-        zConverted = winConvertFromUtf8Filename(zDir);
-        if( !zConverted ){
-          sqlite3_free(zBuf);
-          OSTRACE(("TEMP-FILENAME rc=SQLITE_IOERR_NOMEM\n"));
-          return SQLITE_IOERR_NOMEM_BKPT;
-        }
-        if( winIsDir(zConverted) ){
-          sqlite3_snprintf(nMax, zBuf, "%s", zDir);
-          sqlite3_free(zConverted);
-          break;
-        }
-        sqlite3_free(zConverted);
+      zConverted = winConvertFromUtf8Filename(zDir);
+      if( !zConverted ){
+        sqlite3_free(zBuf);
+        OSTRACE(("TEMP-FILENAME rc=SQLITE_IOERR_NOMEM\n"));
+        return SQLITE_IOERR_NOMEM_BKPT;
       }
+      if( winIsDir(zConverted) ){
+        sqlite3_snprintf(nMax, zBuf, "%s", zDir);
+        sqlite3_free(zConverted);
+        break;
+      }
+      sqlite3_free(zConverted);
     }
   }
 #endif
@@ -55308,7 +55409,7 @@ static void winSimplifyName(char *z){
       if( !z[i+1] || (winIsDirSep(z[i+1]) && (i!=0)) ){
         continue;
       }
-      z[j++] = osGetenv?'/':'\\';
+      z[j++] = cygGetenv?'/':'\\';
     }else{
       z[j++] = z[i];
     }
@@ -55326,8 +55427,8 @@ static int mkFullPathname(
   int nPath = sqlite3Strlen30(zPath);
   int iOff = 0;
   if( zPath[0]!='/' ){
-    if( osGetcwd(zOut, nOut-2)==0 ){
-      return winLogError(SQLITE_CANTOPEN_BKPT, (DWORD)osErrno, "getcwd", zPath);
+    if( cygGetcwd(zOut, nOut-2)==0 ){
+      return winLogError(SQLITE_CANTOPEN_BKPT, (DWORD)cygErrno, "getcwd", zPath);
     }
     iOff = sqlite3Strlen30(zOut);
     zOut[iOff++] = '/';
@@ -55369,7 +55470,7 @@ static int winFullPathnameNoMutex(
   SimulateIOError( return SQLITE_ERROR );
 
 #ifdef __CYGWIN__
-  if( osGetcwd ){
+  if( cygGetcwd ){
     zFull[nFull-1] = '\0';
     if( !winIsDriveLetterAndColon(zRelative) || !winIsDirSep(zRelative[2]) ){
       int rc = SQLITE_OK;
@@ -55384,9 +55485,9 @@ static int winFullPathnameNoMutex(
         /* Call lstat() on path zIn. Set bLink to true if the path
         ** is a symbolic link, or false otherwise.  */
         int bLink = 0;
-        if( osLstat && osReadlink ) {
-          if( osLstat(zIn, &buf)!=0 ){
-            int myErrno = osErrno;
+        if( cygLstat && cygReadlink ) {
+          if( cygLstat(zIn, &buf)!=0 ){
+            int myErrno = cygErrno;
             if( myErrno!=ENOENT ){
               rc = winLogError(SQLITE_CANTOPEN_BKPT, (DWORD)myErrno,
                                "lstat", zIn);
@@ -55404,9 +55505,9 @@ static int winFullPathnameNoMutex(
             }
 
             if( rc==SQLITE_OK ){
-              nByte = osReadlink(zIn, zDel, nFull-1);
-              if( nByte ==(DWORD)-1 ){
-                rc = winLogError(SQLITE_CANTOPEN_BKPT, (DWORD)osErrno,
+              nByte = cygReadlink(zIn, zDel, nFull-1);
+              if( nByte==(int)(DWORD)-1 ){
+                rc = winLogError(SQLITE_CANTOPEN_BKPT, (DWORD)cygErrno,
                                  "readlink", zIn);
               }else{
                 if( zDel[0]!='/' ){
@@ -55500,7 +55601,7 @@ static int winFullPathnameNoMutex(
     }else{
       char *p = zOut+6;
       *p = '\\';
-      if( osGetcwd ){
+      if( cygGetcwd ){
         /* On Cygwin, UNC paths use forward slashes */
         while( *p ){
           if( *p=='\\' ) *p = '/';
@@ -59301,11 +59402,12 @@ static SQLITE_NOINLINE sqlite3_pcache_page *pcache1FetchStage2(
 **      as purgeable, and if one of the following is true:
 **
 **       (a) The number of pages allocated for the cache is already
-**           PCache1.nMax, or
+**           at least PCache1.nMax-1, or
 **
-**       (b) The number of pages allocated for all purgeable caches is
-**           already equal to or greater than the sum of nMax for all
-**           purgeable caches,
+**       (b) SQLITE_ENABLE_MEMORY_MANAGEMENT is defined and the number
+**           of pages allocated for all purgeable caches is already at
+**           least one less than the sum of nMax for all purgeable
+**           caches, or
 **
 **       (c) The system is under memory pressure and wants to avoid
 **           unnecessary pages cache entry allocations
@@ -59464,7 +59566,14 @@ static void pcache1Rekey(
   pPage->iKey = iNew;
   pPage->pNext = pCache->apHash[hNew];
   pCache->apHash[hNew] = pPage;
-  if( iNew>pCache->iMaxKey ){
+
+  /* If the new key is larger than any the cache has seen since the last
+  ** call to xTruncate, raise iMaxKey accordingly. Except, if the new key
+  ** is the pending-byte page, then the caller is only using iNew as
+  ** a temporary slot while swapping pages, and will call xRekey() to move
+  ** pPage again shortly. In this case do not adjust iMaxKey. Doing so might
+  ** slow down pcache1Truncate() unnecessarily.  */
+  if( iNew>pCache->iMaxKey && iNew!=(((u32)PENDING_BYTE/pCache->szPage) + 1) ){
     pCache->iMaxKey = iNew;
   }
 
@@ -80282,7 +80391,8 @@ bypass_moveto_root:
   assert( pCur->curIntKey==0 );
   assert( pIdxKey!=0 );
   for(;;){
-    int lwr, upr, idx, c;
+    uptr lwr, upr, idx;  /* Binary search over cells lwr through upr-1 */
+    int c;
     Pgno chldPg;
     MemPage *pPage = pCur->pPage;
     u8 *pCell;                          /* Pointer to current cell in pPage */
@@ -80296,8 +80406,8 @@ bypass_moveto_root:
     assert( pPage->nCell>0 );
     assert( pPage->intKey==0 );
     lwr = 0;
-    upr = pPage->nCell-1;
-    idx = upr>>1; /* idx = (lwr+upr)/2; */
+    upr = pPage->nCell;
+    idx = (upr-1)>>1;  /* idx = (lwr+upr-1)/2 */
     for(;;){
       int nCell;  /* Size of the pCell cell in bytes */
       pCell = findCellPastPtr(pPage, idx);
@@ -80373,7 +80483,7 @@ bypass_moveto_root:
       if( c<0 ){
         lwr = idx+1;
       }else if( c>0 ){
-        upr = idx-1;
+        upr = idx;
       }else{
         assert( c==0 );
         *pRes = 0;
@@ -80382,11 +80492,10 @@ bypass_moveto_root:
         if( pIdxKey->errCode ) rc = SQLITE_CORRUPT_BKPT;
         goto moveto_index_finish;
       }
-      if( lwr>upr ) break;
-      assert( lwr+upr>=0 );
-      idx = (lwr+upr)>>1;  /* idx = (lwr+upr)/2 */
+      if( lwr>=upr ) break;
+      idx = (lwr+upr-1)>>1;  /* idx = (lwr+upr-1)/2 */
     }
-    assert( lwr==upr+1 || (pPage->intKey && !pPage->leaf) );
+    assert( lwr==upr || (pPage->intKey && !pPage->leaf) );
     assert( pPage->isInit );
     if( pPage->leaf ){
       assert( pCur->ix<pCur->pPage->nCell || CORRUPT_DB );
@@ -81299,7 +81408,7 @@ static int fillInCell(
     assert( nSrc<=nPayload );
     testcase( nSrc<nPayload );
     memcpy(pPayload, pSrc, nSrc);
-    memset(pPayload+nSrc, 0, nPayload-nSrc);
+    if( nSrc<nPayload ) memset(pPayload+nSrc, 0, nPayload-nSrc);
     return SQLITE_OK;
   }
 
@@ -82380,6 +82489,37 @@ static void copyNodeContent(MemPage *pFrom, MemPage *pTo, int *pRC){
 }
 
 /*
+** Store in apCell[] pointers to the N cells whose 2-byte offsets are in
+** the cell pointer array that starts at piCell, on the page aData[].
+** Return a pointer to the first cell pointer not used.
+**
+** This is a hot spot in balance_nonroot(), so do four cells at a time.
+*/
+static u8 *balanceLoadCells(
+  u8 **apCell,          /* Write cell pointers here */
+  u8 *piCell,           /* First entry of the cell pointer array to read */
+  int N,                /* Number of cells */
+  u8 *aData,            /* The page */
+  u16 maskPage          /* Mask applied to each cell offset */
+){
+  while( N>=4 ){
+    apCell[0] = aData + (maskPage & get2byteAligned(piCell));
+    apCell[1] = aData + (maskPage & get2byteAligned(piCell+2));
+    apCell[2] = aData + (maskPage & get2byteAligned(piCell+4));
+    apCell[3] = aData + (maskPage & get2byteAligned(piCell+6));
+    apCell += 4;
+    piCell += 8;
+    N -= 4;
+  }
+  while( N>0 ){
+    *(apCell++) = aData + (maskPage & get2byteAligned(piCell));
+    piCell += 2;
+    N--;
+  }
+  return piCell;
+}
+
+/*
 ** This routine redistributes cells on the iParentIdx'th child of pParent
 ** (hereafter "the page") and up to 2 siblings so that all pages have about the
 ** same amount of free space. Usually a single sibling on either side of the
@@ -82609,7 +82749,6 @@ static int balance_nonroot(
     u16 maskPage = pOld->maskPage;
     u8 *piCell = aData + pOld->cellOffset;
     u8 *piEnd;
-    u8 **ppCell;
     VVA_ONLY( int nCellAtStart = b.nCell; )
 
     /* Verify that all sibling pages are of the same "type" (table-leaf,
@@ -82644,10 +82783,9 @@ static int balance_nonroot(
         goto balance_cleanup;
       }
       limit = pOld->aiOvfl[0];
-      for(j=0; j<limit; j++){
-        b.apCell[b.nCell+j] = aData + (maskPage & get2byteAligned(piCell));
-        piCell += 2;
-      }
+      assert( b.nCell+limit<=nMaxCells );
+      piCell = balanceLoadCells(&b.apCell[b.nCell], piCell, limit,
+                                aData, maskPage);
       b.nCell += limit;
       for(k=0; k<pOld->nOverflow; k++){
         assert( k==0 || pOld->aiOvfl[k-1]+1==pOld->aiOvfl[k] );/* NOTE 1 */
@@ -82657,13 +82795,10 @@ static int balance_nonroot(
     }
     piEnd = aData + pOld->cellOffset + 2*pOld->nCell;
     /* Collect cell pointers before updating the cell count. */
-    ppCell = &b.apCell[b.nCell];
-    while( piCell<piEnd ){
-      assert( ppCell<&b.apCell[nMaxCells] );
-      *ppCell++ = aData + (maskPage & get2byteAligned(piCell));
-      piCell += 2;
-    }
-    b.nCell = (int)(ppCell - b.apCell);
+    j = (int)(piEnd - piCell)/2;
+    assert( b.nCell+j<=nMaxCells );
+    balanceLoadCells(&b.apCell[b.nCell], piCell, j, aData, maskPage);
+    b.nCell += j;
     assert( (b.nCell-nCellAtStart)==(pOld->nCell+pOld->nOverflow) );
 
     cntOld[i] = b.nCell;
@@ -89039,10 +89174,6 @@ SQLITE_PRIVATE void sqlite3VdbeError(Vdbe *p, const char *zFormat, ...){
 SQLITE_PRIVATE void sqlite3VdbeSetSql(Vdbe *p, const char *z, int n, u8 prepFlags){
   if( p==0 ) return;
   p->prepFlags = prepFlags;
-  if( (prepFlags & SQLITE_PREPARE_SAVESQL)==0 ){
-    p->expmask = 0;
-    p->smimask = 0;
-  }
   assert( p->zSql==0 );
   p->zSql = sqlite3DbStrNDup(p->db, z, n);
 }
@@ -91179,6 +91310,24 @@ static void initMemArray(Mem *p, int N, sqlite3 *db, u16 flags){
 }
 
 /*
+** Initialize the N bind parameters in p[] to NULL.  This is similar to
+** initMemArray(p,N,db,MEM_Null) except that the subset of fields that
+** needs to be initialized is slightly different.
+*/
+static void initVarArray(Mem *p, int N, sqlite3 *db){
+  assert( db!=0 );
+  if( N>0 ){
+    do{
+      p->flags = MEM_Null;
+      p->db = db;
+      p->szMalloc = 0;
+      p->uTemp = 0;
+      p++;
+    }while( (--N)>0 );
+  }
+}
+
+/*
 ** Release auxiliary memory held in an array of N Mem elements.
 **
 ** After this routine returns, all Mem elements in the array will still
@@ -91462,6 +91611,11 @@ SQLITE_PRIVATE int sqlite3VdbeList(
     pOp = aOp + i;
     if( AtomicLoad(&db->u1.isInterrupted) ){
       p->rc = SQLITE_INTERRUPT;
+      rc = SQLITE_ERROR;
+      sqlite3VdbeError(p, sqlite3ErrStr(p->rc));
+    }else if( p->expired==1 ){
+      /* The schema was reset, so P4 might point to freed objects */
+      p->rc = SQLITE_SCHEMA;
       rc = SQLITE_ERROR;
       sqlite3VdbeError(p, sqlite3ErrStr(p->rc));
     }else{
@@ -91748,7 +91902,11 @@ SQLITE_PRIVATE void sqlite3VdbeMakeReady(
   }else{
     p->nCursor = nCursor;
     p->nVar = (ynVar)nVar;
-    initMemArray(p->aVar, nVar, db, MEM_Null);
+    initVarArray(p->aVar, nVar, db);
+    if( pParse->nVarRep>0 && (pParse->prepFlags & SQLITE_PREPARE_SAVESQL)!=0 ){
+      int nRep = pParse->nVarRep<nVar ? pParse->nVarRep : nVar;
+      for(n=0; n<nRep; n++) p->aVar[n].uTemp = pParse->aVarRep[n];
+    }
     p->nMem = nMem;
     initMemArray(p->aMem, nMem, db, MEM_Undefined);
     memset(p->apCsr, 0, nCursor*sizeof(VdbeCursor*));
@@ -92220,8 +92378,12 @@ static void checkActiveVdbeCnt(sqlite3 *db){
 #endif
 
 /*
-** Return a bitmask of all schemas referenced by active VDBEs, other
-** than pExcept.
+** Return a bitmask of all schemas referenced by VDBEs, other than
+** pExcept, that are currently running inside of sqlite3VdbeExec().
+**
+** A VDBE that has merely paused, such as after returning SQLITE_ROW,
+** does not count.  If its schema is reset, it is expired, and opcodes
+** that use schema objects check for expiry before doing so.
 */
 SQLITE_PRIVATE void sqlite3VdbeSchemaInUse(sqlite3 *db, Vdbe *pExcept, yDbMask *pM){
   Vdbe *p;
@@ -92229,7 +92391,7 @@ SQLITE_PRIVATE void sqlite3VdbeSchemaInUse(sqlite3 *db, Vdbe *pExcept, yDbMask *
   DbMaskZero(m);
   for(p=db->pVdbe; p; p=p->pVNext){
     if( p==pExcept ) continue;
-    if( p->eVdbeState!=VDBE_RUN_STATE ) continue;
+    if( !p->bInExec ) continue;
     DbMaskUnion(m,p->btreeMask);
   }
   memcpy(pM, &m, sizeof(m));
@@ -92481,7 +92643,10 @@ SQLITE_PRIVATE int sqlite3VdbeHalt(Vdbe *p){
     }else if( eStatementOp==0 ){
       if( p->rc==SQLITE_OK || p->errorAction==OE_Fail ){
         eStatementOp = SAVEPOINT_RELEASE;
-      }else if( p->errorAction==OE_Abort ){
+      }else if( p->errorAction==OE_Abort || sqlite3VtabInSync(db) ){
+        /* Roll back only this statement if this is OR ABORT, or if the
+        ** transaction is already ending inside a virtual table xSync,
+        ** xCommit, or xRollback method. */
         eStatementOp = SAVEPOINT_ROLLBACK;
       }else{
         sqlite3RollbackAll(db, SQLITE_ABORT_ROLLBACK);
@@ -92547,13 +92712,6 @@ SQLITE_PRIVATE int sqlite3VdbeHalt(Vdbe *p){
   */
   if( db->autoCommit ){
     sqlite3ConnectionUnlocked(db);
-  }
-
-  /* Do any pending schema resets that were deferred because multiple
-  ** VDBEs where active at the same time.
-  */
-  if( db->bPendingSchemaReset && db->nVdbeActive==0 ){
-    sqlite3ResetOneSchema(db, -1, 0);
   }
 
   assert( db->nVdbeActive>0 || db->autoCommit==0 || db->nStatement==0 );
@@ -94061,14 +94219,18 @@ static int vdbeRecordCompareString(
   assert( pPKey2->aMem[0].z == pPKey2->u.z );
   vdbeAssertFieldCountWithinLimits(nKey1, pKey1, pPKey2->pKeyInfo);
   serial_type = (signed char)(aKey1[1]);
-
-vrcs_restart:
-  if( serial_type<12 ){
-    if( serial_type<0 ){
-      sqlite3GetVarint32(&aKey1[1], (u32*)&serial_type);
-      if( serial_type>=12 ) goto vrcs_restart;
-      assert( CORRUPT_DB );
+  if( serial_type<0 ){
+    /* Decode a two-byte serial type here.  Pass anything larger to the
+    ** general routine.  Not taking the address of serial_type keeps this
+    ** routine cheap to call. */
+    if( aKey1[2]>=0x80 ){
+      return sqlite3VdbeRecordCompareWithSkip(nKey1, pKey1, pPKey2, 0);
     }
+    serial_type = ((aKey1[1]&0x7f)<<7) | aKey1[2];
+    assert( serial_type>=12 || CORRUPT_DB );
+  }
+
+  if( serial_type<12 ){
     res = pPKey2->r1;      /* (pKey1/nKey1) is a number or a null */
   }else if( !(serial_type & 0x01) ){
     res = pPKey2->r2;      /* (pKey1/nKey1) is a blob */
@@ -94370,6 +94532,24 @@ SQLITE_PRIVATE void sqlite3ExpirePreparedStatements(sqlite3 *db, int iCode){
 }
 
 /*
+** Expire (urgently) every prepared statement that is currently running
+** inside sqlite3VdbeExec() and that might write.  This is called when
+** the transaction is rolled back by an SQL statement that is nested
+** inside another, for example one run by an SQL function or a virtual
+** table method.  The outer writers may not open new b-tree cursors after
+** that, since their write transaction is gone.  OP_OpenRead and
+** OP_OpenWrite check the expired flag and fail with SQLITE_ABORT_ROLLBACK.
+** Outer statements that only read are left alone, since the b-trees keep
+** a read transaction open for them.
+*/
+SQLITE_PRIVATE void sqlite3ExpireRunningStatements(sqlite3 *db){
+  Vdbe *p;
+  for(p = db->pVdbe; p; p=p->pVNext){
+    if( p->bInExec && p->readOnly==0 ) p->expired = 1;
+  }
+}
+
+/*
 ** Expire (urgently, with iCode 0) every prepared statement that is using
 ** a particular schema (iDb).
 */
@@ -94427,32 +94607,45 @@ SQLITE_PRIVATE sqlite3_value *sqlite3VdbeGetBoundValue(Vdbe *v, int iVar, u8 aff
 }
 
 /*
-** Configure SQL variable iVar so that binding a new value to it signals
-** to sqlite3_reoptimize() that re-preparing the statement may result
-** in a better query plan. If parameter bSmallint is true, then the
-** statement is only re-prepared if the new value is integer value 0 or 1.
+** Configure SQL variable iVar so that binding a new value to it causes
+** the statement to be reprepared.
 **
-** The v->expmask bit is always set.  expmask means that a reprepare is
-** possible.  The v->smimask bit is only set if we want to restrict
-** reprepare when the value changes from (0,1) to something else, or from
-** something else to (0,1).
+** The flags are collected in pParse->aVarRep[] while the statement
+** is being coded, and sqlite3VdbeMakeReady() copies those flags into the
+** Mem.uTemp field of each entry in Vdbe.aVar[].
+**
+**   bSmallint == 0   ->  trigger a reprepare on any binding change
+**
+**   bSmallint == 1   ->  trigger a reprepare if the value of a binding
+**                        changes between small-integer (0 or 1) and
+**                        any other non-small-integer value.
+**
+**   bSmallint == 2   ->  only reprepare if the value of the variable
+**                        changed between small-integer and something else
+**                        relative to the previous reprepare.
 */
 SQLITE_PRIVATE void sqlite3VdbeReprepareOnBind(Vdbe *v, int iVar, int bSmallint){
-  u32 m;
+  Parse *pParse = v->pParse;
+  u8 m;
   assert( iVar>0 );
+  assert( bSmallint>=0 && bSmallint<=2 );
   assert( (v->db->flags & SQLITE_EnableQPSG)==0
        || (v->db->mDbFlags & DBFLAG_InternalFunc)!=0 );
-
-  m = (iVar>=32) ? 0x80000000 : ((u32)1 << (iVar-1));
-  if( bSmallint ){
-    if( (v->expmask & m)==0 ) v->smimask |= m;
-  }else{
-    v->smimask &= ~m;
+  if( iVar>pParse->nVarRep ){
+    int nNew = iVar<8 ? 8 : iVar*2;
+    u8 *aNew = sqlite3DbRealloc(v->db, pParse->aVarRep, nNew);
+    if( aNew==0 ) return;
+    memset(&aNew[pParse->nVarRep], 0, nNew - pParse->nVarRep);
+    pParse->aVarRep = aNew;
+    pParse->nVarRep = nNew;
   }
-  v->expmask |= m;
-
-  /* smimask is always a subset of expmask */
-  assert( (v->smimask & v->expmask) == v->smimask );
+  m = pParse->aVarRep[iVar-1];
+  if( bSmallint==0 ){
+    m = VAR_REPREP_ANY;
+  }else if( m==0 ){
+    m = VAR_REPREP_SMALL | (bSmallint==2 ? VAR_REPREP_WAS01 : 0);
+  }
+  pParse->aVarRep[iVar-1] = m;
 }
 
 /*
@@ -95020,12 +95213,13 @@ SQLITE_API int sqlite3_reset(sqlite3_stmt *pStmt){
 
 /*
 ** Set all the parameters in the compiled SQL statement to NULL.
+**
+** If any parameter has VAR_REPREP_ANY, then expire the statement as well.
 */
 SQLITE_API int sqlite3_clear_bindings(sqlite3_stmt *pStmt){
   int i;
   int rc = SQLITE_OK;
   Vdbe *p = (Vdbe*)pStmt;
-  u32 maskSmallInt = 0;  /* Bitmask of bindings with value 0 or 1 */
 #if SQLITE_THREADSAFE
   sqlite3_mutex *mutex;
 #endif
@@ -95041,15 +95235,10 @@ SQLITE_API int sqlite3_clear_bindings(sqlite3_stmt *pStmt){
   sqlite3_mutex_enter(mutex);
   for(i=0; i<p->nVar; i++){
     Mem *pVar = &p->aVar[i];
-    if( (pVar->flags & MEM_Int)!=0 && pVar->u.i>=0 && pVar->u.i<=1 ){
-      maskSmallInt |= i>=31 ? 0x80000000 : ((u32)1)<<i;
-    }
+    assert( (p->prepFlags & SQLITE_PREPARE_SAVESQL)!=0 || pVar->uTemp==0 );
+    if( pVar->uTemp & VAR_REPREP_ANY ) p->expired = 1;
     sqlite3VdbeMemRelease(pVar);
     pVar->flags = MEM_Null;
-  }
-  assert( (p->prepFlags & SQLITE_PREPARE_SAVESQL)!=0 || p->expmask==0 );
-  if( (p->expmask&~p->smimask)!=0 || (p->smimask&maskSmallInt)!=0 ){
-    p->expired = 1;
   }
   sqlite3_mutex_leave(mutex);
   return rc;
@@ -95803,8 +95992,15 @@ static int sqlite3Step(Vdbe *p){
 #endif /* SQLITE_OMIT_EXPLAIN */
   {
     db->nVdbeExec++;
+    p->bInExec = 1;
     rc = sqlite3VdbeExec(p);
+    p->bInExec = 0;
     db->nVdbeExec--;
+  }
+
+  /* Do any schema reset that was deferred while bytecode was running */
+  if( db->bPendingSchemaReset && db->nVdbeExec==0 ){
+    sqlite3ResetOneSchema(db, -1, 0);
   }
 
   if( rc==SQLITE_ROW ){
@@ -95864,6 +96060,10 @@ SQLITE_API int sqlite3_step(sqlite3_stmt *pStmt){
   }
   db = v->db;
   sqlite3_mutex_enter(db->mutex);
+
+  /* A statement that has already returned rows cannot be restarted */
+  if( v->pResultRow ) cnt = SQLITE_MAX_SCHEMA_RETRY;
+
   while( (rc = sqlite3Step(v))==SQLITE_SCHEMA
          && cnt++ < SQLITE_MAX_SCHEMA_RETRY ){
     int savedPc = v->pc;
@@ -96615,8 +96815,8 @@ static int vdbeUnbind(Vdbe *p, unsigned int i){
 
   pVar = &p->aVar[i];
 
-  /* If the bit corresponding to this variable in Vdbe.expmask is set, then
-  ** binding a new value to this variable invalidates the current query plan.
+  /* If the uTemp field of this variable is not zero, then binding a new
+  ** value to it might invalidate the current query plan.
   **
   ** IMPLEMENTATION-OF: R-57496-20354 If the specific value bound to a host
   ** parameter in the WHERE clause might influence the choice of query plan
@@ -96624,15 +96824,11 @@ static int vdbeUnbind(Vdbe *p, unsigned int i){
   ** as if there had been a schema change, on the first sqlite3_step() call
   ** following any change to the bindings of that parameter.
   */
-  assert( (p->prepFlags & SQLITE_PREPARE_SAVESQL)!=0 || p->expmask==0 );
-  assert( (p->expmask & p->smimask)==p->smimask );
-  if( p->expmask!=0 && (p->expmask & (i>=31 ? 0x80000000 : (u32)1<<i))!=0 ){
-    /* If the p->smimask bit is also set, then only expire the statement if
-    ** the value being clobbered was integer value 0 or 1. */
-    if( (p->smimask==0)
-     || (p->smimask & (i>=31 ? 0x80000000 : (u32)1<<i))==0
-     || ((pVar->flags & MEM_Int)!=0 && pVar->u.i>=0 && pVar->u.i<=1)
-    ){
+  assert( (p->prepFlags & SQLITE_PREPARE_SAVESQL)!=0 || pVar->uTemp==0 );
+  if( pVar->uTemp ){
+    /* The new value is not an integer, so with VAR_REPREP_SMALL, expire
+    ** only if the statement was prepared with integer 0 or 1. */
+    if( pVar->uTemp & (VAR_REPREP_ANY|VAR_REPREP_WAS01) ){
       p->expired = 1;
     }
   }
@@ -96757,20 +96953,17 @@ SQLITE_API int sqlite3_bind_int64(sqlite3_stmt *pStmt, int i, sqlite_int64 iValu
     return SQLITE_RANGE;
   }
   pVar = &p->aVar[i];
-  if( p->expmask!=0 ){
-    u32 expireMask = i>=32 ? 0x80000000 : (u32)1 << i;
-    assert( (p->expmask & p->smimask)==p->smimask );
-    if( (p->expmask & expireMask)!=0 ){
-      if( (p->smimask & expireMask)!=0 ){
-        /* If the smimask bit is set, only expire the prepared statement
-        ** if the value is changing to or from (0,1) and something else */
-        int sm1 = (pVar->flags & MEM_Int)!=0 && pVar->u.i>=0 && pVar->u.i<=1;
-        int sm2 = iValue>=0 && iValue<=1;
-        if( sm1!=sm2 ){
-          p->expired = 1;
-        }
-      }else if( (pVar->flags & MEM_Int)==0 || iValue!=pVar->u.i ){
-        /* Always expire if the smimask bit is clear */
+  assert( (p->prepFlags & SQLITE_PREPARE_SAVESQL)!=0 || pVar->uTemp==0 );
+  if( pVar->uTemp ){
+    if( pVar->uTemp & VAR_REPREP_ANY ){
+      if( (pVar->flags & MEM_Int)==0 || iValue!=pVar->u.i ){
+        p->expired = 1;
+      }
+    }else{
+      /* With VAR_REPREP_SMALL, expire only if the new value is integer 0
+      ** or 1 and the value at prepare time was not, or the reverse. */
+      int bWas01 = (pVar->uTemp & VAR_REPREP_WAS01)!=0;
+      if( (iValue>=0 && iValue<=1)!=bWas01 ){
         p->expired = 1;
       }
     }
@@ -96957,7 +97150,9 @@ SQLITE_PRIVATE int sqlite3TransferBindings(sqlite3_stmt *pFromStmt, sqlite3_stmt
   assert( pTo->nVar==pFrom->nVar );
   sqlite3_mutex_enter(pTo->db->mutex);
   for(i=0; i<pFrom->nVar; i++){
+    u32 uTemp = pTo->aVar[i].uTemp;   /* Keep the VAR_REPREP_* flags */
     sqlite3VdbeMemMove(&pTo->aVar[i], &pFrom->aVar[i]);
+    pTo->aVar[i].uTemp = uTemp;
   }
   sqlite3_mutex_leave(pTo->db->mutex);
   return SQLITE_OK;
@@ -96979,16 +97174,13 @@ SQLITE_PRIVATE int sqlite3TransferBindings(sqlite3_stmt *pFromStmt, sqlite3_stmt
 SQLITE_API int sqlite3_transfer_bindings(sqlite3_stmt *pFromStmt, sqlite3_stmt *pToStmt){
   Vdbe *pFrom = (Vdbe*)pFromStmt;
   Vdbe *pTo = (Vdbe*)pToStmt;
+  int i;
   if( pFrom->nVar!=pTo->nVar ){
     return SQLITE_ERROR;
   }
-  assert( (pTo->prepFlags & SQLITE_PREPARE_SAVESQL)!=0 || pTo->expmask==0 );
-  if( pTo->expmask ){
-    pTo->expired = 1;
-  }
-  assert( (pFrom->prepFlags & SQLITE_PREPARE_SAVESQL)!=0 || pFrom->expmask==0 );
-  if( pFrom->expmask ){
-    pFrom->expired = 1;
+  for(i=0; i<pTo->nVar; i++){
+    if( pTo->aVar[i].uTemp ) pTo->expired = 1;
+    if( pFrom->aVar[i].uTemp ) pFrom->expired = 1;
   }
   return sqlite3TransferBindings(pFromStmt, pToStmt);
 }
@@ -99258,6 +99450,16 @@ case OP_HaltIfNull: {      /* in3 */
   /* no break */ deliberate_fall_through
 }
 
+/* Not a real opcode.  Including case 255 in the switch means that the
+** jump table for the switch covers every u8 value, so the compiler can
+** omit the range check on each opcode, resulting in a significant
+** performance increase for opcode dispatch.
+*/
+case 255: {
+  /* Fall through into OP_Halt */
+  /* no break */ deliberate_fall_through
+}
+
 /* Opcode:  Halt P1 P2 P3 P4 P5
 **
 ** Exit immediately.  All open cursors, etc are closed
@@ -101150,16 +101352,20 @@ op_column_restart:
       zEndHdr = zData + aOffset[0];
       testcase( zHdr>=zEndHdr );
       do{
-        if( (pC->aType[i] = t = zHdr[0])<0x80 ){
+        u8 c = zHdr[0];
+        if( c<0x80 ){
+          pC->aType[i] = c;
           zHdr++;
-          offset64 += sqlite3VdbeOneByteSerialTypeLen(t);
+          offset64 += sqlite3VdbeOneByteSerialTypeLen(c);
         }else{
-          zHdr += sqlite3GetVarint32(zHdr, &t);
-          pC->aType[i] = t;
-          offset64 += sqlite3VdbeSerialTypeLen(t);
+          zHdr += sqlite3GetVarint32(zHdr, &pC->aType[i]);
+          offset64 += sqlite3VdbeSerialTypeLen(pC->aType[i]);
         }
         aOffset[++i] = (u32)(offset64 & 0xffffffff);
-      }while( (u32)i<=p2 && zHdr<zEndHdr );
+        /* Testing the two exit conditions separately, rather than with
+        ** "&&" in the while(), lets compilers generate faster code */
+        if( zHdr>=zEndHdr ) break;
+      }while( (u32)i<=p2 );
 
       /* The record is corrupt if any of the following are true:
       ** (1) the bytes of the header extend past the declared header size
@@ -101181,8 +101387,6 @@ op_column_restart:
       pC->nHdrParsed = i;
       pC->iHdrOffset = (u32)(zHdr - zData);
       if( pC->aRow==0 ) sqlite3VdbeMemRelease(&sMem);
-    }else{
-      t = 0;
     }
 
     /* If after trying to extract new entries from the header, nHdrParsed is
@@ -101199,9 +101403,8 @@ op_column_restart:
       }
       goto op_column_out;
     }
-  }else{
-    t = pC->aType[p2];
   }
+  t = pC->aType[p2];
 
   /* Extract the content for the p2+1-th column.  Control can only
   ** reach this point if aOffset[p2], aOffset[p2+1], and pC->aType[p2] are
@@ -101216,14 +101419,15 @@ op_column_restart:
     sqlite3VdbeMemSetNull(pDest);
   }
   assert( t==pC->aType[p2] );
-  if( pC->szRow>=aOffset[p2+1] ){
+  aOffset += p2;  /* aOffset[0] and aOffset[1] now bound column p2 */
+  if( pC->szRow>=aOffset[1] ){
     /* This is the common case where the desired content fits on the original
     ** page - where the content is not on an overflow page.
     **
     ** The big switch() is an in-line variant of sqlite3VdbeSerialGet() that
     ** has been optimized for the OP_Column opcode.
     */
-    zData = pC->aRow + aOffset[p2];
+    zData = pC->aRow + aOffset[0];
     switch( t ){
       case 0:
       case 11:
@@ -101288,6 +101492,7 @@ op_column_restart:
         ** sqlite3VdbeDeephemeralize().
         */
         static const u16 aFlag[] = { MEM_Blob, MEM_Str|MEM_Term };
+        char *z;
         pDest->n = len = (t-12)/2;
         pDest->enc = encoding;
         if( pDest->szMalloc < len+2 ){
@@ -101297,9 +101502,10 @@ op_column_restart:
         }else{
           pDest->z = pDest->zMalloc;
         }
-        memcpy(pDest->z, zData, len);
-        pDest->z[len] = 0;
-        pDest->z[len+1] = 0;
+        z = pDest->z;
+        memcpy(z, zData, len);
+        z[len] = 0;
+        z[len+1] = 0;
         pDest->flags = aFlag[t&1];
       }
     } /* End of switch */
@@ -101330,7 +101536,7 @@ op_column_restart:
       */
       sqlite3VdbeSerialGet((u8*)sqlite3CtypeMap, t, pDest);
     }else{
-      rc = vdbeColumnFromOverflow(pC, p2, t, aOffset[p2],
+      rc = vdbeColumnFromOverflow(pC, p2, t, aOffset[0],
                 p->cacheCtr, colCacheCtr, pDest);
       if( rc ){
         if( rc==SQLITE_NOMEM ) goto no_mem;
@@ -101963,6 +102169,15 @@ case OP_Savepoint: {
 
   p1 = pOp->p1;
   zName = pOp->p4.z;
+
+  /* A virtual table xSync, xCommit, or xRollback method may not start
+  ** or end a savepoint, since the transaction is already ending. */
+  if( sqlite3VtabInSync(db) ){
+    sqlite3VdbeError(p, "cannot use savepoints while a virtual table "
+                        "transaction is ending");
+    rc = SQLITE_LOCKED;
+    goto abort_due_to_error;
+  }
 
   /* Assert that the p1 parameter is valid. Also that if there is no open
   ** transaction, then there cannot be any savepoints.
@@ -105138,7 +105353,7 @@ case OP_Destroy: {     /* out2 */
   assert( pOp->p1>1 );
   pOut = out2Prerelease(p, pOp);
   pOut->flags = MEM_Null;
-  if( db->nVdbeRead > db->nVDestroy+1 ){
+  if( db->nVdbeRead > db->nVDestroy+1 && !sqlite3FaultSim(900) ){
     rc = SQLITE_LOCKED;
     p->errorAction = OE_Abort;
     goto abort_due_to_error;
@@ -105391,6 +105606,8 @@ case OP_ParseSchema: {
 #ifndef SQLITE_OMIT_ALTERTABLE
   if( pOp->p4.z==0 ){
     assert( pOp->p5!=0 );
+    /* Do not free a schema that a virtual table constructor is using */
+    if( db->nSchemaLock ) goto abort_due_to_schema_busy;
     sqlite3ExpireStmtsUsingSchema(db, iDb, p);
     sqlite3SchemaClear(db->aDb[iDb].pSchema);
     db->mDbFlags &= ~DBFLAG_SchemaKnownOk;
@@ -106423,6 +106640,7 @@ case OP_JournalMode: {    /* out2 */
 */
 case OP_Vacuum: {
   assert( p->readOnly==0 );
+  if( db->pParse ) goto abort_due_to_schema_busy;
   rc = sqlite3RunVacuum(&p->zErrMsg, db, pOp->p1,
                         pOp->p2 ? &aMem[pOp->p2] : 0);
   if( rc ) goto abort_due_to_error;
@@ -106642,9 +106860,14 @@ case OP_VOpen: {             /* ncycle */
     goto abort_due_to_error;
   }
   pModule = pVtab->pModule;
+  /* Count the new cursor now, so that xOpen cannot drop the table */
+  pVtab->nRef++;
   rc = pModule->xOpen(pVtab, &pVCur);
   sqlite3VtabImportErrmsg(p, pVtab);
-  if( rc ) goto abort_due_to_error;
+  if( rc ){
+    pVtab->nRef--;
+    goto abort_due_to_error;
+  }
 
   /* Initialize sqlite3_vtab_cursor base class */
   pVCur->pVtab = pVtab;
@@ -106653,9 +106876,9 @@ case OP_VOpen: {             /* ncycle */
   pCur = allocateCursor(p, pOp->p1, 0, CURTYPE_VTAB);
   if( pCur ){
     pCur->uc.pVCur = pVCur;
-    pVtab->nRef++;
   }else{
     assert( db->mallocFailed );
+    pVtab->nRef--;
     pModule->xClose(pVCur);
     goto no_mem;
   }
@@ -106695,8 +106918,10 @@ case OP_VCheck: {             /* out2 */
   assert( pModule->xIntegrity!=0 );
   sqlite3VtabLock(pTab->u.vtab.p);
   assert( pOp->p1>=0 && pOp->p1<db->nDb );
+  pVtab->nRef++;  /* Do not let xIntegrity drop the table */
   rc = pModule->xIntegrity(pVtab, db->aDb[pOp->p1].zDbSName, pTab->zName,
                            pOp->p3, &zErr);
+  pVtab->nRef--;
   sqlite3VtabUnlock(pTab->u.vtab.p);
   if( rc ){
     sqlite3_free(zErr);
@@ -106935,7 +107160,9 @@ case OP_VRename: {
   testcase( pName->enc==SQLITE_UTF16LE );
   rc = sqlite3VdbeChangeEncoding(pName, SQLITE_UTF8);
   if( rc ) goto abort_due_to_error;
+  pVtab->nRef++;  /* Do not let xRename drop the table */
   rc = pVtab->pModule->xRename(pVtab, pName->z);
+  pVtab->nRef--;
   if( isLegacy==0 ) db->flags &= ~(u64)SQLITE_LegacyAlter;
   sqlite3VtabImportErrmsg(p, pVtab);
   p->expired = 0;
@@ -107007,7 +107234,9 @@ case OP_VUpdate: {
       pX++;
     }
     db->vtabOnConflict = pOp->p5;
+    pVtab->nRef++;  /* Do not let xUpdate drop the table */
     rc = pModule->xUpdate(pVtab, nArg, apArg, &rowid);
+    pVtab->nRef--;
     db->vtabOnConflict = vtabOnConflict;
     sqlite3VtabImportErrmsg(p, pVtab);
     if( rc==SQLITE_OK && pOp->p1 ){
@@ -108201,23 +108430,28 @@ static int blobReadWrite(
       ** using the incremental-blob API, this works. For the sessions module
       ** anyhow.
       */
-      if( sqlite3BtreeCursorIsValidNN(p->pCsr)==0 ){
-        /* If the cursor is not currently valid, try to reseek it. This
-        ** always either fails or finds the correct row - the cursor will
-        ** have been marked permanently CURSOR_INVALID if the open row has
-        ** been deleted.  */
-        int bDiff = 0;
-        rc = sqlite3BtreeCursorRestore(p->pCsr, &bDiff);
-        assert( bDiff==0 || sqlite3BtreeCursorIsValidNN(p->pCsr)==0 );
-      }
-      if( sqlite3BtreeCursorIsValidNN(p->pCsr) ){
-        sqlite3_int64 iKey;
-        iKey = sqlite3BtreeIntegerKey(p->pCsr);
-        assert( v->apCsr[0]!=0 );
-        assert( v->apCsr[0]->eCurType==CURTYPE_BTREE );
-        sqlite3VdbePreUpdateHook(
-            v, v->apCsr[0], SQLITE_DELETE, p->zDb, p->pTab, iKey, -1, p->iCol
-        );
+      if( v->expired==1 ){
+        /* The schema has been reset, so p->pTab may no longer exist */
+        rc = SQLITE_ABORT;
+      }else{
+        if( sqlite3BtreeCursorIsValidNN(p->pCsr)==0 ){
+          /* If the cursor is not currently valid, try to reseek it. This
+          ** always either fails or finds the correct row - the cursor will
+          ** have been marked permanently CURSOR_INVALID if the open row has
+          ** been deleted.  */
+          int bDiff = 0;
+          rc = sqlite3BtreeCursorRestore(p->pCsr, &bDiff);
+          assert( bDiff==0 || sqlite3BtreeCursorIsValidNN(p->pCsr)==0 );
+        }
+        if( sqlite3BtreeCursorIsValidNN(p->pCsr) ){
+          sqlite3_int64 iKey;
+          iKey = sqlite3BtreeIntegerKey(p->pCsr);
+          assert( v->apCsr[0]!=0 );
+          assert( v->apCsr[0]->eCurType==CURTYPE_BTREE );
+          sqlite3VdbePreUpdateHook(
+              v, v->apCsr[0], SQLITE_DELETE, p->zDb, p->pTab, iKey, -1, p->iCol
+          );
+        }
       }
     }
     if( rc==SQLITE_OK ){
@@ -118197,6 +118431,7 @@ SQLITE_PRIVATE int sqlite3ExprIsInteger(const Expr *p, int *pValue, Parse *pPars
         ){
           *pValue = (int)vv;
           rc = 1;
+          if( bRSI && vv<=1 ) bRSI = 2;
         }
         sqlite3ValueFree(pVal);
       }
@@ -121937,8 +122172,8 @@ static SQLITE_NOINLINE int exprCompareVariable(
 **
 ** If pParse is not NULL and SQLITE_EnableQPSG is off then TK_VARIABLE
 ** terms in pA with bindings in pParse->pReprepare can be matched against
-** literals in pB.  The pParse->pVdbe->expmask bitmask is updated for
-** each variable referenced.
+** literals in pB.  Each variable referenced is marked so that a new
+** binding causes a reprepare.  See sqlite3VdbeReprepareOnBind().
 */
 SQLITE_PRIVATE int sqlite3ExprCompare(
   const Parse *pParse,
@@ -122215,8 +122450,8 @@ static int sqlite3ExprIsIIF(sqlite3 *db, const Expr *pExpr){
 ** Expr.iTable<0 then assume a table number given by iTab.
 **
 ** If pParse is not NULL, then the values of bound variables in pE1 are
-** compared against literal values in pE2 and pParse->pVdbe->expmask is
-** modified to record which bound variables are referenced.  If pParse
+** compared against literal values in pE2, and each bound variable that
+** is referenced is marked for reprepare-on-bind.  If pParse
 ** is NULL, then false will be returned if pE1 contains any bound variables.
 **
 ** When in doubt, return false.  Returning true might give a performance
@@ -128644,6 +128879,13 @@ static void attachFunc(
   if( zFile==0 ) zFile = "";
   if( zName==0 ) zName = "";
 
+  /* The statement being prepared might hold pointers into db->aDb[] */
+  if( db->pParse ){
+    zErrDyn = sqlite3MPrintf(db, "cannot ATTACH database while another "
+                                 "statement is being prepared");
+    goto attach_error;
+  }
+
 #ifndef SQLITE_OMIT_DESERIALIZE
 # define REOPEN_AS_MEMDB(db)  (db->init.reopenMemdb)
 #else
@@ -128860,6 +129102,11 @@ static void detachFunc(
   UNUSED_PARAMETER(NotUsed);
 
   if( zName==0 ) zName = "";
+  if( db->pParse ){
+    sqlite3_snprintf(sizeof(zErr),zErr, "cannot DETACH database while "
+                                        "another statement is being prepared");
+    goto detach_error;
+  }
   for(i=0; i<db->nDb; i++){
     pDb = &db->aDb[i];
     if( pDb->pBt==0 ) continue;
@@ -130145,11 +130392,13 @@ SQLITE_PRIVATE void sqlite3ResetAllSchemasOfConnection(sqlite3 *db){
   }
   sqlite3ExpirePreparedStatements(db, 0);
   db->mDbFlags &= ~(DBFLAG_SchemaChange|DBFLAG_SchemaKnownOk);
-  sqlite3VtabUnlockList(db);
-  sqlite3BtreeLeaveAll(db);
   if( db->nSchemaLock==0 ){
     sqlite3CollapseDatabaseArray(db);
   }
+  /* Run xDisconnect only after the aDb[] array is consistent again, as
+  ** xDisconnect might run SQL that reads the schema. */
+  sqlite3VtabUnlockList(db);
+  sqlite3BtreeLeaveAll(db);
 }
 
 /*
@@ -131142,10 +131391,12 @@ SQLITE_PRIVATE void sqlite3AddColumn(Parse *pParse, Token sName, Token sType){
     pCol->affinity = sqlite3AffinityType(zType, pCol);
     pCol->colFlags |= COLFLAG_HASTYPE;
   }
+#if SQLITE_TABLE_COLUMN_HASH_SZ
   if( p->nCol<=0xff ){
     u8 h = pCol->hName % sizeof(p->aHx);
     p->aHx[h] = p->nCol;
   }
+#endif
   p->nCol++;
   p->nNVCol++;
   assert( pParse->isCreate );
@@ -133696,17 +133947,6 @@ SQLITE_PRIVATE void sqlite3CreateIndex(
           goto exit_create_index;
         }
       }
-      if( sqlite3FindIndex(db, zName, pDb->zDbSName)!=0 ){
-        if( !ifNotExist ){
-          sqlite3ErrorMsg(pParse, "index %s already exists", zName);
-        }else if( db->init.busy ){
-          sqlite3ErrorMsg(pParse,"");  /* corruptSchema() will do the error */
-        }else{
-          sqlite3CodeVerifySchema(pParse, iDb);
-          sqlite3ForceNotReadOnly(pParse);
-        }
-        goto exit_create_index;
-      }
     }
   }else{
     int n;
@@ -133723,6 +133963,19 @@ SQLITE_PRIVATE void sqlite3CreateIndex(
     ** "sqlite3_butoindex..." in order to make the names distinct.
     ** The "vtab_err.test" test demonstrates the need of this statement. */
     if( IN_SPECIAL_PARSE ) zName[7]++;
+  }
+
+  /* Check that no index of this name exists already. */
+  if( !IN_RENAME_OBJECT && sqlite3FindIndex(db, zName, pDb->zDbSName)!=0 ){
+    if( !ifNotExist ){
+      sqlite3ErrorMsg(pParse, "index %s already exists", zName);
+    }else if( db->init.busy ){
+      sqlite3ErrorMsg(pParse,"");  /* corruptSchema() will do the error */
+    }else{
+      sqlite3CodeVerifySchema(pParse, iDb);
+      sqlite3ForceNotReadOnly(pParse);
+    }
+    goto exit_create_index;
   }
 
   /* Check for authorization to create an index.
@@ -137361,6 +137614,45 @@ static SQLITE_INLINE int containsNulOrNonAscii(u64 word){
 }
 
 /*
+** Advance z over as many as n characters of UTF-8 text and return the
+** result.  Stop early at a NUL.  zEnd is one byte past the end of the
+** text.
+*/
+static SQLITE_INLINE const unsigned char *substrSkipChars(
+  const unsigned char *z,       /* Start of the text */
+  const unsigned char *zEnd,    /* One byte past the end of the text */
+  i64 n                         /* Number of characters to skip */
+){
+  if( n>0 && zEnd-z>=8 ){
+    /* In the common case where the string is mostly ASCII, skip 8 bytes
+    ** at a time using the containsNulOrNonAscii() trick.  Odd characters
+    ** that don't fit into a group of 8, or that contain multi-byte characters,
+    ** are handled in the one-by-one loop further below */
+    const unsigned char *zLast = zEnd - 8;  /* Last start for a full word */
+    do{
+      u64 word;
+      memcpy(&word, z, sizeof(word));
+      /* Handle NUL and multi-byte UTF-8 with the loop below. */
+      if( containsNulOrNonAscii(word) ) break;
+      if( n<=8 ) return z + n;
+      z += 8;
+      n -= 8;
+    }while( z<=zLast );
+  }
+  for( ; n>0; n--){
+                  /*  vvvvvv----  See tag-20260418-01 */
+    if( (u8)(z[0]-1)<(0x80-1) ){
+      z++;
+    }else if( z[0]==0 ){
+      break;
+    }else{
+      do{ z++; }while( (z[0]&0xc0)==0x80 );
+    }
+  }
+  return z;
+}
+
+/*
 ** Implementation of the substr() function.
 **
 ** substr(x,p1,p2)  returns p2 characters of x[] beginning with p1.
@@ -137450,40 +137742,9 @@ static void substrFunc(
   }
   assert( p1>=0 && p2>=0 );
   if( p0type!=SQLITE_BLOB ){
-    if( p1>=8 ){
-      /* Skip 8 characters at a time while all 8 bytes are in 0x01..0x7f */
-      const unsigned char *zEnd = z + sqlite3_value_bytes(argv[0]);
-      while( p1>=8 && zEnd-z>=8 ){
-        u64 word;
-        memcpy(&word, z, sizeof(word));
-        /* Handle NUL and UTF-8 with the scalar loop below. */
-        if( containsNulOrNonAscii(word) ){
-          break;
-        }
-        z += 8;
-        p1 -= 8;
-      }
-    }
-    for( ; p1>0; p1--){
-                    /*  vvvvvv----  See tag-20260418-01 */
-      if( (u8)(z[0]-1)<(0x80-1) ){
-        z++;
-      }else if( z[0]==0 ){
-        break;
-      }else{
-        do{ z++; }while( (z[0]&0xc0)==0x80 );
-      }
-    }
-    for(z2=z; p2>0; p2--){
-                     /*  vvvvvv----  See tag-20260418-01 */
-      if( (u8)(z2[0]-1)<(0x80-1) ){
-        z2++;
-      }else if( z2[0]==0 ){
-        break;
-      }else{
-        do{ z2++; }while( (z2[0]&0xc0)==0x80 );
-      }
-    }
+    const unsigned char *zEnd = z + sqlite3_value_bytes(argv[0]);
+    z = substrSkipChars(z, zEnd, p1);
+    z2 = substrSkipChars(z, zEnd, p2);
     sqlite3_result_text64(context, (char*)z, z2-z, SQLITE_TRANSIENT,
                           SQLITE_UTF8);
   }else{
@@ -137520,6 +137781,15 @@ static void roundFunc(sqlite3_context *context, int argc, sqlite3_value **argv){
   */
   if( r<-4503599627370496.0 || r>+4503599627370496.0 ){
     /* The value has no fractional part so there is nothing to round */
+  }else if( n==0 ){
+    i64 i = (i64)r;
+    double f = r - (double)i;
+    if( f>=0.5 ){
+      i++;
+    }else if( f<=-0.5 ){
+      i--;
+    }
+    r = (double)i;
   }else{
     zBuf = sqlite3_mprintf("%#!.*f",(int)n,r);
     if( zBuf==0 ){
@@ -138946,10 +139216,10 @@ typedef struct SumCtx SumCtx;
 struct SumCtx {
   double rSum;      /* Running sum as as a double */
   double rErr;      /* Error term for Kahan-Babushka-Neumaier summation */
-  i64 iSum;         /* Running sum as a signed integer */
-  i64 cnt;          /* Number of elements summed */
-  u8 approx;        /* True if any non-integer value was input to the sum */
-  u8 ovrfl;         /* Integer overflow seen */
+  i64 iLo;          /* Sum of integer inputs is iHi*2^64 + iLo */
+  i64 iHi;          /* Net number of times iLo has overflowed */
+  i64 nAll;         /* Number of elements summed */
+  i64 nNonInt;      /* Number of non-integer values in the sum */
 };
 
 /*
@@ -139007,14 +139277,93 @@ static void kahanBabuskaNeumaierInit(
 }
 
 /*
+** The exact sum of all integer inputs is iHi*2^64 + iLo, where iLo is
+** a signed 64-bit integer.  This sum cannot overflow because there are
+** fewer than 2^31 inputs.  These routines add iVal to that sum and
+** subtract iVal from it.  The fast path is an ordinary 64-bit add.
+*/
+static void sumAddInt128(SumCtx *p, i64 iVal){
+  i64 x = p->iLo;
+  if( sqlite3AddInt64(&x, iVal) ){
+    x = (i64)((u64)p->iLo + (u64)iVal);
+    p->iHi += iVal>0 ? 1 : -1;
+  }
+  p->iLo = x;
+}
+#ifndef SQLITE_OMIT_WINDOWFUNC
+static void sumSubInt128(SumCtx *p, i64 iVal){
+  i64 x = p->iLo;
+  if( sqlite3SubInt64(&x, iVal) ){
+    x = (i64)((u64)p->iLo - (u64)iVal);
+    p->iHi -= iVal>0 ? 1 : -1;
+  }
+  p->iLo = x;
+}
+#endif
+
+/*
+** Return the double that is nearest to the sum of integer inputs, for
+** the case where that sum does not fit in an i64.  Convert the sum to
+** a 128-bit two's-complement value and take its magnitude.  Then shift
+** the magnitude right until it fits in a u64, keeping any bits shifted
+** out as a sticky low-order bit, so that the conversion to double
+** rounds correctly.
+*/
+static double sumInt128ToDouble(SumCtx *p){
+  u64 h = (u64)p->iHi - (p->iLo<0);
+  u64 l = (u64)p->iLo;
+  int neg = (i64)h<0;
+  double r;
+  if( neg ){
+    l = ~l + 1;
+    h = ~h + (l==0);
+  }
+  r = 1.0;
+  while( h ){
+    l = (l>>1) | (h<<63) | (l&1);
+    h >>= 1;
+    r *= 2.0;
+  }
+  r *= (double)l;
+  return neg ? -r : r;
+}
+
+/*
+** Initialize the Kahan-Babuska-Neumaier sum from the sum of integer
+** inputs.  This happens when the first non-integer value is added.
+*/
+static void sumInitApprox(SumCtx *p){
+  kahanBabuskaNeumaierInit(p, p->iLo);
+  if( p->iHi ){
+    kahanBabuskaNeumaierStep(p, (double)p->iHi * 18446744073709551616.0);
+  }
+}
+
+/*
+** Return the sum of all inputs as a double.
+*/
+static double sumAsDouble(SumCtx *p){
+  double r;
+  if( p->nNonInt ){
+    r = p->rSum;
+    if( !sqlite3IsOverflow(p->rErr) ) r += p->rErr;
+  }else if( p->iHi==0 ){
+    r = (double)p->iLo;
+  }else{
+    r = sumInt128ToDouble(p);
+  }
+  return r;
+}
+
+/*
 ** Routines used to compute the sum, average, and total.
 **
 ** The SUM() function follows the (broken) SQL standard which means
 ** that it returns NULL if it sums over no inputs.  TOTAL returns
 ** 0.0 in that case.  In addition, TOTAL always returns a float where
-** SUM might return an integer if it never encounters a floating point
-** value.  TOTAL never fails, but SUM might throw an exception if
-** it overflows an integer.
+** SUM might return an integer if all inputs are integers.  If all
+** inputs are integers but the sum does not fit in a 64-bit signed
+** integer, then SUM returns the nearest floating point value.
 */
 static void sumStep(sqlite3_context *context, int argc, sqlite3_value **argv){
   SumCtx *p;
@@ -139024,57 +139373,19 @@ static void sumStep(sqlite3_context *context, int argc, sqlite3_value **argv){
   p = sqlite3_aggregate_context(context, sizeof(*p));
   type = sqlite3_value_numeric_type(argv[0]);
   if( p && type!=SQLITE_NULL ){
-    p->cnt++;
-    if( p->approx==0 ){
-      if( type!=SQLITE_INTEGER ){
-        kahanBabuskaNeumaierInit(p, p->iSum);
-        p->approx = 1;
-        kahanBabuskaNeumaierStep(p, sqlite3_value_double(argv[0]));
-      }else{
-        i64 x = p->iSum;
-        if( sqlite3AddInt64(&x, sqlite3_value_int64(argv[0]))==0 ){
-          p->iSum = x;
-        }else{
-          i64 iVal = sqlite3_value_int64(argv[0]);
-          p->ovrfl = 1;
-          kahanBabuskaNeumaierInit(p, p->iSum);
-          p->approx = 1;
-          kahanBabuskaNeumaierStepInt64(p, iVal);
-          p->iSum = (i64)((u64)p->iSum + (u64)iVal);
-        }
-      }
+    p->nAll++;
+    if( type==SQLITE_INTEGER ){
+      i64 iVal = sqlite3_value_int64(argv[0]);
+      sumAddInt128(p, iVal);
+      if( p->nNonInt ) kahanBabuskaNeumaierStepInt64(p, iVal);
     }else{
-      if( type==SQLITE_INTEGER ){
-        i64 iVal = sqlite3_value_int64(argv[0]);
-        kahanBabuskaNeumaierStepInt64(p, iVal);
-        if( p->ovrfl ) p->iSum = (i64)((u64)p->iSum + (u64)iVal);
-      }else{
-        p->ovrfl = 0;
-        kahanBabuskaNeumaierStep(p, sqlite3_value_double(argv[0]));
-      }
+      if( p->nNonInt==0 ) sumInitApprox(p);
+      p->nNonInt++;
+      kahanBabuskaNeumaierStep(p, sqlite3_value_double(argv[0]));
     }
   }
 }
 #ifndef SQLITE_OMIT_WINDOWFUNC
-/*
-** If p->ovrfl is set, then the sum so far consisted of integers only and
-** overflowed an i64 at some point.  In that case p->iSum holds the exact
-** value of the sum modulo 2^64, and the Kahan-Babuska-Neumaier accumulator
-** holds an approximation of the true sum that is accurate to far less than
-** 2^63.  If the approximation shows that the true sum is once again within
-** the range of an i64, then it is equal to p->iSum, so return to exact
-** integer arithmetic.  This happens in window frames when an xInverse
-** call removes a row after the xStep call for a new row caused a transient
-** overflow.
-*/
-static void sumRecoverFromOverflow(SumCtx *p){
-  double d = (p->rSum + p->rErr - (double)p->iSum)/18446744073709551616.0;
-  if( d>-0.5 && d<0.5 ){
-    p->approx = 0;
-    p->ovrfl = 0;
-  }
-}
-
 static void sumInverse(sqlite3_context *context, int argc, sqlite3_value**argv){
   SumCtx *p;
   int type;
@@ -139085,31 +139396,24 @@ static void sumInverse(sqlite3_context *context, int argc, sqlite3_value**argv){
   /* p is always non-NULL because sumStep() will have been called first
   ** to initialize it */
   if( ALWAYS(p) && type!=SQLITE_NULL ){
-    assert( p->cnt>0 );
-    p->cnt--;
-    if( !p->approx ){
-      i64 x = p->iSum;
-      if( sqlite3SubInt64(&x, sqlite3_value_int64(argv[0]))==0 ){
-        p->iSum = x;
-        return;
-      }
-      p->ovrfl = 1;
-      p->approx = 1;
-      kahanBabuskaNeumaierInit(p, p->iSum);
-    }
+    assert( p->nAll>0 );
+    p->nAll--;
     if( type==SQLITE_INTEGER ){
       i64 iVal = sqlite3_value_int64(argv[0]);
-      if( iVal!=SMALLEST_INT64 ){
-        kahanBabuskaNeumaierStepInt64(p, -iVal);
-      }else{
-        kahanBabuskaNeumaierStepInt64(p, LARGEST_INT64);
-        kahanBabuskaNeumaierStepInt64(p, 1);
-      }
-      if( p->ovrfl ){
-        p->iSum = (i64)((u64)p->iSum - (u64)iVal);
-        sumRecoverFromOverflow(p);
+      sumSubInt128(p, iVal);
+      if( p->nNonInt ){
+        if( iVal!=SMALLEST_INT64 ){
+          kahanBabuskaNeumaierStepInt64(p, -iVal);
+        }else{
+          kahanBabuskaNeumaierStepInt64(p, LARGEST_INT64);
+          kahanBabuskaNeumaierStepInt64(p, 1);
+        }
       }
     }else{
+      /* Once the last non-integer value is removed, the result comes
+      ** from the exact integer sum again. */
+      assert( p->nNonInt>0 );
+      p->nNonInt--;
       kahanBabuskaNeumaierStep(p, -sqlite3_value_double(argv[0]));
     }
   }
@@ -139120,46 +139424,26 @@ static void sumInverse(sqlite3_context *context, int argc, sqlite3_value**argv){
 static void sumFinalize(sqlite3_context *context){
   SumCtx *p;
   p = sqlite3_aggregate_context(context, 0);
-  if( p && p->cnt>0 ){
-    if( p->approx ){
-      if( p->ovrfl ){
-        sqlite3_result_error(context,"integer overflow",-1);
-      }else if( !sqlite3IsOverflow(p->rErr) ){
-        sqlite3_result_double(context, p->rSum+p->rErr);
-      }else{
-        sqlite3_result_double(context, p->rSum);
-      }
+  if( p && p->nAll>0 ){
+    if( p->nNonInt==0 && p->iHi==0 ){
+      sqlite3_result_int64(context, p->iLo);
     }else{
-      sqlite3_result_int64(context, p->iSum);
+      sqlite3_result_double(context, sumAsDouble(p));
     }
   }
 }
 static void avgFinalize(sqlite3_context *context){
   SumCtx *p;
   p = sqlite3_aggregate_context(context, 0);
-  if( p && p->cnt>0 ){
-    double r;
-    if( p->approx ){
-      r = p->rSum;
-      if( !sqlite3IsOverflow(p->rErr) ) r += p->rErr;
-    }else{
-      r = (double)(p->iSum);
-    }
-    sqlite3_result_double(context, r/(double)p->cnt);
+  if( p && p->nAll>0 ){
+    sqlite3_result_double(context, sumAsDouble(p)/(double)p->nAll);
   }
 }
 static void totalFinalize(sqlite3_context *context){
   SumCtx *p;
   double r = 0.0;
   p = sqlite3_aggregate_context(context, 0);
-  if( p ){
-    if( p->approx ){
-      r = p->rSum;
-      if( !sqlite3IsOverflow(p->rErr) ) r += p->rErr;
-    }else{
-      r = (double)(p->iSum);
-    }
-  }
+  if( p ) r = sumAsDouble(p);
   sqlite3_result_double(context, r);
 }
 
@@ -142094,7 +142378,7 @@ static Trigger *fkActionTrigger(
 ){
   sqlite3 *db = pParse->db;       /* Database handle */
   int action;                     /* One of OE_None, OE_Cascade etc. */
-  Trigger *pTrigger;              /* Trigger definition to return */
+  Trigger *pTrigger = 0;          /* Trigger definition to return */
   int iAction = (pChanges!=0);    /* 1 for UPDATE, 0 for DELETE */
 
   action = pFKey->aAction[iAction];
@@ -142102,9 +142386,8 @@ static Trigger *fkActionTrigger(
   if( action==OE_Restrict && (db->flags & SQLITE_DeferFKs) ){
     return 0;
   }
-  pTrigger = pFKey->apTrigger[iAction];
 
-  if( action!=OE_None && !pTrigger ){
+  if( action!=OE_None && !(pTrigger = pFKey->apTrigger[iAction]) ){
     char const *zFrom;            /* Name of child table */
     int nFrom;                    /* Length in bytes of zFrom */
     Index *pIdx = 0;              /* Parent key index for this FK */
@@ -152215,6 +152498,7 @@ SQLITE_PRIVATE void sqlite3ParseObjectReset(Parse *pParse){
     sqlite3DbNNFreeNN(db, pCleanup);
   }
   if( pParse->aLabel ) sqlite3DbNNFreeNN(db, pParse->aLabel);
+  if( pParse->aVarRep ) sqlite3DbNNFreeNN(db, pParse->aVarRep);
   if( pParse->pConstExpr ){
     sqlite3ExprListDelete(db, pParse->pConstExpr);
   }
@@ -152389,6 +152673,21 @@ static int sqlite3Prepare(
           goto end_prepare;
         }
       }
+    }
+  }
+
+  /* A schema reset might have been deferred because some other statement
+  ** was still using the schema.  The in-memory schema might then disagree
+  ** with the database file, perhaps without any change to the schema
+  ** cookie.  Retry the reset, and if it is still deferred, do not compile
+  ** against the stale schema.
+  */
+  if( db->bPendingSchemaReset && db->nSchemaLock==0 ){
+    sqlite3ResetOneSchema(db, -1, 0);
+    if( db->bPendingSchemaReset ){
+      rc = SQLITE_SCHEMA;
+      sqlite3ErrorWithMsg(db, rc, "database schema has changed");
+      goto end_prepare;
     }
   }
 
@@ -153047,32 +153346,36 @@ SQLITE_PRIVATE int sqlite3ColumnIndex(Table *pTab, const char *zCol){
   int i;
   u8 h;
   const Column *aCol;
-  int nCol;
+  const Column *pCol;
+  const Column *pEnd;
 
   h = sqlite3StrIHash(zCol);
   aCol = pTab->aCol;
-  nCol = pTab->nCol;
 
+#if SQLITE_TABLE_COLUMN_HASH_SZ
   /* See if the aHx gives us a lucky match */
   i = pTab->aHx[h % sizeof(pTab->aHx)];
-  assert( i<nCol );
+  assert( i<pTab->nCol );
   if( aCol[i].hName==h
    && sqlite3StrICmp(aCol[i].zCnName, zCol)==0
   ){
     return i;
   }
+#endif
 
-  /* No lucky match from the hash table.  Do a full search. */
-  i = 0;
-  while( 1 /*exit-by-break*/ ){
-    if( aCol[i].hName==h
-     && sqlite3StrICmp(aCol[i].zCnName, zCol)==0
+  /* No lucky match from the hash table (or no hash table at all):
+  ** Do a full search.  Stepping a pointer, rather than an index,
+  ** makes this loop faster. */
+  pCol = aCol;
+  pEnd = &aCol[pTab->nCol];
+  do{
+    if( pCol->hName==h
+     && sqlite3StrICmp(pCol->zCnName, zCol)==0
     ){
-      return i;
+      return (int)(pCol - aCol);
     }
-    i++;
-    if( i>=nCol ) break;
-  }
+    pCol++;
+  }while( pCol<pEnd );
   return -1;
 }
 
@@ -163767,7 +164070,6 @@ static TriggerPrg *codeRowTrigger(
   sSubParse.nSelect = pTrigger->nSelect;
   sSubParse.zAuthContext = pTrigger->zName;
   sSubParse.eTriggerOp = pTrigger->op;
-  sSubParse.nQueryLoop = pParse->nQueryLoop;
   sSubParse.prepFlags = pParse->prepFlags;
   sSubParse.oldmask = 0;
   sSubParse.newmask = 0;
@@ -164418,6 +164720,8 @@ SQLITE_PRIVATE void sqlite3Update(
   int bFinishSeek = 1;   /* The OP_FinishSeek opcode is needed */
   int nChangeFrom = 0;   /* If there is a FROM, pChanges->nExpr, else 0 */
 
+  LogEst savedNQueryLoop = pParse->nQueryLoop; /* Restored before return */
+
   /* Register Allocations */
   int regRowCount = 0;   /* A count of rows changed */
   int regOldRowid = 0;   /* The old rowid */
@@ -164884,7 +165188,14 @@ SQLITE_PRIVATE void sqlite3Update(
 
   if( pUpsert==0 ){
     if( nChangeFrom==0 && eOnePass!=ONEPASS_MULTI ){
+      /* In ONEPASS_OFF mode, the code below runs once for each row
+      ** found by the loop ended here by sqlite3WhereEnd(). So preserve
+      ** the value of Parse.nQueryLoop so that any sub-queries coded below
+      ** may be planned accordingly. The original value is restored at the
+      ** end of this function.  */
+      LogEst nLoop = pParse->nQueryLoop;
       sqlite3WhereEnd(pWInfo);
+      pParse->nQueryLoop = nLoop;
     }
 
     if( !isView ){
@@ -165248,6 +165559,7 @@ SQLITE_PRIVATE void sqlite3Update(
   }
 
 update_cleanup:
+  pParse->nQueryLoop = savedNQueryLoop;
   sqlite3AuthContextPop(&sContext);
   sqlite3DbFree(db, aXRef); /* Also frees aRegIdx[] and aToOpen[] */
   sqlite3SrcListDelete(db, pTabList);
@@ -166540,10 +166852,14 @@ static VTable *vtabDisconnectAll(sqlite3 *db, Table *p){
 /*
 ** Table *p is a virtual table. This function removes the VTable object
 ** for table *p associated with database connection db from the linked
-** list in p->pVTab. It also decrements the VTable ref count. This is
-** used when closing database connection db to free all of its VTable
-** objects without disturbing the rest of the Schema object (which may
-** be being used by other shared-cache connections).
+** list in p->pVTab and moves it to the db->pDisconnect list.  The caller
+** must later call sqlite3VtabUnlockList() to decrement the VTable ref
+** count.  This is used when closing database connection db to free all
+** of its VTable objects without disturbing the rest of the Schema object
+** (which may be being used by other shared-cache connections).
+**
+** The xDisconnect method is not called here because it might run SQL
+** that changes the schema while the caller is walking it.
 */
 SQLITE_PRIVATE void sqlite3VtabDisconnect(sqlite3 *db, Table *p){
   VTable **ppVTab;
@@ -166556,7 +166872,8 @@ SQLITE_PRIVATE void sqlite3VtabDisconnect(sqlite3 *db, Table *p){
     if( (*ppVTab)->db==db  ){
       VTable *pVTab = *ppVTab;
       *ppVTab = pVTab->pNext;
-      sqlite3VtabUnlock(pVTab);
+      pVTab->pNext = db->pDisconnect;
+      db->pDisconnect = pVTab;
       break;
     }
   }
@@ -167010,6 +167327,11 @@ SQLITE_PRIVATE int sqlite3VtabCallConnect(Parse *pParse, Table *pTab){
 static int growVTrans(sqlite3 *db){
   const int ARRAY_INCR = 5;
 
+  if( sqlite3FaultSim(901) ){  /* Simulate an OOM */
+    sqlite3OomFault(db);
+    return SQLITE_NOMEM_BKPT;
+  }
+
   /* Grow the sqlite3.aVTrans array if required */
   if( (db->nVTrans%ARRAY_INCR)==0 ){
     VTable **aVTrans;
@@ -167356,17 +167678,24 @@ SQLITE_PRIVATE int sqlite3VtabBegin(sqlite3 *db, VTable *pVTab){
     }
 
     /* Invoke the xBegin method. If successful, add the vtab to the
-    ** sqlite3.aVTrans[] array. */
-    rc = growVTrans(db);
+    ** sqlite3.aVTrans[] array.  Grow that array only after xBegin
+    ** returns, since xBegin might run SQL that ends the transaction
+    ** and frees the array. */
+    pVTab->pVtab->nRef++;  /* Do not let xBegin drop the table */
+    rc = pModule->xBegin(pVTab->pVtab);
+    pVTab->pVtab->nRef--;
     if( rc==SQLITE_OK ){
-      rc = pModule->xBegin(pVTab->pVtab);
-      if( rc==SQLITE_OK ){
-        int iSvpt = db->nStatement + db->nSavepoint;
-        addToVTrans(db, pVTab);
-        if( iSvpt && pModule->xSavepoint ){
-          pVTab->iSavepoint = iSvpt;
-          rc = pModule->xSavepoint(pVTab->pVtab, iSvpt-1);
-        }
+      int iSvpt;
+      rc = growVTrans(db);
+      if( rc!=SQLITE_OK ){
+        if( pModule->xRollback ) pModule->xRollback(pVTab->pVtab);
+        return rc;
+      }
+      iSvpt = db->nStatement + db->nSavepoint;
+      addToVTrans(db, pVTab);
+      if( iSvpt && pModule->xSavepoint ){
+        pVTab->iSavepoint = iSvpt;
+        rc = pModule->xSavepoint(pVTab->pVtab, iSvpt-1);
       }
     }
   }
@@ -180581,8 +180910,9 @@ static SQLITE_NOINLINE void whereAddIndexedExpr(
 
 /*
 ** Set the reverse-scan order mask to one for all tables in the query
-** with the exception of MATERIALIZED common table expressions that have
-** their own internal ORDER BY clauses.
+** except subqueries marked SF_OrderByReqd, such as the subquery that
+** sqlite3WindowRewrite() creates to sort rows for window functions.
+** The order of rows from those subqueries must be preserved.
 **
 ** This implements the PRAGMA reverse_unordered_selects=ON setting.
 ** (Also SQLITE_DBCONFIG_REVERSE_SCANORDER).
@@ -180591,10 +180921,8 @@ static SQLITE_NOINLINE void whereReverseScanOrder(WhereInfo *pWInfo){
   int ii;
   for(ii=0; ii<pWInfo->pTabList->nSrc; ii++){
     SrcItem *pItem = &pWInfo->pTabList->a[ii];
-    if( !pItem->fg.isCte
-     || pItem->u2.pCteUse->eM10d!=M10d_Yes
-     || NEVER(pItem->fg.isSubquery==0)
-     || pItem->u4.pSubq->pSelect->pOrderBy==0
+    if( !pItem->fg.isSubquery
+     || (pItem->u4.pSubq->pSelect->selFlags & SF_OrderByReqd)==0
     ){
       pWInfo->revMask |= MASKBIT(ii);
     }
@@ -190588,20 +190916,23 @@ SQLITE_PRIVATE void sqlite3Parser(
 
       /* Check that the stack is large enough to grow by a single entry
       ** if the RHS of the rule is empty.  This ensures that there is room
-      ** enough on the stack to push the LHS value */
-      if( yyRuleInfoNRhs[yyruleno]==0 ){
+      ** enough on the stack to push the LHS value.  Test the stack pointer
+      ** first, as it is rarely at the end of the stack. */
 #ifdef YYTRACKMAXSTACKDEPTH
-        if( (int)(yypParser->yytos - yypParser->yystack)>yypParser->yyhwm ){
-          yypParser->yyhwm++;
-          assert( yypParser->yyhwm ==
-                  (int)(yypParser->yytos - yypParser->yystack));
-        }
+      if( yyRuleInfoNRhs[yyruleno]==0
+       && (int)(yypParser->yytos - yypParser->yystack)>yypParser->yyhwm
+      ){
+        yypParser->yyhwm++;
+        assert( yypParser->yyhwm ==
+                (int)(yypParser->yytos - yypParser->yystack));
+      }
 #endif
-        if( yypParser->yytos>=yypParser->yystackEnd ){
-          if( yyGrowStack(yypParser) ){
-            yyStackOverflow(yypParser);
-            break;
-          }
+      if( yypParser->yytos>=yypParser->yystackEnd
+       && yyRuleInfoNRhs[yyruleno]==0
+      ){
+        if( yyGrowStack(yypParser) ){
+          yyStackOverflow(yypParser);
+          break;
         }
       }
       yyact = yy_reduce(yypParser,yyruleno,yymajor,yyminor sqlite3ParserCTX_PARAM);
@@ -190859,7 +191190,7 @@ static const unsigned char aiClass[] = {
 ** Used by keywordhash.h
 */
 #ifdef SQLITE_ASCII
-# define charMap(X) sqlite3UpperToLower[(unsigned char)X]
+# define charMap(X) ((unsigned char)(X)|0x20)
 #endif
 #ifdef SQLITE_EBCDIC
 # define charMap(X) ebcdicToAscii[(unsigned char)X]
@@ -190964,17 +191295,17 @@ static const char zKWText[666] = {
   'B','Y','I','N','I','T','I','A','L','L','Y','P','R','I','M','A','R','Y',
 };
 /* aKWHash[i] is the hash value for the i-th keyword */
-static const unsigned char aKWHash[127] = {
-    84,  92, 134,  82, 105,  29,   0,   0,  94,   0,  85,  72,   0,
-    53,  35,  86,  15,   0,  42,  97,  54,  89, 135,  19,   0,   0,
-   140,   0,  40, 129,   0,  22, 107,   0,   9,   0,   0, 123,  80,
-     0,  78,   6,   0,  65, 103, 147,   0, 136, 115,   0,   0,  48,
-     0,  90,  24,   0,  17,   0,  27,  70,  23,  26,   5,  60, 142,
-   110, 122,   0,  73,  91,  71, 145,  61, 120,  74,   0,  49,   0,
-    11,  41,   0, 113,   0,   0,   0, 109,  10, 111, 116, 125,  14,
-    50, 124,   0, 100,   0,  18, 121, 144,  56, 130, 139,  88,  83,
-    37,  30, 126,   0,   0, 108,  51, 131, 128,   0,  34,   0,   0,
-   132,   0,  98,  38,  39,   0,  20,  45, 117,  93,
+static const unsigned char aKWHash[128] = {
+     0, 134,  82, 105,  29,   0,   0,  94,   0,  85,  72,   0,  53,
+    35,  86,  15,   0,  42,  97,  54,  89, 135,  19,   0,   0, 140,
+     0,  40, 129,   0,  22, 107,   0,   9,   0,   0, 123,  80,   0,
+    78,   6,   0,  65, 103, 147,   0, 136, 115,   0,   0,  48,   0,
+    90,  24,   0,  17,   0,  27,  70,  23,  26,   5,  60, 142, 110,
+   122,   0,  73,  91,  71, 145,  61, 120,  74,   0,  49,   0,  11,
+    41,   0, 113,   0,   0,   0, 109,  10, 111, 116, 125,  14,  50,
+   124,   0, 100,   0,  18, 121, 144,  56, 130, 139,  88,  83,  37,
+    30, 126,   0,   0, 108,  51, 131, 128,   0,  34,   0,   0, 132,
+     0,  98,  38,  39,   0,  20,  45, 117,  93,  84,  92,
 };
 /* aKWNext[] forms the hash collision chain.  If aKWHash[i]==0
 ** then the i-th keyword has no more hash collisions.  Otherwise,
@@ -191058,133 +191389,134 @@ static const unsigned char aKWCode[148] = {0,
   TK_ALL,        TK_PRIMARY,
 };
 /* Hash table decoded:
-**   0: INSERT
-**   1: IS
-**   2: ROLLBACK TRIGGER
-**   3: IMMEDIATE
-**   4: PARTITION
-**   5: TEMP
+**   0:
+**   1: ROLLBACK TRIGGER
+**   2: IMMEDIATE
+**   3: PARTITION
+**   4: TEMP
+**   5:
 **   6:
-**   7:
-**   8: VALUES WITHOUT
-**   9:
-**  10: MATCH
-**  11: NOTHING
-**  12:
-**  13: OF
-**  14: TIES IGNORE
-**  15: PLAN
-**  16: INSTEAD INDEXED
-**  17:
-**  18: TRANSACTION RIGHT
-**  19: WHEN
-**  20: SET HAVING
-**  21: MATERIALIZED IF
-**  22: ROWS
-**  23: SELECT
+**   7: VALUES WITHOUT
+**   8:
+**   9: MATCH
+**  10: NOTHING
+**  11:
+**  12: OF
+**  13: TIES IGNORE
+**  14: PLAN
+**  15: INSTEAD INDEXED
+**  16:
+**  17: TRANSACTION RIGHT
+**  18: WHEN
+**  19: SET HAVING
+**  20: MATERIALIZED IF
+**  21: ROWS
+**  22: SELECT
+**  23:
 **  24:
-**  25:
-**  26: VACUUM SAVEPOINT
-**  27:
-**  28: LIKE UNION VIRTUAL REFERENCES
-**  29: RESTRICT
-**  30:
-**  31: THEN REGEXP
-**  32: TO
-**  33:
-**  34: BEFORE
+**  25: VACUUM SAVEPOINT
+**  26:
+**  27: LIKE UNION VIRTUAL REFERENCES
+**  28: RESTRICT
+**  29:
+**  30: THEN REGEXP
+**  31: TO
+**  32:
+**  33: BEFORE
+**  34:
 **  35:
-**  36:
-**  37: FOLLOWING COLLATE CASCADE
-**  38: CREATE
-**  39:
-**  40: CASE REINDEX
-**  41: EACH
-**  42:
-**  43: QUERY
-**  44: AND ADD
-**  45: PRIMARY ANALYZE
-**  46:
-**  47: ROW ASC DETACH
-**  48: CURRENT_TIME CURRENT_DATE
+**  36: FOLLOWING COLLATE CASCADE
+**  37: CREATE
+**  38:
+**  39: CASE REINDEX
+**  40: EACH
+**  41:
+**  42: QUERY
+**  43: AND ADD
+**  44: PRIMARY ANALYZE
+**  45:
+**  46: ROW ASC DETACH
+**  47: CURRENT_TIME CURRENT_DATE
+**  48:
 **  49:
-**  50:
-**  51: EXCLUSIVE TEMPORARY
-**  52:
-**  53: DEFERRED
-**  54: DEFERRABLE
-**  55:
-**  56: DATABASE
-**  57:
-**  58: DELETE VIEW GENERATED
-**  59: ATTACH
-**  60: END
-**  61: EXCLUDE
-**  62: ESCAPE DESC
-**  63: GLOB
-**  64: WINDOW ELSE
-**  65: COLUMN
-**  66: FIRST
-**  67:
-**  68: GROUPS ALL
-**  69: DISTINCT DROP KEY
-**  70: BETWEEN
-**  71: INITIALLY
-**  72: BEGIN
-**  73: FILTER CHECK ACTION
-**  74: GROUP INDEX
-**  75:
-**  76: EXISTS DEFAULT
-**  77:
-**  78: FOR CURRENT_TIMESTAMP
-**  79: EXCEPT
-**  80:
-**  81: CROSS
+**  50: EXCLUSIVE TEMPORARY
+**  51:
+**  52: DEFERRED
+**  53: DEFERRABLE
+**  54:
+**  55: DATABASE
+**  56:
+**  57: DELETE VIEW GENERATED
+**  58: ATTACH
+**  59: END
+**  60: EXCLUDE
+**  61: ESCAPE DESC
+**  62: GLOB
+**  63: WINDOW ELSE
+**  64: COLUMN
+**  65: FIRST
+**  66:
+**  67: GROUPS ALL
+**  68: DISTINCT DROP KEY
+**  69: BETWEEN
+**  70: INITIALLY
+**  71: BEGIN
+**  72: FILTER CHECK ACTION
+**  73: GROUP INDEX
+**  74:
+**  75: EXISTS DEFAULT
+**  76:
+**  77: FOR CURRENT_TIMESTAMP
+**  78: EXCEPT
+**  79:
+**  80: CROSS
+**  81:
 **  82:
 **  83:
-**  84:
-**  85: CAST
-**  86: FOREIGN AUTOINCREMENT
-**  87: COMMIT
-**  88: CURRENT AFTER ALTER
-**  89: FULL FAIL CONFLICT
-**  90: EXPLAIN
-**  91: CONSTRAINT
-**  92: FROM ALWAYS
-**  93:
-**  94: ABORT
-**  95:
-**  96: AS DO
-**  97: REPLACE WITH RELEASE
-**  98: BY RENAME
-**  99: RANGE RAISE
-** 100: OTHERS
-** 101: USING NULLS
-** 102: PRAGMA
-** 103: JOIN ISNULL OFFSET
-** 104: NOT
-** 105: OR LAST LEFT
-** 106: LIMIT
+**  84: CAST
+**  85: FOREIGN AUTOINCREMENT
+**  86: COMMIT
+**  87: CURRENT AFTER ALTER
+**  88: FULL FAIL CONFLICT
+**  89: EXPLAIN
+**  90: CONSTRAINT
+**  91: FROM ALWAYS
+**  92:
+**  93: ABORT
+**  94:
+**  95: AS DO
+**  96: REPLACE WITH RELEASE
+**  97: BY RENAME
+**  98: RANGE RAISE
+**  99: OTHERS
+** 100: USING NULLS
+** 101: PRAGMA
+** 102: JOIN ISNULL OFFSET
+** 103: NOT
+** 104: OR LAST LEFT
+** 105: LIMIT
+** 106:
 ** 107:
-** 108:
-** 109: IN
-** 110: INTO
-** 111: OVER RECURSIVE
-** 112: ORDER OUTER
-** 113:
-** 114: INTERSECT UNBOUNDED
+** 108: IN
+** 109: INTO
+** 110: OVER RECURSIVE
+** 111: ORDER OUTER
+** 112:
+** 113: INTERSECT UNBOUNDED
+** 114:
 ** 115:
-** 116:
-** 117: RETURNING ON
-** 118:
-** 119: WHERE
-** 120: NO INNER
-** 121: NULL
-** 122:
-** 123: TABLE
-** 124: NATURAL NOTNULL
-** 125: PRECEDING
-** 126: UPDATE UNIQUE
+** 116: RETURNING ON
+** 117:
+** 118: WHERE
+** 119: NO INNER
+** 120: NULL
+** 121:
+** 122: TABLE
+** 123: NATURAL NOTNULL
+** 124: PRECEDING
+** 125: UPDATE UNIQUE
+** 126: INSERT
+** 127: IS
 */
 /* Check to see if z[0..n-1] is a keyword. If it is, write the
 ** parser symbol code for that keyword into *pType.  Always
@@ -191193,7 +191525,7 @@ static i64 keywordCode(const char *z, i64 n, int *pType){
   i64 i, j;
   const char *zKW;
   assert( n>=2 );
-  i = ((charMap(z[0])*4) ^ (charMap(z[n-1])*3) ^ n*1) % 127;
+  i = ((charMap(z[0])*4) ^ (charMap(z[n-1])*3) ^ n*1) & 127;
   for(i=(int)aKWHash[i]; i>0; i=aKWNext[i]){
     if( aKWLen[i]!=n ) continue;
     zKW = &zKWText[aKWOffset[i]];
@@ -191201,7 +191533,11 @@ static i64 keywordCode(const char *z, i64 n, int *pType){
     if( (z[0]&~0x20)!=zKW[0] ) continue;
     if( (z[1]&~0x20)!=zKW[1] ) continue;
     j = 2;
-    while( j<n && (z[j]&~0x20)==zKW[j] ){ j++; }
+    if( j<n ){
+      do{
+        if( (z[j]&~0x20)!=zKW[j] ) break;
+      }while( ++j<n );
+    }
 #endif
 #ifdef SQLITE_EBCDIC
     if( toupper(z[0])!=zKW[0] ) continue;
@@ -191773,13 +192109,12 @@ SQLITE_PRIVATE i64 sqlite3GetToken(const unsigned char *z, int *tokenType){
       return i;
     }
     case CC_KYWD0: {
-      if( aiClass[z[1]]>CC_KYWD ){ i = 1;  break; }
+      if( aiClass[z[1]]>CC_KYWD ){ i = 0;  break; }
       for(i=2; aiClass[z[i]]<=CC_KYWD; i++){}
       if( IdChar(z[i]) ){
         /* This token started out using characters that can appear in keywords,
         ** but z[i] is a character not allowed within keywords, so this must
         ** be an identifier instead */
-        i++;
         break;
       }
       *tokenType = TK_ID;
@@ -191805,7 +192140,7 @@ SQLITE_PRIVATE i64 sqlite3GetToken(const unsigned char *z, int *tokenType){
     }
     case CC_KYWD:
     case CC_ID: {
-      i = 1;
+      i = 0;
       break;
     }
     case CC_BOM: {
@@ -191813,7 +192148,7 @@ SQLITE_PRIVATE i64 sqlite3GetToken(const unsigned char *z, int *tokenType){
         *tokenType = TK_SPACE;
         return 3;
       }
-      i = 1;
+      i = 0;
       break;
     }
     case CC_NUL: {
@@ -191825,7 +192160,7 @@ SQLITE_PRIVATE i64 sqlite3GetToken(const unsigned char *z, int *tokenType){
       return 1;
     }
   }
-  while( IdChar(z[i]) ){ i++; }
+  do{ i++; }while( IdChar(z[i]) );
   *tokenType = TK_ID;
   return i;
 }
@@ -191879,6 +192214,11 @@ SQLITE_PRIVATE int sqlite3RunParser(Parse *pParse, const char *zSql){
   pParentParse = db->pParse;
   db->pParse = pParse;
   while( 1 ){
+    if( zSql[0]==' ' && AtomicLoad(&db->u1.isInterrupted)==0 ){
+      /* A single space is common. Skip it here to avoid unnecessary work. */
+      zSql++;
+      mxSqlLen--;
+    }
     n = sqlite3GetToken((u8*)zSql, &tokenType);
     mxSqlLen -= n;
     if( mxSqlLen<0 ){
@@ -193862,6 +194202,10 @@ static void disconnectAllVtab(sqlite3 *db){
       }
     }
   }
+  /* Call xDisconnect only now, after the walk, since it might change the
+  ** schema.  Do it before the eponymous tables are disconnected below,
+  ** since the xDisconnect SQL might use those tables. */
+  sqlite3VtabUnlockList(db);
   for(p=sqliteHashFirst(&db->aModule); p; p=sqliteHashNext(p)){
     Module *pMod = (Module *)sqliteHashData(p);
     if( pMod->pEpoTab ){
@@ -194156,6 +194500,10 @@ SQLITE_PRIVATE void sqlite3RollbackAll(sqlite3 *db, int tripCode){
   if( schemaChange ){
     sqlite3ExpirePreparedStatements(db, 0);
     sqlite3ResetAllSchemasOfConnection(db);
+  }else if( db->nVdbeExec>1 ){
+    /* Outer statements that are still running must not continue to
+    ** write using the transaction that was just rolled back. */
+    sqlite3ExpireRunningStatements(db);
   }
   sqlite3BtreeLeaveAll(db);
 
@@ -218572,6 +218920,27 @@ static const char jsonIsOk[256] = {
 #endif
 };
 
+#ifdef SQLITE_ASCII
+/*
+** Return true if all eight bytes of w are characters for which jsonIsOk[]
+** is true.  In other words, return false if any byte is a control
+** character (less than 0x20) or one of '"', '\'', or '\\'.
+*/
+static SQLITE_INLINE int jsonWordIsOk(u64 w){
+  const u64 ones = UINT64_C(0x0101010101010101);
+  const u64 hi = UINT64_C(0x8080808080808080);
+  u64 x;
+  /* A byte that is zero after the subtraction or XOR borrows into its
+  ** high bit.  Bytes of 0x80 or more are never special, so mask them out
+  ** using the high bits of w itself. */
+  x = (w - 0x20*ones)
+    | ((w ^ ('"'*ones)) - ones)
+    | ((w ^ ('\''*ones)) - ones)
+    | ((w ^ ('\\'*ones)) - ones);
+  return (x & ~w & hi)==0;
+}
+#endif
+
 /* Objects */
 typedef struct JsonCache JsonCache;
 typedef struct JsonString JsonString;
@@ -220117,6 +220486,16 @@ json_parse_restart:
           j += 2;
         }else{
           j += 3;
+#ifdef SQLITE_ASCII
+          /* The string is not short, so try to skip eight ordinary
+          ** characters at a time. */
+          while( j+8<=(u32)pParse->nJson ){
+            u64 w;
+            memcpy(&w, &z[j], 8);
+            if( !jsonWordIsOk(w) ) break;
+            j += 8;
+          }
+#endif
           continue;
         }
       }
@@ -220801,6 +221180,51 @@ static SQLITE_NOINLINE u32 jsonTranslateBlobInt5ToText(
   return i+n+sz;
 }
 
+/*
+** Render the JSONB element at pParse->aBlob[i] as text, followed by the
+** single character cSep, and return the index of the next element.
+** Small strings and numbers are rendered here directly, as they are the
+** most common elements.  Everything else goes to jsonTranslateBlobToText().
+*/
+static SQLITE_INLINE u32 jsonTranslateElementToText(
+  JsonParse *pParse,             /* the complete parse of the JSON */
+  u32 i,                         /* Start rendering at this index */
+  JsonString *pOut,              /* Write JSON here */
+  char cSep                      /* Append this character afterwards */
+){
+  u8 c;
+  u32 sz;
+  assert( pParse->delta==0 );
+  if( ALWAYS(i<pParse->nBlob)    /* Already checked by caller */
+   && (sz = (c = pParse->aBlob[i])>>4)<=11
+   && i+1+sz<=pParse->nBlob
+   && pOut->nUsed+sz+3<=pOut->nAlloc
+  ){
+    char *z = pOut->zBuf + pOut->nUsed;
+    switch( c & 0x0f ){
+      case JSONB_TEXT:
+      case JSONB_TEXTJ: {
+        z[0] = '"';
+        memcpy(z+1, &pParse->aBlob[i+1], sz);
+        z[sz+1] = '"';
+        z[sz+2] = cSep;
+        pOut->nUsed += sz+3;
+        return i+1+sz;
+      }
+      case JSONB_INT:
+      case JSONB_FLOAT: {
+        if( sz==0 ) break;
+        memcpy(z, &pParse->aBlob[i+1], sz);
+        z[sz] = cSep;
+        pOut->nUsed += sz+1;
+        return i+1+sz;
+      }
+    }
+  }
+  i = jsonTranslateBlobToText(pParse, i, pOut);
+  jsonAppendChar(pOut, cSep);
+  return i;
+}
 
 /*
 ** Translate the binary JSONB representation of JSON beginning at
@@ -220981,8 +221405,7 @@ static u32 jsonTranslateBlobToText(
         jsonStringTooDeep(pOut);
       }
       while( j<iEnd && pOut->eErr==0 ){
-        j = jsonTranslateBlobToText(pParse, j, pOut);
-        jsonAppendChar(pOut, ',');
+        j = jsonTranslateElementToText(pParse, j, pOut, ',');
       }
       pParse->iDepth--;
       if( j>iEnd ) pOut->eErr |= JSTRING_MALFORMED;
@@ -220999,11 +221422,16 @@ static u32 jsonTranslateBlobToText(
         jsonStringTooDeep(pOut);
       }
       while( j<iEnd && pOut->eErr==0 ){
-        j = jsonTranslateBlobToText(pParse, j, pOut);
-        jsonAppendChar(pOut, (x++ & 1) ? ',' : ':');
+        /* Render one label and its value */
+        j = jsonTranslateElementToText(pParse, j, pOut, ':');
+        if( j>=iEnd || pOut->eErr ){
+          x = 1;  /* The label has no value */
+          break;
+        }
+        j = jsonTranslateElementToText(pParse, j, pOut, ',');
       }
       pParse->iDepth--;
-      if( (x & 1)!=0 || j>iEnd ) pOut->eErr |= JSTRING_MALFORMED;
+      if( x || j>iEnd ) pOut->eErr |= JSTRING_MALFORMED;
       if( sz>0 ) jsonStringTrimOneChar(pOut);
       jsonAppendChar(pOut, '}');
       break;
@@ -245697,7 +246125,6 @@ static int sessionChangesetApply(
   sqlite3_mutex_enter(sqlite3_db_mutex(db));
   if( flags & SQLITE_CHANGESETAPPLY_FKNOACTION ){
     db->flags |= ((u64)SQLITE_FkNoAction);
-    db->aDb[0].pSchema->schema_cookie -= 32;
   }
 
   pIter->in.bNoDiscard = 1;
@@ -245880,7 +246307,6 @@ static int sessionChangesetApply(
   if( (flags & SQLITE_CHANGESETAPPLY_FKNOACTION) && savedFlag==0 ){
     assert( db->flags & SQLITE_FkNoAction );
     db->flags &= ~((u64)SQLITE_FkNoAction);
-    db->aDb[0].pSchema->schema_cookie -= 32;
   }
 
   assert( rc!=SQLITE_OK || sApply.zErr==0 );
@@ -250809,20 +251235,23 @@ static void sqlite3Fts5Parser(
 
       /* Check that the stack is large enough to grow by a single entry
       ** if the RHS of the rule is empty.  This ensures that there is room
-      ** enough on the stack to push the LHS value */
-      if( fts5yyRuleInfoNRhs[fts5yyruleno]==0 ){
+      ** enough on the stack to push the LHS value.  Test the stack pointer
+      ** first, as it is rarely at the end of the stack. */
 #ifdef fts5YYTRACKMAXSTACKDEPTH
-        if( (int)(fts5yypParser->fts5yytos - fts5yypParser->fts5yystack)>fts5yypParser->fts5yyhwm ){
-          fts5yypParser->fts5yyhwm++;
-          assert( fts5yypParser->fts5yyhwm ==
-                  (int)(fts5yypParser->fts5yytos - fts5yypParser->fts5yystack));
-        }
+      if( fts5yyRuleInfoNRhs[fts5yyruleno]==0
+       && (int)(fts5yypParser->fts5yytos - fts5yypParser->fts5yystack)>fts5yypParser->fts5yyhwm
+      ){
+        fts5yypParser->fts5yyhwm++;
+        assert( fts5yypParser->fts5yyhwm ==
+                (int)(fts5yypParser->fts5yytos - fts5yypParser->fts5yystack));
+      }
 #endif
-        if( fts5yypParser->fts5yytos>=fts5yypParser->fts5yystackEnd ){
-          if( fts5yyGrowStack(fts5yypParser) ){
-            fts5yyStackOverflow(fts5yypParser);
-            break;
-          }
+      if( fts5yypParser->fts5yytos>=fts5yypParser->fts5yystackEnd
+       && fts5yyRuleInfoNRhs[fts5yyruleno]==0
+      ){
+        if( fts5yyGrowStack(fts5yypParser) ){
+          fts5yyStackOverflow(fts5yypParser);
+          break;
         }
       }
       fts5yyact = fts5yy_reduce(fts5yypParser,fts5yyruleno,fts5yymajor,fts5yyminor sqlite3Fts5ParserCTX_PARAM);
@@ -252930,6 +253359,18 @@ static int sqlite3Fts5ConfigParse(
           &rc, "%Q.'%q_%s'", pRet->zDb, pRet->zName, zTail
       );
     }
+  }
+
+  /* A content_rowid=... option is only allowed for tables that do not
+  ** store their own content in the %_content table.  */
+  if( rc==SQLITE_OK && pRet->zContentRowid && (
+        pRet->eContent==FTS5_CONTENT_NORMAL
+     || pRet->eContent==FTS5_CONTENT_UNINDEXED
+  )){
+    *pzErr = sqlite3_mprintf(
+        "content_rowid=... requires an external content table"
+    );
+    rc = SQLITE_ERROR;
   }
 
   if( rc==SQLITE_OK && pRet->zContentRowid==0 ){
@@ -270874,7 +271315,7 @@ static void fts5SourceIdFunc(
 ){
   assert( nArg==0 );
   UNUSED_PARAM2(nArg, apUnused);
-  sqlite3_result_text(pCtx, "fts5: 2026-12-07 00:13:51 49390d534d319afa518491282a688640e65ef61649772cf2eb89979acb31ad75", -1, SQLITE_TRANSIENT);
+  sqlite3_result_text(pCtx, "fts5: 2026-12-13 22:28:34 8b89c6bb096739963f49d7d21480604c2fe16ff5d7dd936bb052e3cebf605b00", -1, SQLITE_TRANSIENT);
 }
 
 /*
