@@ -309,6 +309,8 @@ Press Q or ESC to return to the main menu.
     
     • L - Lunar Mansion
     
+        - F2 - Lunar Mansions Table
+    
     • E - Eclipses
        
      
@@ -2380,6 +2382,8 @@ Use the Up Arrow (↑) and Down Arrow (↓) keys (or click over the scrollbar) t
 • Close / Return: 
 
 Press ESC or q (or click over the button [X]) to exit the panel and return to the main chart screen.
+
+Pressing F2 will open the Lunar Mansion Table with all the 28 mansions and the respective ingress date/time. You can see details of a selected mansion by pressing ENTER or double clicking the selected line.
 
 
 

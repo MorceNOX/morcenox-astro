@@ -307,6 +307,8 @@ Pressione Q ou ESC para retornar ao menu principal.
 
 • L - Mansão Lunar
 
+    - F2 - Tabela de Mansões Lunares
+
 • E - Eclipses
    
  
@@ -2265,6 +2267,8 @@ Utilize as teclas Seta para Cima (↑) e Seta para Baixo (↓) (ou clique sobre 
 • Fechar / Retornar: 
 
 Pressione ESC ou q (ou clique sobre o botão [X]) para sair do painel e voltar à tela principal do mapa.
+
+Ao pressionar F2 abre-se uma tabela com todas as 28 mansões, selecionáveis, e as respectivas datas de ingresso. Dê duplo clique ou pressione ENTER na mansão selecionada para ver os detalhes da mesma.
 
 
 

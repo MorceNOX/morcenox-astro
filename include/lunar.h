@@ -59,7 +59,21 @@ typedef struct {
 
 
 
+typedef struct {
+    MansaoLunar m;
+    ProgressoMansao p;
+    int degree;
+    int min;
+    int seg;
+    char sign_str[10];
+    char dt_entrada[32];
+    char dt_saida[32];
+} LinhaMansao;
+
+
+
 const MansaoLunar *obter_mansao_lunar(double longitude_ecliptica);
-void display_mansion(double moon_lon, double jd, char *tz_iana, double lon);
+void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool progress);
+void display_tabela_mansoes(LinhaMansao *lista, char *tz_iana, double lon);
 
 #endif

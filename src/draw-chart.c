@@ -3021,11 +3021,11 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
 
         // 1. Definição de cores justa e democratizada (Mercúrio fica verde!)
 
-        int cor = 7;
+        int cor = 90;
 
-        if (aproveitamento_puro >= 65)      { wattron(pad, COLOR_PAIR(12) | A_BOLD); cor = 12;} // Verde
-        else if (aproveitamento_puro >= 35) { wattron(pad, COLOR_PAIR(8) | A_BOLD); cor = 8;}  // Azul
-        else                                { wattron(pad, COLOR_PAIR(11) | A_BOLD); cor = 11;} // Vermelho
+        if (aproveitamento_puro >= 65)      { wattron(pad, COLOR_PAIR(12) | A_BOLD); cor = 93;} // Verde
+        else if (aproveitamento_puro >= 35) { wattron(pad, COLOR_PAIR(8) | A_BOLD); cor = 91;}  // Azul
+        else                                { wattron(pad, COLOR_PAIR(11) | A_BOLD); cor = 92;} // Vermelho
 
         //if (aproveitamento_puro >= 65)      wattron(pad, COLOR_PAIR(12) | A_REVERSE);
         mvwprintw(pad, row_pad, 2, "  %s %-14s", plots[i].object, plots[i].object_name);
@@ -7771,6 +7771,12 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
 
         init_pair(88, COLOR_RED, 18);
         init_pair(89, COLOR_WHITE, COLOR_RED);
+
+        init_pair(90, 200, 248); // magenta
+        init_pair(91, 45, 248); // azul
+        init_pair(92, COLOR_RED, 248); // red
+        init_pair(93, 82, 248); // green
+        init_pair(94, COLOR_YELLOW, 248);
     } 
     else {
         init_pair(1, COLOR_BLACK, COLOR_BACK_1_SIGN);
@@ -7896,6 +7902,13 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
 
         init_pair(88, COLOR_RED, 24); // amarelo / azul
         init_pair(89, COLOR_RED, 89);
+
+        init_pair(90, COLOR_MAGENTA, 250); // magenta
+        init_pair(91, 21, 250); // azul
+        init_pair(92, COLOR_RED, 250); // red
+        init_pair(93, 22, 250); // green
+        init_pair(94, 130, 250); // amarelo escuro
+
     }
     
     FLAGS = 0;
@@ -11023,7 +11036,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                     wnoutrefresh(stdscr);
                 } 
                 
-                display_mansion(plots[1].longitude, julian_day, TZ_IANA, lon);
+                display_mansion(plots[1].longitude, julian_day, TZ_IANA, lon, true);
 
                 ativar_arrasto_mouse();
                 flushinp();
@@ -12614,7 +12627,7 @@ void open_menu_tables(ContextoMenu *ctx) {
             if (!ctx->mapa_retorno) {
                 display_primary_directions_parts(ctx->prom, ctx->nome_anareta, ctx->nome_senhor_da_casa8, ctx->obj_dir, ctx->total_objects, ctx->cusps, ctx->julian_day, ctx->armc, ctx->lat, ctx->tz_iana);
             } else {
-                display_mansion(ctx->plots[1].longitude, ctx->julian_day, ctx->tz_iana, ctx->lon);               
+                display_mansion(ctx->plots[1].longitude, ctx->julian_day, ctx->tz_iana, ctx->lon, true);               
             }         
             break;
         case 27:
@@ -12735,7 +12748,7 @@ void open_menu_tables(ContextoMenu *ctx) {
             break;
         case 32:
             if (!ctx->mapa_retorno) {
-                display_mansion(ctx->plots[1].longitude, ctx->julian_day, ctx->tz_iana, ctx->lon);               
+                display_mansion(ctx->plots[1].longitude, ctx->julian_day, ctx->tz_iana, ctx->lon, true);               
             }
             break;
         case 33:
