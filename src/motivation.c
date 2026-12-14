@@ -294,10 +294,10 @@ void display_motivation(PlotObject *plots, int *house_rulers, AspectMatrix *matr
     
     row_pad++;
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, 2, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     row_pad++;
 
@@ -391,10 +391,10 @@ void display_motivation(PlotObject *plots, int *house_rulers, AspectMatrix *matr
 
     row_pad += 2;
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad + 1, 4);
     whline(pad, ACS_HLINE, table_width - 6);    
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     row_pad += 1;
 
@@ -418,10 +418,10 @@ void display_motivation(PlotObject *plots, int *house_rulers, AspectMatrix *matr
 
     row_pad += 3;
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad + 1, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
     
     row_pad += 2;
 
@@ -457,10 +457,10 @@ void display_motivation(PlotObject *plots, int *house_rulers, AspectMatrix *matr
 
     row_pad += 3;
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad + 1, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
    
     row_pad += 2;
 

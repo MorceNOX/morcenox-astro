@@ -485,7 +485,7 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
 
 
     mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
-    mouseinterval(100);
+    mouseinterval(175);
 
     drag_and_drop_on();
 
@@ -517,7 +517,7 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
         wprintw(table_win, " | %s: %s", _("Gender"), (GENDER == 1) ? _("Masculine") : (GENDER == 2) ? _("Feminine") : _("Neuter"));
         wattroff(table_win, A_BOLD | COLOR_PAIR(15));
 
-        //wattron(table_win, COLOR_PAIR(10) | A_DIM);
+        //wattron(table_win, COLOR_PAIR(10));
         cchar_t traco_horizontal;
         setcchar(&traco_horizontal, L"─", A_NORMAL, 0, NULL);
         mvwhline_set(table_win, 4, 2, &traco_horizontal, table_width - 5);
@@ -722,15 +722,24 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
             case 'i': case 'a': case 'I': case 'A': // Inclusão
                 form_arabic_part(obj, num_objects, 0); 
                 qtd_partes = load_and_calculate_arabic_parts(obj, num_objects, cusps, lista);
+                drag_and_drop_on();
                 break;
             case 'e': // Edição do lote selecionado!
             case 'E':
+            case KEY_ENTER:
+            case 13:
+            case 10:
                 if (qtd_partes > 0) {
                     // Captura dinamicamente o nome exato do lote que está com a barra iluminada!
                     int id_banco_alvo = obter_id_parte_por_nome(lista[seletor_linha_atual].name);
                     form_arabic_part(obj, num_objects, id_banco_alvo);
                     // Recarrega os dados atualizados pós-salvamento
                     qtd_partes = load_and_calculate_arabic_parts(obj, num_objects, cusps, lista);
+
+                    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+                    mouseinterval(175);
+
+                    drag_and_drop_on();
                 }
                 break;
             case 'x': 
@@ -747,6 +756,11 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                     wnoutrefresh(table_win);
 
                     doupdate();
+
+                    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+                    mouseinterval(175);
+
+                    drag_and_drop_on();
                 }
                 break;
             case 'd':
@@ -774,7 +788,7 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                     doupdate();
 
                     mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
-                    mouseinterval(100);
+                    mouseinterval(175);
 
                     drag_and_drop_on();
                 }
@@ -1009,34 +1023,29 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                                             seletor_linha_atual = qtd_partes - 1;
                                         }
                                     }
-                                }
-                                //int idx_clicado  = linha_no_pad / 2;
-
                                 
-                
-                                //if (idx_clicado >= 0 && idx_clicado < qtd_partes) {
-                                    //seletor_linha_atual = idx_clicado;
-
-                                    // if (qtd_partes > 0) {
-                                    //     for (int i = 0; i < qtd_partes; i++) {
-    
-                                    //         if (linha_inicio_registro[i] >= scroll_offset) {
-                                    //             seletor_linha_atual = i;
-                                    //             break;
-                                    //         }
-                                    //     }
-                                    // }
+                                
                 
                                     // Opcional: se clicar duas vezes (ou clicar em uma linha que JÁ estava selecionada), abre os detalhes
                                     if (event.bstate & BUTTON1_DOUBLE_CLICKED) {
-                                        // if (!(lista[seletor_linha_atual].flags_ref & REF_MARCADOR_MAPA)) {
-                                        //     //abrir_janela_detalhes_eclipse(&lista[seletor_linha_atual]);
-                                        // }
+                                        int id_banco_alvo = obter_id_parte_por_nome(lista[seletor_linha_atual].name);
+                                        form_arabic_part(obj, num_objects, id_banco_alvo);
+                                        qtd_partes = load_and_calculate_arabic_parts(obj, num_objects, cusps, lista);
+
+                                        mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+                                        mouseinterval(175);
+
+                                        drag_and_drop_on();
                                     }
-                                //}
+                                    
+                                }
                             }
                         }
                     }
+                    desenhar_scrollbar(table_win, scroll_offset, row_pad, max_linhas_exibicao, 6);
+                    wnoutrefresh(table_win);
+                    pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
+                    doupdate();
                 }
                 break;
             }
@@ -1046,6 +1055,7 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                 loop_interativo = 0;
                 break;
         }
+        drag_and_drop_on();
     }
  // Fim do grande while (loop_interativo)
 
@@ -1117,7 +1127,7 @@ void display_arabic_parts_solar_natal_confrontation(ChartObject *obj, double *cu
     // Ative os bits do Botão 4 e Botão 5 (Scroll Wheel) na sua máscara
     // 002000000000 é o bit bruto do BUTTON5_PRESSED se ele não estiver definido
     mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION | BUTTON4_PRESSED | 002000000000, NULL);
-    mouseinterval(100);
+    mouseinterval(175);
 
     drag_and_drop_on();
 
@@ -1149,7 +1159,7 @@ void display_arabic_parts_solar_natal_confrontation(ChartObject *obj, double *cu
         wprintw(table_win, " | %s: %s", _("Gender"), (GENDER == 1) ? _("Masculine") : (GENDER == 2) ? _("Feminine") : _("Neuter"));
         wattroff(table_win, A_BOLD | COLOR_PAIR(15));
 
-        //wattron(table_win, COLOR_PAIR(10) | A_DIM);
+        //wattron(table_win, COLOR_PAIR(10));
         cchar_t traco_horizontal;
         setcchar(&traco_horizontal, L"─", A_NORMAL, 0, NULL);
         mvwhline_set(table_win, 4, 2, &traco_horizontal, table_width - 5);
@@ -1872,6 +1882,12 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
         if (rc != SQLITE_OK) {
             fprintf(stderr, "Failed to prepare statement: %s\n", sqlite3_errmsg(db));
             sqlite3_close(db);
+
+            delwin(shadow); 
+            delwin(win);
+
+            drag_and_drop_on();
+
             return;
         }
     
@@ -2256,6 +2272,9 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
             sqlite3_exec(db, "DETACH DATABASE disco;", NULL, NULL, NULL); // Libera o disco antes de sair
             delwin(shadow); 
             delwin(win);
+
+            drag_and_drop_on();
+
             return;
         }
     
@@ -2303,6 +2322,9 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
         if (!sucesso) {
             delwin(shadow); 
             delwin(win);
+
+            drag_and_drop_on();
+
             return;
         }
     }
@@ -2310,6 +2332,8 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
         
     delwin(shadow); 
     delwin(win);
+
+    drag_and_drop_on();
 }
 
 
@@ -2570,14 +2594,14 @@ static void display_part_aspects_data(WINDOW *aspects_win, int linhas_nesta_tela
                 }
 
                 if (!cell.is_reverse) {
-                    wattron(aspects_win, COLOR_PAIR(cell.color_pair) | A_DIM);
+                    wattron(aspects_win, COLOR_PAIR(cell.color_pair));
                 }
                 mvwprintw(aspects_win, y_pos_simbolo, x_pos - 1, "   %s   ", cell.symbol);
                 
                 if (!cell.is_reverse) {
-                    wattroff(aspects_win, COLOR_PAIR(cell.color_pair) | A_DIM);
+                    wattroff(aspects_win, COLOR_PAIR(cell.color_pair));
                 }
-                wattron(aspects_win, COLOR_PAIR(10) | A_DIM);
+                wattron(aspects_win, COLOR_PAIR(10));
                 double diff = fabs(obj[p_idx].longitude - lista[pagina_offset + j].longitude);
                 if (diff > 180.0) diff = 360.0 - diff;
                 
@@ -2600,7 +2624,7 @@ static void display_part_aspects_data(WINDOW *aspects_win, int linhas_nesta_tela
                     wattron(aspects_win, COLOR_PAIR(35));
                 }
                 mvwprintw(aspects_win, y_pos_angulo, x_pos - 1, " %s ", ag_txt);
-                wattroff(aspects_win, COLOR_PAIR(10) | A_DIM);
+                wattroff(aspects_win, COLOR_PAIR(10));
 
                 if (cell.is_reverse) {
                     wattroff(aspects_win, A_REVERSE);
@@ -2618,9 +2642,9 @@ static void display_part_aspects_data(WINDOW *aspects_win, int linhas_nesta_tela
                     //}
                 }
             } else {
-                wattron(aspects_win, COLOR_PAIR(10) | A_DIM);
+                wattron(aspects_win, COLOR_PAIR(10));
                 mvwprintw(aspects_win, y_pos_simbolo, x_pos - 1, "░░░░░░░");
-                wattroff(aspects_win, COLOR_PAIR(10) | A_DIM);
+                wattroff(aspects_win, COLOR_PAIR(10));
             }
         }
 

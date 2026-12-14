@@ -2608,7 +2608,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
 
     //Draw the outer boundary using a light shade block
     // int asc = (int)cusps[1];
-    // if (dark_mode) attron(COLOR_PAIR(19) | A_DIM | FLAGS); else attron(COLOR_PAIR(34) | A_DIM | FLAGS);
+    // if (dark_mode) attron(COLOR_PAIR(19) | FLAGS); else attron(COLOR_PAIR(34) | FLAGS);
     // for (float r = 8.0 * current_scale; r <= 19.5 * current_scale; r += current_scale) {
     //     for (int i = -60 + asc; i < 300 + asc; i += 30) {
     //         float angle = i * PI / 180.0;
@@ -2620,7 +2620,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     //         }
     //     }
     // }
-    // if (dark_mode) attroff(COLOR_PAIR(19) | A_DIM | FLAGS); else attroff(COLOR_PAIR(34) | A_DIM | FLAGS);
+    // if (dark_mode) attroff(COLOR_PAIR(19) | FLAGS); else attroff(COLOR_PAIR(34) | FLAGS);
     
     int asc = (int)cusps[1];
 
@@ -3049,9 +3049,9 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
         // for (int b = 0; b < num_blocos; b++) wprintw(pad, "█");
         // wattroff(pad, COLOR_PAIR(12) | COLOR_PAIR(8) | COLOR_PAIR(11) | A_BOLD);
 
-        // wattron(pad, COLOR_PAIR(10) | A_DIM);
+        // wattron(pad, COLOR_PAIR(10));
         // for (int c = 0; c < 40 - num_blocos; c++) wprintw(pad, "░");
-        // wattroff(pad, COLOR_PAIR(10) | A_UNDERLINE | A_DIM);
+        // wattroff(pad, COLOR_PAIR(10) | A_UNDERLINE);
         desenhar_barra_porcentagem(pad, row_pad, 23, (aproveitamento_puro), cor, 40);
 
 
@@ -3059,11 +3059,11 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
         mvwprintw(pad, row_pad, 74, "[ %3d pts ]", strength_pontos);
 
         //if (row_pad > 0) {
-            wattron(pad, COLOR_PAIR(10) | A_DIM);
+            wattron(pad, COLOR_PAIR(10));
             //mvwprintw(pad, row_pad, 2, "────────────────────────────────────────────────────────────────────────────────────────────"); 
             wmove(pad, row_pad + 1, 2);
             whline(pad, ACS_HLINE, table_width - 10);
-            wattroff(pad, COLOR_PAIR(10) | A_DIM);        
+            wattroff(pad, COLOR_PAIR(10));        
         //    row_pad++;
         //}
 
@@ -3412,14 +3412,14 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
         /* Exibe a força ponderada calculada localmente (ex: 34 pontos para Mercúrio, 54 para Lua) */
         mvwprintw(pad, row_pad, 72, "%3d points", strength_pontos);
         
-        wattroff(pad, COLOR_PAIR(12) | COLOR_PAIR(8) | COLOR_PAIR(11) | A_BOLD | A_DIM | A_REVERSE);
+        wattroff(pad, COLOR_PAIR(12) | COLOR_PAIR(8) | COLOR_PAIR(11) | A_BOLD | A_REVERSE);
 
         //if (row_pad > 0) {
-            wattron(pad, COLOR_PAIR(10) | A_DIM);
+            wattron(pad, COLOR_PAIR(10));
             //mvwprintw(pad, row_pad, 2, "────────────────────────────────────────────────────────────────────────────────────────────────"); 
             wmove(pad, row_pad + 1, 2);
             whline(pad, ACS_HLINE, table_width - 10);
-            wattroff(pad, COLOR_PAIR(10) | A_DIM);        
+            wattroff(pad, COLOR_PAIR(10));        
         //}
 
         row_pad += 2;
@@ -4002,10 +4002,10 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
         // }
         wattroff(scroll_pad, A_BOLD);
 
-        wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
+        wattron(scroll_pad, COLOR_PAIR(10));
         wmove(scroll_pad, row_pad + 1, 0);
         whline(scroll_pad, ACS_HLINE, table_width - 4);
-        wattroff(scroll_pad, COLOR_PAIR(10) | A_DIM);
+        wattroff(scroll_pad, COLOR_PAIR(10));
         row_pad += 2;
     }
     
@@ -4771,10 +4771,10 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
         
         wattroff(scroll_pad, A_BOLD);
 
-        wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
+        wattron(scroll_pad, COLOR_PAIR(10));
         wmove(scroll_pad, row_pad + 1, c_obj);
         whline(scroll_pad, ACS_HLINE, table_width - 4);
-        wattroff(scroll_pad, COLOR_PAIR(10) | A_DIM);
+        wattroff(scroll_pad, COLOR_PAIR(10));
 
         row_pad += 2;
     }
@@ -5324,10 +5324,10 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
         wattroff(scroll_pad, A_BOLD);
         wattroff(scroll_pad, COLOR_PAIR(67));
 
-        wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
+        wattron(scroll_pad, COLOR_PAIR(10));
         wmove(scroll_pad, row_pad + 1, c_obj);
         whline(scroll_pad, ACS_HLINE, table_width - 4);
-        wattroff(scroll_pad, COLOR_PAIR(10) | A_DIM);
+        wattroff(scroll_pad, COLOR_PAIR(10));
 
         row_pad += 2;
     }
@@ -5394,10 +5394,10 @@ void display_positions(PlotObject *plots, PlanetTableMatrix *matrix, double ramc
 
     wattroff(scroll_pad, COLOR_PAIR(62));
 
-    wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
+    wattron(scroll_pad, COLOR_PAIR(10));
     wmove(scroll_pad, row_pad + 1, c_obj);
     whline(scroll_pad, ACS_HLINE, table_width - 4);
-    wattroff(scroll_pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(scroll_pad, COLOR_PAIR(10));
 
     if (!show_modern_planets) row_pad += 2;
 
@@ -5700,10 +5700,10 @@ void display_houses(PlotObject *plots, double *cusps, char pHouse[12][100], char
     int row = 4;
     for (int i = 1; i <= 12; i++) {
 
-        if (i > 1) wattron(table_win, COLOR_PAIR(10) | A_DIM);
+        if (i > 1) wattron(table_win, COLOR_PAIR(10));
         wmove(table_win, row - 1, 2);
         whline(table_win, ACS_HLINE, table_width - 4);
-        if (i > 1) wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+        if (i > 1) wattroff(table_win, COLOR_PAIR(10));
 
         char house_num[4];
         snprintf(house_num, sizeof(house_num), "%02d", i);
@@ -6946,9 +6946,9 @@ void display_rising_times(PlotObject *plots, double tz_offset, int tipo_time) {
         mvwprintw(table_win, row, 63, "%02d:%02d:%02d %s", mid_h, mid_m, mid_s, mid_obs);
         mvwprintw(table_win, row, 87, "%02d:%02d:%02d %s", inf_h, inf_m, inf_s, inf_obs);
 
-        wattron(table_win, COLOR_PAIR(10) | A_DIM);
+        wattron(table_win, COLOR_PAIR(10));
         mvwprintw(table_win, row + 1, 3, "────────────────────────────────────────────────────────────────────────────────────────────────────"); 
-        wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+        wattroff(table_win, COLOR_PAIR(10));
 
         row += 2;
     }
@@ -7804,10 +7804,10 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(8, 21, TABLE_BKGD); // azul
         init_pair(9, 232, 232);
         
-        init_pair(10, 111, TABLE_BKGD); // table line
+        init_pair(10, 244, TABLE_BKGD); // table line
         init_pair(50, TABLE_BKGD, COLOR_BACK_2);
 
-        init_pair(11, COLOR_RED, TABLE_BKGD); // red
+        init_pair(11, 124, TABLE_BKGD); // red
         init_pair(12, 22, TABLE_BKGD); // green
         init_pair(13, COLOR_BLACK, TABLE_BKGD);
         
@@ -11916,14 +11916,14 @@ void open_menu_tables(ContextoMenu *ctx) {
         
         // Clear and redraw main menu
         werase(win);
-        wattron(win, COLOR_PAIR(color_pair) | A_DIM);
+        wattron(win, COLOR_PAIR(color_pair));
         box(win, 0, 0);
         
         char *title = _(" Select a Module or Action ");
         wattron(win, A_BOLD);
         mvwprintw(win, 0, (menu_width - get_visual_width(title)) / 2, title);
         wattroff(win, A_BOLD);
-        wattroff(win, COLOR_PAIR(color_pair) | A_DIM);
+        wattroff(win, COLOR_PAIR(color_pair));
 
         wattron(win, COLOR_PAIR(color_pair));
         mvwprintw(win, 0, col_fechar, "[");
@@ -12050,14 +12050,14 @@ void open_menu_tables(ContextoMenu *ctx) {
                                     }
                                     
                                     werase(win);
-                                    wattron(win, COLOR_PAIR(color_pair) | A_DIM);
+                                    wattron(win, COLOR_PAIR(color_pair));
                                     box(win, 0, 0);
                                     
                                     char *title = _(" Select a Module or Action ");
                                     wattron(win, A_BOLD);
                                     mvwprintw(win, 0, (menu_width - get_visual_width(title)) / 2, title);
                                     wattroff(win, A_BOLD);
-                                    wattroff(win, COLOR_PAIR(color_pair) | A_DIM);
+                                    wattroff(win, COLOR_PAIR(color_pair));
 
                                     wattron(win, COLOR_PAIR(color_pair));
                                     mvwprintw(win, 0, col_fechar, "[");
@@ -12124,14 +12124,14 @@ void open_menu_tables(ContextoMenu *ctx) {
                                     
                                     werase(win);
                                     
-                                    wattron(win, COLOR_PAIR(color_pair) | A_DIM);
+                                    wattron(win, COLOR_PAIR(color_pair));
                                     box(win, 0, 0);
                                     
                                     char *title = _(" Select a Module or Action ");
                                     wattron(win, A_BOLD);
                                     mvwprintw(win, 0, (menu_width - get_visual_width(title)) / 2, title);
                                     wattroff(win, A_BOLD);
-                                    wattroff(win, COLOR_PAIR(color_pair) | A_DIM);
+                                    wattroff(win, COLOR_PAIR(color_pair));
 
                                     wattron(win, COLOR_PAIR(color_pair));
                                     mvwprintw(win, 0, col_fechar, "[");
@@ -12260,14 +12260,14 @@ void open_menu_tables(ContextoMenu *ctx) {
                                     
                                     werase(win);
                                     
-                                    wattron(win, COLOR_PAIR(color_pair) | A_DIM);
+                                    wattron(win, COLOR_PAIR(color_pair));
                                     box(win, 0, 0);
                                     
                                     char *title = _(" Select a Module or Action ");
                                     wattron(win, A_BOLD);
                                     mvwprintw(win, 0, (menu_width - get_visual_width(title)) / 2, title);
                                     wattroff(win, A_BOLD);
-                                    wattroff(win, COLOR_PAIR(color_pair) | A_DIM);
+                                    wattroff(win, COLOR_PAIR(color_pair));
 
                                     wattron(win, COLOR_PAIR(color_pair));
                                     mvwprintw(win, 0, col_fechar, "[");

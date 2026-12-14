@@ -738,9 +738,9 @@ void display_parans_table(ParanEntry *parans, int paran_count, CalculatedStar *s
 
                 wattroff(scroll_pad, A_BOLD | A_DIM);
 
-                wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
+                wattron(scroll_pad, COLOR_PAIR(10));
                 mvwhline(scroll_pad, row_pad + 1, 1, ACS_HLINE, pad_width - 2);
-                wattroff(scroll_pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(scroll_pad, COLOR_PAIR(10));
 
                 row_pad += 2;
             }
@@ -1582,9 +1582,9 @@ void display_heliacal_phases_table(double tjd_ut, double geo_lon, double geo_lat
 
             wattroff(scroll_pad, A_BOLD | A_DIM);
 
-            wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
+            wattron(scroll_pad, COLOR_PAIR(10));
             mvwhline(scroll_pad, row_pad + 1, 1, ACS_HLINE, pad_width - 4);
-            wattroff(scroll_pad, COLOR_PAIR(10) | A_DIM);
+            wattroff(scroll_pad, COLOR_PAIR(10));
 
             row_pad += 2;
         }

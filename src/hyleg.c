@@ -663,10 +663,10 @@ void display_life_givers(PontosHylegiacos pontos, PlanetDignities *dig, PlotObje
 
     line_count += 2;
 
-    wattron(table_win, COLOR_PAIR(10) | A_DIM);
+    wattron(table_win, COLOR_PAIR(10));
     wmove(table_win, 3, 2);
     whline(table_win, ACS_HLINE, table_width - 40);
-    wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(10));
 
     line_count += 2;
 
@@ -703,10 +703,10 @@ void display_life_givers(PontosHylegiacos pontos, PlanetDignities *dig, PlotObje
     
     wattroff(table_win, A_DIM);
 
-    wattron(table_win, COLOR_PAIR(10) | A_DIM);
+    wattron(table_win, COLOR_PAIR(10));
     wmove(table_win, line_count + 1, 2);
     whline(table_win, ACS_HLINE, table_width - 40);
-    wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(10));
 
     line_count++;
 
@@ -1126,10 +1126,10 @@ void display_anareta(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *d
     wprintw(table_win, "%s (%s %s)", get_sign(signo_casa8 - 1), plots[id_regente_c8 - 1].object, plots[id_regente_c8 - 1].object_name);
     wattroff(table_win, A_BOLD | COLOR_PAIR(21));
 
-    wattron(table_win, COLOR_PAIR(10) | A_DIM);
+    wattron(table_win, COLOR_PAIR(10));
     wmove(table_win, 5, 2);
     whline(table_win, ACS_HLINE, table_width - 40);
-    wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(10));
 
     // 3. EXIBIÇÃO DO VEREDITO DO PLANETA DESTRUIDOR (THE CHOSEN ANARETA)
     wattron(table_win, A_BOLD);

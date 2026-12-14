@@ -492,10 +492,10 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
     mvwprintw(pad, row_pad++, 4, _("Moon's Zodiacal Longitude:"));
     wattroff(pad, A_BOLD);
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad++, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     row_pad++;
 
@@ -513,10 +513,10 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
     mvwprintw(pad, row_pad++, 4, _("The Lunar Mansion:"));
     wattroff(pad, A_BOLD);
     
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad++, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     row_pad++;
 
@@ -568,10 +568,10 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
     
     row_pad += 2;
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad++, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     row_pad += 2;
     
@@ -579,10 +579,10 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
     mvwprintw(pad, row_pad++, 4, _("Elective Synthesis:"));
     wattroff(pad, A_BOLD);
     
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad++, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     row_pad++;
     
@@ -595,10 +595,10 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
     mvwprintw(pad, row_pad++, 4, _("Traditional Meaning:"));
     wattroff(pad, A_BOLD);
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad++, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     row_pad++;
 
@@ -608,10 +608,10 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
     row_pad += 3;
 
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad++, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     row_pad++;
 
@@ -620,10 +620,10 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
     mvwprintw(pad, row_pad++, 4, _("Time:"));
     wattroff(pad, A_BOLD);
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad++, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     row_pad++;
 
@@ -679,10 +679,10 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
 
         row_pad += 2;
     }
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad++, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
     
     row_pad += 4;
 
@@ -695,10 +695,10 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
     mvwprintw(pad, row_pad++, 4, _("Next Lunar Mansion:"));
     wattroff(pad, A_BOLD);
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad++, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     row_pad++;
 
@@ -745,10 +745,10 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
     mvwprintw(pad, row_pad++, 4, _("Traditional Meaning:"));
     wattroff(pad, A_BOLD);
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad++, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     row_pad++;
 
@@ -758,10 +758,10 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
     row_pad += 3;
 
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wmove(pad, row_pad++, 4);
     whline(pad, ACS_HLINE, table_width - 6);
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     row_pad++;
 
@@ -1122,7 +1122,7 @@ void display_tabela_mansoes(LinhaMansao *lista, char *tz_iana, double lon) {
         int color_pair = 84;
         int attr = 0;
 
-        //wattron(table_win, COLOR_PAIR(10) | A_DIM);
+        //wattron(table_win, COLOR_PAIR(10));
         cchar_t traco_horizontal;
         setcchar(&traco_horizontal, L"─", A_NORMAL, 0, NULL);
         mvwhline_set(table_win, 4, 2, &traco_horizontal, table_width - 5);
@@ -1190,9 +1190,9 @@ void display_tabela_mansoes(LinhaMansao *lista, char *tz_iana, double lon) {
                 wattroff(scroll_pad, COLOR_PAIR(37) | COLOR_PAIR(13) | A_BOLD | A_REVERSE);
 
                 
-                wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
+                wattron(scroll_pad, COLOR_PAIR(10));
                 mvwhline_set(scroll_pad, row_pad + 1, 2, &traco_horizontal, table_width - 7);
-                wattroff(scroll_pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(scroll_pad, COLOR_PAIR(10));
 
 
                 row_pad += 2; 
@@ -1539,6 +1539,13 @@ void display_tabela_mansoes(LinhaMansao *lista, char *tz_iana, double lon) {
             
                             if (idx_clicado >= 0 && idx_clicado < total_itens) {
                                 seletor_linha_atual = idx_clicado;
+
+                                desenhar_scrollbar3(table_win, scroll_offset, total_linhas_virtuais_pad, max_linhas_exibicao, altura_barra, 6);
+                                wnoutrefresh(table_win);
+                                pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
+                                doupdate();
+
+                                napms(15);
             
                                 // Opcional: se clicar duas vezes (ou clicar em uma linha que JÁ estava selecionada), abre os detalhes
                                 if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {

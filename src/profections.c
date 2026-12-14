@@ -365,9 +365,9 @@ void exibir_janela_tabela_profecoes(LinhaProfecao *cronograma_prof, int qtd_prof
 
                 wattroff(scroll_pad, par_cor_ativo | atributo_extra);
 
-                wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
+                wattron(scroll_pad, COLOR_PAIR(10));
                 mvwprintw(scroll_pad, row_pad + 1, 0, "──────────────────────────────────────────────────────────────────────────────────────────────────────────────────"); 
-                wattroff(scroll_pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(scroll_pad, COLOR_PAIR(10));
 
                 row_pad += 2;            
             }
@@ -793,10 +793,10 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
         wattroff(table_win, COLOR_PAIR(11) | A_BOLD | A_BLINK);
     }
 
-    wattron(table_win, COLOR_PAIR(10) | A_DIM);
+    wattron(table_win, COLOR_PAIR(10));
     wmove(table_win, 4, 2);
     whline(table_win, ACS_HLINE, table_width - 4);
-    wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(10));
 
     // Exibe a Casa e o Signo Natal Ativados
     wattron(table_win, A_BOLD);
@@ -811,10 +811,10 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
     wprintw(table_win, "%s", get_sign(prof.signo_ativado - 1)); // get_sign usa base 0 (0=Áries)
     wattroff(table_win, A_BOLD | COLOR_PAIR(8));
 
-    wattron(table_win, COLOR_PAIR(10) | A_DIM);
+    wattron(table_win, COLOR_PAIR(10));
     wmove(table_win, 9, 2);
     whline(table_win, ACS_HLINE, table_width - 4);
-    wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(10));
 
     // Exibe o Senhor do Ano (Lord of the Year)
     wattron(table_win, A_BOLD);
@@ -824,10 +824,10 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
     wattroff(table_win, A_BOLD | COLOR_PAIR(11));
     wprintw(table_win, " (%s - %s)", prof.nome_senhor, _("This planet rules your entire year and all transits to it"));
 
-    wattron(table_win, COLOR_PAIR(10) | A_DIM);
+    wattron(table_win, COLOR_PAIR(10));
     wmove(table_win, 13, 2);
     whline(table_win, ACS_HLINE, table_width - 4);
-    wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(10));
 
     
     //int row_p = 17;

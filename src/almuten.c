@@ -563,11 +563,11 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
 
     for (int i = 0; i < 5; i++) {
         if (i == 0) wattron(table_win, COLOR_PAIR(6));
-        else wattron(table_win, COLOR_PAIR(10) | A_DIM);
+        else wattron(table_win, COLOR_PAIR(10));
         wmove(table_win, row, 2);
         whline(table_win, ACS_HLINE, table_width - 4);
         if (i == 0) wattroff(table_win, COLOR_PAIR(6));
-        else wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+        else wattroff(table_win, COLOR_PAIR(10));
 
         // Processa graus e minutos da longitude do ponto hylegíaco
         double sign_remainder = fmod(lons_pontos[i], 30.0);
@@ -597,10 +597,10 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
 
         row += 2;
     }
-    wattron(table_win, COLOR_PAIR(10) | A_DIM);
+    wattron(table_win, COLOR_PAIR(10));
     wmove(table_win, row, 2);
     whline(table_win, ACS_HLINE, table_width - 4);
-    wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(10));
 
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, row + 2, 5, "%s %s(%d)/%s(%d): ", _("Planetary"), (MAPA_DIURNO_CIVIL)?_("Day"):_("Night"), week_day, _("Hour"), planetary_hour);

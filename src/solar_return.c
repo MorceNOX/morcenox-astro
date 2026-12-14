@@ -624,9 +624,9 @@ void abrir_janela_confronto_natal_revolucao(
     for (int i = 0; i < qtd_almuten_rev; i++) { 
 
         // --- VERIFICAÇÃO 1: FILTRO DE APROVEITAMENTO UNIVERSAL ESPELHADO ---
-        wattron(pad, COLOR_PAIR(10) | A_DIM);
+        wattron(pad, COLOR_PAIR(10));
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
-        wattroff(pad, COLOR_PAIR(10) | A_DIM);
+        wattroff(pad, COLOR_PAIR(10));
 
         wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
         wprintw(pad, _("  [CHECK I] RADIX DIGNITY & STRUCTURAL EFFICIENCY FILTER\n\n"));
@@ -699,9 +699,9 @@ void abrir_janela_confronto_natal_revolucao(
         line_count += 2;
 
         // --- VERIFICAÇÃO 2: A POSIÇÃO POR CASA RADICAL ---
-        wattron(pad, COLOR_PAIR(10) | A_DIM);
+        wattron(pad, COLOR_PAIR(10));
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
-        wattroff(pad, COLOR_PAIR(10) | A_DIM);
+        wattroff(pad, COLOR_PAIR(10));
 
         line_count++;
 
@@ -781,9 +781,9 @@ void abrir_janela_confronto_natal_revolucao(
         line_count += 2;
 
         // --- VERIFICAÇÃO 3: CONDIÇÃO DO SENHOR DA PROFECÇÃO ---
-        wattron(pad, COLOR_PAIR(10) | A_DIM);
+        wattron(pad, COLOR_PAIR(10));
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
-        wattroff(pad, COLOR_PAIR(10) | A_DIM);
+        wattroff(pad, COLOR_PAIR(10));
 
         line_count++;
 
@@ -830,12 +830,12 @@ void abrir_janela_confronto_natal_revolucao(
         line_count += 2;
 
         // --- VERIFICAÇÃO 4: O ALINHAMENTO CRONOCRÁTICO DAS FIRDÁRIAS ---
-        wattron(pad, COLOR_PAIR(10) | A_DIM);
+        wattron(pad, COLOR_PAIR(10));
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
         
         line_count++;
 
-        wattroff(pad, COLOR_PAIR(10) | A_DIM);
+        wattroff(pad, COLOR_PAIR(10));
 
         wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
         wprintw(pad, _("  [CHECK IV] THE FIRDARIA CHRONOCRATOR ALIGNMENT\n\n"));
@@ -899,9 +899,9 @@ void abrir_janela_confronto_natal_revolucao(
     line_count += 2;
 
     // --- VERIFICAÇÃO 5: PROJEÇÃO DO ASCENDENTE DA REVOLUÇÃO ---
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     line_count++;
 
@@ -942,9 +942,9 @@ void abrir_janela_confronto_natal_revolucao(
 
     line_count += 2;
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     line_count++;
 
@@ -1037,9 +1037,9 @@ void abrir_janela_confronto_natal_revolucao(
         _("you will feel internally drained or reflective, operating best from behind the scenes.") // Casa 12
     };
 
-    wattron(pad, COLOR_PAIR(10) | A_DIM);
+    wattron(pad, COLOR_PAIR(10));
     wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
-    wattroff(pad, COLOR_PAIR(10) | A_DIM);
+    wattroff(pad, COLOR_PAIR(10));
 
     line_count += 2;
 
@@ -2270,9 +2270,9 @@ void display_sr_fixed_stars_table(SRFixedStarHit *hits, int hit_count) {
 
                 wattroff(scroll_pad, A_BOLD | A_DIM);
 
-                wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
+                wattron(scroll_pad, COLOR_PAIR(10));
                 mvwhline(scroll_pad, row_pad + 1, 1, ACS_HLINE, pad_width - 2);
-                wattroff(scroll_pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(scroll_pad, COLOR_PAIR(10));
 
                 row_pad += 2;
             }

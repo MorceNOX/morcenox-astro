@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 19:17-0300\n"
+"POT-Creation-Date: 2026-12-14 01:44-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -51,7 +51,7 @@ msgstr ""
 msgid "Previous Syzygy"
 msgstr ""
 
-#: src/almuten.c:586 src/eclipse.c:1244
+#: src/almuten.c:586 src/eclipse.c:1251
 msgid "Tie"
 msgstr ""
 
@@ -635,57 +635,57 @@ msgstr ""
 msgid " Arabic Parts & Hermetic Lots "
 msgstr ""
 
-#: src/arabic_parts.c:514 src/arabic_parts.c:1146
+#: src/arabic_parts.c:514 src/arabic_parts.c:1156
 msgid "Current Chart Parameters: "
 msgstr ""
 
-#: src/arabic_parts.c:516 src/arabic_parts.c:1148
+#: src/arabic_parts.c:516 src/arabic_parts.c:1158
 msgid "Diurnal Formulae"
 msgstr ""
 
-#: src/arabic_parts.c:516 src/arabic_parts.c:1148
+#: src/arabic_parts.c:516 src/arabic_parts.c:1158
 msgid "Nocturnal Formulae"
 msgstr ""
 
-#: src/arabic_parts.c:517 src/arabic_parts.c:1149 src/selections.c:4521
+#: src/arabic_parts.c:517 src/arabic_parts.c:1159 src/selections.c:4521
 msgid "Gender"
 msgstr ""
 
-#: src/arabic_parts.c:517 src/arabic_parts.c:1149 src/arabic_parts.c:1958
+#: src/arabic_parts.c:517 src/arabic_parts.c:1159 src/arabic_parts.c:1974
 #: src/draw-chart.c:2408 src/selections.c:4522
 msgid "Masculine"
 msgstr ""
 
-#: src/arabic_parts.c:517 src/arabic_parts.c:1149 src/arabic_parts.c:1958
+#: src/arabic_parts.c:517 src/arabic_parts.c:1159 src/arabic_parts.c:1974
 #: src/draw-chart.c:2408 src/selections.c:4522
 msgid "Feminine"
 msgstr ""
 
-#: src/arabic_parts.c:517 src/arabic_parts.c:1149 src/draw-chart.c:2408
+#: src/arabic_parts.c:517 src/arabic_parts.c:1159 src/draw-chart.c:2408
 #: src/selections.c:2009 src/selections.c:4522
 msgid "Neuter"
 msgstr ""
 
-#: src/arabic_parts.c:527 src/arabic_parts.c:1159
+#: src/arabic_parts.c:527 src/arabic_parts.c:1169
 msgid "Part Name"
 msgstr ""
 
-#: src/arabic_parts.c:528 src/arabic_parts.c:1160 src/draw-chart.c:3728
+#: src/arabic_parts.c:528 src/arabic_parts.c:1170 src/draw-chart.c:3728
 #: src/draw-chart.c:4619 src/fixed_stars.c:1466
 msgid "Position"
 msgstr ""
 
-#: src/arabic_parts.c:529 src/arabic_parts.c:1161 src/draw-chart.c:2564
+#: src/arabic_parts.c:529 src/arabic_parts.c:1171 src/draw-chart.c:2564
 #: src/draw-chart.c:3733 src/draw-chart.c:4620 src/eclipse.c:469
 #: src/profections.c:345 src/profections.c:804
 msgid "House"
 msgstr ""
 
-#: src/arabic_parts.c:530 src/arabic_parts.c:1162
+#: src/arabic_parts.c:530 src/arabic_parts.c:1172
 msgid "Lords"
 msgstr ""
 
-#: src/arabic_parts.c:531 src/arabic_parts.c:1163
+#: src/arabic_parts.c:531 src/arabic_parts.c:1173
 msgid "Link"
 msgstr ""
 
@@ -693,11 +693,11 @@ msgstr ""
 msgid "Core Traditional Governance"
 msgstr ""
 
-#: src/arabic_parts.c:553 src/arabic_parts.c:1180
+#: src/arabic_parts.c:553 src/arabic_parts.c:1190
 msgid "No Arabic Parts available for this chart configuration."
 msgstr ""
 
-#: src/arabic_parts.c:587 src/arabic_parts.c:1215
+#: src/arabic_parts.c:587 src/arabic_parts.c:1225
 msgid "|  Formula: "
 msgstr ""
 
@@ -705,7 +705,7 @@ msgstr ""
 msgid "Use [↑/↓] Select | [e] Edit | [i] Include | [d] Delete | [x] Aspects."
 msgstr ""
 
-#: src/arabic_parts.c:694 src/arabic_parts.c:1269 src/draw-chart.c:4522
+#: src/arabic_parts.c:694 src/arabic_parts.c:1279 src/draw-chart.c:4522
 #: src/draw-chart.c:5793 src/draw-chart.c:6956 src/firdaria.c:464
 #: src/fixed_stars.c:784 src/fixed_stars.c:827 src/fixed_stars.c:850
 #: src/fixed_stars.c:872 src/fixed_stars.c:894 src/fixed_stars.c:948
@@ -714,113 +714,113 @@ msgstr ""
 msgid "Press ESC to return to chart"
 msgstr ""
 
-#: src/arabic_parts.c:1132
+#: src/arabic_parts.c:1142
 msgid " Arabic Parts of Solar Revolution / Radix Confrontation "
 msgstr ""
 
-#: src/arabic_parts.c:1164
+#: src/arabic_parts.c:1174
 msgid "Radical House"
 msgstr ""
 
-#: src/arabic_parts.c:1266
+#: src/arabic_parts.c:1276
 msgid ""
 "Use [↑/↓] Select | [x] or [F3] Aspects between Solar Return Parts and "
 "Radical Planets."
 msgstr ""
 
-#: src/arabic_parts.c:1849
+#: src/arabic_parts.c:1859
 msgid "New Custom Part"
 msgstr ""
 
-#: src/arabic_parts.c:1856
+#: src/arabic_parts.c:1866
 msgid "User defined hermetic lot formula."
 msgstr ""
 
-#: src/arabic_parts.c:1931
+#: src/arabic_parts.c:1947
 msgid " Edit Arabic Part Formula "
 msgstr ""
 
-#: src/arabic_parts.c:1931
+#: src/arabic_parts.c:1947
 msgid " New Arabic Part Formula "
 msgstr ""
 
-#: src/arabic_parts.c:1945
+#: src/arabic_parts.c:1961
 msgid "Part Name: "
 msgstr ""
 
-#: src/arabic_parts.c:1954
+#: src/arabic_parts.c:1970
 msgid "Gender Scope: "
 msgstr ""
 
-#: src/arabic_parts.c:1958
+#: src/arabic_parts.c:1974
 msgid "Neuter/Universal"
 msgstr ""
 
-#: src/arabic_parts.c:1963
+#: src/arabic_parts.c:1979
 msgid "Diurnal Formula (Personal Point + Significator - Trigger):"
 msgstr ""
 
-#: src/arabic_parts.c:1978
+#: src/arabic_parts.c:1994
 msgid "Nocturnal Formula (Personal Point + Significatpr - Trigger):"
 msgstr ""
 
-#: src/arabic_parts.c:1993
+#: src/arabic_parts.c:2009
 msgid "Traditional Links: "
 msgstr ""
 
-#: src/arabic_parts.c:2006
+#: src/arabic_parts.c:2022
 msgid "Description: "
 msgstr ""
 
-#: src/arabic_parts.c:2042 src/arabic_parts.c:2152 src/arabic_parts.c:2160
-#: src/arabic_parts.c:2197 src/arabic_parts.c:2205
+#: src/arabic_parts.c:2058 src/arabic_parts.c:2168 src/arabic_parts.c:2176
+#: src/arabic_parts.c:2213 src/arabic_parts.c:2221
 msgid "[ SAVE FORMULA ]"
 msgstr ""
 
-#: src/arabic_parts.c:2051
+#: src/arabic_parts.c:2067
 msgid ""
 "Use [↑/↓] Vertical Fields | [←/→] Adjust Value | [TAB] Horizontal Fields | "
 "[ENTER] Edit Text / Save"
 msgstr ""
 
-#: src/arabic_parts.c:2693 src/arabic_parts.c:2724
+#: src/arabic_parts.c:2717 src/arabic_parts.c:2748
 msgid "[←/→] More Parts [↑/↓] Scroll"
 msgstr ""
 
-#: src/arabic_parts.c:2705
+#: src/arabic_parts.c:2729
 msgid " Aspects of Radical Planets over Solar Return Arabic Parts "
 msgstr ""
 
-#: src/arabic_parts.c:2708
+#: src/arabic_parts.c:2732
 msgid " Arabic Parts Aspect Matrix Grid "
 msgstr ""
 
-#: src/arabic_parts.c:2765 src/aspects.c:613 src/aspects.c:1028
+#: src/arabic_parts.c:2789 src/aspects.c:613 src/aspects.c:1028
 #: src/aspects.c:3076 src/aspects.c:3510
 msgid "(*) Numbers = angular difference in degrees"
 msgstr ""
 
-#: src/arabic_parts.c:2768
+#: src/arabic_parts.c:2792
 msgid "ESC: Exit - [ ←/→ ] Parts"
 msgstr ""
 
-#: src/arabic_parts.c:2768
+#: src/arabic_parts.c:2792
 msgid "Scroll Planets"
 msgstr ""
 
-#: src/arabic_parts.c:3145 src/selections.c:702
+#: src/arabic_parts.c:3169 src/selections.c:702
 msgid " CONFIRM DELETE "
 msgstr ""
 
-#: src/arabic_parts.c:3149 src/selections.c:706
+#: src/arabic_parts.c:3173 src/selections.c:706
 msgid "Are you sure you want to permanently delete:"
 msgstr ""
 
-#: src/arabic_parts.c:3155 src/arabic_parts.c:3222 src/arabic_parts.c:3231
+#: src/arabic_parts.c:3179 src/arabic_parts.c:3246 src/arabic_parts.c:3255
 msgid "   YES   "
 msgstr ""
 
-#: src/arabic_parts.c:3166 src/arabic_parts.c:3255 src/arabic_parts.c:3264
+#: src/arabic_parts.c:3190 src/arabic_parts.c:3279 src/arabic_parts.c:3288
 #: src/selections.c:732 src/selections.c:784 src/selections.c:793
 #: src/selections.c:813 src/selections.c:822 src/selections.c:925
 #: src/selections.c:934 src/selections.c:3510 src/selections.c:3608
@@ -831,11 +831,11 @@ msgstr ""
 msgid "  CANCEL  "
 msgstr ""
 
-#: src/arabic_parts.c:3319 src/arabic_parts.c:3345
+#: src/arabic_parts.c:3343 src/arabic_parts.c:3369
 msgid "Failed deleting arabic part!"
 msgstr ""
 
-#: src/arabic_parts.c:3349
+#: src/arabic_parts.c:3373
 msgid "Arabic Part deleted successfully!"
 msgstr ""
 
@@ -2178,11 +2178,11 @@ msgstr ""
 msgid "Regio"
 msgstr ""
 
-#: src/directions.c:5691 src/eclipse.c:969 src/profections.c:163
+#: src/directions.c:5691 src/eclipse.c:976 src/profections.c:163
 msgid "File already exists! Overwrite it?"
 msgstr ""
 
-#: src/directions.c:5695 src/eclipse.c:973 src/profections.c:167
+#: src/directions.c:5695 src/eclipse.c:980 src/profections.c:167
 msgid "Please, choose a name different than"
 msgstr ""
 
@@ -2716,11 +2716,11 @@ msgstr ""
 msgid "Last Eclipse: "
 msgstr ""
 
-#: src/draw-chart.c:4500 src/eclipse.c:525 src/eclipse.c:1047
+#: src/draw-chart.c:4500 src/eclipse.c:525 src/eclipse.c:1054
 msgid "Solar"
 msgstr ""
 
-#: src/draw-chart.c:4500 src/eclipse.c:525 src/eclipse.c:1047
+#: src/draw-chart.c:4500 src/eclipse.c:525 src/eclipse.c:1054
 msgid "Lunar"
 msgstr ""
 
@@ -3807,7 +3807,7 @@ msgstr ""
 msgid " Select a Module or Action "
 msgstr ""
 
-#: src/eclipse.c:260 src/eclipse.c:525 src/eclipse.c:1047 src/eclipse.c:1324
+#: src/eclipse.c:260 src/eclipse.c:525 src/eclipse.c:1054 src/eclipse.c:1331
 #: src/firdaria.c:106 src/hyleg.c:353 src/hyleg.c:354 src/hyleg.c:720
 #: src/hyleg.c:889
 msgid "None"
@@ -3869,11 +3869,11 @@ msgstr ""
 msgid "[SAN]"
 msgstr ""
 
-#: src/eclipse.c:555 src/eclipse.c:1022
+#: src/eclipse.c:555 src/eclipse.c:1029
 msgid "Previous"
 msgstr ""
 
-#: src/eclipse.c:556 src/eclipse.c:1023
+#: src/eclipse.c:556 src/eclipse.c:1030
 msgid "Future"
 msgstr ""
 
@@ -3889,215 +3889,215 @@ msgstr ""
 msgid " Press ESC to return to chart ─ [P] Print to File ─ [ENTER] Details "
 msgstr ""
 
-#: src/eclipse.c:950 src/profections.c:144
+#: src/eclipse.c:957 src/profections.c:144
 msgid "Nothing to Print!"
 msgstr ""
 
-#: src/eclipse.c:950 src/profections.c:144
+#: src/eclipse.c:957 src/profections.c:144
 msgid "No file created!"
 msgstr ""
 
-#: src/eclipse.c:959 src/eclipse.c:974
+#: src/eclipse.c:966 src/eclipse.c:981
 msgid "eclipses_table"
 msgstr ""
 
-#: src/eclipse.c:983
+#: src/eclipse.c:990
 msgid "Error attempting to save eclipses to file!"
 msgstr ""
 
-#: src/eclipse.c:994
+#: src/eclipse.c:1001
 msgid "Category;Subtype;Start_Date_Time_Penumbral;End_Date_Time_Penumbral;Start_Date_Time_Partial;End_Date_Time_Partial;Start_Date_Time_Total;End_Date_Time_Total;Apex_Date_Time_Global;Apex_Date_Time_Local;Magnitude;Obscuration;Zodiacal_Longitude;Main_House;Opposite_House;Local?;Ref"
 msgstr ""
 
-#: src/eclipse.c:1016
+#: src/eclipse.c:1023
 msgid "[SAN] "
 msgstr ""
 
-#: src/eclipse.c:1019
+#: src/eclipse.c:1026
 msgid "[This Chart] "
 msgstr ""
 
-#: src/eclipse.c:1062 src/eclipse.c:1486
+#: src/eclipse.c:1069 src/eclipse.c:1493
 msgid "Yes"
 msgstr ""
 
-#: src/eclipse.c:1062 src/eclipse.c:1486
+#: src/eclipse.c:1069 src/eclipse.c:1493
 msgid "No"
 msgstr ""
 
-#: src/eclipse.c:1074
+#: src/eclipse.c:1081
 msgid "Eclipses File:"
 msgstr ""
 
-#: src/eclipse.c:1272
+#: src/eclipse.c:1279
 msgid " Eclipse Details "
 msgstr ""
 
-#: src/eclipse.c:1293
+#: src/eclipse.c:1300
 msgid " [↓↑|JK]: Scroll │ Q|ESC: Return "
 msgstr ""
 
-#: src/eclipse.c:1311
+#: src/eclipse.c:1318
 msgid "Type:"
 msgstr ""
 
-#: src/eclipse.c:1322
+#: src/eclipse.c:1329
 msgid "Category:"
 msgstr ""
 
-#: src/eclipse.c:1324
+#: src/eclipse.c:1331
 msgid "Eclipse Solar"
 msgstr ""
 
-#: src/eclipse.c:1324
+#: src/eclipse.c:1331
 msgid "Eclipse Lunar"
 msgstr ""
 
-#: src/eclipse.c:1328
+#: src/eclipse.c:1335
 msgid "Subtype:"
 msgstr ""
 
-#: src/eclipse.c:1337
+#: src/eclipse.c:1344
 msgid "Traditional Analysis:"
 msgstr ""
 
-#: src/eclipse.c:1345
+#: src/eclipse.c:1352
 msgid "Zodiacal Longitude:"
 msgstr ""
 
-#: src/eclipse.c:1351
+#: src/eclipse.c:1358
 msgid "House:"
 msgstr ""
 
-#: src/eclipse.c:1357
+#: src/eclipse.c:1364
 #, c-format
 msgid " %s (Sun in %s)"
 msgstr ""
 
-#: src/eclipse.c:1365
+#: src/eclipse.c:1372
 msgid "Caput Draconis (☊)"
 msgstr ""
 
-#: src/eclipse.c:1365
+#: src/eclipse.c:1372
 msgid "Cauda Draconis (☋)"
 msgstr ""
 
-#: src/eclipse.c:1366
+#: src/eclipse.c:1373
 msgid "North"
 msgstr ""
 
-#: src/eclipse.c:1366
+#: src/eclipse.c:1373
 msgid "South"
 msgstr ""
 
-#: src/eclipse.c:1367
+#: src/eclipse.c:1374
 msgid "Applying"
 msgstr ""
 
-#: src/eclipse.c:1367
+#: src/eclipse.c:1374
 msgid "Separative"
 msgstr ""
 
-#: src/eclipse.c:1370
+#: src/eclipse.c:1377
 msgid "Lunar Node:"
 msgstr ""
 
-#: src/eclipse.c:1372
+#: src/eclipse.c:1379
 #, c-format
 msgid " %s at %.2f° (%s)"
 msgstr ""
 
-#: src/eclipse.c:1376
+#: src/eclipse.c:1383
 msgid "Moon's Latitude:"
 msgstr ""
 
-#: src/eclipse.c:1378
+#: src/eclipse.c:1385
 #, c-format
 msgid " %+.2f° (%s of Ecliptic)"
 msgstr ""
 
-#: src/eclipse.c:1382
+#: src/eclipse.c:1389
 msgid "Almuten:"
 msgstr ""
 
-#: src/eclipse.c:1391
+#: src/eclipse.c:1398
 msgid "Chronology:"
 msgstr ""
 
-#: src/eclipse.c:1401
+#: src/eclipse.c:1408
 msgid "Start Date/Time Penumbral:"
 msgstr ""
 
-#: src/eclipse.c:1407
+#: src/eclipse.c:1414
 msgid "End Date/Time Penumbral:"
 msgstr ""
 
-#: src/eclipse.c:1416
+#: src/eclipse.c:1423
 msgid "Start Date/Time Partial:"
 msgstr ""
 
-#: src/eclipse.c:1422
+#: src/eclipse.c:1429
 msgid "End Date/Time Partial:"
 msgstr ""
 
-#: src/eclipse.c:1430
+#: src/eclipse.c:1437
 msgid "Start Date/Time Annular:"
 msgstr ""
 
-#: src/eclipse.c:1430
+#: src/eclipse.c:1437
 msgid "Start Date/Time Total:"
 msgstr ""
 
-#: src/eclipse.c:1431
+#: src/eclipse.c:1438
 msgid "End Date/Time Annular:"
 msgstr ""
 
-#: src/eclipse.c:1431
+#: src/eclipse.c:1438
 msgid "End Date/Time Total:"
 msgstr ""
 
-#: src/eclipse.c:1447
+#: src/eclipse.c:1454
 msgid "Date/Time Apex Global:"
 msgstr ""
 
-#: src/eclipse.c:1454
+#: src/eclipse.c:1461
 msgid "Phenomenon Duration:"
 msgstr ""
 
-#: src/eclipse.c:1460
+#: src/eclipse.c:1467
 msgid "Effects Duration (Ptolemy):"
 msgstr ""
 
-#: src/eclipse.c:1466
+#: src/eclipse.c:1473
 msgid "Scheduled Start:"
 msgstr ""
 
-#: src/eclipse.c:1468
+#: src/eclipse.c:1475
 #, c-format
 msgid " Between %d and %d months after the Eclipse"
 msgstr ""
 
-#: src/eclipse.c:1476
+#: src/eclipse.c:1483
 msgid "Local:"
 msgstr ""
 
-#: src/eclipse.c:1484
+#: src/eclipse.c:1491
 msgid "Visible in the Location?"
 msgstr ""
 
-#: src/eclipse.c:1491
+#: src/eclipse.c:1498
 msgid "Date/Time Apex Local:"
 msgstr ""
 
-#: src/eclipse.c:1497
+#: src/eclipse.c:1504
 msgid "Magnitude:"
 msgstr ""
 
-#: src/eclipse.c:1504
+#: src/eclipse.c:1511
 msgid "Obscuration:"
 msgstr ""
 
-#: src/eclipse.c:1539
+#: src/eclipse.c:1546
 msgid "  [END] - Press 'Q' or ESC to return.\n"
 msgstr ""
 

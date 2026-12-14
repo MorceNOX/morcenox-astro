@@ -98,11 +98,11 @@ const char **get_element_ascii_by_name(char *name) {
 //     wattroff(win, COLOR_PAIR(cor_par) | A_DIM | FLAGS);
     
 //     // Desenha o fundo residual da barra (vazio)
-//     wattron(win, COLOR_PAIR(10) | A_DIM | FLAGS);
+//     wattron(win, COLOR_PAIR(10) | FLAGS);
 //     for (int i = num_blocos; i < max_barra_width; i++) {
 //         wprintw(win, "░");
 //     }
-//     wattroff(win, COLOR_PAIR(10) | A_DIM | A_UNDERLINE);
+//     wattroff(win, COLOR_PAIR(10) | A_UNDERLINE);
 // }
 
 void desenhar_barra_porcentagem(WINDOW *win, int row, int col, float porcentagem, int cor_par, int width) {
@@ -180,11 +180,11 @@ void desenhar_barra_porcentagem(WINDOW *win, int row, int col, float porcentagem
 //     }
 //     // Fundo da barra
 //     wattroff(win, COLOR_PAIR(cor_par) | FLAGS);
-//     wattron(win, COLOR_PAIR(10) | A_DIM | FLAGS);
+//     wattron(win, COLOR_PAIR(10) | FLAGS);
 //     for (int i = num_blocos; i < max_barra_width; i++) {
 //         wprintw(win, "░");
 //     }
-//     wattroff(win, COLOR_PAIR(10) | A_DIM | A_UNDERLINE | FLAGS);
+//     wattroff(win, COLOR_PAIR(10) | A_UNDERLINE | FLAGS);
 // }
 
 void desenhar_barra_temperamento(WINDOW *win, int row, int col, int valor, int total, int cor_par, int width) {
@@ -649,9 +649,9 @@ void display_temperament(PlotObject *plots, AspectMatrix *aspecto_matrix, int fa
     mvwprintw(table_win, 5, 4, _("Cold:  "));
     desenhar_barra_temperamento(table_win, 5, col_bars, score.total_frio, total_eixo_temp, 91, 60);   // Azul
 
-    wattron(table_win, COLOR_PAIR(10) | A_DIM);
+    wattron(table_win, COLOR_PAIR(10));
     mvwprintw(table_win, 7, 4, "────────────────────────────────────────────────────────────────────────────────────");
-    wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(10));
 
     mvwprintw(table_win, 9, 4, _("Moist: "));
     desenhar_barra_temperamento(table_win, 9, col_bars, score.total_umido, total_eixo_moist, 93, 60);  // Ciano/Verde

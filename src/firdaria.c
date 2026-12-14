@@ -245,15 +245,14 @@ void display_firdaria(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
     wattroff(table_win, A_BOLD);
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(table_win) - 4;
 
-    wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 0, col_fechar, "[");
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 
@@ -330,9 +329,9 @@ void display_firdaria(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *
 
 
 
-    wattron(table_win, COLOR_PAIR(10) | A_DIM);
+    wattron(table_win, COLOR_PAIR(10));
     mvwprintw(table_win, 6, 2, "────────────────────────────────────────────────────────────────────────────────────"); 
-    wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(10));
 
     // Colunas Alinhadas da Tabela
     int col_glifo = 6, col_nome = 14, col_inicio = 30, col_fim = 50, col_status = 70;
@@ -343,9 +342,9 @@ void display_firdaria(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *
     mvwprintw(table_win, 7, col_status, _("Status"));
     wattroff(table_win, A_BOLD | COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(10) | A_DIM);
+    wattron(table_win, COLOR_PAIR(10));
     mvwprintw(table_win, 8, 2, "────────────────────────────────────────────────────────────────────────────────────"); 
-    wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(10));
 
     // Rendering dos 7 subperíodos cronológicos
     int row_tabela = 9;
@@ -454,9 +453,9 @@ void display_firdaria(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *
 
         }
 
-        wattron(table_win, COLOR_PAIR(10) | A_DIM);
+        wattron(table_win, COLOR_PAIR(10));
         mvwprintw(table_win, 17, 2, "────────────────────────────────────────────────────────────────────────────────────");
-        wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+        wattroff(table_win, COLOR_PAIR(10));
         wattron(table_win, A_DIM);
         mvwprintw(table_win, 18, 4, _("Interpretation Guide:"));
         mvwprintw(table_win, 19, 6, _("The highlighted subperiod marks the active executor of your current timeline."));

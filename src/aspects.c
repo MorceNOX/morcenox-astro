@@ -549,9 +549,9 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
             
             // Se i >= j, renderiza o bloco nulo/vazio (Triângulo inferior da matriz)
             if (i >= j) {
-                wattron(pad, COLOR_PAIR(10) | A_DIM);
+                wattron(pad, COLOR_PAIR(10));
                 mvwprintw(pad, 1 + 2 * i, 3 + 4 * j, "▓▓▓");
-                wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(pad, COLOR_PAIR(10));
                 continue;
             }
             DeclCell cell = matrix->grid[i][j];
@@ -562,7 +562,7 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
 
             if (cell.has_aspect) {
                 // Exibe o símbolo do aspecto injetado
-                wattron(pad, COLOR_PAIR(cell.color_pair) | A_DIM);
+                wattron(pad, COLOR_PAIR(cell.color_pair));
 
                 if (cell.is_reverse) {
                     wattron(pad, A_REVERSE);
@@ -577,10 +577,10 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
                 }
                 mvwprintw(pad, 1 + 2 * i, 3 + 4 * j, " %s ", cell.symbol);
                 
-                wattroff(pad, COLOR_PAIR(cell.color_pair) | A_DIM);
+                wattroff(pad, COLOR_PAIR(cell.color_pair));
                 
                 // Exibe os minutos/graus residuais exatos do orbe formatado
-                wattron(pad, COLOR_PAIR(10) | A_DIM);
+                wattron(pad, COLOR_PAIR(10));
                 char orbe_str[8];
                 snprintf(orbe_str, 8, "%3.1f", cell.diff);
 
@@ -588,7 +588,7 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
                     wattron(pad, COLOR_PAIR(35));
                 }
                 mvwprintw(pad, 2 + 2 * i, 3 + 4 * j, orbe_str);
-                wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(pad, COLOR_PAIR(10));
 
                 if (cell.is_reverse) {
                     wattroff(pad, A_REVERSE);
@@ -964,9 +964,9 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
             
             // Se i >= j, renderiza o bloco nulo/vazio (Triângulo inferior da matriz)
             //if (i >= j) {
-                // wattron(pad, COLOR_PAIR(10) | A_DIM);
+                // wattron(pad, COLOR_PAIR(10));
                 // mvwprintw(pad, 1 + 2 * i, 3 + 4 * j, "▓▓▓");
-                // wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                // wattroff(pad, COLOR_PAIR(10));
                 // continue;
             //}
             DeclCell cell = matrix->grid[i][j];
@@ -977,7 +977,7 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
 
             if (cell.has_aspect) {
                 // Exibe o símbolo do aspecto injetado
-                wattron(pad, COLOR_PAIR(cell.color_pair) | A_DIM);
+                wattron(pad, COLOR_PAIR(cell.color_pair));
 
                 if (cell.is_reverse) {
                     wattron(pad, A_REVERSE);
@@ -992,10 +992,10 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
                 }
                 mvwprintw(pad, 1 + 2 * i, col_offset + 3 + 4 * j, " %s ", cell.symbol);
                 
-                wattroff(pad, COLOR_PAIR(cell.color_pair) | A_DIM);
+                wattroff(pad, COLOR_PAIR(cell.color_pair));
                 
                 // Exibe os minutos/graus residuais exatos do orbe formatado
-                wattron(pad, COLOR_PAIR(10) | A_DIM);
+                wattron(pad, COLOR_PAIR(10));
                 char orbe_str[8];
                 snprintf(orbe_str, 8, "%3.1f", cell.diff);
 
@@ -1003,7 +1003,7 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
                     wattron(pad, COLOR_PAIR(35));
                 }
                 mvwprintw(pad, 2 + 2 * i, col_offset + 3 + 4 * j, orbe_str);
-                wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(pad, COLOR_PAIR(10));
 
                 if (cell.is_reverse) {
                     wattroff(pad, A_REVERSE);
@@ -1367,9 +1367,9 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
             
             // Se i >= j, renderiza o bloco nulo/vazio (Triângulo inferior da matriz)
             if (i >= j) {
-                wattron(pad, COLOR_PAIR(10) | A_DIM);
+                wattron(pad, COLOR_PAIR(10));
                 mvwprintw(pad, 1 + 2 * i, 3 + 4 * j, "▓▓▓");
-                wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(pad, COLOR_PAIR(10));
                 continue;
             }
 
@@ -1407,7 +1407,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
                 wattroff(pad, COLOR_PAIR(cell.color_pair));
                 
                 // Desenha o valor numérico do ângulo abaixo do símbolo
-                wattron(pad, COLOR_PAIR(10) | A_DIM);
+                wattron(pad, COLOR_PAIR(10));
                 char ag[8];
                 snprintf(ag, 8, "%3.0f", cell.angle);
 
@@ -1415,7 +1415,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
                     wattron(pad, COLOR_PAIR(35));
                 }
                 mvwprintw(pad, 2 + 2 * i, 3 + 4 * j, ag);
-                wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(pad, COLOR_PAIR(10));
 
                 if (cell.is_reverse) {
                     wattroff(pad, A_REVERSE);
@@ -1436,9 +1436,9 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
                 
             }
             // else {
-            //     wattron(pad, COLOR_PAIR(10) | A_DIM);
+            //     wattron(pad, COLOR_PAIR(10));
             //     mvwprintw(pad, 1 + 2 * i, 3 + 4 * j, "░░░"); 
-            //     wattroff(pad, COLOR_PAIR(10) | A_DIM);
+            //     wattroff(pad, COLOR_PAIR(10));
             // }
             row_pad = 3 + 2 * i;
         }
@@ -2035,9 +2035,9 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
             
             // Se i >= j, renderiza o bloco nulo/vazio (Triângulo inferior da matriz)
             //if (i >= j) {
-                // wattron(pad, COLOR_PAIR(10) | A_DIM);
+                // wattron(pad, COLOR_PAIR(10));
                 // mvwprintw(pad, 1 + 2 * i, 3 + 4 * j, "▓▓▓");
-                // wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                // wattroff(pad, COLOR_PAIR(10));
                 // continue;
             //}
             AspectCell cell = matrix->grid[i][j];
@@ -2048,7 +2048,7 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
 
             if (cell.has_aspect) {
                 // Exibe o símbolo do aspecto injetado
-                wattron(pad, COLOR_PAIR(cell.color_pair) | A_DIM);
+                wattron(pad, COLOR_PAIR(cell.color_pair));
 
                 if (cell.is_reverse) {
                     wattron(pad, A_REVERSE);
@@ -2063,10 +2063,10 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
                 }
                 mvwprintw(pad, 1 + 2 * i, col_offset + 3 + 4 * j, " %s ", cell.symbol);
                 
-                wattroff(pad, COLOR_PAIR(cell.color_pair) | A_DIM);
+                wattroff(pad, COLOR_PAIR(cell.color_pair));
                 
                 // Exibe os minutos/graus residuais exatos do orbe formatado
-                wattron(pad, COLOR_PAIR(10) | A_DIM);
+                wattron(pad, COLOR_PAIR(10));
                 char orbe_str[8];
                 snprintf(orbe_str, 8, "%3.1f", cell.angle);
 
@@ -2074,7 +2074,7 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
                     wattron(pad, COLOR_PAIR(35));
                 }
                 mvwprintw(pad, 2 + 2 * i, col_offset + 3 + 4 * j, orbe_str);
-                wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(pad, COLOR_PAIR(10));
 
                 if (cell.is_reverse) {
                     wattroff(pad, A_REVERSE);
@@ -2440,9 +2440,9 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
             
             // Se i >= j, renderiza o bloco nulo/vazio (Triângulo inferior da matriz)
             if (i >= j) {
-                wattron(pad, COLOR_PAIR(10) | A_DIM);
+                wattron(pad, COLOR_PAIR(10));
                 mvwprintw(pad, 1 + 2 * i, 3 + 4 * j, "▓▓▓");
-                wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(pad, COLOR_PAIR(10));
                 continue;
             }
 
@@ -2500,9 +2500,9 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
                 
             }
             else {
-                wattron(pad, COLOR_PAIR(10) | A_DIM);
+                wattron(pad, COLOR_PAIR(10));
                 mvwprintw(pad, 1 + 2 * i, 3 + 4 * j, "░░░"); 
-                wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(pad, COLOR_PAIR(10));
             }
             row_pad = 3 + 2 * i;
         }
@@ -3034,7 +3034,7 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
                 
                 wattroff(pad, COLOR_PAIR(cell.color_pair));
 
-                wattron(pad, COLOR_PAIR(10) | A_DIM);
+                wattron(pad, COLOR_PAIR(10));
                 char ag[8] = "";
                 snprintf(ag, 8, " %5.2f", cell.diff);
 
@@ -3042,7 +3042,7 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
                     wattron(pad, COLOR_PAIR(35));
                 }
                 mvwprintw(pad, 3 + 2 * i, 3 + 7 * index, ag);
-                wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(pad, COLOR_PAIR(10));
 
                 if (cell.is_reverse) {
                     wattroff(pad, A_REVERSE);
@@ -3062,9 +3062,9 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
                                
             }
             else {
-                wattron(pad, COLOR_PAIR(10) | A_DIM);
+                wattron(pad, COLOR_PAIR(10));
                 mvwprintw(pad, 2 + 2 * i, 3 + 7 * index, "░░░░░░"); 
-                wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(pad, COLOR_PAIR(10));
             }
 
             row_pad = 3 + 2 * i;
@@ -3430,9 +3430,9 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
             
             // Se i >= j, renderiza o bloco nulo/vazio (Triângulo inferior da matriz)
             // if (i >= j) {
-            //     wattron(pad, COLOR_PAIR(10) | A_DIM);
+            //     wattron(pad, COLOR_PAIR(10));
             //     mvwprintw(pad, 2 + 2 * i, 3 + 6 * j, "▓▓▓▓▓");
-            //     wattroff(pad, COLOR_PAIR(10) | A_DIM);
+            //     wattroff(pad, COLOR_PAIR(10));
             //     row_pad = 2 + 2 * i + 1;
             //     continue;
             // }
@@ -3468,7 +3468,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
                 if (cell.is_bold) wattroff(pad, A_BOLD); else wattroff(pad, A_DIM);
                 wattroff(pad, COLOR_PAIR(cell.color_pair));
 
-                wattron(pad, COLOR_PAIR(10) | A_DIM);
+                wattron(pad, COLOR_PAIR(10));
                 char ag[8] = "";
                 snprintf(ag, 8, " %5.2f", cell.angle);
 
@@ -3476,7 +3476,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
                     wattron(pad, COLOR_PAIR(35));
                 }
                 mvwprintw(pad, 3 + 2 * i, 3 + 7 * index, ag);
-                wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(pad, COLOR_PAIR(10));
 
                 if (cell.is_reverse) {
                     wattroff(pad, A_REVERSE);
@@ -3496,9 +3496,9 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
                                
             }
             else {
-                wattron(pad, COLOR_PAIR(10) | A_DIM);
+                wattron(pad, COLOR_PAIR(10));
                 mvwprintw(pad, 2 + 2 * i, 3 + 7 * index, "░░░░░░"); 
-                wattroff(pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(pad, COLOR_PAIR(10));
             }
 
             row_pad = 3 + 2 * i;

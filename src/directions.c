@@ -4123,9 +4123,9 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
 
                 wattroff(scroll_pad, par_cor_ativo | atributo_extra);
 
-                wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
+                wattron(scroll_pad, COLOR_PAIR(10));
                 mvwprintw(scroll_pad, row_pad + 1, 0, "──────────────────────────────────────────────────────────────────────────────────────────────────────────────────"); 
-                wattroff(scroll_pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(scroll_pad, COLOR_PAIR(10));
 
                 row_pad += 2;            
             }
@@ -5214,9 +5214,9 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
 
                 wattroff(scroll_pad, par_cor_ativo | atributo_extra);
 
-                wattron(scroll_pad, COLOR_PAIR(10) | A_DIM);
+                wattron(scroll_pad, COLOR_PAIR(10));
                 mvwprintw(scroll_pad, row_pad + 1, 0, "──────────────────────────────────────────────────────────────────────────────────────────────────────────────────"); 
-                wattroff(scroll_pad, COLOR_PAIR(10) | A_DIM);
+                wattroff(scroll_pad, COLOR_PAIR(10));
 
                 row_pad += 2;            
             }            

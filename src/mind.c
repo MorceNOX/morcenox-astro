@@ -211,10 +211,10 @@ void display_natal_mind_analysis(
     mvwprintw(table_win, 2, 4, _("Mental Faculties Status:"));
     wattroff(table_win, A_BOLD);
     
-    wattron(table_win, COLOR_PAIR(10) | A_DIM);
+    wattron(table_win, COLOR_PAIR(10));
     wmove(table_win, 3, 4);
     whline(table_win, ACS_HLINE, table_width - 6);
-    wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(10));
 
     // Mercúrio (Índice 2 fixo no array plots)
     wattron(table_win, COLOR_PAIR(7) | A_BOLD);
@@ -239,10 +239,10 @@ void display_natal_mind_analysis(
     mvwprintw(table_win, 11, 4, _("Primary Governor of the Mind (Almuten of the Mind):"));
     wattroff(table_win, A_BOLD);
     
-    wattron(table_win, COLOR_PAIR(10) | A_DIM);
+    wattron(table_win, COLOR_PAIR(10));
     wmove(table_win, 12, 4);
     whline(table_win, ACS_HLINE, table_width - 6);
-    wattroff(table_win, COLOR_PAIR(10) | A_DIM);
+    wattroff(table_win, COLOR_PAIR(10));
 
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 13, 6, _("Lord of Thought: "));
