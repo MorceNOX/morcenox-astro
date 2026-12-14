@@ -134,7 +134,7 @@ void desenhar_barra_porcentagem(WINDOW *win, int row, int col, float porcentagem
     mvwprintw(win, row, col, "[%6.2f%%] ", porcentagem);
 
     // 1. Blocos inteiros preenchidos
-    wattron(win, COLOR_PAIR(cor_par) | A_DIM | FLAGS);
+    wattron(win, COLOR_PAIR(cor_par) | A_UNDERLINE | A_DIM | FLAGS);
     for (int i = 0; i < blocos_cheios; i++) {
         wprintw(win, "█");
     }
@@ -145,14 +145,15 @@ void desenhar_barra_porcentagem(WINDOW *win, int row, int col, float porcentagem
         wprintw(win, "%s", SUB_BLOCOS[resto_oitavos]);
         colunas_usadas++;
     }
-    wattroff(win, COLOR_PAIR(cor_par) | A_DIM | FLAGS);
+    
 
     // 3. Fundo residual da barra (vazio)
-    wattron(win, COLOR_PAIR(10) | A_UNDERLINE | A_DIM | FLAGS);
+    //wattron(win, A_UNDERLINE);
     for (int i = colunas_usadas; i < max_barra_width; i++) {
-        wprintw(win, "░");
+        wprintw(win, " ");
     }
-    wattroff(win, COLOR_PAIR(10) | A_UNDERLINE | A_DIM | FLAGS);
+    wattroff(win, A_UNDERLINE);
+    wattroff(win, COLOR_PAIR(cor_par) | A_DIM | FLAGS);
 }
 
 
@@ -229,14 +230,16 @@ void desenhar_barra_temperamento(WINDOW *win, int row, int col, int valor, int t
         wprintw(win, "%s", SUB_BLOCOS[resto_oitavos]);
         colunas_usadas++;
     }
+    
+    // 3. Fundo da barra
+    //wattron(win, COLOR_PAIR(10) | A_UNDERLINE | A_DIM | FLAGS);
+    for (int i = colunas_usadas; i < max_barra_width; i++) {
+        //wprintw(win, "░");
+        wprintw(win, " ");
+    }
+    //wattroff(win, COLOR_PAIR(10) | A_UNDERLINE | A_DIM | FLAGS);
     wattroff(win, COLOR_PAIR(cor_par) | A_DIM | A_UNDERLINE | FLAGS);
 
-    // 3. Fundo da barra
-    wattron(win, COLOR_PAIR(10) | A_UNDERLINE | A_DIM | FLAGS);
-    for (int i = colunas_usadas; i < max_barra_width; i++) {
-        wprintw(win, "░");
-    }
-    wattroff(win, COLOR_PAIR(10) | A_UNDERLINE | A_DIM | FLAGS);
 }
 
 
@@ -641,20 +644,20 @@ void display_temperament(PlotObject *plots, AspectMatrix *aspecto_matrix, int fa
     // DESENHO DAS BARRAS GRÁFICAS
     int col_bars = 16;
     mvwprintw(table_win, 3, 4, _("Hot:"));
-    desenhar_barra_temperamento(table_win, 3, col_bars, score.total_quente, total_eixo_temp, 11, 60); // Vermelho/Laranja
+    desenhar_barra_temperamento(table_win, 3, col_bars, score.total_quente, total_eixo_temp, 92, 60); // Vermelho/Laranja
 
     mvwprintw(table_win, 5, 4, _("Cold:  "));
-    desenhar_barra_temperamento(table_win, 5, col_bars, score.total_frio, total_eixo_temp, 8, 60);   // Azul
+    desenhar_barra_temperamento(table_win, 5, col_bars, score.total_frio, total_eixo_temp, 91, 60);   // Azul
 
     wattron(table_win, COLOR_PAIR(10) | A_DIM);
     mvwprintw(table_win, 7, 4, "────────────────────────────────────────────────────────────────────────────────────");
     wattroff(table_win, COLOR_PAIR(10) | A_DIM);
 
     mvwprintw(table_win, 9, 4, _("Moist: "));
-    desenhar_barra_temperamento(table_win, 9, col_bars, score.total_umido, total_eixo_moist, 12, 60);  // Ciano/Verde
+    desenhar_barra_temperamento(table_win, 9, col_bars, score.total_umido, total_eixo_moist, 93, 60);  // Ciano/Verde
 
     mvwprintw(table_win, 11, 4, _("Dry:  "));
-    desenhar_barra_temperamento(table_win, 11, col_bars, score.total_seco, total_eixo_moist, 40, 60);  // Amarelo
+    desenhar_barra_temperamento(table_win, 11, col_bars, score.total_seco, total_eixo_moist, 94, 60);  // Amarelo
 
     wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 13, 4, "────────────────────────────────────────────────────────────────────────────────────");
@@ -679,10 +682,10 @@ void display_temperament(PlotObject *plots, AspectMatrix *aspecto_matrix, int fa
     
     // Preenche o array com os dados e formatações exatas que você definiu
     ItemTemperamento lista[4] = {
-        {SANGUINEO,   "     Sanguine (🜁 Air):", pct_sanguineo, 12},
-        {COLERICO,    "    Choleric (🜂 Fire):", pct_colerico, 11},
-        {FLEUMATICO,  " Phlegmatic (🜄 Water):", pct_fleumatico, 8},
-        {MELANCOLICO, "Melancholic (🜃 Earth):", pct_melancolico, 7}
+        {SANGUINEO,   "     Sanguine (🜁 Air):", pct_sanguineo, 93},
+        {COLERICO,    "    Choleric (🜂 Fire):", pct_colerico, 92},
+        {FLEUMATICO,  " Phlegmatic (🜄 Water):", pct_fleumatico, 91},
+        {MELANCOLICO, "Melancholic (🜃 Earth):", pct_melancolico, 90}
     };
 
     snprintf(lista[0].label, 30, "%s", _("     Sanguine (🜁 Air):"));
