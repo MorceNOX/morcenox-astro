@@ -3993,9 +3993,7 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
         int linhas_reais_pad = qtd_direcoes * 2;
 
         if (qtd_direcoes == 0 || idx_atual_calculo == -1) {
-            wattron(scroll_pad, A_DIM);
             mvwprintw(scroll_pad, row_pad, col_dir, _("No directional contacts available for this specific point."));
-            wattroff(scroll_pad, A_DIM);
         } else {
             for (int i = 0; i < qtd_direcoes; i++) {
                 LinhaDirecao *d = &cronograma[i];
@@ -4135,7 +4133,7 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
         mvwprintw(table_win, table_height - 9, 2, "──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"); 
         wattroff(table_win, COLOR_PAIR(13));
 
-        wattron(table_win, A_DIM | A_ITALIC);
+        wattron(table_win, A_ITALIC);
         if (TIME_KEY < 5) {
             mvwprintw(table_win, table_height - 8, 4, _("Time Key: %s (1° of Equatorial Rotation = %6.4f Years). ε: Dynamic."), get_key_name(TIME_KEY), 1.0 / get_key(TIME_KEY));
         }
@@ -4188,7 +4186,6 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
             mvwprintw(table_win, table_height - 4, 4, _("Use [←/→] Change Target │ [C] Conv [D] Dir [A] All │ [Z] Zod [M] Mund [B] Both"));
         }
         mvwprintw(table_win, table_height - 3, 4, _("Mundane Aspects: [1] (☌ ⚹ □ △ ☍ ∥ ∦ R∥ R∦)    │ [2] (☌ △ ☍ ∥ ∦ R∥ R∦)    │ [3] (☌ □ △ ☍ ∥ ∦ R∥ R∦) │ [4] (☌ ⚹ □ △ ☍ )"));
-        wattroff(table_win, A_DIM);
 
         mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart ─ [P] Print to File"));
 
@@ -5060,9 +5057,7 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
 
 
 
-        wattron(table_win, A_DIM);
         mvwprintw(table_win, 2, table_width - 15, _("[←/→] Signif."));
-        wattroff(table_win, A_DIM);
 
         wattron(table_win, COLOR_PAIR(13));
         mvwprintw(table_win, 4, 2, "──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"); 
@@ -5092,9 +5087,7 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
         int linhas_reais_pad = qtd_direcoes * 2;
 
         if (qtd_direcoes == 0 || idx_atual_calculo == -1) {
-            wattron(scroll_pad, A_DIM);
             mvwprintw(scroll_pad, row_pad, col_dir, _("No directional contacts available for this specific point."));
-            wattroff(scroll_pad, A_DIM);
         } else {
             for (int i = 0; i < qtd_direcoes; i++) {
                 LinhaDirecao *d = &cronograma[i];
@@ -5226,7 +5219,7 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
         mvwprintw(table_win, table_height - 9, 2, "──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"); 
         wattroff(table_win, COLOR_PAIR(13));
 
-        wattron(table_win, A_DIM | A_ITALIC);
+        wattron(table_win, A_ITALIC);
         if (TIME_KEY < 5) {
             mvwprintw(table_win, table_height - 8, 4, _("Time Key: %s (1° of Equatorial Rotation = %6.4f Years). ε: Dynamic."), get_key_name(TIME_KEY), 1.0 / get_key(TIME_KEY));
         }
@@ -5279,7 +5272,6 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
             mvwprintw(table_win, table_height - 4, 4, _("Use [←/→] Change Target │ [C] Conv [D] Dir [A] All │ [Z] Zod [M] Mund [B] Both"));
         }
         mvwprintw(table_win, table_height - 3, 4, _("Mundane Aspects: [1] (☌ ⚹ □ △ ☍ ∥ ∦ R∥ R∦)    │ [2] (☌ △ ☍ ∥ ∦ R∥ R∦)    │ [3] (☌ □ △ ☍ ∥ ∦ R∥ R∦) │ [4] (☌ ⚹ □ △ ☍ )"));
-        wattroff(table_win, A_DIM);
 
         mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart ─ [P] Print to File"));
 

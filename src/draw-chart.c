@@ -4739,9 +4739,9 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
         wattroff(scroll_pad, COLOR_PAIR(data.dignity_color_pair));
 
         // 7. Conformidade de Gênero / Seita / Quadrante
-        if (data.gender_match)   mvwprintw(scroll_pad, row_pad, c_sq, "✔️");
-        if (data.sect_match)     mvwprintw(scroll_pad, row_pad, c_sq + 4, "✔️");
-        if (data.quadrant_match) mvwprintw(scroll_pad, row_pad, c_sq + 8, "✔️");
+        if (data.gender_match)   mvwprintw(scroll_pad, row_pad, c_sq, "✔");
+        if (data.sect_match)     mvwprintw(scroll_pad, row_pad, c_sq + 5, "✔");
+        if (data.quadrant_match) mvwprintw(scroll_pad, row_pad, c_sq + 10, "✔");
 
         // 8. Orientalidade
         if (i > 0 && i < 12 - object_diff) {
