@@ -27,7 +27,7 @@ Features a rich ASCII-art interface, real-motion celestial animation, and offlin
 
 <hr>
 
-![01a-chart-wheel-pres-en](https://github.com/user-attachments/assets/453c06d4-fa62-422c-b1e8-e9c933dd7b46)
+![01-chart-pres-en](https://github.com/user-attachments/assets/fcbac2b7-0b7c-4779-accd-0f630276a932)
 
 <hr>
 
