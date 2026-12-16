@@ -12,7 +12,12 @@
 
 **Tu compañero astrológico avanzado y basado en la interfaz de línea de comandos.**
 
-[¡Licencia: GPL v3!](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0) [¡Idioma: C!](https://img.shields.io/badge/Language-C-blue.svg)](https://en.wikipedia.org/wiki/C_(programming_language)) [¡Plataforma: Terminal!](https://img.shields.io/badge/Platform-Terminal-lightgrey.svg)](https://en.wikipedia.org/wiki/Terminal) [¡Publicación en GitHub!](https://img.shields.io/github/v/release/MorceNOX/morcenox-astro?logo=github&label=Release)](https://github.com/MorceNOX/morcenox-astro/releases) [¡Compilación y publicación de paquetes universales para Linux!](https://github.com/MorceNOX/morcenox-astro/actions/workflows/release.yml/badge.svg)](https://github.com/MorceNOX/morcenox-astro/actions/workflows/release.yml) [¡Estado de la compilación con Copr!](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/package/MorceNOX-Astro/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/package/MorceNOX-Astro/)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Language: C](https://img.shields.io/badge/Language-C-blue.svg)](https://en.wikipedia.org/wiki/C_(programming_language))
+[![Platform: Terminal](https://img.shields.io/badge/Platform-Terminal-lightgrey.svg)](https://en.wikipedia.org/wiki/Terminal)
+[![GitHub Release](https://img.shields.io/github/v/release/MorceNOX/morcenox-astro?logo=github&label=Release)](https://github.com/MorceNOX/morcenox-astro/releases)
+[![Build & Publish Universal Linux Packages](https://github.com/MorceNOX/morcenox-astro/actions/workflows/release.yml/badge.svg)](https://github.com/MorceNOX/morcenox-astro/actions/workflows/release.yml)
+[![Copr build status](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/package/MorceNOX-Astro/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/package/MorceNOX-Astro/)
 
 ¡Una aplicación de astrología tradicional que funciona en tu terminal! Calcula tu carta natal o visualiza rápidamente la carta del momento actual. Consulta la tabla de horas planetarias para elegir el mejor momento para una actividad, explora el análisis de tu carácter y temperamento, navega por eventos pasados y futuros en una tabla de Direcciones Primarias, y mucho más.
 
@@ -22,7 +27,7 @@ Cuenta con una interfaz gráfica elaborada en formato ASCII-art, animaciones cel
 
 <hr>
 
-![Rueda de cartas astrológicas preservada](https://github.com/user-attachments/assets/453c06d4-fa62-422c-b1e8-e9c933dd7b46)
+![01-chart-pres-es](https://github.com/user-attachments/assets/03a82fe6-da3e-4f13-b913-4e9f24c4e68d)
 
 <hr>
 
