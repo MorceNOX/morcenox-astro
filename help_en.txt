@@ -40,7 +40,7 @@ Press Q or ESC to return to the main menu.
 
 ♐  Sagittarius
 
-♑  Capricors
+♑  Capricorn
 
 ♒  Aquarius
 
@@ -114,13 +114,13 @@ a  Applying Aspect
 
 s  Separative Aspect 
 
-∥  Paralell
+∥  Parallel
 
-∦  Contra-Paralell
+∦  Contra-Parallel
 
-R∥  Rapt-Paralell
+R∥  Rapt-Parallel
 
-R∦  Rapt-Contra-Paralell
+R∦  Rapt-Contra-Parallel
 
 
 
@@ -215,7 +215,7 @@ Press Q or ESC to return to the main menu.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
         
-    • M  - Menu Actions
+    • M  - Actions Menu
     
     • F1 or i - Data Info 
        
@@ -231,11 +231,11 @@ Press Q or ESC to return to the main menu.
         
     • F3 or x - Aspects
     
-        - F3 - Parallel & Contra-parallel Aspects
+        - F3 - Parallel & Contra-Parallel Aspects
         
         - F4 - Aspects by Sign
         
-        - F5 - Antisia Aspects Matrix Grid 
+        - F5 - Antiscia Aspects Matrix Grid 
         
         - F6 - Contrantiscia Aspects Matrix Grid 
         
@@ -253,7 +253,7 @@ Press Q or ESC to return to the main menu.
     
         i - Almuten Figuris Interpretation 
     
-    • F8 - Native's Temperament
+    • F8 - The Native's Temperament
     
         i - Temperament Interpretation 
     
@@ -263,15 +263,15 @@ Press Q or ESC to return to the main menu.
     
     • F12 - Firdaria
     
-    • F13 (shift+F1) or 1 - Vital Chronocrators (Hyleg & Alcochoden)
+    • F13 (shift + F1) or 1 - Vital Chronocrators (Hyleg & Alcochoden)
     
-    • F14 (shift+F2) or 2 - Anareta (Destructor of Life)
+    • F14 (shift + F2) or 2 - Anareta (Destructor of Life)
     
-    • F15 (shift+F3) or 3 - Primary Directions
+    • F15 (shift + F3) or 3 - Primary Directions
     
-    • F16 (shift+F4) or 4 - Primary Directions to Arabic Parts
+    • F16 (shift + F4) or 4 - Primary Directions to Arabic Parts
     
-    • F17 (shift+F5) or 5 - Arabic Parts
+    • F17 (shift + F5) or 5 - Arabic Parts
     
        e - Edit the Selected Part
        
@@ -281,9 +281,9 @@ Press Q or ESC to return to the main menu.
        
        x - Aspects of the Planets to the Arabic Parts
     
-    • F18 (shift+F6) or 6 - Mind Analysis
+    • F18 (shift + F6) or 6 - Mind Analysis
     
-    • F19 (shift+F7) or 7 - Solar Return Chart
+    • F19 (shift + F7) or 7 - Solar Return Chart
     
         C - Radix Confrontation: Solar Return Integration
         
@@ -291,11 +291,11 @@ Press Q or ESC to return to the main menu.
         
         P - Arabic Parts Solar Return Radix Confrontation
         
-        O - Activation of the Solar Return Fixed Stars & Verification in the Radical Chart
+        O - Activation of the Fixed Stars in Solar Return & Verification in the Radical Chart
         
-    • F20 (shift+F8) or 8 - Planetary Energy Profile
+    • F20 (shift + F8) or 8 - Planetary Energy Profile
     
-    • F21 (shift+F9) or F - Heliacal Phases & Visibility of Fixed Stars
+    • F21 (shift + F9) or F - Heliacal Phases & Visibility of Fixed Stars
     
     • 9 - Fixed Stars Parans
     
@@ -341,11 +341,11 @@ Press Q or ESC to return to the main menu.
     
     • R - Reset Zoom and Pan
     
-    • D - Display Decans
+    • D - Display the Decans overlay in the Chart Wheel
     
-    • B - Display Terms (bounds)
+    • B - Display the Terms overlay in the Chart Wheel
     
-    • H - Display House Boundaries
+    • H - Display the House Boundaries overlay in the Chart Wheel
     
     • Q or ESC - Back to Main Menu 
     
@@ -387,11 +387,11 @@ Press Q or ESC to return to the main menu.
 This application is designed to be your astrological companion.
 Here, you can calculate and visualize astrological charts, view the current transit chart, and access tables and panels to assist you in deep analysis and full horoscope interpretation.
 
-You can zoom in and out the charts, pan them across the screen, and use animation mode to visualize the past and future movements of planets and other celestial objects. You can even control the pace of the animation! 
+You can zoom in and out the chart wheel, pan it across the screen, and use animation mode to visualize the past and future movements of planets and other celestial objects. You can even control the pace of the animation! 
 
 Navigation is handled entirely by the mouse, the arrow keys, function keys, menus and intuitive shortcuts — all within your terminal.
 
-The modules provide charts, tables and panels, accessible via function and numerical keys, which contains all the data you need to make good interpretations and also predictions.
+The modules provide charts, tables and panels, accessible via function and numerical keys, which contain all the data you need to make good interpretations and also predictions.
 
 The texts are direct and objective, yet as complete as possible to guide you throughout the charts and tables. Color coding is also used everywhere to help you quickly interpret the significance of the data.
 
@@ -417,7 +417,7 @@ From version v1.50.0 onwards you can interact with Fixed Stars. There is a corre
 
 This application is developed in C, utilizing the ncurses library for visual elements and the Swiss Ephemeris for astronomical calculations. This ensures a fast, solid, and accurate system that is precise and visually appealing, even within a terminal environment.
 
-For accurate charts and tables, all astronomical calculations concerned to the positions of the planets and bodies are performed based on the topocentric system, taking into account the coordinates and the elevation of the location for the loaded map. This accounts for lunar diurnal parallax (up to ~1°), ensures complete self-consistency in the Pre-Natal Syzygy (casting a chart for the exact syzygy timestamp places the Sun and Moon at the exact same degree or opposition) and strict accuracy in Primary Directions involving the Moon, in accordance with classical astronomical methodology.
+For accurate charts and tables, all astronomical calculations concerned to the positions of the planets and bodies are performed based on the topocentric system, taking into account the coordinates and the elevation of the location for the loaded map. This takes account for lunar diurnal parallax (up to ~1°), ensures complete self-consistency in the Pre-Natal Syzygy (casting a chart for the exact syzygy timestamp places the Sun and Moon at the exact same degree or opposition) and strict accuracy in Primary Directions involving the Moon, in accordance with classical astronomical methodology.
 
 All data is stored in an SQLite database provided by this application.
 
@@ -490,10 +490,10 @@ Define the parameters for chart generation. This allows you to create Natal Char
 
 The selection boxes appear in the following sequence:
 
-1. Date (set year, month, and day using the arrow keys).
+1. Date (to set year, month, and day using the arrow keys).
    For historical charts, the program automatically determines — based on the date and location — whether a given date falls under the Gregorian or the Julian calendar. Some websites, books, or manuals containing historical astrological charts often convert Julian dates into the Gregorian calendar. To ensure the chart is calculated correctly, prioritize sources that provide the original Julian date, and avoid using converted dates.
 
-2. Time (set hour, minute, and second using arrow keys). This must be the local time, the time in effect in the birthday place and not the universal time.
+2. Time (to set hour, minute, and second using arrow keys). This must be the local time, the time in effect in the birthday place and not the universal time.
 
 3. The gender of the native; or neuter for non personal charts.
 
@@ -613,7 +613,7 @@ You can set:
      Modify the orb value for all planets, luminaries and the lunar nodes used in aspect calculations. Note: We do not use "orb by aspect"; each planet has a fixed orb applied to all its aspects.
     
    • orb for Parallel Aspects: 
-     Specific orb values can be set for parallel and contra-parallel aspects.
+     Specific orb values can be set for Parallel and contra-Parallel aspects.
      
     • orb for Aspects with Antiscia & Contrantiscia: 
      Specific orb values can be set for Aspects with Antiscia & Contrantiscia.
@@ -637,7 +637,7 @@ You can set:
      You can choose "yes" or "no" to include the Antiscion and Contra-antiscion of the base promissors—namely the planets, lunar nodes, and the Part of Fortune—in the list of promissors, along with their respective aspects.
    
    • Fixed Stars as Promissors in Primary Directions:
-     This option allows you to enable or disable the directions of the fixed stars as promissors. If enabled, the significators will be directed alo to the most relevant fixed stars by conjunction, opposition, parallel and rapt-parallel, excluiding other longitudinal aspects. 
+     This option allows you to enable or disable the directions of the fixed stars as promissors. If enabled, the significators will be directed alo to the most relevant fixed stars by conjunction, opposition, Parallel and rapt-Parallel, excluiding other longitudinal aspects. 
 
    • Primary Direction Arc Calculation Method:
      Choose between:
@@ -818,7 +818,7 @@ To easily differentiate celestial bodies, the chart uses color coding:
       - Mars is displayed in red, 
       - Jupiter is displayed in dark green, and  
       - Saturn is displayed in green,
-      - North and South Node are displayed in grey.
+      - North and South Node are displayed in brown.
     
    • The 3 Modern Planets (Uranus, Neptune, and Pluto) are displayed each one in a different shade of magenta.
     
@@ -889,7 +889,7 @@ Press Q or ESC to return to the main menu.
 • The Available Modules, the Tables and Panels:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Function keys F1 to F9 and F12, F13 to F21, numerals from 0 to 9, and the letters i, x, s, v, f, c, t, o & y load the following modules that calculate and create tables, panels and reports when the respective key is pressed in the Chart Wheel screen. 
+Function keys F1 to F9 and F12, F13 to F21, numerals from 0 to 9, and the letters i, x, s, v, f, c, t, o, e & y load the following modules that calculate and create tables, panels and reports when the respective key is pressed in the Chart Wheel screen. 
 
 The keys are shortcuts, but you can also access the modules by pressing [M] in the Chart Wheel screen and choose the desired one with the arrow keys and [ENTER].
 
@@ -1140,31 +1140,19 @@ Press Q or ESC to return to the main menu.
 • The Strength of The Planets (F4 in the Dignities Table)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Here we show the score of each planet in their essential and 
-accidental dignities, as well as the strength of each one 
-according to the score and the weigh attributed by the planet's 
-relevance.
+Here we show the score of each planet in their essential and accidental dignities, as well as the strength of each one according to the score and the weigh attributed by the planet's relevance.
 
 The calculation is performed in three steps:
 
-    1. Sum of the essential and accidental dignities, attributing
-       a weigh of 70% for the essential and 30% for the 
-       accidental dignities scores;
+    1. Sum of the essential and accidental dignities, attributing a weigh of 70% for the essential and 30% for the accidental dignities scores;
         
-    2. Normalization of the weighted sum taking into account a
-       minimum and a maximum reference values;
+    2. Normalization of the weighted sum taking into account a minimum and a maximum reference values;
        
-    3. Appliying the planetary weigh according to their 
-       relevance and dividing by ten to get usefull and
-       tangible values as the final strength.
+    3. Appliying the planetary weigh according to their relevance and dividing by ten to get usefull and tangible values as the final strength.
        
-So, we get relevant values to measure and evaluate a planet's
-capacity.
+So, we get relevant values to measure and evaluate a planet's capacity.
 
-Of course this calculation is only valid to have a glimpsed of the 
-overall dignity or debility of a planet. It is an auxiliary tool. 
-The use of the dignities tables and considering each dignity or 
-debility is crucial to make a better and complete interpretation.
+Of course this calculation is only valid to have a glimpsed of the overall dignity or debility of a planet. It is an auxiliary tool. The use of the dignities tables and considering each dignity or debility is crucial to make a better and complete interpretation.
 
 Use [↓↑] to scroll the table.
 
@@ -1192,23 +1180,16 @@ Press Q or ESC to return to the main menu.
 10
 
 • Planetary Energy Profile (F5 in the Dignities Table) 
-  or F20 (Shift+F8) or 8
+  or F20 (shift + F8) or 8
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Here we show the strength of each planet according to the scores of
-essential and accidental dignities and the weigh attributed for the 
-planets by their relevance.
+Here we show the strength of each planet according to the scores of essential and accidental dignities and the weigh attributed for the planets by their relevance.
 
-You can see the bars indicating the strength of the planets and 
-visually identify their force and relevance in the chart.
+You can see the bars indicating the strength of the planets and visually identify their force and relevance in the chart.
 
-This visual information (the bar chart) is extremely useful for 
-assessing a planet's capacity and conditions to successfully carry 
-out — or not — the actions assigned to it.
+This visual information (the bar chart) is extremely useful for assessing a planet's capacity and conditions to successfully carry out — or not — the actions assigned to it.
 
-The calculated strength of the planets is also taken into account 
-in measuring the relevance of the planets of the Solar Return
-when confrontating with the Radix Chart.
+The calculated strength of the planets is also taken into account in measuring the relevance of the planets of the Solar Return when confrontating with the Radix Chart.
 
 Use [↓↑] to scroll the table.
 
@@ -1254,7 +1235,7 @@ Note 1: You can control the planetary orb in the "Settings" menu.
 
 Note 2: Although they are not physical objects, tradition lectures recomend that the lunar nodes orb be the same as the Moon orb.
 
-You can press F3 again to see the Declination Aspects (parallel & contra-parallel).
+You can press F3 again to see the Declination Aspects (Parallel & contra-Parallel).
 
 You can also hit F4 in this aspect table to see the Aspects by Sign, F5 to open the Aspects with Antiscia table and F6 for Aspects with Contrantiscia.
 
@@ -1266,15 +1247,15 @@ Use [↓↑] to scroll the table.
 • Parallel & Contra-Parallel - F3 in the Aspects Table
 ───────────────────────────────────────────────────────────────────
 
-Shows Parallel and Contra-parallel aspects, which are vital for estimating the strength of the relationship between bodies. 
+Shows Parallel and Contra-Parallel aspects, which are vital for estimating the strength of the relationship between bodies. 
 
-The relationship between bodies is strengthened (for good or evil) by parallel or contra-parallel aspects. 
+The relationship between bodies is strengthened (for good or evil) by Parallel or contra-Parallel aspects. 
 
 The planetary orb is not considered here; a default orb of 1.5° is set for both.
 
 Right under the aspect symbol the angular difference is displayed in degrees.
 
-Color coding indicates the quality of the aspect: Blue (favorable: parallel), or red (unfavorable: contra-parallel).
+Color coding indicates the quality of the aspect: Blue (favorable: Parallel), or red (unfavorable: contra-Parallel).
 
 For very exact aspects (≤ 10% of the orb for declination aspects), the aspect symbol appears highlighted in the table.
 
@@ -1520,7 +1501,7 @@ Press Q or ESC to return to the main menu.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 16
 
-• Native's Temperament (F8)
+• The Native's Temperament (F8)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Shows the temperament of the native calculated according to the Ascendant, the Moon and the Sun positions and aspects, as well as the Lord of the Chart.
@@ -1548,7 +1529,7 @@ The temperament is the sum of the primitive qualities of these elements together
     
     Summing these properties reveals the native's dominant temperament; ties are possible.
     
-    The program displays a chart showing the classification of each temperament—that is, the proportion of each temperament within the native's final temperament value.
+    The program displays a chart showing the classification of each temperament — that is, the proportion of each temperament within the native's final temperament value.
 
 
 
@@ -1632,20 +1613,9 @@ The anaretic subperiod will be indicated as a trigger zone.
 
 The Firdaria's calculated regent and sub-regent will be confrontated with the Solar Return's data automatically in the Solar Return module.
 
-Note: When opening the Firdaria's module you will be 
-      asked for the age and this age is a floating point number 
-      whose decimal part is important to find the correct 
-      Firdaria's sub-period regent, as the Firdaria sub-regents 
-      may be one or another depending on the selected 
-      fractionary age. 
-      The program will always present the calculated age for the 
-      current date and time, with its current fractioned part, 
-      bearing in mind the exact Firdaria's calculation.
-      You are free to change the age's value as you wish, which
-      must be usefull for consulting previous or future
-      periiods of time. For current moment's analysis you 
-      should use the calculated age, as it is presented by 
-      default by this program as the first option.
+Note: When opening the Firdaria's module you will be asked for the age and this age is a floating point number whose decimal part is important to find the correct Firdaria's sub-period regent, as the Firdaria sub-regents may be one or another depending on the selected fractionary age.
+The program will always present the calculated age for the current date and time, with its current fractioned part, bearing in mind the exact Firdaria's calculation.
+You are free to change the age's value as you wish, which must be usefull for consulting previous or future periiods of time. For current moment's analysis you should use the calculated age, as it is presented by default by this program as the first option.
 
 
 
@@ -1670,33 +1640,22 @@ Press Q or ESC to return to the main menu.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 19
 
-• Vital Chronocrators: Hyleg & Alcochoden (F13) (Shift+F1) or 1
+• Vital Chronocrators: Hyleg & Alcochoden (F13) (shift + F1) or 1
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Shows the Hyleg (the giver of life) and the Alcochoden 
-(the giver of years) as well as the native's probable years 
-of life.
+Shows the Hyleg (the giver of life) and the Alcochoden (the giver of years) as well as the native's probable years of life.
 
-The Hyleg (Giver of Life) and Alcochoden (Giver of Years) form the 
-foundation of traditional longevity and constitutional vitality 
-analysis, as structured by Ptolemy, Ibn Ezra, and Guido Bonatti.
+The Hyleg (Giver of Life) and Alcochoden (Giver of Years) form the foundation of traditional longevity and constitutional vitality analysis, as structured by Ptolemy, Ibn Ezra, and Guido Bonatti.
 
     • Hyleg:
-      Hyleg is the planet with more vital force in the chart 
-      elected according to criteria based primary on the chart's 
-      sect and the house placing. 
+      Hyleg is the planet with more vital force in the chart elected according to criteria based primary on the chart's sect and the house placing. 
 
-        The elected point acts as the primary geometric focus for 
-        physical shields and the terminal target for time projection 
-        techniques (Primary Directions).
+        The elected point acts as the primary geometric focus for physical shields and the terminal target for time projection techniques (Primary Directions).
         
     • Alcochoden:
-      The planet that aspects the Hyleg and holds the highest 
-      essential dignities at that exact degree is elected the 
-      Alcochoden. 
+      The planet that aspects the Hyleg and holds the highest essential dignities at that exact degree is elected the Alcochoden. 
       
-        It grants a baseline number of years according to 
-        its quadrant strength (corporeal position in houses)
+        It grants a baseline number of years according to its quadrant strength (corporeal position in houses)
 
 
 
@@ -1721,23 +1680,16 @@ Press Q or ESC to return to the main menu.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 20
 
-• Vital Threats: The Anareta (F14) (Shift+F2) or 2
+• Vital Threats: The Anareta (F14) (shift + F2) or 2
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Shows a panel indicating which planets are the vital threats for 
-the native's life.
+Shows a panel indicating which planets are the vital threats for the native's life.
 
-While the Hileg represents vital force, the Anareta and the Lord 
-of the 8th House map the geometric and circumstantial nature of 
-physical risk.
+While the Hileg represents vital force, the Anareta and the Lord of the 8th House map the geometric and circumstantial nature of physical risk.
 
-It is important to consider the role of the Anareta which 
-is the executor and the Dominus Mortiis, the 8th house ruler,
-which can be the cause of the threats, and specifically the 
-native's death.
+It is important to consider the role of the Anareta which is the executor and the Dominus Mortiis, the 8th house ruler, which can be the cause of the threats, and specifically the native's death.
 
-All prediction modules in this program use this information to 
-generate alerts.
+All prediction modules in this program use this information to generate alerts.
 
 
 
@@ -1762,7 +1714,7 @@ Press Q or ESC to return to the main menu.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 21
 
-• Primary Directions (F15) (Shift+F3) or 3
+• Primary Directions (F15) (shift + F3) or 3
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Options include viewing primary directions for the following points—known as Significators: the Hyleg, the Sun, the Moon, the Part of Fortune, the Prenatal Syzygy (SAN), the Ascendant, the Midheaven, the planets Mercury, Venus, Mars, Jupiter, and Saturn, the Descendant, the IC, the North and South Lunar Nodes, and modern planets if they are being used. The house cusps are also available as significators.
@@ -1865,7 +1817,7 @@ Press [P] to print (export) directions to .csv file.
 
 
 
-• Primary Directions of the Arabic Parts (F16) (Shift+F4) or 4
+• Primary Directions of the Arabic Parts (F16) (shift + F4) or 4
 ───────────────────────────────────────────────────────────────────
 
 Identical to the previous module, but here we calculate and display the directions only for the Arabic Parts of your collection, since they are active in the chart.
@@ -1912,50 +1864,30 @@ Press Q or ESC to return to the main menu.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 22
 
-• Arabic Parts (F17) (Shift+F5) or 5
+• Arabic Parts (F17) (shift + F5) or 5
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Scrolls through your registered arabic parts, according to the 
-current chart's gender and sect.
+Scrolls through your registered arabic parts, according to the current chart's gender and sect.
 
-If your chart is for a Male person, the Female Parts will not 
-be displayed in the list and in the other modules concerning 
-to arabic parts.
+If your chart is for a Male person, the Female Parts will not be displayed in the list and in the other modules concerning to arabic parts.
 
-Some parts have 2 distinct formulae for diurnal and for nocturnal
-charts. So, when loading this module, the formulae will follow 
-the chart's sect.
+Some parts have 2 distinct formulae for diurnal and for nocturnal charts. So, when loading this module, the formulae will follow the chart's sect.
 
-You can add a new arabic part by pressing [a] or [i], edit by
-pressing [e], and delete by pressing [d].
+You can add a new arabic part by pressing [a] or [i], edit by pressing [e], and delete by pressing [d].
 
-The table shows the arabic parts, their positions, the ruler by
-domicile, the link of the part and a brief explanation.
+The table shows the arabic parts, their positions, the ruler by domicile, the link of the part and a brief explanation.
 
-The link refers to the area of life (houses) or the forces 
-envolved (planets) with them. 
+The link refers to the area of life (houses) or the forces envolved (planets) with them. 
 
-Basically, when the link is a planet, it will be the one which 
-is the significator or the trigger for the arabic part and the 
-area of life is the house which refers to the main subject of the 
-part. You can select a planet or a house for the link which is
-to be analysed altogether with the part.
+Basically, when the link is a planet, it will be the one which is the significator or the trigger for the arabic part and the area of life is the house which refers to the main subject of the part. You can select a planet or a house for the link which is to be analysed altogether with the part.
 
-When adding or editing, you have to select the Personal Point, 
-the Significator and the Trigger for the diurnal and nocturnal
-formulae, as well as the gender related to the part, if 
-applicable. You may also write its brief description.
+When adding or editing, you have to select the Personal Point, the Significator and the Trigger for the diurnal and nocturnal formulae, as well as the gender related to the part, if applicable. You may also write its brief description.
 
-To edit the name or the description, press [ENTER] and type 
-the desired text. Press [ENTER] again to stop.
+To edit the name or the description, press [ENTER] and type the desired text. Press [ENTER] again to stop.
 
-The formulae use each one the 3 above mentioned fields which
-are edited by pressing [← / →]. The [TAB] key switches the 
-field horizontally and, [↓↑], vertically.
+The formulae use each one the 3 above mentioned fields which are edited by pressing [← / →]. The [TAB] key switches the field horizontally and, [↓↑], vertically.
 
-After adding and/or editing your parts, you can see the main 
-aspects which the parts are envolved with the planets by
-pressing [x] or [F3] in the arabic parts table screen. 
+After adding and/or editing your parts, you can see the main aspects which the parts are envolved with the planets by pressing [x] or [F3] in the arabic parts table screen. 
 
 Use [↓↑] to scroll the table.
 
@@ -1965,18 +1897,11 @@ Use [↓↑] to scroll the table.
 • Aspects of the Arabic Parts - Press [x] in Arabic Parts Table
 ───────────────────────────────────────────────────────────────────
 
-Shows a table grid with the aspects between the planets and the 
-Arabic Parts which are active in the Chart.
+Shows a table grid with the aspects between the planets and the Arabic Parts which are active in the Chart.
 
-The shortcuts open the aspect table on which you can navigate 
-by pressing [← / →] to see more aspects to another group of 
-parts, if the table width is not enough to list all 
-registered parts.
+The shortcuts open the aspect table on which you can navigate by pressing [← / →] to see more aspects to another group of parts, if the table width is not enough to list all registered parts.
 
-The aspects table shows the 3 first letters of the Arabic Parts
-name. So, when adding new parts make sure to differentiate their
-initial letters in order to make them easy to recognize in the 
-title line.
+The aspects table shows the 3 first letters of the Arabic Parts name. So, when adding new parts make sure to differentiate their initial letters in order to make them easy to recognize in the title line.
 
 Use [←/→] to see aspects with more parts if existing.
 
@@ -2003,21 +1928,14 @@ Press Q or ESC to return to the main menu.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 23
 
-• Natal Mind & Psychological Analysis (F18) (Shift+F6) or 6
+• Natal Mind & Psychological Analysis (F18) (shift + F6) or 6
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-This panel shows the native's mind characteristics and the 
-mind's governor.
+This panel shows the native's mind characteristics and the mind's governor.
 
-This module evaluates the native's rational intellect, emotional 
-stability, and core psychological disposition based on Strict 
-Traditional Astrology (Hellenistic and Medieval methodology, 
-drawing from Ptolemy and Bonatti).
+This module evaluates the native's rational intellect, emotional stability, and core psychological disposition based on Strict Traditional Astrology (Hellenistic and Medieval methodology, drawing from Ptolemy and Bonatti).
 
-Unlike modern approaches, the traditional system analyzes the 
-structure of the rational mind (the Intellect) and the irrational 
-mind (the Emotional Soul) by tracking their natural significators, 
-elemental dignity, and planetary governance.
+Unlike modern approaches, the traditional system analyzes the structure of the rational mind (the Intellect) and the irrational mind (the Emotional Soul) by tracking their natural significators, elemental dignity, and planetary governance.
 
 
 
@@ -2047,60 +1965,28 @@ Press Q or ESC to return to the main menu.
 1. Core Architectural Engine
 
     • Exact Astronomical Return: 
-      The module uses a native Swiss 
-      Ephemeris algorithm to locate the exact Julian Day in 
-      Universal Time (UTC) when the transiting Sun returns to the 
-      precise ecliptic longitude of the birth blueprint.
+      The module uses a native Swiss Ephemeris algorithm to locate the exact Julian Day in Universal Time (UTC) when the transiting Sun returns to the precise ecliptic longitude of the birth blueprint.
       
     • Relocation & Domification: 
-      The mathematical instant of the 
-      return is absolute and independent of the user's location. 
-      However, house cusps and spatial orientations are dynamic. 
-      The system tracks whether the anniversary occurs at the 
-      birth coordinates or a relocated city, computing the local 
-      Ascendant (ASC), Midheaven (MC), and 12 house cusps. 
+      The mathematical instant of the return is absolute and independent of the user's location. However, house cusps and spatial orientations are dynamic. 
+      The system tracks whether the anniversary occurs at the birth coordinates or a relocated city, computing the local Ascendant (ASC), Midheaven (MC), and 12 house cusps. 
       
-      Note: Some astrologers use always the same birthday city for 
-      the Solar Return's chart, but some of them consider the 
-      relocated city. So the program will present the birthday
-      city as default and will give you the option to select 
-      another one. It is by your choice.
+      Note: Some astrologers use always the same birthday city for the Solar Return's chart, but some of them consider the relocated city. So the program will present the birthday city as default and will give you the option to select another one. It is by your choice.
       
     • Temporal Synchronization: 
-      Time variables are strictly 
-      unified using double-precision floats (double) to prevent 
-      truncation bugs. Age-related chronocrators (Firdaria 
-      sub-periods and Profections) are aligned by feeding the 
-      decimal life-fraction into the engines, 
-      ensuring absolute continuity across windows.
+      Time variables are strictly unified using double-precision floats (double) to prevent truncation bugs. Age-related chronocrators (Firdaria sub-periods and Profections) are aligned by feeding the decimal life-fraction into the engines, ensuring absolute continuity across windows.
       
-      Note: When opening the Solar Return's chart you will be 
-      asked for the age and this age is a floating point number 
-      whose decimal values doesn't make difference for the 
-      new solar return's chart per se, but it is important to 
-      make a good confrontation with the Firdaria's sub-period 
-      regent, as the Firdaria regents may be one or another 
-      depending on the selected fractionary age. 
-      The program will always present the calculated age for the 
-      current date and time, with its current fractioned part, 
-      bearing in mind the exact Firdaria's confrontation.
-      You are free to change the age's value as you wish, which
-      must be usefull for consulting previous or future
-      periods of time. For current moment's confrontation you 
-      should use the calculated age, as it is presented by 
-      default by this program as the first option.
+      Note: When opening the Solar Return's chart you will be asked for the age and this age is a floating point number whose decimal values doesn't make difference for the new solar return's chart per se, but it is important to make a good confrontation with the Firdaria's sub-period regent, as the Firdaria regents may be one or another depending on the selected fractionary age. 
+      The program will always present the calculated age for the current date and time, with its current fractioned part, bearing in mind the exact Firdaria's confrontation.
+      You are free to change the age's value as you wish, which must be usefull for consulting previous or future periods of time. For current moment's confrontation you should use the calculated age, as it is presented by default by this program as the first option.
       
-    • The Solar Return's Chart will be presented in a different
-      color than the Radical Chart to make it easier to identify.
+    • The Solar Return's Chart will be presented in a different color than the Radical Chart to make it easier to identify.
 
 
 
 2. Traditional Preditctive Framework (Radix Confrontation)
 
-The module prevents isolated, generic annual predictions by 
-executing a traditional hierarchical cross-examination between 
-the Solar Return and the Birth Chart (Radix) through seven 
-distinct checkpoints:
+The module prevents isolated, generic annual predictions by executing a traditional hierarchical cross-examination between the Solar Return and the Birth Chart (Radix) through seven distinct checkpoints:
    
    • [CHECK I] Annual Lord of the Year (Almuten Figuris): 
      Identifies the planet commanding the annual chart based on essential and accidental dignities computed for the return moment. Its raw operational strength is filtered against its root Natal Dignity Score, showing whether its annual promises will manifest smoothly (strong radix) or through heavy evolutionary hurdles (weak radix).
@@ -2152,10 +2038,7 @@ distinct checkpoints:
         • Functional Weighting: 
           The narrative dynamically adjusts based on the transiting planet's nature. A transiting Saturn or Mars conjunct a natal point triggers structural friction or sudden expenditure of energy, while a transiting Jupiter injects cosmic protection and expansion into that sector—ensuring the user can easily distinguish between high-stress years and structural growth windows.
           
-In the Solar Return Chart the prediction modules are not available,
-as well as the Temperament, Mind Analysis and Primary Motivation, 
-because these calculations are relevant only for Natal (Radix) 
-Charts.
+In the Solar Return Chart the prediction modules are not available, as well as the Temperament, Mind Analysis and Primary Motivation, because these calculations are relevant only for Natal (Radix) Charts.
 
 
 
@@ -2183,14 +2066,9 @@ Press Q or ESC to return to the main menu.
 • Arabic Parts Solar Return Radix Confrontation: 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
 
-This module lists the available Arabic Parts (according to the 
-gender & sect configurations) and crosses each one with the 
-Natal (Radix) Chart, showing the Radical Corresponding House for 
-the calculated positions.
+This module lists the available Arabic Parts (according to the gender & sect configurations) and crosses each one with the Natal (Radix) Chart, showing the Radical Corresponding House for the calculated positions.
 
-This can help you delineating corresponding topics using the 
-respective part or parts for the selected revolution year and
-the impact over the Radical Chart.
+This can help you delineating corresponding topics using the respective part or parts for the selected revolution year and the impact over the Radical Chart.
 
 
 
@@ -2218,15 +2096,11 @@ Press Q or ESC to return to the main menu.
 • Primary Motivation Module: 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
 
-This module creates a report containing the Native's Primary 
-Motivation which is calculated based on the Ascendant and its
-ruler.
+This module creates a report containing the Native's Primary Motivation which is calculated based on the Ascendant and its ruler.
 
-The Ascendant's sign gives the core of the motivation, but it can
-be emphasized or mitigated according to the dispositor's sign.
+The Ascendant's sign gives the core of the motivation, but it can be emphasized or mitigated according to the dispositor's sign.
 
-The House of the dispositor indicates the area of life which the 
-motivation is applied or pointed to.
+The House of the dispositor indicates the area of life which the motivation is applied or pointed to.
 
 
 
@@ -2277,7 +2151,7 @@ Module Features and Displays
 	• Displays longitudinal conjunctions with orbs adjusted according to the brightness (magnitude) of each star, ranging from 1°00' to 2°30'.
 	  The conjunction symbol will be displayed in the color according to the star polarity: Red for Malefic, Green for Benefic, and Magenta for Mixed.
 
-	• Calculates parallels and contra-parallels of declination, indicating alignments on the equatorial plane.
+	• Calculates Parallels and contra-Parallels of declination, indicating alignments on the equatorial plane.
 	  In this window, the names of the stars are displayed in colors, according to their respective polarities.
 
 	• Provides the Ptolemaic temperament for each star (e.g., Mars/Jupiter, Saturn/Venus) to guide interpretation.

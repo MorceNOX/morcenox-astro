@@ -2493,13 +2493,13 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
 
 
         mvprintw(LINES - 4, max_x - 41, _(" Action: F1..F12, 0..9, I,X,L,V,S,F,Y,E "));
-        mvprintw(LINES - 3, max_x - 35, _(" Houses: H | Terms: B | Decans: D "));
-        mvprintw(LINES - 2, max_x - 28, "%s%.4f",_("      Aspect Ratio: "), aspect_ratio);
+        mvprintw(LINES - 3, max_x - 38, _(" Houses: H | Terms: B | Decans: D "));
+        mvprintw(LINES - 2, max_x - 32, "%s%.4f",_("      Aspect Ratio: "), aspect_ratio);
 
         if (animated) {
             attron(A_BLINK);
         }
-        mvprintw(LINES - 1, max_x - 37, "%s", (animated) ? _("▶️  Running") : _("⏸️  Stopped"));
+        mvprintw(LINES - 1, max_x - 48, "%s", (animated) ? _("▶️  Running") : _("⏸️  Stopped"));
 
         if (animated) {
             attroff(A_BLINK);
@@ -2510,7 +2510,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
         mvprintw(LINES - 1, 1, "%s: %d/%d/%d %02d:%02d:%02d %s, %s", _("Time"), local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, _("Local"), str_dow(local_time->tm_wday));
         attroff(A_BOLD);
     }
-    mvprintw(LINES - 1, max_x - 25, "%s: %5d s", _("Speed Animation"), anim_interval);
+    mvprintw(LINES - 1, max_x - 31, "%s: %5d s", _("Speed Animation"), anim_interval);
 
     if (zoom_factor <= 1.5) {
         attron(A_BOLD);
@@ -3910,7 +3910,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
         }
         if (dig[i].row.under_assistance) { 
             wattron(scroll_pad, COLOR_PAIR(8)); 
-            mvwprintw(scroll_pad, row_pad, cond_x, "Assist "); cond_x += 7; 
+            mvwprintw(scroll_pad, row_pad, cond_x, _("Assist ")); cond_x += 7; 
             wattroff(scroll_pad, COLOR_PAIR(8));
         }
         if (i < 7) {
@@ -4410,7 +4410,7 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 15, 2, _("Sidereal Time: "));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 15, 17, "%s", st);
+    mvwprintw(table_win, 15, 19, "%s", st);
     wattron(table_win, A_BOLD);
 
     char ob[16];
@@ -4419,7 +4419,7 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 17, 2, _("Obliquity of Ecliptic:"));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 17, 28, "%s", ob);
+    mvwprintw(table_win, 17, 32, "%s", ob);
     
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 7, 55, _("Sunrise:"));
@@ -4434,7 +4434,7 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 9, 55, _("Next Sunrise:"));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 9, 72, "%s %s", next_sunrise_time, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
+    mvwprintw(table_win, 9, 78, "%s %s", next_sunrise_time, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
 
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 10, 55, _("Local Apparent Solar Time:"));
@@ -4640,6 +4640,7 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
     mvwprintw(table_win, 2, 109, _("Dom/Ex"));
     wattroff(table_win, COLOR_PAIR(8) | A_BOLD);        
 
+    wattron(table_win, A_BOLD);
     mvwprintw(table_win, 2, 117, _("Mut.Rec"));
     wattroff(table_win, A_BOLD);
 
@@ -6023,7 +6024,7 @@ void display_hours(int week_day, double *hours, int planetary_hour, double dayti
         wattroff(table_win, COLOR_PAIR(7) | A_BOLD);
     }
     
-    mvwprintw(table_win, table_height - 2, table_width - 50, _("        Press [i] to Open Interpretation Window"));
+    mvwprintw(table_win, table_height - 2, table_width - 55, _("        Press [i] to Open Interpretation Window"));
     mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart | [i] for interpretation."));
     
     // Refresh the window
@@ -6849,7 +6850,7 @@ void display_rising_times(PlotObject *plots, double tz_offset, int tipo_time) {
     const char *title = _(" Rising, Setting, Culmination & Anti-Culmination Times ");
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
-    mvwprintw(table_win, 2, 4, _("       Rising                    Setting                   Culmination          Anti-Culminatin         Time zone: %s"), (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
+    mvwprintw(table_win, 2, 4, _("       Rising                    Setting                   Culmination          Anti-Culmination        Time zone: %s"), (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
     mvwprintw(table_win, 3, 3, "────────────────────────────────────────────────────────────────────────────────────────────────────"); 
     wattroff(table_win, A_BOLD);
 
@@ -7794,8 +7795,8 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(5, 21, COLOR_BACK_1_SIGN); // azul
         init_pair(45, 21, COLOR_BACK_2_SIGN); // azul
 
-        init_pair(65, 199, COLOR_BACK_1_SIGN); // magenta
-        init_pair(66, 199, COLOR_BACK_2_SIGN); // magenta
+        init_pair(65, 21, COLOR_BACK_1_SIGN); // blue
+        init_pair(66, 21, COLOR_BACK_2_SIGN); // blue
 
         
         
@@ -7843,14 +7844,14 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(74, 22, COLOR_BACK_1); // verde
         init_pair(75, 22, COLOR_BACK_2); // verde
 
-        init_pair(76, 28, COLOR_BACK_1); // grey
-        init_pair(77, 28, COLOR_BACK_2); // grey
+        init_pair(76, 28, COLOR_BACK_1); // green sat
+        init_pair(77, 28, COLOR_BACK_2); // green sat
 
         init_pair(78, 54, COLOR_BACK_1); // purple
         init_pair(79, 54, COLOR_BACK_2); // purple
 
-        init_pair(85, 241, COLOR_BACK_1); // grey
-        init_pair(86, 241, COLOR_BACK_2); // grey
+        init_pair(85, 94, COLOR_BACK_1); // brown node
+        init_pair(86, 94, COLOR_BACK_2); // brown node
 
         init_pair(84, 53, TABLE_BKGD);
 

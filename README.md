@@ -7,6 +7,7 @@
 <p align="right">
   <a href="README.md"><img src="https://flagcdn.com/w40/gb.png" width="25" alt="English"></a>
   <a href="README-pt.md"><img src="https://flagcdn.com/w40/br.png" width="25" alt="Português"></a>
+  <a href="README-es.md"><img src="https://flagcdn.com/w40/es.png" width="25" alt="Español"></a>
 </p>
 
 **Your advanced, terminal-based astrological companion.**
@@ -59,7 +60,7 @@ Features a rich ASCII-art interface, real-motion celestial animation, and offlin
 * **Extensive Help:** You can read in a proper window about any part of the program just by selecting a topic.
 
 ### 🌎 Multilingual Support
-* MorceNOX™ ASTRO is available entirely in **English** and **Brazilian Portuguese** in the same version. You just need to select the language by the Settings menu.
+* MorceNOX™ ASTRO is available entirely in **English**, in **Brazilian Portuguese**, and in **Spanish** in the same version. You just need to select the language by the Settings menu.
 
 ## 🛠 Technical Stack
 

@@ -575,8 +575,10 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                                      strcmp(p->name, "Espírito") == 0 ||
                                      strcmp(p->name, "Parte do Espírito") == 0 || 
                                      strcmp(p->name, "Parte da Fortuna") == 0 ||
+                                     strcmp(p->name, "Parte de la Fortuna") == 0 ||
                                      strcmp(p->name, "Lot of Fortune") == 0 || 
                                      strcmp(p->name, "Lot of Spirit") == 0 || 
+                                     strcmp(p->name, "Parte del Espíritu") == 0 ||
                                      strcmp(p->name, "Lot do Espírito") == 0 || 
                                      strcmp(p->name, "Lot da Fortuna") == 0 ||
                                      strcmp(p->name, "Fortuna") == 0 ||
@@ -1958,11 +1960,11 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
 
         // 1. Part Name
         wattron(win, A_BOLD);
-        mvwprintw(win, 2, 4, _("Part Name: "));
+        mvwprintw(win, 2, 4, _("         Part Name: "));
         wattroff(win, A_BOLD);
 
         if (campo_atual == 0) wattron(win, COLOR_PAIR(28) | A_REVERSE);
-        mvwprintw(win, 2, 17, " %-32s ", f_name);
+        mvwprintw(win, 2, 24, " %-32s ", f_name);
         wattroff(win, campo_atual == 0 ? (COLOR_PAIR(28) | A_REVERSE) : 0);
 
         // 2. Gender Scope

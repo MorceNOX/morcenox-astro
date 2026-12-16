@@ -1406,7 +1406,9 @@ Press Q ou ESC para retornar ao menu principal.
 
 
 • Módulo de Direções Primárias
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+(ESTA SEÇÃO PRECISA SER ATUALIZAADA! POR FAVOR, VERIFIQUE A SEÇÃO CORRESPONDENTE NO MÓDULO DE AJUDA!)
+
  
 1. Motor Matemático Central
 

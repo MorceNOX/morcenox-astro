@@ -315,7 +315,7 @@ int disparar_revolucao_solar(double julian_day, char *chart_name, double *cusps_
     double lat = 0.0, lon = 0.0, elev = 0.0;
     
     
-    if (!show_confirm_yesno(CITY, _("Keep the same city"))) {    
+    if (!show_confirm_yesno(CITY, _("Keep the same city of birth?"))) {    
         if (!load_city_coordinates(cidade_retorno, country_retorno, state_retorno, county_retorno, tz_iana_retorno, &tz_offset_retorno, &lat, &lon, &elev)) {
             return -1;
         }

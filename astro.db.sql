@@ -368249,7 +368249,8 @@ INSERT INTO "houses" ("id","latin_title","title","position","latitude","longitud
 INSERT INTO "key_type" ("id","name") VALUES (1,'Static'),
  (2,'Dynamic');
 INSERT INTO "languages" ("cod","name") VALUES ('en','English'),
- ('pt','Portuguese');
+ ('pt','Português'),
+ ('es','Español');
 INSERT INTO "mode" ("id","name","description") VALUES (1,'Cardinal','Impulsiveness, initiative, dynamism, objectivity, impatience'),
  (2,'Fixed','Firmness, stability, security, stubbornness, caution, rigidity'),
  (3,'Mutable','Vivacidade, adaptação, curiosidade, dispersão');
@@ -368468,5 +368469,5 @@ CREATE INDEX idx_country ON cities (country);
 CREATE INDEX idx_country_state ON cities (country, state COLLATE GLOBAL_SEM_ACENTO);
 CREATE INDEX idx_planet_by_symbol ON planets (symbol);
 CREATE INDEX idx_sign_by_symbol ON signs (symbol);
-PRAGMA user_version = 4;
+PRAGMA user_version = 5;
 COMMIT;

@@ -31,7 +31,7 @@
 
 
 
-#define CURRENT_DB_SCHEMA_VERSION 4
+#define CURRENT_DB_SCHEMA_VERSION 5
 
 
 
