@@ -16,7 +16,7 @@
 # along with this program.  If not, see <https://gnu.org>.
 #
 #
-VERSION = 1.61.0
+VERSION = 1.61.1
 
 # Variáveis de compilação (Precisão estrita e depuração ativadas)
 CC       = gcc
@@ -188,7 +188,7 @@ install: all
 	@if [ -f ".env" ]; then install -m 644 .env $(DESTDIR)$(DATADIR)/default.env; fi
 	@if [ -f "$(DB_SQL)" ]; then install -m 644 $(DB_SQL) $(DESTDIR)$(DATADIR)/$(DB_SQL); fi
 
-	@cp -f help_en.txt help_pt.txt topics_en.txt topics_pt.txt $(DESTDIR)$(DATADIR)/ 2>/dev/null || true
+	@cp -f help_en.txt help_pt.txt help_es.txt topics_en.txt topics_pt.txt topics_es.txt $(DESTDIR)$(DATADIR)/ 2>/dev/null || true
 
 	@if [ -d "ephe" ]; then \
 		cp -r ephe $(DESTDIR)$(DATADIR)/; \
@@ -257,8 +257,8 @@ package: all translate
 
 	@if [ -f ".env" ]; then cp .env $(PKG_DIR)/assets/ ; fi
 	@if [ -f "$(DB_SQL)" ]; then cp $(DB_SQL) $(PKG_DIR)/assets/ ; fi
-	@cp help_en.txt help_pt.txt $(PKG_DIR)/assets/ 2>/dev/null || true
-	@cp topics_en.txt topics_pt.txt $(PKG_DIR)/assets/ 2>/dev/null || true
+	@cp help_en.txt help_pt.txt help_es.txt $(PKG_DIR)/assets/ 2>/dev/null || true
+	@cp topics_en.txt topics_pt.txt topics_es.txt $(PKG_DIR)/assets/ 2>/dev/null || true
 	@if [ -d "ephe" ]; then cp -r ephe $(PKG_DIR)/assets/ ; fi
 	@if [ -d "database" ]; then cp -r database $(PKG_DIR)/assets/ ; fi
 	@if [ -d "migrations" ]; then cp -r migrations $(PKG_DIR)/assets/ ; fi
