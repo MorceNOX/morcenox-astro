@@ -538,8 +538,8 @@ void ensure_user_environment(const char *config_dir) {
     }
 
     // Copia os arquivos de Ajuda e Tópicos Técnicos
-    const char *text_files[] = {"help_en.txt", "topics_en.txt", "help_pt.txt", "topics_pt.txt"};
-    for (int i = 0; i < 4; i++) {
+    const char *text_files[] = {"help_en.txt", "topics_en.txt", "help_pt.txt", "topics_pt.txt", "help_es.txt", "topics_es.txt"};
+    for (int i = 0; i < 6; i++) {
         if (resolve_asset_path(text_files[i], src_path, sizeof(src_path))) {
             snprintf(dst_path, sizeof(dst_path), "%s/%s", config_dir, text_files[i]);
             update_symlink_asset(src_path, dst_path);
