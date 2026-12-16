@@ -27,7 +27,7 @@ Possui uma interface rica em arte ASCII, animação celestial em tempo real e ca
 
 <hr>
 
-![01a-chart-wheel-pres-pt](https://github.com/user-attachments/assets/b870d782-d304-494d-8e29-92ebaf78e526)
+![01-chart-pres-pt](https://github.com/user-attachments/assets/d0e6417e-c292-46b3-bd33-9da4b438bd9b)
 
 <hr>
 
