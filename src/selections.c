@@ -9968,7 +9968,7 @@ int set_chart_name(char *name, size_t max_length) {
     return 1;
 }
 
-#define MAX_LINHA_TAM 512
+#define MAX_LINHA_TAM 4096
 
 
 int *get_topics_grep(char ***lines, int *line_count, char *file) {
@@ -10376,7 +10376,7 @@ int select_topic(char *file, int max_width) {
                                 }
                                 
                                 // Pausa curta (em microssegundos) para controlar a velocidade da rolagem
-                                napms(125); 
+                                napms(80); 
 
                                 // Verifica se há um novo evento de mouse indicando o RELEASE
                                 int ch_check = wgetch(win);
@@ -10449,7 +10449,7 @@ int select_topic(char *file, int max_width) {
                                     break; // Chegou ao fim do arquivo
                                 }
                                 
-                                napms(125); // Velocidade da rolagem (80 milissegundos)
+                                napms(80); // Velocidade da rolagem (80 milissegundos)
 
                                 int ch_check = wgetch(win);
                                 if (ch_check == KEY_MOUSE) {
@@ -11369,7 +11369,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                 }
                                 
                                 // Pausa curta (em microssegundos) para controlar a velocidade da rolagem
-                                napms(125); 
+                                napms(80); 
 
                                 // Verifica se há um novo evento de mouse indicando o RELEASE
                                 int ch_check = wgetch(country_win);
@@ -11455,7 +11455,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                     break; // Chegou ao fim do arquivo
                                 }
                                 
-                                napms(125); // Velocidade da rolagem (80 milissegundos)
+                                napms(80); // Velocidade da rolagem (80 milissegundos)
 
                                 int ch_check = wgetch(country_win);
                                 if (ch_check == KEY_MOUSE) {
@@ -12023,7 +12023,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                 }
                                 
                                 // Pausa curta (em microssegundos) para controlar a velocidade da rolagem
-                                napms(125); 
+                                napms(80); 
 
                                 // Verifica se há um novo evento de mouse indicando o RELEASE
                                 int ch_check = wgetch(city_win);
@@ -12135,7 +12135,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                     break; // Chegou ao fim do arquivo
                                 }
                                 
-                                napms(125); // Velocidade da rolagem (80 milissegundos)
+                                napms(80); // Velocidade da rolagem (80 milissegundos)
 
                                 int ch_check = wgetch(city_win);
                                 if (ch_check == KEY_MOUSE) {

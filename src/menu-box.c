@@ -3731,7 +3731,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
     wattroff(help_win, A_BOLD);
 
     mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
-    mouseinterval(200);
+    mouseinterval(225);
 
     drag_and_drop_on();
 
@@ -3858,6 +3858,10 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                         doupdate();
                                     }
                                     free(url_detectada); // Libera a memória alocada pela busca
+
+                                    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+                                    mouseinterval(225);
+                                    drag_and_drop_on();
                                     break; // Para o processamento do mouse aqui
 
                                 }
@@ -3916,7 +3920,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                 }
                                 
                                 // Pausa curta (em microssegundos) para controlar a velocidade da rolagem
-                                napms(125); 
+                                napms(40); 
 
                                 // Verifica se há um novo evento de mouse indicando o RELEASE
                                 int ch_check = wgetch(help_win);
@@ -3930,6 +3934,29 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                 }
                             }
                             nodelay(help_win, FALSE); // Restaura o modo bloqueante original
+                        }
+                        else if (event.bstate & BUTTON1_CLICKED) {
+                            nodelay(help_win, TRUE);
+                            if (start_line > 0) {
+                                start_line--; // Rola 1 por 1 ou 2 por 2 enquanto pressionado
+                                
+                                // Atualiza a tela para o usuário ver o texto subindo em tempo real
+                                werase(txt_win);
+                                int display_lines = 0;
+                                for (int i = start_line; i < line_count && display_lines < max_lines; i++) {
+                                    if (help_lines[i]) {
+                                        if (strstr(help_lines[i], "•") != NULL) wattron(txt_win, A_BOLD);
+                                        mvwprintw(txt_win, display_lines, 0, "%s", help_lines[i]);
+                                        if (strstr(help_lines[i], "•") != NULL) wattroff(txt_win, A_BOLD);
+                                        display_lines++;
+                                    }
+                                }
+                                desenhar_scrollbar(help_win, start_line, line_count, max_lines, 1);
+                                wnoutrefresh(help_win);
+                                wnoutrefresh(txt_win);
+                                doupdate();
+                            }
+                            nodelay(help_win, FALSE);                            
                         }
                     }
                     
@@ -3960,7 +3987,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                     break; // Chegou ao fim do arquivo
                                 }
                                 
-                                napms(125); // Velocidade da rolagem (80 milissegundos)
+                                napms(40); // Velocidade da rolagem (80 milissegundos)
 
                                 int ch_check = wgetch(help_win);
                                 if (ch_check == KEY_MOUSE) {
@@ -3973,6 +4000,28 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                 }
                             }
                             nodelay(help_win, FALSE);
+                        }
+                        else if (event.bstate & BUTTON1_CLICKED) {
+                            nodelay(help_win, TRUE);
+                            if (start_line < line_count - max_lines) {
+                                start_line++;
+                                
+                                werase(txt_win);
+                                int display_lines = 0;
+                                for (int i = start_line; i < line_count && display_lines < max_lines; i++) {
+                                    if (help_lines[i]) {
+                                        if (strstr(help_lines[i], "•") != NULL) wattron(txt_win, A_BOLD);
+                                        mvwprintw(txt_win, display_lines, 0, "%s", help_lines[i]);
+                                        if (strstr(help_lines[i], "•") != NULL) wattroff(txt_win, A_BOLD);
+                                        display_lines++;
+                                    }
+                                }
+                                desenhar_scrollbar(help_win, start_line, line_count, max_lines, 1);
+                                wnoutrefresh(help_win);
+                                wnoutrefresh(txt_win);
+                                doupdate();
+                            }
+                            nodelay(help_win, FALSE);                          
                         }
                     }
                   
