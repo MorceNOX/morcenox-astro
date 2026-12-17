@@ -4109,7 +4109,7 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
 
                 wattron(scroll_pad, par_cor_ativo | atributo_extra);
 
-                mvwprintw(scroll_pad, row_pad, col_idade, "%8.4f y", d->idade_evento);
+                mvwprintw(scroll_pad, row_pad, col_idade, _("%8.4f y"), d->idade_evento);
                 mvwprintw(scroll_pad, row_pad, col_ano, "%4d.", d->ano_calendario);
                 mvwprintw(scroll_pad, row_pad, col_mes, "%02d.", d->mes_calendario);
                 mvwprintw(scroll_pad, row_pad, col_dia, "%02d", d->dia_calendario);

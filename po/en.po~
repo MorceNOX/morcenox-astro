@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 12:42-0300\n"
+"POT-Creation-Date: 2026-12-17 17:07-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -2097,6 +2097,11 @@ msgstr ""
 msgid "No directional contacts available for this specific point."
 msgstr ""
 
+#: src/directions.c:4112 src/directions.c:5198
+#, c-format
+msgid "%8.4f y"
+msgstr ""
+
 #: src/directions.c:4119 src/directions.c:5205 src/directions.c:5751
 msgid "Direct"
 msgstr ""
@@ -2207,11 +2212,6 @@ msgstr "Press [ESC] to cancel"
 #, fuzzy
 msgid " Primary Directions to Arabic Parts "
 msgstr "Location: "
-
-#: src/directions.c:5198
-#, c-format
-msgid "%8.4f y"
-msgstr ""
 
 #: src/directions.c:5662
 msgid "Topo"
@@ -2370,12 +2370,6 @@ msgstr ""
 #: src/draw-chart.c:1626 src/draw-chart.c:7836
 msgid "Vertex"
 msgstr ""
-
-#: src/draw-chart.c:2614 src/draw-chart.c:2712 src/fixed_stars.c:601
-#: src/fixed_stars.c:686
-#, fuzzy
-msgid "Time"
-msgstr " Time "
 
 #: src/draw-chart.c:2614 src/draw-chart.c:2651 src/draw-chart.c:4627
 #: src/draw-chart.c:4701 src/lunar.c:217
@@ -2711,7 +2705,7 @@ msgid "Radix Chart"
 msgstr "Load Chart"
 
 #: src/draw-chart.c:4587
-msgid "Pre-Natal Syzygy Chart"
+msgid "Previous Syzygy Chart"
 msgstr ""
 
 #: src/draw-chart.c:4595
@@ -4716,6 +4710,11 @@ msgstr "Saturn orb"
 #, fuzzy
 msgid "Star Angle"
 msgstr "Chart saved!"
+
+#: src/fixed_stars.c:601 src/fixed_stars.c:686
+#, fuzzy
+msgid "Time"
+msgstr " Time "
 
 #: src/fixed_stars.c:602 src/fixed_stars.c:650 src/fixed_stars.c:687
 #: src/solar_return.c:2179

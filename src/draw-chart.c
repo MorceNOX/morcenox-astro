@@ -2049,8 +2049,8 @@ void draw_cusps_space(int object_count,
     double imin = (fmod(cusps[1], 30.0) < 15.0) ? -75.0 : -105.0;
     double imax = imin + 360.0;
 
-    for (double radius = 6.0 * current_scale; radius < 15.0 * current_scale; radius += 0.25) {   
-        for (double i = imin; i < imax; i += 0.5) {
+    for (double radius = 5.8 * current_scale; radius < 15.5 * current_scale; radius += 0.25) {   
+        for (double i = imin; i < imax; i += 0.25) {
             double angle = i * PI / 180.0;
             int y = (int)(display_center_y + radius * sin(angle));
             int x = (int)(display_center_x + aspect_ratio * radius * cos(angle));
@@ -2611,7 +2611,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     
     if (zoom_factor <= 1.5) {
         attron(A_BOLD);
-        mvprintw(1, 1, "%s: %d/%d/%d %02d:%02d:%02d %s%s, %s", _("Time"), local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
+        mvprintw(1, 1, "%02d/%02d/%04d %02d:%02d:%02d %s%s, %s", local_time->tm_mday, local_time->tm_mon + 1, local_time->tm_year + 1900, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
         attroff(A_BOLD);
 
         if (tipo_chart == RADIX) {
@@ -2648,7 +2648,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
 
         Hora hs = get_fmt_hour(sanHour);
         
-        mvprintw(2, max_x - 42, "%s %s %d/%d/%d %02d:%02d:%02d %s%s", _("Syzygy"), plots[P_SAN - object_diff].object, sanYear, sanMon, sanDay, hs.hora, hs.min, hs.sec, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
+        mvprintw(2, max_x - 42, "%s %s %02d/%02d/%04d %02d:%02d:%02d %s%s", _("Syzygy"), plots[P_SAN - object_diff].object, sanDay, sanMon, sanYear, hs.hora, hs.min, hs.sec, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
         mvprintw(3, max_x - 35, "%s: %s", _("Moon Phase"), phase);
         mvprintw(5, max_x - 35, "%s %s(%d)/%s(%d): %s / %s", _("Planetary"), (MAPA_DIURNO_CIVIL)?_("Day"):_("Night"), week_day, _("Hour"), planetary_hour, planet_regent_symbols[get_hour_regent(week_day - 1, (MAPA_DIURNO_CIVIL)?0:12)], planet_regent_symbols[get_hour_regent(week_day - 1, planetary_hour - 1)]);
         
@@ -2694,7 +2694,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
         mvwprintw(stdscr, 0, col_fechar - 19, "MorceNOX™ ASTRO");
         wattroff(stdscr, COLOR_PAIR(60) | COLOR_PAIR(61) | COLOR_PAIR(96) | A_ITALIC);
 
-        mvprintw(LINES - 4, max_x - 40, _(" Action: F1..F12, 0..9, I,X,L,V,S,F,Y,E,Z "));
+        mvprintw(LINES - 4, max_x - 42, _(" Action: F1..F12, 0..9, I,X,L,V,S,F,Y,E,Z "));
         mvprintw(LINES - 3, max_x - 38, _(" Houses: H | Terms: B | Decans: D "));
         mvprintw(LINES - 2, max_x - 32, "%s%.4f",_("      Aspect Ratio: "), aspect_ratio);
 
@@ -2709,7 +2709,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     }
     else {
         attron(A_BOLD);
-        mvprintw(LINES - 1, 1, "%s: %d/%d/%d %02d:%02d:%02d %s, %s", _("Time"), local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, _("Local"), str_dow(local_time->tm_wday));
+        mvprintw(LINES - 1, 1, "%02d/%02d/%04d %02d:%02d:%02d %s%s, %s", local_time->tm_mday, local_time->tm_mon + 1, local_time->tm_year + 1900, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
         attroff(A_BOLD);
     }
     mvprintw(LINES - 1, max_x - 31, "%s: %5d s", _("Speed Animation"), anim_interval);
@@ -2793,7 +2793,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     //draw_circle_filled(display_center_y + 1, display_center_x + 2 * current_scale, 20, aspect_ratio, current_scale, L"▒▒");
     draw_circle_points(display_center_y + 3, display_center_x + 2 * current_scale, 18, aspect_ratio, current_scale, L"▒▒▒▒▒");
     draw_circle_points(display_center_y + 2, display_center_x + 2 * current_scale, 19, aspect_ratio, current_scale, L"▒▒▒▒");
-    draw_circle_points(display_center_y + 1, display_center_x + 2 * current_scale, 20, aspect_ratio, current_scale, L"▒▒▒▒");
+    draw_circle_points(display_center_y + 1, display_center_x + 1 * current_scale, 20, aspect_ratio, current_scale, L"▒▒▒▒");
     if (mapa_retorno) attroff(COLOR_PAIR(56));
     else attroff(COLOR_PAIR(55));
 
@@ -4624,7 +4624,7 @@ void display_table_data(TipoChart tipo_chart, double jd, struct tm *local_time, 
     mvwprintw_direita(table_win, 15, 15, _("Date/Time: "));
     //mvwprintw(table_win, 15, 2, _("Time: "));
     wattroff(table_win, A_BOLD);
-    wprintw(table_win, "%d/%d/%d %02d:%02d:%02d %s%s, %s", local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
+    wprintw(table_win, "%02d/%02d/%04d %02d:%02d:%02d %s%s, %s", local_time->tm_mday, local_time->tm_mon + 1, local_time->tm_year + 1900, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
     wattron(table_win, A_BOLD);
     mvwprintw_direita(table_win, 16, 15, _("Julian Day: "));
     //mvwprintw(table_win, 16, 2, _("Julian Day: "));
@@ -4698,7 +4698,7 @@ void display_table_data(TipoChart tipo_chart, double jd, struct tm *local_time, 
     mvwprintw_direita(table_win, 15, 83, _("Syzygy Date/Time: "));
     wattroff(table_win, A_BOLD);
 
-    wprintw(table_win, "%s %04d/%02d/%02d %02d:%02d:%02d %s%s", plots[P_SAN - object_diff].object, sanYear, sanMon, sanDay, san_h, san_min, san_seconds, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
+    wprintw(table_win, "%s %02d/%02d/%04d %02d:%02d:%02d %s%s", plots[P_SAN - object_diff].object, sanDay, sanMon, sanYear, san_h, san_min, san_seconds, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
     
     wattron(table_win, A_BOLD);
     mvwprintw_direita(table_win, 16, 83, _("Syzygy Julian Day: "));
