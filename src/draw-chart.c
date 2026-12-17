@@ -74,7 +74,7 @@
 //static double para_graus(double radianos) { return radianos * 180.0 / M_PI; }
 
 
-#define X_GAP 2
+#define X_GAP 4
 
 #define PH_SOL 0
 #define PH_VENUS 1
@@ -1134,7 +1134,8 @@ void draw_circle_filled(int center_y, int center_x, float radius,
             
             for (int x_offset = -x_offset_limit; x_offset <= x_offset_limit; x_offset++) {
                 int x = center_x + x_offset;
-                if (x >= 0 && x < COLS) {
+                if (y >= 0 && y < LINES && x >= 0 && x < COLS - X_GAP) {
+                //if (x >= 0 && x < COLS) {
                     mvaddwstr(y, x, character);
                 }
             }
@@ -1221,7 +1222,7 @@ void draw_circle_points_delay(int center_y, int center_x, float radius,
         int y = (int)(center_y + r * my);
         int x = (int)(center_x + aspect_ratio * r * mx);
         
-        if (y >= 0 && y < LINES && x >= 0 && x < COLS) {
+        if (y >= 0 && y < LINES && x >= 0 && x < COLS - X_GAP) {
             mvaddwstr(y, x, character);
             
             // Se houver um delay configurado, força a renderização do ponto e pausa
@@ -1843,13 +1844,13 @@ void draw_houses_shaded(float radius_start_multiplier, float radius_end_multipli
         
         // 1. Calcula a distância real em graus zodiacais entre o início e o fim da casa
         // Isso elimina qualquer problema na transição de 360° para 0° na Casa 12
-        double diff_zodiacal = cusp_end - cusp_start;
+        double diff_zodiacal = normalize_angle(cusp_end - cusp_start - 1.0);
         if (diff_zodiacal < 0.0) {
             diff_zodiacal += 360.0;
         }
 
         // 2. Converte a cúspide inicial para o ângulo de tela (em graus)
-        double angle_start_deg = 180.0 - (cusp_start - asc);
+        double angle_start_deg = 180 - (cusp_start - asc);
         
         // 3. O ângulo final na tela será exatamente o inicial menos a diferença zodiacal
         // (Subtraímos porque o sentido horário da tela é o oposto do zodíaco anti-horário)
@@ -1867,11 +1868,11 @@ void draw_houses_shaded(float radius_start_multiplier, float radius_end_multipli
 
         // Varre todos os ângulos contidos dentro desta casa específica
         // Incremento de 0.25 para garantir densidade máxima sem "gaps" mesmo em escalas grandes
-        for (double a = min_angle; a <= max_angle; a += 0.25) {
-            double angle_rad = a * M_PI / 180.0;
+        for (double a = min_angle; a <= max_angle; a += 0.5) {
+            double angle_rad = normalize_angle(a) * M_PI / 180.0;
             
             // Varre do Raio Inicial ao Raio Final para preencher a fatia
-            for (float r = r_start; r <= r_end; r += 0.25f) {
+            for (double r = r_start; r <= r_end; r += 0.25) {
                 int y = (int)(display_center_y + r * sin(angle_rad));
                 int x = (int)(display_center_x + aspect_ratio * r * cos(angle_rad));
                 
@@ -1980,6 +1981,120 @@ void draw_cusps_div(int object_count,
 }
 
 
+void draw_cusps_div_space(int object_count, 
+                double *cusps, int n, 
+                int display_center_y, int display_center_x, 
+                float current_scale, float aspect_ratio) {
+    
+    int asc = (int)cusps[1];
+    (void)n;
+    
+    for (double radius = 6.0 * current_scale; radius < 15.0 * current_scale; radius += 0.25) {   
+        
+        double imin;
+        double imax;
+        if (fmod(cusps[1], 30) < 15 ) {
+            imin = -75.0;
+            imax = 285.0;
+        }
+        else {
+            imin = -105.0;
+            imax = 255.0; 
+        }
+        
+        for (double i = imin; i < imax; i += 0.25) {
+            double angle = i * PI / 180.0;
+            int y = (int)(display_center_y + radius * sin(angle));
+            int x = (int)(display_center_x + aspect_ratio * radius * cos(angle));
+            
+            if (y >= 0 && y < LINES && x >= 0 && x < COLS) {    
+                for (int j = 1; j <= object_count; j++) {
+
+                    if (i == (180 - ((int)(cusps[j]) - asc) % 360) || 
+                        i == (180 - ((int)(cusps[j]) - asc) % 360) + 360 ||
+                        i == (180 - ((int)(cusps[j]) - asc) % 360) - 360) {
+                                                   
+                        int sign = (int)(cusps[j] / 30);
+
+                        attroff(A_DIM);
+                        if (sign % 2 == 1) {
+                            attron(COLOR_PAIR(51));                            
+                        }
+                        else {
+                            attron(COLOR_PAIR(52));                            
+                        }
+
+                        // Draw the appropriate text
+                        if (j != 1 && j != 4 && j != 7 && j != 10) {
+                            safe_mvprintw_clip(y, x, " ");
+                        }
+                        attroff(COLOR_PAIR(51) | COLOR_PAIR(52));
+                    
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+void draw_cusps_space(int object_count, 
+                double *cusps, int n, 
+                int display_center_y, int display_center_x, 
+                float current_scale, float aspect_ratio) {
+    
+    double asc = cusps[1];
+    (void)n;
+
+    double imin = (fmod(cusps[1], 30.0) < 15.0) ? -75.0 : -105.0;
+    double imax = imin + 360.0;
+
+    for (double radius = 6.0 * current_scale; radius < 15.0 * current_scale; radius += 0.25) {   
+        for (double i = imin; i < imax; i += 0.5) {
+            double angle = i * PI / 180.0;
+            int y = (int)(display_center_y + radius * sin(angle));
+            int x = (int)(display_center_x + aspect_ratio * radius * cos(angle));
+            
+            if (y < 0 || y >= LINES || x < 0 || x >= COLS) {
+                continue;
+            }
+
+            // Converte o ângulo de desenho 'i' de volta para a longitude zodiacal [0, 360)
+            double lon = fmod(180.0 - i + asc, 360.0);
+            if (lon < 0.0) lon += 360.0;
+
+            for (int j = 1; j <= object_count; j++) {
+                int next_j = (j == object_count) ? 1 : j + 1;
+                double c_start = fmod(cusps[j], 360.0);
+                double c_end   = fmod(cusps[next_j], 360.0);
+                if (c_start < 0.0) c_start += 360.0;
+                if (c_end < 0.0)   c_end += 360.0;
+
+                // Verifica se 'lon' está dentro do setor [c_start, c_end),
+                // tratando também a virada de 360° -> 0° de Áries
+                bool dentro_casa = (c_start <= c_end)
+                    ? (lon >= c_start && lon < c_end)
+                    : (lon >= c_start || lon < c_end);
+
+                if (dentro_casa) {
+                    attroff(A_DIM);
+                    if (j % 2 == 0) {
+                        attron(COLOR_PAIR(51));
+                    } else {
+                        attron(COLOR_PAIR(52));
+                    }
+
+                    safe_mvprintw_clip(y, x, " ");
+                    attroff(COLOR_PAIR(51) | COLOR_PAIR(52));
+                    break;
+                }
+            }
+        }
+    }
+}
+
+
+
 void draw_cusps_div_axis(int object_count, 
                 double *cusps, int n, 
                 int display_center_y, int display_center_x, 
@@ -2028,13 +2143,20 @@ void draw_cusps_div_axis(int object_count,
                                 attron(COLOR_PAIR(color_pair_odd));
                             }
                         } else {
-                            // Do raio 16 ao 20: Mantém a sua lógica original baseada nas cores dos signos
+                            // Do raio 16 ao 20: Mantém a lógica original baseada nas cores dos signos
                             int sign = (int)(cusps[j] / 30);
-                            if (sign % 2 == 1) {
+                            int degree = (int)fmod(cusps[j], 30);
+                            if (sign % 2 == 1 && degree > 0) {
                                 attron(COLOR_PAIR(1));                            
                             }
-                            else {
+                            else if (sign % 2 == 1 && degree == 0) {
+                                attron(COLOR_PAIR(1));                            
+                            }
+                            else if (sign % 2 == 0 && degree > 0) {
                                 attron(COLOR_PAIR(46));                            
+                            }
+                            else {
+                                attron(COLOR_PAIR(46));
                             }
                         }
                         
@@ -2060,6 +2182,25 @@ void draw_cusps_div_axis(int object_count,
                                         attroff(COLOR_PAIR(color_pair_odd));
                                         attron(COLOR_PAIR(color_pair_even));
                                     }
+                                } else {
+                                    int sign = (int)(cusps[j] / 30);
+                                    int degree = (int)fmod(cusps[j], 30);
+                                    if (sign % 2 == 1 && degree > 0) {
+                                        attroff(COLOR_PAIR(46)); 
+                                        attron(COLOR_PAIR(1));                            
+                                    }
+                                    else if (sign % 2 == 1 && degree == 0) {
+                                        attroff(COLOR_PAIR(1)); 
+                                        attron(COLOR_PAIR(46));                            
+                                    }
+                                    else if (sign % 2 == 0 && degree > 0) {
+                                        attroff(COLOR_PAIR(1)); 
+                                        attron(COLOR_PAIR(46));                            
+                                    }
+                                    else {
+                                        attroff(COLOR_PAIR(46)); 
+                                        attron(COLOR_PAIR(1));
+                                    }
                                 }
                                 safe_mvprintw_clip(y,   x, "▔▔");
                             } else if (angle <= 0.95) {
@@ -2083,6 +2224,25 @@ void draw_cusps_div_axis(int object_count,
                                         attroff(COLOR_PAIR(color_pair_odd));
                                         attron(COLOR_PAIR(color_pair_even));
                                     }
+                                } else {
+                                    int sign = (int)(cusps[j] / 30);
+                                    int degree = (int)fmod(cusps[j], 30);
+                                    if (sign % 2 == 1 && degree > 0) {
+                                        attroff(COLOR_PAIR(46)); 
+                                        attron(COLOR_PAIR(1));                            
+                                    }
+                                    else if (sign % 2 == 1 && degree == 0) {
+                                        attroff(COLOR_PAIR(1)); 
+                                        attron(COLOR_PAIR(46));                            
+                                    }
+                                    else if (sign % 2 == 0 && degree > 0) {
+                                        attroff(COLOR_PAIR(1)); 
+                                        attron(COLOR_PAIR(46));                            
+                                    }
+                                    else {
+                                        attroff(COLOR_PAIR(46)); 
+                                        attron(COLOR_PAIR(1));
+                                    }
                                 }
                                 safe_mvprintw_clip(y,   x, "▁▁");
                                 if (regiao_interna) {
@@ -2092,6 +2252,26 @@ void draw_cusps_div_axis(int object_count,
                                     } else {
                                         attroff(COLOR_PAIR(color_pair_even));
                                         attron(COLOR_PAIR(color_pair_odd));                                        
+                                    }
+                                }
+                                else {
+                                    int sign = (int)(cusps[j] / 30);
+                                    int degree = (int)fmod(cusps[j], 30);
+                                    if (sign % 2 == 1 && degree > 0) {
+                                        attroff(COLOR_PAIR(46));  
+                                        attron(COLOR_PAIR(1));                              
+                                    }
+                                    else if (sign % 2 == 1 && degree == 0) {
+                                        attroff(COLOR_PAIR(46)); 
+                                        attron(COLOR_PAIR(1));                            
+                                    }
+                                    else if (sign % 2 == 0 && degree > 0) {
+                                        attroff(COLOR_PAIR(1)); 
+                                        attron(COLOR_PAIR(46));                            
+                                    }
+                                    else {
+                                        attroff(COLOR_PAIR(1)); 
+                                        attron(COLOR_PAIR(46));
                                     }
                                 }
                                 safe_mvprintw_clip(y+1, x, "▔▔");
@@ -2588,16 +2768,17 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     // shadow
     if (mapa_retorno) attron(COLOR_PAIR(56));
     else attron(COLOR_PAIR(55));
-    draw_circle_filled(display_center_y + 1, display_center_x + 2 * current_scale, 20, aspect_ratio, current_scale, L"▒▒");
-    draw_circle_points(display_center_y + 1, display_center_x + current_scale, 19, aspect_ratio, current_scale, L"▒▒▒▒");
-    draw_circle_points(display_center_y + 1, display_center_x + 2 * current_scale, 20, aspect_ratio, current_scale, L"▒▒");
+    //draw_circle_filled(display_center_y + 1, display_center_x + 2 * current_scale, 20, aspect_ratio, current_scale, L"▒▒");
+    draw_circle_points(display_center_y + 3, display_center_x + 2 * current_scale, 18, aspect_ratio, current_scale, L"▒▒▒▒▒");
+    draw_circle_points(display_center_y + 2, display_center_x + 2 * current_scale, 19, aspect_ratio, current_scale, L"▒▒▒▒");
+    draw_circle_points(display_center_y + 1, display_center_x + 2 * current_scale, 20, aspect_ratio, current_scale, L"▒▒▒▒");
     if (mapa_retorno) attroff(COLOR_PAIR(56));
     else attroff(COLOR_PAIR(55));
 
 
     // Draw the outer circle filled
     attron(COLOR_PAIR(19) | FLAGS);
-    draw_circle_filled(display_center_y, display_center_x, 19, aspect_ratio, current_scale, L" ");
+    draw_circle_filled(display_center_y, display_center_x, 8, aspect_ratio, current_scale, L" ");
     attroff(COLOR_PAIR(19) | FLAGS);
        
     
@@ -2623,18 +2804,18 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     // if (dark_mode) attroff(COLOR_PAIR(19) | FLAGS); else attroff(COLOR_PAIR(34) | FLAGS);
     
     int asc = (int)cusps[1];
-
+   
     int par_tom_A = dark_mode ? 1 : 1; 
     int par_tom_B = dark_mode ? 46 : 46; 
 
     // Camada de Fundo: Desenha as fatias primeiro
-    for (float r = 14.0 * current_scale; r <= 19.875 * current_scale; r += 0.125) {
-        for (int i = 0 + asc; i < 360 + asc; i++) {
-            
-            int indice_relativo = i - (asc);
+    
+    for (int i = 0 - asc; i < 360 - asc; i++) {
+        for (double r = 14.0 * current_scale; r <= 19.95 * current_scale; r += 0.25) {        
+            int indice_relativo = i + (asc);
             int numero_da_fatia = indice_relativo / 30; 
 
-            if (numero_da_fatia % 2 == 0) {
+            if (numero_da_fatia % 2 == 1) {
                 attroff(COLOR_PAIR(par_tom_B));
                 attron(COLOR_PAIR(par_tom_A));
             } else {
@@ -2642,20 +2823,25 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
                 attron(COLOR_PAIR(par_tom_B));
             }
 
-            float angle = i * PI / 180.0;
+            float angle = normalize360(180 - i) * PI / 180.0;
             int y = (int)(display_center_y + r * sin(angle));
             int x = (int)(display_center_x + aspect_ratio * r * cos(angle));
             
             if (y >= 0 && y < LINES && x >= 0 && x < COLS) {                
                 // Usando o espaço em branco, o ncurses pinta o fundo da célula com a cor do par ativo
-                mvaddwstr(y, x, L" ");
+                if (((normalize360(i) >= 255 && normalize360(i) <= 285) || (normalize360(i) >= 75 && normalize360(i) <= 105)) && r >= 17.0) {
+                    mvaddwstr(y, x, L"  ");
+                } else {
+                    mvaddwstr(y, x, L" ");
+                }
             }
         }
     }
 
     attroff(COLOR_PAIR(par_tom_A) | COLOR_PAIR(par_tom_B) | FLAGS);
 
-    draw_houses_shaded(6.0, 15, cusps, 12, display_center_y, display_center_x, current_scale, aspect_ratio, 16, 47);
+    //draw_houses_shaded(6.0, 15, cusps, 12, display_center_y, display_center_x, current_scale, aspect_ratio, 16, 47);
+    draw_cusps_space(12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);
 
 
 
