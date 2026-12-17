@@ -308,7 +308,7 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets);
 void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_planets);
 
 void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int tipo_time, char *tz_iana, double lat, double lon, double elev, PlotObject *plots, char *season,
-    int sanYear, int sanMon, int sanDay, double sanHour, char *sunrise_time, char *sunset_time, char *next_sunrise_time,
+    double jdSAN, int sanYear, int sanMon, int sanDay, double sanHour, char *sunrise_time, char *sunset_time, char *next_sunrise_time,
     char *city, const char *country, const char* phase, char *temperament, double ramc, double vertex, double east_point,
     int last_hr, int last_min, double last_sec, char *chart_name, int gender_id, double idade, int gregflag, char *last_ecl_time, CategoriaEclipse cat_eclipse_ant, char *eclipse_mapa_string, char *eclipse_san_string);
 

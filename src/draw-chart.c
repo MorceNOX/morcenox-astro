@@ -4476,7 +4476,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
 
 
 void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int tipo_time, char *tz_iana, double lat, double lon, double elev, PlotObject *plots, char *season,
-    int sanYear, int sanMon, int sanDay, double sanHour, char *sunrise_time, char *sunset_time, char *next_sunrise_time,
+    double jdSAN, int sanYear, int sanMon, int sanDay, double sanHour, char *sunrise_time, char *sunset_time, char *next_sunrise_time,
     char *city, const char *country, const char* phase, char *temperament, double ramc, double vertex, double east_point,
     int last_hr, int last_min, double last_sec, char *chart_name, int gender_id, double idade, int gregflag, char *last_ecl_time, CategoriaEclipse cat_eclipse_ant, char *eclipse_mapa_string, char *eclipse_san_string) {
     
@@ -4594,7 +4594,7 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     mvwprintw(table_win, 13, 2, "%s", tz_iana);
 
     wattron(table_win, A_BOLD);
-    mvwprintw_direita(table_win, 15, 15, _("Time: "));
+    mvwprintw_direita(table_win, 15, 15, _("Date/Time: "));
     //mvwprintw(table_win, 15, 2, _("Time: "));
     wattroff(table_win, A_BOLD);
     wprintw(table_win, "%d/%d/%d %02d:%02d:%02d %s%s, %s", local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
@@ -4666,22 +4666,34 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     double san_sec_decimal = (((sanHour - san_h) * 60.0) - san_min) * 60.0;
     int san_seconds = (int)san_sec_decimal;
     
-    //if (strcmp(plots[P_SAN - object_diff].object, "🌕") == 0) wattron(table_win, A_REVERSE);
-    mvwprintw(table_win, 15, 83, "%s %04d/%02d/%02d %02d:%02d:%02d %s%s", plots[P_SAN - object_diff].object, sanYear, sanMon, sanDay, san_h, san_min, san_seconds, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
-    //if (strcmp(plots[P_SAN - object_diff].object, "🌕") == 0) wattroff(table_win, A_REVERSE);
+    
+    wattron(table_win, A_BOLD);
+    mvwprintw_direita(table_win, 15, 83, _("Syzygy Date/Time: "));
+    wattroff(table_win, A_BOLD);
 
+    wprintw(table_win, "%s %04d/%02d/%02d %02d:%02d:%02d %s%s", plots[P_SAN - object_diff].object, sanYear, sanMon, sanDay, san_h, san_min, san_seconds, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
+    
+    wattron(table_win, A_BOLD);
+    mvwprintw_direita(table_win, 16, 83, _("Syzygy Julian Day: "));
+    wattroff(table_win, A_BOLD);
+    
+    wprintw(table_win, "%.15f", jdSAN);
+        
+    wattron(table_win, A_BOLD);
+    mvwprintw_direita(table_win, 17, 83, _("Syzygy Type: "));
+    wattroff(table_win, A_BOLD);
+    
     if (strcmp(plots[P_SAN - object_diff].object, "🌑") == 0) {
-        mvwprintw(table_win, 16, 83, _("Conjunctional pre-natal syzygy - New Moon"));
+        wprintw(table_win, _("Conjunctional pre-natal syzygy - New Moon"));
     }
     else {
-        mvwprintw(table_win, 16, 83, _("Preventional pre-natal syzygy - Full Moon"));
+        wprintw(table_win, _("Preventional pre-natal syzygy - Full Moon"));
     }
 
     wattron(table_win, A_BOLD);
-    mvwprintw_direita(table_win, 18, 82, _("Astrological Season:"));
-    //mvwprintw(table_win, 18, 55, _("Astrological Season:"));
+    mvwprintw_direita(table_win, 19, 83, _("Astrological Season: "));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 18, 83, _("%s (North Hemisphere)"), season);
+    wprintw(table_win, _("%s (North Hemisphere)"), season);
 
     char vertex_str[16];
     snprintf(vertex_str, sizeof(vertex_str), "%2d°%s%02d'", (int)vertex % 30, get_sign((int)vertex / 30), (int)((vertex - ((int)vertex)) * 60.0));
@@ -4696,8 +4708,7 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     wprintw(table_win, "%s", vertex_str);
 
     wattron(table_win, A_BOLD);
-    mvwprintw_direita(table_win, 21, 83, _("Vertex: "));
-    //mvwprintw(table_win, 21, 55, _("East Point: "));
+    mvwprintw_direita(table_win, 21, 83, _("East Point: "));
     wattroff(table_win, A_BOLD);
 
     wprintw(table_win, "%s", ep_str);
@@ -11450,7 +11461,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 
                 display_table_data(
                     mapa_retorno, julian_day, local_time, tipo_time, tz_iana, lat, lon, elev, plots, season_fmt,
-                    sanYear, sanMon, sanDay, sanHour, sunrise_time, sunset_time, next_sunrise_time, city, translate_country(country), 
+                    jdSAN, sanYear, sanMon, sanDay, sanHour, sunrise_time, sunset_time, next_sunrise_time, city, translate_country(country), 
                     phase, moon_temperament, armc, vertex, east_point, last_hr, last_min, last_sec, chart_name, gender_id, idade, gregflag, last_ecl_time, cat_eclipse_ant, eclipse_mapa_string, eclipse_san_string
                 );
                 ativar_arrasto_mouse();
@@ -12578,7 +12589,7 @@ void open_menu_tables(ContextoMenu *ctx) {
         case 0:
             display_table_data(
                 ctx->mapa_retorno, ctx->julian_day, ctx->local_time, ctx->tipo_time, ctx->tz_iana, ctx->lat, ctx->lon, ctx->elev, ctx->plots, ctx->season_fmt,
-                ctx->sanYear, ctx->sanMon, ctx->sanDay, ctx->sanHour, ctx->sunrise_time, ctx->sunset_time, ctx->next_sunrise_time, ctx->city, translate_country(ctx->country), 
+                ctx->jdSAN, ctx->sanYear, ctx->sanMon, ctx->sanDay, ctx->sanHour, ctx->sunrise_time, ctx->sunset_time, ctx->next_sunrise_time, ctx->city, translate_country(ctx->country), 
                 ctx->phase, ctx->moon_temperament, ctx->armc, ctx->vertex, ctx->east_point, ctx->last_hr, ctx->last_min, ctx->last_sec, ctx->chart_name, ctx->gender_id, ctx->idade, ctx->gregflag, ctx->last_ecl_time, ctx->cat_eclipse_ant, ctx->eclipse_mapa_string, ctx->eclipse_san_string
             );
             break;
