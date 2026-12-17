@@ -1342,8 +1342,7 @@ Press Q or ESC to return to the main menu.
 
 Displays the planetary hours for the entire astrological day, the length of the hours, and their respective rulers.
 
-Every planetary hour is 1/12 of the period (day or night) length which are calculated according to the times of sunrise and sunset,
-considering that the planetary day starts on the sunrise and ends on the next sunrise. The application takes this in account when working with the planetary hours.
+Every planetary hour is 1/12 of the period (day or night) length which are calculated according to the times of sunrise and sunset, considering that the planetary day starts on the sunrise and ends on the next sunrise. The application takes this in account when working with the planetary hours.
 
 You will notice that after midnigth when the time in the chart indicates, for example, Wednesday, which is the real official Wednesday, the ruler of the night will be the ruler of the Tuesday nigth, because the entire planetary day ends only at the next sunrise.
 
@@ -1387,8 +1386,7 @@ Press Q or ESC to return to the main menu.
 
 Displays the times (in local time) of Rising (crossing the Ascendant), Culmination (crossing the MC), Setting (crossing the Descendant) and Anticulmination (crossing the IC) for the luminaries, planets, and lunar nodes.
 
-It is important to determine the orientality or occidentality of the planets relative to other bodies—primarily the Sun—as
-this counts as accidental dignity. The body that rises (ascends) first is oriental relative to the other.
+It is important to determine the orientality or occidentality of the planets relative to other bodies—primarily the Sun—as this counts as accidental dignity. The body that rises (ascends) first is oriental relative to the other.
 
 You can also use this module to track planetary transits across the sky and determine the times when they may or may not be visible based on their distance from the Sun, as well as identifying events calculated and indicated by Primary Directions, which analyze the initial movements following the time of birth to indicate events that will occur in the future.
 
