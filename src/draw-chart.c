@@ -2543,7 +2543,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
                 PlotObject *plots, double *cusps, int sanYear, int sanMon, int sanDay, double sanHour, 
                 char *sunrise_time, char *sunset_time, char *next_sunrise_time, char *city, const char *country, 
                 double daytime_hour, double nighttime_hour, int week_day, int planetary_hour, 
-                const char* phase, bool dark_mode, bool animated, int anim_interval, bool mapa_retorno,
+                const char* phase, bool dark_mode, bool animated, int anim_interval, bool mapa_retorno, TipoChart tipo_chart,
                 char *chart_name, char house_system, int gender_id, bool house_div, int last_hr, int last_min, double last_sec, bool show_dec, Termo terms[12][5], bool show_terms, int gregflag, char *eclipse_mapa_string) {
     
     int object_diff = 0;
@@ -2598,26 +2598,33 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     mvwprintw(stdscr, 0, col_fechar + 1, "✖");
     wattroff(stdscr, A_BOLD);
 
-    if (!mapa_retorno) wattron(stdscr, COLOR_PAIR(60) | A_ITALIC);
-    else {
+    if (tipo_chart == RADIX) {
+        wattron(stdscr, COLOR_PAIR(60) | A_ITALIC);
+    } else if (tipo_chart == SOLAR_RETURN) {
         wattron(stdscr, COLOR_PAIR(61) | A_ITALIC);
+    } else if (tipo_chart == SYZYGY) {
+        wattron(stdscr, COLOR_PAIR(96) | A_ITALIC);
     }
     mvwprintw(stdscr, 0, col_fechar - 19, "MorceNOX™ ASTRO");
-    if (!mapa_retorno) wattroff(stdscr, COLOR_PAIR(60) | A_ITALIC);
-    else {
-        wattroff(stdscr, COLOR_PAIR(61) | A_ITALIC);
-    }
+    wattroff(stdscr, COLOR_PAIR(60) | COLOR_PAIR(61) | COLOR_PAIR(96) | A_ITALIC);
+    
     
     if (zoom_factor <= 1.5) {
         attron(A_BOLD);
         mvprintw(1, 1, "%s: %d/%d/%d %02d:%02d:%02d %s%s, %s", _("Time"), local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
         attroff(A_BOLD);
 
-        if (!mapa_retorno) attron(A_BLINK | COLOR_PAIR(88));
-        else               attron(A_BLINK | COLOR_PAIR(89));
+        if (tipo_chart == RADIX) {
+            attron(A_BLINK | COLOR_PAIR(88));
+        } else if (tipo_chart == SOLAR_RETURN) {
+            attron(A_BLINK | COLOR_PAIR(89));
+        } else if (tipo_chart == SYZYGY) {
+            attron(A_BLINK | COLOR_PAIR(98));
+        }        
         mvprintw(2, 1, " %s ", eclipse_mapa_string);
-        if (!mapa_retorno) attroff(A_BLINK | COLOR_PAIR(88));
-        else               attroff(A_BLINK | COLOR_PAIR(89));
+        
+        attroff(A_BLINK | COLOR_PAIR(88) | COLOR_PAIR(98) | COLOR_PAIR(89));
+        
 
         // attron(A_ITALIC);
         // mvprintw(2, 1, "%s", (gregflag == SE_JUL_CAL)?_("(Julian Calendar)"):"");
@@ -2662,17 +2669,32 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
         mvprintw(LINES - 6, max_x - 17, _("[    MENU    ]"));
         attroff(COLOR_PAIR(26) | A_BOLD);
 
+
+        if (tipo_chart == RADIX) {
+            attron(COLOR_PAIR(55));
+        } else if (tipo_chart == SOLAR_RETURN) {
+            attron(COLOR_PAIR(56));
+        } else if (tipo_chart == SYZYGY) {
+            attron(COLOR_PAIR(97));
+        }
         
-        // button shadow
-        if (mapa_retorno) attron(COLOR_PAIR(56));
-        else attron(COLOR_PAIR(55));
         mvprintw(LINES - 6, max_x - 3, "▖");
         mvprintw(LINES - 5, max_x - 16,    "▀▀▀▀▀▀▀▀▀▀▀▀▀▘");
-        if (mapa_retorno) attroff(COLOR_PAIR(56));
-        else attroff(COLOR_PAIR(55));
+        
+        wattroff(stdscr, COLOR_PAIR(55) | COLOR_PAIR(56) | COLOR_PAIR(97));
+        
+        if (tipo_chart == RADIX) {
+            attron(COLOR_PAIR(60));
+        } else if (tipo_chart == SOLAR_RETURN) {
+            attron(COLOR_PAIR(61));
+        } else if (tipo_chart == SYZYGY) {
+            attron(COLOR_PAIR(96));
+        }
+        
+        mvwprintw(stdscr, 0, col_fechar - 19, "MorceNOX™ ASTRO");
+        wattroff(stdscr, COLOR_PAIR(60) | COLOR_PAIR(61) | COLOR_PAIR(96) | A_ITALIC);
 
-
-        mvprintw(LINES - 4, max_x - 41, _(" Action: F1..F12, 0..9, I,X,L,V,S,F,Y,E "));
+        mvprintw(LINES - 4, max_x - 40, _(" Action: F1..F12, 0..9, I,X,L,V,S,F,Y,E,Z "));
         mvprintw(LINES - 3, max_x - 38, _(" Houses: H | Terms: B | Decans: D "));
         mvprintw(LINES - 2, max_x - 32, "%s%.4f",_("      Aspect Ratio: "), aspect_ratio);
 
@@ -4475,7 +4497,7 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
 
 
 
-void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int tipo_time, char *tz_iana, double lat, double lon, double elev, PlotObject *plots, char *season,
+void display_table_data(TipoChart tipo_chart, double jd, struct tm *local_time, int tipo_time, char *tz_iana, double lat, double lon, double elev, PlotObject *plots, char *season,
     double jdSAN, int sanYear, int sanMon, int sanDay, double sanHour, char *sunrise_time, char *sunset_time, char *next_sunrise_time,
     char *city, const char *country, const char* phase, char *temperament, double ramc, double vertex, double east_point,
     int last_hr, int last_min, double last_sec, char *chart_name, int gender_id, double idade, int gregflag, char *last_ecl_time, CategoriaEclipse cat_eclipse_ant, char *eclipse_mapa_string, char *eclipse_san_string) {
@@ -4550,14 +4572,19 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     mvwprintw(table_win, 3, 2, "─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"); 
     wattroff(table_win, A_DIM);
 
-    if (mapa_retorno) {
+    if (tipo_chart == SOLAR_RETURN) {
         wattron(table_win, COLOR_PAIR(11) | A_BOLD);
         mvwprintw(table_win, 4, 2, _("%s (Age: %8.4f)"), _("Solar Revolution Chart"), idade);
         wattroff(table_win, COLOR_PAIR(11) | A_BOLD);
     }
-    else {
+    else if (tipo_chart == RADIX) {
         wattroff(table_win, A_BOLD);
         mvwprintw(table_win, 4, 2, _("Radix Chart")); 
+        wattron(table_win, A_BOLD);
+    }
+    else if (tipo_chart == SYZYGY) {
+        wattroff(table_win, A_BOLD);
+        mvwprintw(table_win, 4, 2, _("Previous Syzygy Chart")); 
         wattron(table_win, A_BOLD);
     }
     char lon_str[20], lat_str[20];
@@ -7833,8 +7860,8 @@ void populate_plots(PlotObject *plots, bool show_modern_planets, double *longitu
 #define COLOR_BACK_1_SIGN  147 //217 //140 //140 //217
 #define COLOR_BACK_2_SIGN  104 //181 //217 //146 //181
 
-#define COLOR_BACK_1 218 //218 //153 //218 //219 //218 //218 //147 //219 //219 //193 //224 //182 //181 //225 //195 //230 // 194 //159
-#define COLOR_BACK_2 182 //183 //218 //182 //183 //182 //217 //141 //217 //218 //194 //225 //181 //217 //224 //194 //229 // 193 //123
+#define COLOR_BACK_1 219 // 218 //218 //153 //218 //219 //218 //218 //147 //219 //219 //193 //224 //182 //181 //225 //195 //230 // 194 //159
+#define COLOR_BACK_2 183 // 182 //183 //218 //182 //183 //182 //217 //141 //217 //218 //194 //225 //181 //217 //224 //194 //229 // 193 //123
 
 #define COLOR_BACK_DARK_1_SIGN 237
 #define COLOR_BACK_DARK_2_SIGN 238
@@ -7845,7 +7872,7 @@ void populate_plots(PlotObject *plots, bool show_modern_planets, double *longitu
 #define TABLE_BKGD 187 //223
 #define TABLE_BKGD_DARK 235
 
-int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double lon, double elev, double tz_offset, char *tz_iana, char *city, char *country, bool animated, int anim_interval, char *chart_name, char house_system, int gender_id, int darkmode, int mapa_retorno, int senhor_da_profeccao, int id_senhor_firdaria, int id_senhor_subfirdaria, double armc_natal, double lat_natal, PlanetDignities *dig_natal, char *nome_anareta_natal, char *nome_s8_natal, int tipo_h_natal, int idx_hyleg_natal, double *longitudes_natal, double jd_natal, int *strength_natal, double asc_natal, double *cusps_natal, ChartObject *obj_natal, int total_obj_natal, double idade, bool *natal_star_active, CalculatedStar *natal_stars, double lon_natal, double elev_natal) {
+int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double lon, double elev, double tz_offset, char *tz_iana, char *city, char *country, bool animated, int anim_interval, char *chart_name, char house_system, int gender_id, int darkmode, int mapa_retorno, TipoChart tipo_chart, int senhor_da_profeccao, int id_senhor_firdaria, int id_senhor_subfirdaria, double armc_natal, double lat_natal, PlanetDignities *dig_natal, char *nome_anareta_natal, char *nome_s8_natal, int tipo_h_natal, int idx_hyleg_natal, double *longitudes_natal, double jd_natal, int *strength_natal, double asc_natal, double *cusps_natal, ChartObject *obj_natal, int total_obj_natal, double idade, bool *natal_star_active, CalculatedStar *natal_stars, double lon_natal, double elev_natal) {
     int n = 1;
 
    
@@ -7992,13 +8019,18 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(87, COLOR_BLACK, 38); // Verde quase ciano
 
         init_pair(88, COLOR_RED, 18);
-        init_pair(89, COLOR_WHITE, COLOR_RED);
+        init_pair(89, 7, COLOR_RED);
 
         init_pair(90, 200, 248); // magenta
         init_pair(91, 45, 248); // azul
         init_pair(92, COLOR_RED, 248); // red
         init_pair(93, 82, 248); // green
         init_pair(94, COLOR_YELLOW, 248);
+
+        init_pair(95, 248, 237); // amarelo / cinza
+        init_pair(96, 242, 237); // cinza
+        init_pair(97, 232, 237); // dark / azul
+        init_pair(98, COLOR_RED, 237);
     } 
     else {
         init_pair(1, COLOR_BLACK, COLOR_BACK_1_SIGN);
@@ -8123,13 +8155,18 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(87, COLOR_BLACK, 73); // Verde quase ciano
 
         init_pair(88, COLOR_RED, 24); // amarelo / azul
-        init_pair(89, COLOR_RED, 89);
+        init_pair(89, 7, 89);
 
         init_pair(90, COLOR_MAGENTA, 250); // magenta
         init_pair(91, 21, 250); // azul
         init_pair(92, COLOR_RED, 250); // red
         init_pair(93, 22, 250); // green
         init_pair(94, 130, 250); // amarelo escuro
+
+        init_pair(95, 248, 237); // cinza
+        init_pair(96, 242, 237); // cinza
+        init_pair(97, 232, 237); // dark / azul
+        init_pair(98, COLOR_RED, 237);
 
     }
     
@@ -8300,7 +8337,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
 
 
 
-    if (!mapa_retorno) {
+    if (tipo_chart == RADIX) {
         EpheInitStatus status_ephe = inicializar_swiss_ephemeris();
 
         if (status_ephe == EPHE_INIT_ERROR) {
@@ -8329,13 +8366,19 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
 
 
 
-    if (mapa_retorno) {
+    if (tipo_chart == SOLAR_RETURN) {
         if (!dark_mode) {
             bkgd(COLOR_PAIR(54) | FLAGS);
         }
         else {
             bkgd(COLOR_PAIR(32) | FLAGS); 
         }
+    }
+    else if (tipo_chart == RADIX) {
+        bkgd(COLOR_PAIR(15) | FLAGS | ' ');
+    }
+    else if (tipo_chart == SYZYGY) {
+        bkgd(COLOR_PAIR(95) | FLAGS);         
     }
     else {
         bkgd(COLOR_PAIR(15) | FLAGS | ' ');
@@ -10929,7 +10972,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         draw_chart(center_y, center_x, max_y, max_x, aspect_ratio, zoom_factor, pan_x, pan_y, n - 1, local_time, tipo_time, lat, lon, elev, tz_offset, plots, cusps,
                    sanYear, sanMon, sanDay, sanHour, sunrise_time, sunset_time, next_sunrise_time, city, translate_country(country), 
                    daytime_hour, nighttime_hour, week_day + 1, planetary_hour + 1, phase, 
-                   dark_mode, animated, anim_interval, mapa_retorno, chart_name, house_system, gender_id, 
+                   dark_mode, animated, anim_interval, mapa_retorno, tipo_chart, chart_name, house_system, gender_id, 
                    house_div, last_hr, last_min, last_sec, show_dec, 
                    (terms_system == 1) ? tabela_termos_egipcios : tabela_termos_ptolomeu, show_terms, gregflag, eclipse_mapa_string);
 
@@ -11097,6 +11140,8 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         ctx.geopos = geopos;
         ctx.jdSAN = jdSAN;
         ctx.corte = corte;
+
+        ctx.tipo_chart = tipo_chart;
 
 
 
@@ -11460,12 +11505,74 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 } 
                 
                 display_table_data(
-                    mapa_retorno, julian_day, local_time, tipo_time, tz_iana, lat, lon, elev, plots, season_fmt,
+                    tipo_chart, julian_day, local_time, tipo_time, tz_iana, lat, lon, elev, plots, season_fmt,
                     jdSAN, sanYear, sanMon, sanDay, sanHour, sunrise_time, sunset_time, next_sunrise_time, city, translate_country(country), 
                     phase, moon_temperament, armc, vertex, east_point, last_hr, last_min, last_sec, chart_name, gender_id, idade, gregflag, last_ecl_time, cat_eclipse_ant, eclipse_mapa_string, eclipse_san_string
                 );
                 ativar_arrasto_mouse();
                 flushinp();         
+                break;
+            case 'z':
+            case 'Z':
+                if (tipo_chart != SYZYGY) {   
+                    desativar_arrasto_mouse();
+                    if (animated) {
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
+                        wnoutrefresh(stdscr);
+                    } 
+                    
+                    struct tm tm_san;
+                    memset(&tm_san, 0, sizeof(struct tm));
+
+                    int san_h = (int)sanHour;
+                    int san_min = (int)((sanHour - san_h) * 60.0);
+                    double san_sec_decimal = (((sanHour - san_h) * 60.0) - san_min) * 60.0;
+                    int san_seconds = (int)san_sec_decimal;
+
+                    tm_san.tm_year  = sanYear - 1900;
+                    tm_san.tm_mon   = sanMon - 1;
+                    tm_san.tm_mday  = sanDay;
+                    tm_san.tm_hour  = san_h;
+                    tm_san.tm_min   = san_min;
+                    tm_san.tm_sec   = san_seconds + 1;
+
+                    int tipo_time_san = TZ_TIME;
+
+                    int corte_san = obter_corte_gregoriano_por_tz(TZ_IANA);
+                    int gregflag_san = determinar_calendario_swe(sanYear, sanMon, sanDay, CAL_AUTO, corte_san);
+                    double offset_san = (double)obter_offset_total_segundos(TZ_IANA, lon, sanYear, sanMon, sanDay, san_h, san_min, gregflag_san, &tipo_time_san) / 3600.0;
+
+                    // Normaliza tm_wday e tm_yday de forma neutra (sem depender do fuso da máquina)
+                    normalizar_struct_tm(&tm_san, gregflag_san);
+
+                    
+                    char san_chart_name[120] = "";
+                    snprintf(san_chart_name, 120, "%s (%s)", chart_name, mapa_retorno ? _("Pre solar return syzygy") : _("Pre-Natal Syzygy"));
+
+                    
+                    chart(&tm_san, tipo_time_san, gregflag_san, lat, lon, elev, offset_san, TZ_IANA, city, country, false, 0, san_chart_name, house_system, gender_id, darkmode, false, SYZYGY, 0, 0, 0, armc, 0.0, dig, NULL, NULL, 0, 0, NULL, julian_day, NULL, ascendant, cusps, obj, total_objects, 0.0, NULL, stars, 0.0, 0.0);
+
+                    ativar_arrasto_mouse();
+                    flushinp();
+
+                    if (tipo_chart == SOLAR_RETURN) {
+                        if (!dark_mode) {
+                            bkgd(COLOR_PAIR(54) | FLAGS);
+                        }
+                        else {
+                            bkgd(COLOR_PAIR(32) | FLAGS); 
+                        }
+                    }
+                    else if (tipo_chart == RADIX) {
+                        bkgd(COLOR_PAIR(15) | FLAGS | ' ');
+                    }
+                    else if (tipo_chart == SYZYGY) {
+                        bkgd(COLOR_PAIR(95) | FLAGS);         
+                    }
+                    else {
+                        bkgd(COLOR_PAIR(15) | FLAGS | ' ');
+                    }
+                }            
                 break;
             case KEY_F(2):
                 desativar_arrasto_mouse();
@@ -12028,7 +12135,8 @@ void open_menu_tables(ContextoMenu *ctx) {
         _("31. Activated Fixed Stars & Delineation"),
         _("32. Aspects to House Cusps"),
         _("33. Lunar Mansion"),
-        _("34. Eclipses")
+        _("34. Eclipses"),
+        _("35. Pre-Natal Syzygy Chart")
     };
     // Calcula automaticamente o total de opções adicionadas ao array
     int total_opcoes1 = sizeof(opcoes1) / sizeof(opcoes1[0]);
@@ -12061,7 +12169,8 @@ void open_menu_tables(ContextoMenu *ctx) {
         _("25. Activated Fixed Stars in SR & Delineation"),
         _("26. Aspects to House Cusps"),
         _("27. Lunar Mansion"),
-        _("28. Eclipses")
+        _("28. Eclipses"),
+        _("29. Pre-Solar Return Syzygy Chart")
     };
     // Calcula automaticamente o total de opções adicionadas ao array
     int total_opcoes2 = sizeof(opcoes2) / sizeof(opcoes2[0]);
@@ -12588,7 +12697,7 @@ void open_menu_tables(ContextoMenu *ctx) {
     switch(selected_index) {
         case 0:
             display_table_data(
-                ctx->mapa_retorno, ctx->julian_day, ctx->local_time, ctx->tipo_time, ctx->tz_iana, ctx->lat, ctx->lon, ctx->elev, ctx->plots, ctx->season_fmt,
+                ctx->tipo_chart, ctx->julian_day, ctx->local_time, ctx->tipo_time, ctx->tz_iana, ctx->lat, ctx->lon, ctx->elev, ctx->plots, ctx->season_fmt,
                 ctx->jdSAN, ctx->sanYear, ctx->sanMon, ctx->sanDay, ctx->sanHour, ctx->sunrise_time, ctx->sunset_time, ctx->next_sunrise_time, ctx->city, translate_country(ctx->country), 
                 ctx->phase, ctx->moon_temperament, ctx->armc, ctx->vertex, ctx->east_point, ctx->last_hr, ctx->last_min, ctx->last_sec, ctx->chart_name, ctx->gender_id, ctx->idade, ctx->gregflag, ctx->last_ecl_time, ctx->cat_eclipse_ant, ctx->eclipse_mapa_string, ctx->eclipse_san_string
             );
@@ -12889,6 +12998,58 @@ void open_menu_tables(ContextoMenu *ctx) {
                 paran_count = compute_parans(ctx->julian_day, ctx->lon, ctx->lat, ctx->elev, SEFLG_SWIEPH | SEFLG_TOPOCTR, ctx->planet_ids, 9 - ctx->object_diff, ctx->stars, ctx->total_stars, max_orb_minutes, parans, max_entries);
                 display_parans_table(parans, paran_count, ctx->stars, ctx->tz_offset, max_orb_minutes);
 
+            } else {
+                if (ctx->tipo_chart != SYZYGY) {   
+                    struct tm tm_san;
+                    memset(&tm_san, 0, sizeof(struct tm));
+
+                    int san_h = (int)ctx->sanHour;
+                    int san_min = (int)((ctx->sanHour - san_h) * 60.0);
+                    double san_sec_decimal = (((ctx->sanHour - san_h) * 60.0) - san_min) * 60.0;
+                    int san_seconds = (int)san_sec_decimal;
+
+                    tm_san.tm_year  = ctx->sanYear - 1900;
+                    tm_san.tm_mon   = ctx->sanMon - 1;
+                    tm_san.tm_mday  = ctx->sanDay;
+                    tm_san.tm_hour  = san_h;
+                    tm_san.tm_min   = san_min;
+                    tm_san.tm_sec   = san_seconds + 1;
+
+                    int tipo_time_san = TZ_TIME;
+
+                    int corte_san = obter_corte_gregoriano_por_tz(ctx->tz_iana);
+                    int gregflag_san = determinar_calendario_swe(ctx->sanYear, ctx->sanMon, ctx->sanDay, CAL_AUTO, corte_san);
+                    double offset_san = (double)obter_offset_total_segundos(ctx->tz_iana, ctx->lon, ctx->sanYear, ctx->sanMon, ctx->sanDay, san_h, san_min, gregflag_san, &tipo_time_san) / 3600.0;
+
+                    // Normaliza tm_wday e tm_yday de forma neutra (sem depender do fuso da máquina)
+                    normalizar_struct_tm(&tm_san, gregflag_san);
+
+                    
+                    char san_chart_name[120] = "";
+                    snprintf(san_chart_name, 120, "%s (%s)", ctx->chart_name, _("Pre solar return syzygy"));
+
+                    
+                    chart(&tm_san, tipo_time_san, gregflag_san, ctx->lat, ctx->lon, ctx->elev, offset_san, ctx->tz_iana, ctx->city, ctx->country, false, 0, san_chart_name, ctx->house_system, ctx->gender_id, ctx->dark_mode, false, SYZYGY, 0, 0, 0, ctx->armc, 0.0, ctx->dig, NULL, NULL, 0, 0, NULL, ctx->julian_day, NULL, ctx->ascendant, ctx->cusps, ctx->obj, ctx->total_objects, 0.0, NULL, ctx->stars, 0.0, 0.0);
+
+                    if (ctx->tipo_chart == SOLAR_RETURN) {
+                        if (!ctx->dark_mode) {
+                            bkgd(COLOR_PAIR(54) | FLAGS);
+                        }
+                        else {
+                            bkgd(COLOR_PAIR(32) | FLAGS); 
+                        }
+                    }
+                    else if (ctx->tipo_chart == RADIX) {
+                        bkgd(COLOR_PAIR(15) | FLAGS | ' ');
+                    }
+                    else if (ctx->tipo_chart == SYZYGY) {
+                        bkgd(COLOR_PAIR(95) | FLAGS);         
+                    }
+                    else {
+                        bkgd(COLOR_PAIR(15) | FLAGS | ' ');
+                    }
+                }            
+                break;
             }
             break;
         case 29:
@@ -12981,6 +13142,61 @@ void open_menu_tables(ContextoMenu *ctx) {
                 int total_itens_ecl = gerar_lista_eclipses_tabela(ctx->julian_day, ctx->jdSAN, ctx->geopos, ctx->cusps, 7, 7, lista_eclipse, 15, ctx->corte, ctx->tz_iana, ctx->lon);
                 display_tabela_eclipses(lista_eclipse, total_itens_ecl, &ctx->matrix, ctx->plots);
             }
+            break;
+        case 34:
+            if (ctx->tipo_chart != SYZYGY) {
+                struct tm tm_san;
+                memset(&tm_san, 0, sizeof(struct tm));
+
+                int san_h = (int)ctx->sanHour;
+                int san_min = (int)((ctx->sanHour - san_h) * 60.0);
+                double san_sec_decimal = (((ctx->sanHour - san_h) * 60.0) - san_min) * 60.0;
+                int san_seconds = (int)san_sec_decimal;
+
+                tm_san.tm_year  = ctx->sanYear - 1900;
+                tm_san.tm_mon   = ctx->sanMon - 1;
+                tm_san.tm_mday  = ctx->sanDay;
+                tm_san.tm_hour  = san_h;
+                tm_san.tm_min   = san_min;
+                tm_san.tm_sec   = san_seconds + 1;
+
+                int tipo_time_san = TZ_TIME;
+
+                int corte_san = obter_corte_gregoriano_por_tz(ctx->tz_iana);
+                int gregflag_san = determinar_calendario_swe(ctx->sanYear, ctx->sanMon, ctx->sanDay, CAL_AUTO, corte_san);
+                double offset_san = (double)obter_offset_total_segundos(ctx->tz_iana, ctx->lon, ctx->sanYear, ctx->sanMon, ctx->sanDay, san_h, san_min, gregflag_san, &tipo_time_san) / 3600.0;
+
+                // Normaliza tm_wday e tm_yday de forma neutra (sem depender do fuso da máquina)
+                normalizar_struct_tm(&tm_san, gregflag_san);
+
+                
+                char san_chart_name[120] = "";
+                snprintf(san_chart_name, 120, "%s (%s)", ctx->chart_name, _("Pre-Natal Syzygy"));
+
+                
+                chart(&tm_san, tipo_time_san, gregflag_san, ctx->lat, ctx->lon, ctx->elev, offset_san, ctx->tz_iana, ctx->city, ctx->country, false, 0, san_chart_name, ctx->house_system, ctx->gender_id, ctx->dark_mode, false, SYZYGY, 0, 0, 0, ctx->armc, 0.0, ctx->dig, NULL, NULL, 0, 0, NULL, ctx->julian_day, NULL, ctx->ascendant, ctx->cusps, ctx->obj, ctx->total_objects, 0.0, NULL, ctx->stars, 0.0, 0.0);
+
+                
+                if (ctx->tipo_chart == SOLAR_RETURN) {
+                    if (!ctx->dark_mode) {
+                        bkgd(COLOR_PAIR(54) | FLAGS);
+                    }
+                    else {
+                        bkgd(COLOR_PAIR(32) | FLAGS); 
+                    }
+                }
+                else if (ctx->tipo_chart == RADIX) {
+                    bkgd(COLOR_PAIR(15) | FLAGS | ' ');
+                }
+                else if (ctx->tipo_chart == SYZYGY) {
+                    bkgd(COLOR_PAIR(95) | FLAGS);         
+                }
+                else {
+                    bkgd(COLOR_PAIR(15) | FLAGS | ' ');
+                }
+            }
+            break;
+
         default:
             break;
     }

@@ -312,6 +312,8 @@ Presione Q o ESC para volver al menú principal.
         - F2 – Tabla de las Casas Lunares
     
     • E – Eclipse
+    
+    • Z - Carta de la Sizigia Prenatal o pre retorno solar
        
      
      

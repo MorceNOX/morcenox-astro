@@ -312,6 +312,8 @@ Press Q or ESC to return to the main menu.
         - F2 - Lunar Mansions Table
     
     • E - Eclipses
+    
+    • Z - Pre-Natal Syzygy Chart or Pre-Return Solar
        
      
      

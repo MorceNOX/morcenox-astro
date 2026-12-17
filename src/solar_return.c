@@ -471,6 +471,7 @@ int disparar_revolucao_solar(double julian_day, char *chart_name, double *cusps_
         GENDER, 
         DARK_MODE,
         true,
+        SOLAR_RETURN,
         prof.id_senhor_do_ano,
         fird.id_major,
         fird.id_sub,

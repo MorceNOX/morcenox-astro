@@ -310,6 +310,8 @@ Pressione Q ou ESC para retornar ao menu principal.
     - F2 - Tabela de Mansões Lunares
 
 • E - Eclipses
+
+• Z - Mapa da Sizígia Pré-Natal ou Pré Retorno Solar
    
  
  

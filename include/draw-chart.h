@@ -71,6 +71,14 @@ typedef struct {
 } Termo;
 
 
+typedef enum {
+    RADIX,
+    SOLAR_RETURN,
+    SYZYGY
+} TipoChart;
+
+
+
 typedef struct {
     double julian_day;
     struct tm *local_time;
@@ -230,6 +238,8 @@ typedef struct {
     double jdSAN;
     int corte;
 
+    TipoChart tipo_chart;
+
 } ContextoMenu;
 
 void open_menu_tables(ContextoMenu *ctx);
@@ -267,7 +277,7 @@ double normalize_angle(double angle);
 double get_sun_moon_diff(double jd);
 double find_last_astrological_event(double start_jd, bool is_opposition);
 
-int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double lon, double elev, double tz_offset, char *tz_iana, char *city, char *country, bool animated, int anim_interval, char *chart_name, char house_system, int gender_id, int darkmode, int mapa_retorno, int senhor_da_profeccao, int id_senhor_firdaria, int id_senhor_subfirdaria, double armc_natal, double lat_natal, PlanetDignities *dig_natal, char *nome_anareta_natal, char *nome_s8_natal, int tipo_h_natal, int idx_hyleg_natal, double *longitudes_natal, double jd_natal, int *strength_natal, double asc_natal, double *cusps_natal, ChartObject *obj_natal, int total_obj_natal, double idade, bool *natal_star_active, CalculatedStar *natal_stars, double lon_natal, double elev_natal);
+int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double lon, double elev, double tz_offset, char *tz_iana, char *city, char *country, bool animated, int anim_interval, char *chart_name, char house_system, int gender_id, int darkmode, int mapa_retorno, TipoChart tipo_chart, int senhor_da_profeccao, int id_senhor_firdaria, int id_senhor_subfirdaria, double armc_natal, double lat_natal, PlanetDignities *dig_natal, char *nome_anareta_natal, char *nome_s8_natal, int tipo_h_natal, int idx_hyleg_natal, double *longitudes_natal, double jd_natal, int *strength_natal, double asc_natal, double *cusps_natal, ChartObject *obj_natal, int total_obj_natal, double idade, bool *natal_star_active, CalculatedStar *natal_stars, double lon_natal, double elev_natal);
 void draw_circle_points(int center_y, int center_x, float radius, float aspect_ratio, float current_scale, const wchar_t* character);
 void draw_circle_points_delay(int center_y, int center_x, float radius, float aspect_ratio, float current_scale, const wchar_t* character, int delay_ms, bool clockwise);
 void draw_circle_outline(int center_y, int center_x, float radius, float aspect_ratio, float current_scale, const wchar_t* character);
@@ -284,7 +294,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     PlotObject *plots, double *cusps, int sanYear, int sanMon, int sanDay, double sanHour, 
     char *sunrise_time, char *sunset_time, char *next_sunrise_time, char *city, const char *country, 
     double daytime_hour, double nighttime_hour, int week_day, int planetary_hour, 
-    const char* phase, bool dark_mode, bool animated, int anim_interval, bool mapa_retorno,
+    const char* phase, bool dark_mode, bool animated, int anim_interval, bool mapa_retorno, TipoChart tipo_chart,
     char *chart_name, char house_system, int gender_id, bool house_div, int last_hr, int last_min, double last_sec, bool show_dec, Termo terms[12][5], bool show_terms, int gregflag, char *eclipse_mapa_string);
 
 
@@ -307,7 +317,7 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
 void display_planetary_energy_profile(PlotObject *plots, int *strength_planets);
 void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_planets);
 
-void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int tipo_time, char *tz_iana, double lat, double lon, double elev, PlotObject *plots, char *season,
+void display_table_data(TipoChart tipo_chart, double jd, struct tm *local_time, int tipo_time, char *tz_iana, double lat, double lon, double elev, PlotObject *plots, char *season,
     double jdSAN, int sanYear, int sanMon, int sanDay, double sanHour, char *sunrise_time, char *sunset_time, char *next_sunrise_time,
     char *city, const char *country, const char* phase, char *temperament, double ramc, double vertex, double east_point,
     int last_hr, int last_min, double last_sec, char *chart_name, int gender_id, double idade, int gregflag, char *last_ecl_time, CategoriaEclipse cat_eclipse_ant, char *eclipse_mapa_string, char *eclipse_san_string);
