@@ -4635,7 +4635,7 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     mvwprintw(table_win, 14, 55, _("Syzygy Ante-Nativitatem:"));
     wattroff(table_win, A_BOLD);
 
-    mvwprintw(table_win, 14, 80, "%s %s %s'", plots[P_SAN - object_diff].degree, plots[P_SAN - object_diff].sign, plots[P_SAN - object_diff].min);
+    mvwprintw(table_win, 14, 82, "%s%s%s'", plots[P_SAN - object_diff].degree, plots[P_SAN - object_diff].sign, plots[P_SAN - object_diff].min);
     wattron(table_win, A_BLINK | A_BOLD | COLOR_PAIR(11));
     wprintw(table_win, " %s ", eclipse_san_string);
     wattroff(table_win, A_BLINK | A_BOLD | COLOR_PAIR(11));
@@ -4647,14 +4647,14 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     int san_seconds = (int)san_sec_decimal;
     
     //if (strcmp(plots[P_SAN - object_diff].object, "🌕") == 0) wattron(table_win, A_REVERSE);
-    mvwprintw(table_win, 15, 80, "%s %04d/%02d/%02d %02d:%02d:%02d %s%s", plots[P_SAN - object_diff].object, sanYear, sanMon, sanDay, san_h, san_min, san_seconds, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
+    mvwprintw(table_win, 15, 82, "%s %04d/%02d/%02d %02d:%02d:%02d %s%s", plots[P_SAN - object_diff].object, sanYear, sanMon, sanDay, san_h, san_min, san_seconds, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
     //if (strcmp(plots[P_SAN - object_diff].object, "🌕") == 0) wattroff(table_win, A_REVERSE);
 
     if (strcmp(plots[P_SAN - object_diff].object, "🌑") == 0) {
-        mvwprintw(table_win, 16, 80, _("Conjunctional pre-natal syzygy - New Moon"));
+        mvwprintw(table_win, 16, 82, _("Conjunctional pre-natal syzygy - New Moon"));
     }
     else {
-        mvwprintw(table_win, 16, 80, _("Preventional pre-natal syzygy - Full Moon"));
+        mvwprintw(table_win, 16, 82, _("Preventional pre-natal syzygy - Full Moon"));
     }
 
     wattron(table_win, A_BOLD);
@@ -4663,9 +4663,9 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     mvwprintw(table_win, 18, 76, _("%s (North Hemisphere)"), season);
 
     char vertex_str[16];
-    snprintf(vertex_str, sizeof(vertex_str), "%2d° %s %02d'", (int)vertex % 30, get_sign((int)vertex / 30), (int)((vertex - ((int)vertex)) * 60.0));
+    snprintf(vertex_str, sizeof(vertex_str), "%2d°%s%02d'", (int)vertex % 30, get_sign((int)vertex / 30), (int)((vertex - ((int)vertex)) * 60.0));
     char ep_str[16];
-    snprintf(ep_str, sizeof(ep_str), "%2d° %s %02d'", (int)east_point % 30, get_sign((int)east_point / 30), (int)((east_point - ((int)east_point)) * 60.0));
+    snprintf(ep_str, sizeof(ep_str), "%2d°%s%02d'", (int)east_point % 30, get_sign((int)east_point / 30), (int)((east_point - ((int)east_point)) * 60.0));
 
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 20, 55, _("Vertex: "));
@@ -4815,7 +4815,7 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
     wattroff(table_win, COLOR_PAIR(62) | A_BOLD);
 
     wattron(table_win, COLOR_PAIR(12) | A_BOLD);
-    mvwprintw(table_win, 2, 94, _("Term"));
+    mvwprintw(table_win, 2, 93, _("Term"));
     wattroff(table_win, COLOR_PAIR(12) | A_BOLD);
 
     wattron(table_win, COLOR_PAIR(84) | A_BOLD);
@@ -11159,7 +11159,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                     processar_confronto_natal_revolucao(
@@ -11198,7 +11198,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case 'E':
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 }
                 
@@ -11219,7 +11219,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case 'L':
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 } 
                 
@@ -11232,7 +11232,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case 'M':            
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 }                 
                 open_menu_tables(&ctx);
@@ -11245,7 +11245,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                                          
@@ -11259,7 +11259,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                                         
@@ -11272,7 +11272,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case 'O':
                 if (mapa_retorno) {
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     }
 
@@ -11312,7 +11312,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case 'V':
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 } 
                 
@@ -11325,7 +11325,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case 'S':
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 } 
                 
@@ -11339,7 +11339,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     }
                     
@@ -11420,7 +11420,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case KEY_F(1):
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 } 
                 
@@ -11435,7 +11435,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case KEY_F(2):
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 } 
                 
@@ -11448,7 +11448,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case KEY_F(3):
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 } 
                 
@@ -11459,7 +11459,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case KEY_F(4):
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 } 
                 
@@ -11470,7 +11470,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case KEY_F(5):
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 } 
                 
@@ -11481,7 +11481,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case KEY_F(6):
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 } 
                 
@@ -11492,7 +11492,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case KEY_F(7):
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 } 
                 
@@ -11504,7 +11504,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (!mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                     
@@ -11517,7 +11517,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (!mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                     
@@ -11530,7 +11530,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (!mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                     
@@ -11544,7 +11544,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (!mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                     
@@ -11558,7 +11558,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (!mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                     
@@ -11572,7 +11572,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (!mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                     
@@ -11586,7 +11586,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (!mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                     
@@ -11599,7 +11599,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case KEY_F(17):
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 } 
                 
@@ -11612,7 +11612,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (!mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                     
@@ -11634,7 +11634,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (!mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     }
                     
@@ -11661,7 +11661,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case KEY_F(20):
                 desativar_arrasto_mouse();
                 if (animated) {
-                    mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                    mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                     wnoutrefresh(stdscr);
                 } 
                 
@@ -11673,7 +11673,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case '9':  {                     
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                     
@@ -11704,7 +11704,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             case KEY_F(21): {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
 
@@ -11726,7 +11726,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 if (!mapa_retorno) {
                     desativar_arrasto_mouse();
                     if (animated) {
-                        mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                        mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                         wnoutrefresh(stdscr);
                     } 
                     
@@ -11799,7 +11799,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                         if (mouse_event.bstate & (BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_DOUBLE_CLICKED)) {
                             
                             if (animated) {
-                                mvprintw(LINES - 1, max_x - 37, "%s", _("⏸️  Stopped"));
+                                mvprintw(LINES - 1, max_x - 48, "%s", _("⏸️  Stopped"));
                                 wnoutrefresh(stdscr);
                             } 
                             
