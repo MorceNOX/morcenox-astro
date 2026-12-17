@@ -31,6 +31,8 @@ typedef struct {
     int sec;
 } Hora;
 
+void formatar_longitude(double lon_decimal, char *out_str);
+void formatar_latitude(double lat_decimal, char *out_str);
 void formatar_tempo_sideral(double ramc, char *out_str);
 void formatar_dms(double valor_decimal, char *out_str);
 double get_decimal_degrees(Grau c);

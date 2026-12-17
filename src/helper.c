@@ -217,6 +217,17 @@ char* extrair_url_da_posicao(const char *linha_texto, int col_clique) {
 
 
 
+void mvwprintw_direita(WINDOW *win, int y, int col_fim, const char *str) {
+    int largura = get_visual_width(str);
+    int col_inicio = col_fim - largura;
+    if (col_inicio < 0) col_inicio = 0;
+    mvwprintw(win, y, col_inicio, "%s", str);
+}
+
+
+
+
+
 ScrollbarStatus desenhar_scrollbar3(WINDOW *win, int scroll_atual, int total_linhas, int linhas_visiveis, int altura_barra, int offset_y) {
     int col_scrollbar = getmaxx(win) - 2; // Última coluna da janela
 

@@ -62,6 +62,7 @@ bool path_exists(const char *caminho);
 void abrir_no_navegador(const char *url);
 int converter_coluna_para_indice_byte(const char *str, int col_alvo);
 char* extrair_url_da_posicao(const char *linha_texto, int col_clique);
+void mvwprintw_direita(WINDOW *win, int y, int col_fim, const char *str);
 ScrollbarStatus desenhar_scrollbar3(WINDOW *win, int scroll_atual, int total_linhas, int linhas_visiveis, int altura_barra, int offset_y);
 ScrollbarStatus desenhar_scrollbar(WINDOW *win, int scroll_atual, int total_linhas, int linhas_visiveis, int offset_y);
 void desenhar_scrollbar2(WINDOW *win, int scroll_atual, int total_linhas, int linhas_visiveis, int offset_y);

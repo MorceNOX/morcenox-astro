@@ -640,12 +640,12 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
         const char **ascii_art = get_planet_ascii(res_figuris[0]);
         
         wattron(table_win, COLOR_PAIR(7) | A_BOLD);
-        mvwprintw(table_win, row + 4, 43, "%s", ascii_art[0]);
-        mvwprintw(table_win, row + 5, 43, "%s", ascii_art[1]);
-        mvwprintw(table_win, row + 6, 43, "%s", ascii_art[2]);
-        mvwprintw(table_win, row + 7, 43, "%s", ascii_art[3]);
-        mvwprintw(table_win, row + 8, 43, "%s", ascii_art[4]);
-        mvwprintw(table_win, row + 9, 43, "%s", ascii_art[5]);
+        mvwprintw(table_win, row + 4, 44, "%s", ascii_art[0]);
+        mvwprintw(table_win, row + 5, 44, "%s", ascii_art[1]);
+        mvwprintw(table_win, row + 6, 44, "%s", ascii_art[2]);
+        mvwprintw(table_win, row + 7, 44, "%s", ascii_art[3]);
+        mvwprintw(table_win, row + 8, 44, "%s", ascii_art[4]);
+        mvwprintw(table_win, row + 9, 44, "%s", ascii_art[5]);
 
         //mvwprintw(table_win, 8, 92, "%s", obter_nome_planeta_por_id(res_figuris[0]));
     } else {
@@ -657,12 +657,12 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
         const char **ascii_art2 = get_planet_ascii(res_figuris[1]);
         
         wattron(table_win, COLOR_PAIR(7) | A_BOLD);
-        mvwprintw(table_win, row + 4, 43, "%s  %s", ascii_art1[0], ascii_art2[0]);
-        mvwprintw(table_win, row + 5, 43, "%s  %s", ascii_art1[1], ascii_art2[1]);
-        mvwprintw(table_win, row + 6, 43, "%s  %s", ascii_art1[2], ascii_art2[2]);
-        mvwprintw(table_win, row + 7, 43, "%s  %s", ascii_art1[3], ascii_art2[3]);
-        mvwprintw(table_win, row + 8, 43, "%s  %s", ascii_art1[4], ascii_art2[4]);
-        mvwprintw(table_win, row + 9, 43, "%s  %s", ascii_art1[5], ascii_art2[5]);
+        mvwprintw(table_win, row + 4, 44, "%s  %s", ascii_art1[0], ascii_art2[0]);
+        mvwprintw(table_win, row + 5, 44, "%s  %s", ascii_art1[1], ascii_art2[1]);
+        mvwprintw(table_win, row + 6, 44, "%s  %s", ascii_art1[2], ascii_art2[2]);
+        mvwprintw(table_win, row + 7, 44, "%s  %s", ascii_art1[3], ascii_art2[3]);
+        mvwprintw(table_win, row + 8, 44, "%s  %s", ascii_art1[4], ascii_art2[4]);
+        mvwprintw(table_win, row + 9, 44, "%s  %s", ascii_art1[5], ascii_art2[5]);
 
         //mvwprintw(table_win, 8, 90, "%s & %s", obter_nome_planeta_por_id(res_figuris[0]), obter_nome_planeta_por_id(res_figuris[1]));
     }

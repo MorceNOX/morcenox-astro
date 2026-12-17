@@ -90,6 +90,32 @@ void formatar_dms(double valor_decimal, char *out_str) {
 }
 
 
+static void formatar_dms_aux(double valor_decimal, char pos_char, char neg_char, char *out_str) {
+    // Converte tudo para segundos inteiros antes para evitar problemas de arredondamento
+    long total_segundos = (long)round(fabs(valor_decimal) * 3600.0);
+
+    // Se arredondou para 0, trata como positivo (N ou W/E padrão) para evitar "-0°" ou espaço vazio
+    char sinal = (total_segundos == 0 || valor_decimal >= 0.0) ? pos_char : neg_char;
+
+    int graus = (int)(total_segundos / 3600);
+    int resto = (int)(total_segundos % 3600);
+    int minutos = resto / 60;
+    int segundos = resto % 60;
+
+    // Nota: em longitudes, %03d° (ex: 046° 38' 00" W) é comum para manter alinhamento em tabelas
+    sprintf(out_str, "%3d° %02d' %02d\" %c", graus, minutos, segundos, sinal);
+}
+
+void formatar_longitude(double lon_decimal, char *out_str) {
+    // Mantendo sua convenção: positivo = W (Oeste), negativo = E (Leste)
+    formatar_dms_aux(lon_decimal, 'W', 'E', out_str);
+}
+
+void formatar_latitude(double lat_decimal, char *out_str) {
+    // Positivo = N (Norte), negativo = S (Sul)
+    formatar_dms_aux(lat_decimal, 'N', 'S', out_str);
+}
+
 
 
 

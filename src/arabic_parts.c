@@ -2716,7 +2716,7 @@ void display_part_aspects(ChartObject *obj, int num_objects, ArabicPartCalculada
     bool deve_fazer_wipe = true;
 
     wattron(aspects_win, A_DIM);
-    mvwprintw(aspects_win, 2, table_width - 35, _("[←/→] More Parts [↑/↓] Scroll"));
+    mvwprintw(aspects_win, 2, table_width - 36, _("[←/→] More Parts [↑/↓] Scroll"));
     wattroff(aspects_win, A_DIM);
 
     int running = 1;

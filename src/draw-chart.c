@@ -2624,7 +2624,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
         // attroff(A_ITALIC);
 
         mvprintw(3, 1, "%s / %s (%.4f)", city, country, tz_offset);
-        mvprintw(4, 1, "Lat: %.4f / Lon: %.4f / Elev: %.1f", lat, lon, elev);
+        mvprintw(4, 1, _("Lat: %.4f / Lon: %.4f / Elev: %.1f"), lat, lon, elev);
 
         attron(A_BOLD);
         mvprintw(6, 1, "%s: %s ", _("Sunrise"), sunrise_time);
@@ -4091,30 +4091,30 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
         
         if (dig[i].row.under_siege) { 
             wattron(scroll_pad, COLOR_PAIR(11)); 
-            mvwprintw(scroll_pad, row_pad, cond_x, _("Siege ")); cond_x += 6; 
+            mvwprintw(scroll_pad, row_pad, cond_x, _("Siege ")); cond_x += get_visual_width(_("Siege ")); 
             wattroff(scroll_pad, COLOR_PAIR(11));
         }
         if (dig[i].row.under_assistance) { 
             wattron(scroll_pad, COLOR_PAIR(8)); 
-            mvwprintw(scroll_pad, row_pad, cond_x, _("Assist ")); cond_x += 7; 
+            mvwprintw(scroll_pad, row_pad, cond_x, _("Assist ")); cond_x += get_visual_width(_("Assist ")); 
             wattroff(scroll_pad, COLOR_PAIR(8));
         }
         if (i < 7) {
             if (dig[i].row.joy) {
                 wattron(scroll_pad, COLOR_PAIR(8)); 
-                mvwprintw(scroll_pad, row_pad, cond_x, _("Joy ")); cond_x += 4; 
+                mvwprintw(scroll_pad, row_pad, cond_x, _("Joy ")); cond_x += get_visual_width(_("Joy ")); 
                 wattroff(scroll_pad, COLOR_PAIR(8));
             }
             if (dig[i].row.sign_joy) {
                 wattron(scroll_pad, COLOR_PAIR(8)); 
-                mvwprintw(scroll_pad, row_pad, cond_x, _("JoyS ")); cond_x += 5; 
+                mvwprintw(scroll_pad, row_pad, cond_x, _("JoyS ")); cond_x += get_visual_width(_("JoyS ")); 
                 wattroff(scroll_pad, COLOR_PAIR(8));
             }
 
             if (i == 1) {
                 if (dig[1].row.via_comb) {
                     wattron(scroll_pad, COLOR_PAIR(11)); 
-                    mvwprintw(scroll_pad, row_pad, cond_x, _("ViaCb ")); cond_x += 6; 
+                    mvwprintw(scroll_pad, row_pad, cond_x, _("ViaCb ")); cond_x += get_visual_width(_("ViaCb ")); 
                     wattroff(scroll_pad, COLOR_PAIR(11));
                 }
             }
@@ -4129,14 +4129,14 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
                     mvwprintw(scroll_pad, row_pad, cond_x, "Orient "); cond_x += 7; 
                 }
                 else {
-                    mvwprintw(scroll_pad, row_pad, cond_x, _("Occid ")); cond_x += 6; 
+                    mvwprintw(scroll_pad, row_pad, cond_x, _("Occid ")); cond_x += get_visual_width(_("Occid ")); 
                 }                
                 wattroff(scroll_pad, COLOR_PAIR(8));
             }
             else {
                 wattron(scroll_pad, COLOR_PAIR(11));
                 if (strcmp(planet_orientality, "Oriental") == 0) {
-                    mvwprintw(scroll_pad, row_pad, cond_x, _("Occid ")); cond_x += 6; 
+                    mvwprintw(scroll_pad, row_pad, cond_x, _("Occid ")); cond_x += get_visual_width(_("Occid ")); 
                 }
                 else {
                     mvwprintw(scroll_pad, row_pad, cond_x, "Orient "); cond_x += 7; 
@@ -4560,82 +4560,91 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
         mvwprintw(table_win, 4, 2, _("Radix Chart")); 
         wattron(table_win, A_BOLD);
     }
-    wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 6, 2, _("Location:")); 
-    wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 6, 15, "%s, %s", city, country);
-    
-    wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 7, 2, "Lat:");  
-    mvwprintw(table_win, 7, 15, ", Lon:     ");
-    mvwprintw(table_win, 7, 30, ", Elev:     ");
-    wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 7, 7, "%.4f", lat);
-    mvwprintw(table_win, 7, 22, "%.4f", lon);
-    mvwprintw(table_win, 7, 38, "%.4f", elev);
+    char lon_str[20], lat_str[20];
+    formatar_latitude(lat, lat_str);
+    formatar_longitude(lon, lon_str);
 
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 9, 2, _("Timezone:")); 
+    mvwprintw_direita(table_win, 6, 14, _("Location:"));
+    mvwprintw_direita(table_win, 8, 14, _("Latitude:"));
+    mvwprintw_direita(table_win, 9, 14, _("Longitude:"));
+    mvwprintw_direita(table_win, 10, 14, _("Elevation:")); // "Elevação:" e "Elevación:" alinham perfeitamente!
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 10, 2, "%s", tz_iana);
+
+    mvwprintw(table_win, 6, 16, "%s, %s", city, country);
+    mvwprintw(table_win, 8, 16, "%9.4f │ %s", lat, lat_str);
+    mvwprintw(table_win, 9, 16, "%9.4f │ %s", lon, lon_str);
+    mvwprintw(table_win, 10, 16, "%7.2f m", elev);
+
 
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 12, 2, _("Time: "));
+    mvwprintw(table_win, 12, 2, _("Timezone:")); 
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 12, 15, "%d/%d/%d %02d:%02d:%02d %s%s, %s", local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
-    wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 13, 2, _("Julian Day: "));
-    wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 13, 15, "%.15f", jd);
-    wattron(table_win, A_BOLD);
+    mvwprintw(table_win, 13, 2, "%s", tz_iana);
 
-    char st[16] = "--:--:--";
+    wattron(table_win, A_BOLD);
+    mvwprintw_direita(table_win, 15, 15, _("Time: "));
+    //mvwprintw(table_win, 15, 2, _("Time: "));
+    wattroff(table_win, A_BOLD);
+    wprintw(table_win, "%d/%d/%d %02d:%02d:%02d %s%s, %s", local_time->tm_year + 1900, local_time->tm_mon + 1, local_time->tm_mday, (local_time->tm_hour), local_time->tm_min, local_time->tm_sec, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")), str_dow(local_time->tm_wday));
+    wattron(table_win, A_BOLD);
+    mvwprintw_direita(table_win, 16, 15, _("Julian Day: "));
+    //mvwprintw(table_win, 16, 2, _("Julian Day: "));
+    wattroff(table_win, A_BOLD);
+    wprintw(table_win, "%.15f", jd);
+
+    char st[20] = "--:--:--";
     formatar_tempo_sideral(ramc, st);
 
-
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 15, 2, _("Sidereal Time: "));
+    mvwprintw(table_win, 18, 2, _("Sidereal Time: "));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 15, 19, "%s", st);
-    wattron(table_win, A_BOLD);
+    wprintw(table_win, "%s", st);
 
-    char ob[16];
+    char ob[20];
     formatar_dms(get_obliquidade(jd), ob);
 
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 17, 2, _("Obliquity of Ecliptic:"));
+    mvwprintw(table_win, 20, 2, _("Obliquity of Ecliptic:"));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 17, 32, "%s", ob);
+    wprintw(table_win, " %s", ob);
     
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 7, 55, _("Sunrise:"));
+    mvwprintw_direita(table_win, 7, 82, _("Sunrise:"));
+    //mvwprintw(table_win, 7, 55, _("Sunrise:"));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 7, 72, "%s %s", sunrise_time, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
+    mvwprintw(table_win, 7, 84, "%s %s", sunrise_time, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
     
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 8, 55, _("Sunset:"));
+    mvwprintw_direita(table_win, 8, 82, _("Sunset:"));
+    //mvwprintw(table_win, 8, 55, _("Sunset:"));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 8, 72, "%s %s", sunset_time, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
+    mvwprintw(table_win, 8, 84, "%s %s", sunset_time, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
    
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 9, 55, _("Next Sunrise:"));
+    mvwprintw_direita(table_win, 9, 82, _("Next Sunrise:"));
+    //mvwprintw(table_win, 9, 55, _("Next Sunrise:"));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 9, 78, "%s %s", next_sunrise_time, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
+    mvwprintw(table_win, 9, 84, "%s %s", next_sunrise_time, (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
 
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 10, 55, _("Local Apparent Solar Time:"));
-    wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 10, 86, "%02d:%02d:%07.4f", last_hr, last_min, last_sec);
-    wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 12, 55, _("Moon Phase:"));
-    wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 12, 68, "%s (%s)", phase, temperament);
+    mvwprintw_direita(table_win, 10, 82, _("Local Apparent Solar Time:"));
+    //mvwprintw(table_win, 10, 55, _("Local Apparent Solar Time:"));
+    wattroff(table_win, A_BOLD);    
+    mvwprintw(table_win, 10, 84, "%02d:%02d:%07.4f", last_hr, last_min, last_sec);
 
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 14, 55, _("Syzygy Ante-Nativitatem:"));
+    mvwprintw_direita(table_win, 12, 82, _("Moon Phase:"));
+    //mvwprintw(table_win, 12, 55, _("Moon Phase:"));
+    wattroff(table_win, A_BOLD);
+    mvwprintw(table_win, 12, 84, "%s (%s)", phase, temperament);
+
+    wattron(table_win, A_BOLD);
+    mvwprintw_direita(table_win, 14, 82, _("Syzygy Ante-Nativitatem:"));
+    //mvwprintw(table_win, 14, 55, _("Syzygy Ante-Nativitatem:"));
     wattroff(table_win, A_BOLD);
 
-    mvwprintw(table_win, 14, 82, "%s%s%s'", plots[P_SAN - object_diff].degree, plots[P_SAN - object_diff].sign, plots[P_SAN - object_diff].min);
+    mvwprintw(table_win, 14, 84, "%s%s%s'", plots[P_SAN - object_diff].degree, plots[P_SAN - object_diff].sign, plots[P_SAN - object_diff].min);
     wattron(table_win, A_BLINK | A_BOLD | COLOR_PAIR(11));
     wprintw(table_win, " %s ", eclipse_san_string);
     wattroff(table_win, A_BLINK | A_BOLD | COLOR_PAIR(11));
@@ -4647,20 +4656,21 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     int san_seconds = (int)san_sec_decimal;
     
     //if (strcmp(plots[P_SAN - object_diff].object, "🌕") == 0) wattron(table_win, A_REVERSE);
-    mvwprintw(table_win, 15, 82, "%s %04d/%02d/%02d %02d:%02d:%02d %s%s", plots[P_SAN - object_diff].object, sanYear, sanMon, sanDay, san_h, san_min, san_seconds, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
+    mvwprintw(table_win, 15, 84, "%s %04d/%02d/%02d %02d:%02d:%02d %s%s", plots[P_SAN - object_diff].object, sanYear, sanMon, sanDay, san_h, san_min, san_seconds, (gregflag == SE_JUL_CAL)?_("(Jul) "):"", (tipo_time == TZ_TIME) ? _("Local") : ((tipo_time == LMT_TIME) ? _("LMT") : _("UTC")));
     //if (strcmp(plots[P_SAN - object_diff].object, "🌕") == 0) wattroff(table_win, A_REVERSE);
 
     if (strcmp(plots[P_SAN - object_diff].object, "🌑") == 0) {
-        mvwprintw(table_win, 16, 82, _("Conjunctional pre-natal syzygy - New Moon"));
+        mvwprintw(table_win, 16, 84, _("Conjunctional pre-natal syzygy - New Moon"));
     }
     else {
-        mvwprintw(table_win, 16, 82, _("Preventional pre-natal syzygy - Full Moon"));
+        mvwprintw(table_win, 16, 84, _("Preventional pre-natal syzygy - Full Moon"));
     }
 
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 18, 55, _("Astrological Season:"));
+    mvwprintw_direita(table_win, 18, 82, _("Astrological Season:"));
+    //mvwprintw(table_win, 18, 55, _("Astrological Season:"));
     wattroff(table_win, A_BOLD);
-    mvwprintw(table_win, 18, 76, _("%s (North Hemisphere)"), season);
+    mvwprintw(table_win, 18, 84, _("%s (North Hemisphere)"), season);
 
     char vertex_str[16];
     snprintf(vertex_str, sizeof(vertex_str), "%2d°%s%02d'", (int)vertex % 30, get_sign((int)vertex / 30), (int)((vertex - ((int)vertex)) * 60.0));
@@ -4668,19 +4678,22 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     snprintf(ep_str, sizeof(ep_str), "%2d°%s%02d'", (int)east_point % 30, get_sign((int)east_point / 30), (int)((east_point - ((int)east_point)) * 60.0));
 
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 20, 55, _("Vertex: "));
+    mvwprintw_direita(table_win, 20, 83, _("Vertex: "));
+    //mvwprintw(table_win, 20, 55, _("Vertex: "));
     wattroff(table_win, A_BOLD);
 
     wprintw(table_win, "%s", vertex_str);
 
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 21, 55, _("East Point: "));
+    mvwprintw_direita(table_win, 21, 83, _("Vertex: "));
+    //mvwprintw(table_win, 21, 55, _("East Point: "));
     wattroff(table_win, A_BOLD);
 
     wprintw(table_win, "%s", ep_str);
 
     wattron(table_win, A_BOLD);
-    mvwprintw(table_win, 23, 55, _("Last Eclipse: "));
+    mvwprintw_direita(table_win, 23, 83, _("Last Eclipse: "));
+    //mvwprintw(table_win, 23, 55, _("Last Eclipse: "));
     wattroff(table_win, A_BOLD);
 
     wprintw(table_win, "%s %s", last_ecl_time, cat_eclipse_ant == ECL_SOLAR ? _("Solar") : _("Lunar"));
@@ -4689,17 +4702,17 @@ void display_table_data(bool mapa_retorno, double jd, struct tm *local_time, int
     wattron(table_win, A_BOLD);
     //if (mapa_diurno(hsol)) {
     if (MAPA_DIURNO_CIVIL) {
-        mvwprintw(table_win, 4, 55, "%s", _("Diurnal chart (Civil time)"));    
+        mvwprintw(table_win, 4, 55, "%s / ", _("Diurnal chart (Civil time)"));    
     }
     else {
-        mvwprintw(table_win, 4, 55, "%s", _("Nocturnal chart (Civil time)"));    
+        mvwprintw(table_win, 4, 55, "%s / ", _("Nocturnal chart (Civil time)"));    
     }
 
     if (MAPA_DIURNO_GEOMETRICO) {
-        mvwprintw(table_win, 4, 87, "%s", _("Diurnal chart (Astronomical time)"));    
+        wprintw(table_win, "%s", _("Diurnal chart (Astronomical time)"));    
     }
     else {
-        mvwprintw(table_win, 4, 87, "%s", _("Nocturnal chart (Astronomical time)"));    
+        wprintw(table_win, "%s", _("Nocturnal chart (Astronomical time)"));    
     }
 
     mvwprintw(table_win, 5, 55, "%s", (gender_id == 1)?_("Masculine chart"):((gender_id == 2)?_("Feminine chart"):_("Neuter gender chart")));    

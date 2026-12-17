@@ -933,7 +933,8 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
         } else {
             wattron(pad, COLOR_PAIR(7));
         }
-        mvwprintw(pad, 1 + 2 * i, 0, "%20s", stars[i].meta->display_name);
+        mvwprintw_direita(pad, 1 + 2 * i, 20, stars[i].meta->display_name);
+        //mvwprintw(pad, 1 + 2 * i, 0, "%20s", stars[i].meta->display_name);
         wattroff(pad, A_BOLD | COLOR_PAIR(11) | COLOR_PAIR(12) | COLOR_PAIR(7));
     }
 
@@ -2004,7 +2005,9 @@ void display_aspects_stars(PlotObject *plots, CalculatedStar *stars, AspectStarM
             }
         }
         wattron(pad, A_BOLD);
-        mvwprintw(pad, 1 + 2 * i, 0, "%20s %2d°%s%02d'%02d\"", stars[i].meta->display_name, degree, get_sign(stars[i].longitude / 30), min, seg);
+        mvwprintw_direita(pad, 1 + 2 * i, 20, stars[i].meta->display_name);
+        wprintw(pad, " %2d°%s%02d'%02d\"", degree, get_sign(stars[i].longitude / 30), min, seg);
+        //mvwprintw(pad, 1 + 2 * i, 0, "%20s %2d°%s%02d'%02d\"", stars[i].meta->display_name, degree, get_sign(stars[i].longitude / 30), min, seg);
         wattroff(pad, A_BOLD);
     }
 
