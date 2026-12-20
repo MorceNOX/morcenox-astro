@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 22:59-0300\n"
+"POT-Creation-Date: 2026-12-19 23:38-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -51,68 +51,509 @@ msgstr ""
 msgid "Previous Syzygy"
 msgstr ""
 
-#: src/almuten.c:586 src/eclipse.c:1251
+#: src/almuten.c:599 src/almuten.c:609 src/almuten.c:620 src/eclipse.c:1251
 #, fuzzy
 msgid "Tie"
 msgstr " Time "
 
-#: src/almuten.c:606 src/draw-chart.c:2653
+#: src/almuten.c:645 src/draw-chart.c:2653
 msgid "Planetary"
 msgstr ""
 
-#: src/almuten.c:606 src/directions.c:3980 src/directions.c:5073
+#: src/almuten.c:645 src/directions.c:3980 src/directions.c:5073
 #: src/draw-chart.c:2653 src/draw-chart.c:6238 src/selections.c:5413
 #: src/selections.c:5742
 msgid "Day"
 msgstr "Day"
 
-#: src/almuten.c:606 src/draw-chart.c:2653 src/draw-chart.c:6238
+#: src/almuten.c:645 src/draw-chart.c:2653 src/draw-chart.c:6238
 #: src/draw-chart.c:6266
 msgid "Night"
 msgstr ""
 
-#: src/almuten.c:606 src/draw-chart.c:2653 src/draw-chart.c:6238
+#: src/almuten.c:645 src/draw-chart.c:2653 src/draw-chart.c:6238
 #: src/draw-chart.c:6266 src/selections.c:6058
 msgid "Hour"
 msgstr "Hour"
 
-#: src/almuten.c:629
+#: src/almuten.c:668
 msgid "ALMUTEN FIGURIS (Lord of the Chart): "
 msgstr ""
 
-#: src/almuten.c:631
+#: src/almuten.c:670
 msgid "(Tie)"
 msgstr ""
 
-#: src/almuten.c:672
+#: src/almuten.c:711
 #, c-format
 msgid "Score:  %d"
 msgstr ""
 
-#: src/almuten.c:676 src/draw-chart.c:6275 src/temperament.c:861
+#: src/almuten.c:715 src/draw-chart.c:6275 src/temperament.c:861
 #, fuzzy
 msgid "        Press [i] to Open Interpretation Window"
 msgstr "Press [ESC] to cancel"
 
-#: src/almuten.c:677
+#: src/almuten.c:716
 #, fuzzy
 msgid "Press ESC to return to chart - [i] to open interpretation window"
 msgstr "Press [ESC] to cancel"
 
-#: src/almuten.c:771
+#: src/almuten.c:785
+msgid ""
+"The soul seeks the expression of pure individuality, truth, and integrity. "
+"There is an intrinsic calling to become a source of light, clarity, and "
+"centrality for yourself and others.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:789
+msgid ""
+"The spiritual path is realized through nurturing, cosmic alignment, and a "
+"deep connection to the emotional tides of the world. The soul protects.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:792
+msgid ""
+"Evolution occurs via the intellect, the translation of reality, and the "
+"unraveling of the laws that weave and connect all structural data.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:795
+msgid ""
+"The soul seeks beauty, balance, absolute justice, love, and the sacred "
+"reconciliation of opposites. Growth mirrors through deep relationships.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:798
+msgid ""
+"The soul refines itself through friction, righteous combat, courage, and "
+"severing stagnant attachments. Vital force demands protection of the weak.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:801
+msgid ""
+"The journey is bound to higher consciousness expansion, unwavering faith in "
+"natural law, philosophy, and magnifying the spirit of benevolence.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:804
+msgid ""
+"The soul elected absolute mastery via self-discipline, heavy responsibility, "
+"the laws of time, hard boundaries, and wisdom etched directly into stone.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:811
+msgid ""
+"Confers natural nobility, personal magnetism, generosity, and a sharp sense "
+"of destiny or mission. The native leads through dignified actions.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:814
+msgid ""
+"Grants extreme empathy, razor-sharp intuition, a bond with ancestry, and a "
+"rich imagination. Highly adept at reading environmental atmospheres.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:817
+msgid ""
+"Brings a brilliant mind, precise adaptability, and an elite talent for the "
+"written or spoken word. An eternal learner and master problem solver.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:820
+msgid ""
+"Confers authentic charm, innate diplomacy, refined aesthetic taste, and "
+"magnetic attraction. You attract assets, art, and peace with comfort.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:823
+msgid ""
+"Grants unyielding determination, executive focus, wild independence, and "
+"pioneering drives. The native actively thrives under extreme pressure.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:826
+msgid ""
+"Brings infectious optimism, a broad structural worldview, accidental luck, "
+"and deep ethical codes. Acts as a natural, comforting counselor.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:829
+msgid ""
+"Confers exceptional sobriety, titanic resilience, strategic patience, and "
+"pragmatism. Built to harvest true success and authority in maturity.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:836
+msgid ""
+"Avoid the trap of excessive pride, egocentrism, vanity, or a neurotic need "
+"for constant external validation and applause.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:839
+msgid ""
+"Mastering unstable mood swings, hypersensitivity, over-attachment to the "
+"past, and a natural tendency to slide into passive dependency.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:842
+msgid ""
+"Guarding against nervous system exhaustion, oscillating opinions, "
+"intellectual duplicity, and a tendency to rationalize true emotions.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:845
+msgid ""
+"Evading superficiality, self-indulgence, a chronic fear of confrontation "
+"(which breeds false diplomacy), and codependency.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:848
+msgid ""
+"Channelling destructive wrath, chronic impatience, verbal aggression, and "
+"the base impulse to act tyrannically or purely out of self-interest.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:851
+msgid ""
+"Controlling the slope toward excess (dogmatism, over-spending), naive "
+"optimism that miscalculates physical danger, and intellectual arrogance.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:854
+msgid ""
+"Avoiding chronic pessimism, paralyzing melancholy, fear of material failure, "
+"mental rigidity, and crushing yourself under unearned guilt.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:862
+msgid ""
+"Core vitality, purpose, honor, and the paternal figure. The planet that "
+"holds essential rulership over the Sun’s degree reveals how the individual "
+"seeks recognition, authority, and conscious direction, as well as the "
+"quality of their fundamental life force."
+msgstr ""
+
+#: src/almuten.c:863
+msgid ""
+"Physical body, nutrition, emotions, habits, and the maternal figure. The "
+"Almuten of the Moon governs the somatic constitution (the humors), emotional "
+"receptivity, domestic life, the fluctuations of daily existence, and "
+"adaptability to one's environment."
+msgstr ""
+
+#: src/almuten.c:864
+msgid ""
+"Manifest personality, appearance, bodily temperament, and manner of acting. "
+"It is the immediate filter through which the native interacts with the "
+"world; its Almuten describes one’s stance toward life, innate talents, and "
+"primary physical health."
+msgstr ""
+
+#: src/almuten.c:865
+msgid ""
+"Material prosperity, external circumstances, and bodily assets. While the "
+"Ascendant reveals what the native does, the Almuten of Fortune indicates "
+"what happens to the native on the material and financial plane, as well as "
+"the practical opportunities brought about by their environment."
+msgstr ""
+
+#: src/almuten.c:866
+msgid ""
+"The root of incarnation, inherited predispositions, and collective/familial "
+"destiny. As it precedes birth, the Almuten of the Syzygy indicates the "
+"foundational conditions with which the native enters the world, their deep-"
+"seated constitutional resilience, and the underlying patterns that shape the "
+"beginning of life."
+msgstr ""
+
+#: src/almuten.c:884
+msgid ""
+"Vitality, personal honor, and conscious direction are strongly centralized. "
+"The native possesses natural leadership, dignity, and a clear sense of "
+"purpose, thriving when given autonomy and recognition."
+msgstr ""
+
+#: src/almuten.c:885
+msgid ""
+"Identity and life direction are deeply tied to emotional tides, public "
+"receptivity, and care for others. Vitality fluctuates with the environment, "
+"favoring roles involving nurturing, adaptability, or community."
+msgstr ""
+
+#: src/almuten.c:886
+msgid ""
+"Purpose and authority are expressed through intellect, eloquence, skill, and "
+"continuous study. The native builds recognition by analyzing, communicating, "
+"and solving complex problems."
+msgstr ""
+
+#: src/almuten.c:887
+msgid ""
+"Vitality and honor flourish through harmony, artistic sensibility, "
+"diplomacy, and social grace. Success comes by building alliances, "
+"cultivating beauty, and acting as a conciliator."
+msgstr ""
+
+#: src/almuten.c:888
+msgid ""
+"Life force is driven by courage, initiative, and direct action. The native "
+"asserts authority through pioneering effort, resilience in conflict, and the "
+"ability to execute decisive tasks."
+msgstr ""
+
+#: src/almuten.c:889
+msgid ""
+"Purpose is guided by wisdom, ethics, generosity, and broad vision. Honor and "
+"vitality are reinforced through teaching, counseling, or upholding higher "
+"principles and justice."
+msgstr ""
+
+#: src/almuten.c:890
+msgid ""
+"Vitality and authority are forged through discipline, patience, and enduring "
+"responsibility. Recognition arrives steadily over time via mastery, "
+"structure, and practical wisdom."
+msgstr ""
+
+#: src/almuten.c:898
+msgid ""
+"Emotional life and daily habits seek clarity, dignity, and stable structure. "
+"The native's physical constitution and domestic environment benefit from "
+"order, warmth, and conscious self-direction."
+msgstr ""
+
+#: src/almuten.c:899
+msgid ""
+"Heightened sensitivity, strong intuition, and deep attachment to home, "
+"family, and ancestry. Emotional rhythms and somatic health are closely "
+"linked to surrounding atmospheres."
+msgstr ""
+
+#: src/almuten.c:900
+msgid ""
+"The emotional body is filtered through curiosity, mental agility, and "
+"constant movement. Health and domestic routines improve when the mind stays "
+"engaged and nervous tension is regulated."
+msgstr ""
+
+#: src/almuten.c:901
+msgid ""
+"Physical well-being and emotional security thrive on comfort, affection, and "
+"aesthetic harmony. The native seeks peaceful domestic surroundings and "
+"restores energy through pleasant company."
+msgstr ""
+
+#: src/almuten.c:902
+msgid ""
+"Emotional reactions are immediate, intense, and protective. Physical "
+"constitution is active and fiery, requiring constructive physical outlets to "
+"prevent agitation or inflammatory strain."
+msgstr ""
+
+#: src/almuten.c:903
+msgid ""
+"Emotional disposition is generous, resilient, and optimistic. The body and "
+"home life are supported by abundance, faith, and a natural inclination "
+"toward hospitality and growth."
+msgstr ""
+
+#: src/almuten.c:904
+msgid ""
+"Emotional responses are reserved, cautious, and self-contained. Somatic "
+"constitution favors endurance over speed, benefiting from regular routines, "
+"moderation, and quiet solitude."
+msgstr ""
+
+#: src/almuten.c:912
+msgid ""
+"Projects natural presence, confidence, and nobility in personal demeanor. "
+"The native approaches the world directly, valuing integrity, visibility, and "
+"self-reliance."
+msgstr ""
+
+#: src/almuten.c:913
+msgid ""
+"Presents an adaptable, receptive, and observant demeanor. First impressions "
+"reflect empathy and approachability, with physical energy responding closely "
+"to changes in environment."
+msgstr ""
+
+#: src/almuten.c:914
+msgid ""
+"Characterized by alertness, versatility, and verbal or manual dexterity. The "
+"native interacts with the world primarily through inquiry, wit, and swift "
+"adaptation."
+msgstr ""
+
+#: src/almuten.c:915
+msgid ""
+"Conveys charm, poise, and natural diplomacy. Personal style favors balance "
+"and refinement, attracting cooperation and smoothing friction in immediate "
+"encounters."
+msgstr ""
+
+#: src/almuten.c:916
+msgid ""
+"Projects determination, boldness, and physical vigor. The native meets life "
+"head-on with competitive drive, frankness, and readiness to take the "
+"initiative."
+msgstr ""
+
+#: src/almuten.c:917
+msgid ""
+"Emanates warmth, benevolence, and broad-mindedness. Personal demeanor "
+"inspires trust and optimism, naturally stepping into a guiding or protective "
+"role."
+msgstr ""
+
+#: src/almuten.c:918
+msgid ""
+"Presents a serious, composed, and strategic demeanor. The native acts with "
+"prudence, self-control, and long-term focus, gaining strength and stature "
+"with age."
+msgstr ""
+
+#: src/almuten.c:926
+msgid ""
+"Material prosperity and favorable circumstances arise through leadership, "
+"reputation, and visible achievements. Financial stability grows when the "
+"native occupies positions of trust or authority."
+msgstr ""
+
+#: src/almuten.c:927
+msgid ""
+"Material resources flow through public fluctuations, commerce, real estate, "
+"or caregiving activities. Prosperity depends on adaptability and timing with "
+"changing external conditions."
+msgstr ""
+
+#: src/almuten.c:928
+msgid ""
+"Financial gain and practical opportunities stem from intellectual skills, "
+"trade, writing, calculation, or negotiation. Versatility and information are "
+"the primary assets."
+msgstr ""
+
+#: src/almuten.c:929
+msgid ""
+"Material fortune is favored by artistic pursuits, partnerships, hospitality, "
+"and social connections. Resources tend to arrive smoothly through "
+"cooperation and refined offerings."
+msgstr ""
+
+#: src/almuten.c:930
+msgid ""
+"Prosperity is won through enterprise, technical exertion, risk-taking, and "
+"decisive action. Material gains require active effort and flourish in "
+"competitive or pioneering ventures."
+msgstr ""
+
+#: src/almuten.c:931
+msgid ""
+"Material circumstances are supported by expansion, patronage, legal or "
+"educational affairs, and sound judgment. Fortune tends to multiply through "
+"generosity and ethical dealings."
+msgstr ""
+
+#: src/almuten.c:932
+msgid ""
+"Wealth and material security are built slowly through persistence, land, "
+"architecture, administration, or long-term investments. Prudence protects "
+"against sudden losses."
+msgstr ""
+
+#: src/almuten.c:940
+msgid ""
+"Foundational vitality is anchored in clarity of spirit, pride, and ancestral "
+"honor. The native enters life with a strong core drive to establish identity "
+"and stand out."
+msgstr ""
+
+#: src/almuten.c:941
+msgid ""
+"Deep-seated constitutional sensitivity and strong inherited memory. "
+"Background circumstances in early life revolve around family bonds, "
+"adaptability, and emotional resilience."
+msgstr ""
+
+#: src/almuten.c:942
+msgid ""
+"Inherited predispositions emphasize mental acuity, adaptability, and "
+"communication. The native's foundational pattern is oriented toward "
+"learning, exchange, and observation."
+msgstr ""
+
+#: src/almuten.c:943
+msgid ""
+"Underlying life patterns favor reconciliation, sociability, and appreciation "
+"of harmony. Early environmental conditioning emphasizes relationships, "
+"taste, and mutual support."
+msgstr ""
+
+#: src/almuten.c:944
+msgid ""
+"Constitutional roots carry strong survival instinct, vigor, and readiness to "
+"overcome obstacles. Early life patterns forge courage, independence, and "
+"resistance to adversity."
+msgstr ""
+
+#: src/almuten.c:945
+msgid ""
+"Foundational background is marked by protective providence, moral "
+"orientation, and a drive for meaning. Inherited patterns support growth, "
+"learning, and constructive faith."
+msgstr ""
+
+#: src/almuten.c:946
+msgid ""
+"Deep constitutional endurance paired with early lessons in duty, patience, "
+"and self-reliance. Background patterns build lasting resilience and mastery "
+"over material constraints."
+msgstr ""
+
+#: src/almuten.c:978
 msgid " Almuten Figuris Spiritual Guide "
 msgstr ""
 
-#: src/almuten.c:793 src/almuten.c:1345 src/fixed_stars.c:1952
+#: src/almuten.c:1000 src/almuten.c:1637 src/fixed_stars.c:1952
 #: src/solar_return.c:564 src/solar_return.c:1504
 msgid " [↓↑|JK: Scroll | Q|ESC: Return to Chart] "
 msgstr ""
 
-#: src/almuten.c:815
+#: src/almuten.c:1022
 msgid " THE LORD OF THE CHART (ALMUTEN FIGURIS) \n"
 msgstr ""
 
-#: src/almuten.c:821
+#: src/almuten.c:1028
 #, c-format
 msgid ""
 "The Almuten Figuris acts as the supreme ruler of your natal chart, "
@@ -122,13 +563,13 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/almuten.c:831 src/solar_return.c:608
+#: src/almuten.c:1038 src/solar_return.c:608
 msgid ""
 "CO-REGENCY DETECTED: Spiritual Conjunction\n"
 "\n"
 msgstr ""
 
-#: src/almuten.c:836 src/solar_return.c:613
+#: src/almuten.c:1043 src/solar_return.c:613
 #, c-format
 msgid ""
 "Your chart presents a rare cosmic occurrence: a shared throne. Multiple "
@@ -137,248 +578,533 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/almuten.c:854
+#: src/almuten.c:1061
 msgid "ARCHETYPAL RULER"
 msgstr ""
 
-#: src/almuten.c:857
+#: src/almuten.c:1064 src/almuten.c:1113 src/almuten.c:1145 src/almuten.c:1738
+#: src/almuten.c:1773
 msgid "(THE SUN - ☉ )\n"
 msgstr ""
 
-#: src/almuten.c:858
+#: src/almuten.c:1065 src/almuten.c:1114 src/almuten.c:1146 src/almuten.c:1739
+#: src/almuten.c:1774
 msgid "(THE MOON - ☾ )\n"
 msgstr ""
 
-#: src/almuten.c:859
+#: src/almuten.c:1066 src/almuten.c:1147 src/almuten.c:1775
 msgid "(MERCURY - ☿ )\n"
 msgstr ""
 
-#: src/almuten.c:860
+#: src/almuten.c:1067 src/almuten.c:1148 src/almuten.c:1776
 msgid "(VENUS - ♀ )\n"
 msgstr ""
 
-#: src/almuten.c:861
+#: src/almuten.c:1068 src/almuten.c:1149 src/almuten.c:1777
 msgid "(MARS - ♂ )\n"
 msgstr ""
 
-#: src/almuten.c:862
+#: src/almuten.c:1069 src/almuten.c:1150 src/almuten.c:1778
 msgid "(JUPITER - ♃ )\n"
 msgstr ""
 
-#: src/almuten.c:863
+#: src/almuten.c:1070 src/almuten.c:1151 src/almuten.c:1779
 msgid "(SATURN - ♄ )\n"
 msgstr ""
 
-#: src/almuten.c:871 src/almuten.c:898 src/almuten.c:922 src/almuten.c:946
-#: src/almuten.c:969 src/almuten.c:992 src/almuten.c:1019
+#: src/almuten.c:1078
 msgid ""
 "Spiritual Essence:\n"
 "\n"
 msgstr ""
 
-#: src/almuten.c:874
-#, c-format
-msgid ""
-"The soul seeks the expression of pure individuality, truth, and integrity. "
-"There is an intrinsic calling to become a source of light, clarity, and "
-"centrality for yourself and others.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:880 src/almuten.c:905 src/almuten.c:929 src/almuten.c:953
-#: src/almuten.c:976 src/almuten.c:999 src/almuten.c:1029
+#: src/almuten.c:1085
 msgid ""
 "Character Impact:\n"
 "\n"
 msgstr ""
 
-#: src/almuten.c:883
-#, c-format
-msgid ""
-"Confers natural nobility, personal magnetism, generosity, and a sharp sense "
-"of destiny or mission. The native leads through dignified actions.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:888 src/almuten.c:913 src/almuten.c:937 src/almuten.c:960
-#: src/almuten.c:983 src/almuten.c:1008 src/almuten.c:1039
+#: src/almuten.c:1092
 msgid ""
 "Evolutionary Hurdles:\n"
 "\n"
 msgstr ""
 
-#: src/almuten.c:891
-#, c-format
-msgid ""
-"Avoid the trap of excessive pride, egocentrism, vanity, or a neurotic need "
-"for constant external validation and applause.\n"
-"\n"
-"\n"
+#: src/almuten.c:1105
+msgid " THE ALMUTEN OF HYLEGIACAL POINTS \n"
 msgstr ""
 
-#: src/almuten.c:901
-#, c-format
-msgid ""
-"The spiritual path is realized through nurturing, cosmic alignment, and a "
-"deep connection to the emotional tides of the world. The soul protects.\n"
-"\n"
+#: src/almuten.c:1115 src/almuten.c:1740
+msgid "(THE ASCENDANT - AC )\n"
 msgstr ""
 
-#: src/almuten.c:908
-#, c-format
-msgid ""
-"Grants extreme empathy, razor-sharp intuition, a bond with ancestry, and a "
-"rich imagination. Highly adept at reading environmental atmospheres.\n"
-"\n"
+#: src/almuten.c:1116 src/almuten.c:1741
+msgid "(THE PART OF FORTUNE - 🝴 )\n"
 msgstr ""
 
-#: src/almuten.c:916
-#, c-format
-msgid ""
-"Mastering unstable mood swings, hypersensitivity, over-attachment to the "
-"past, and a natural tendency to slide into passive dependency.\n"
-"\n"
-"\n"
+#: src/almuten.c:1117 src/almuten.c:1742
+msgid "(THE PRENATAL SYZYGY - SAN )\n"
 msgstr ""
 
-#: src/almuten.c:925
-#, c-format
-msgid ""
-"Evolution occurs via the intellect, the translation of reality, and the "
-"unraveling of the laws that weave and connect all structural data.\n"
-"\n"
+#: src/almuten.c:1125 src/almuten.c:1753
+msgid "Meaning:\n"
 msgstr ""
 
-#: src/almuten.c:932
-#, c-format
-msgid ""
-"Brings a brilliant mind, precise adaptability, and an elite talent for the "
-"written or spoken word. An eternal learner and master problem solver.\n"
-"\n"
+#: src/almuten.c:1142 src/almuten.c:1770
+msgid "RULER OF THE POINT"
 msgstr ""
 
-#: src/almuten.c:940
-#, c-format
-msgid ""
-"Guarding against nervous system exhaustion, oscillating opinions, "
-"intellectual duplicity, and a tendency to rationalize true emotions.\n"
-"\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:949
-#, c-format
-msgid ""
-"The soul seeks beauty, balance, absolute justice, love, and the sacred "
-"reconciliation of opposites. Growth mirrors through deep relationships.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:956
-#, c-format
-msgid ""
-"Confers authentic charm, innate diplomacy, refined aesthetic taste, and "
-"magnetic attraction. You attract assets, art, and peace with comfort.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:963
-#, c-format
-msgid ""
-"Evading superficiality, self-indulgence, a chronic fear of confrontation "
-"(which breeds false diplomacy), and codependency.\n"
-"\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:972
-#, c-format
-msgid ""
-"The soul refines itself through friction, righteous combat, courage, and "
-"severing stagnant attachments. Vital force demands protection of the weak.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:979
-#, c-format
-msgid ""
-"Grants unyielding determination, executive focus, wild independence, and "
-"pioneering drives. The native actively thrives under extreme pressure.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:986
-#, c-format
-msgid ""
-"Channelling destructive wrath, chronic impatience, verbal aggression, and "
-"the base impulse to act tyrannically or purely out of self-interest.\n"
-"\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:995
-#, c-format
-msgid ""
-"The journey is bound to higher consciousness expansion, unwavering faith in "
-"natural law, philosophy, and magnifying the spirit of benevolence.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1002
-#, c-format
-msgid ""
-"Brings infectious optimism, a broad structural worldview, accidental luck, "
-"and deep ethical codes. Acts as a natural, comforting counselor.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1012
-#, c-format
-msgid ""
-"Controlling the slope toward excess (dogmatism, over-spending), naive "
-"optimism that miscalculates physical danger, and intellectual arrogance.\n"
-"\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1023
-#, c-format
-msgid ""
-"The soul elected absolute mastery via self-discipline, heavy responsibility, "
-"the laws of time, hard boundaries, and wisdom etched directly into stone.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1033
-#, c-format
-msgid ""
-"Confers exceptional sobriety, titanic resilience, strategic patience, and "
-"pragmatism. Built to harvest true success and authority in maturity.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1043
-#, c-format
-msgid ""
-"Avoiding chronic pessimism, paralyzing melancholy, fear of material failure, "
-"mental rigidity, and crushing yourself under unearned guilt.\n"
-"\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1052
+#: src/almuten.c:1175
 msgid "  [NARRATIVE END] - Press 'Q' or ESC to return to the Almuten panel.\n"
 msgstr ""
 
-#: src/almuten.c:1327
+#: src/almuten.c:1424
+msgid ""
+"This is a year of high visibility, core awakening, and personal sovereignty. "
+"Circumstances will push you to step into the center stage of your own life, "
+"demanding absolute clarity of purpose and professional recognition.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1428
+msgid ""
+"A highly personal, internal, and emotional 12-month chapter. The focus "
+"shifts entirely toward foundations, family, domestic stability, and inner "
+"security.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1431
+msgid ""
+"A year driven by intense mental activity, intellectual output, and "
+"networking. Your analytical skills and communication channels will be highly "
+"accelerated.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1434
+msgid ""
+"A year designated for harmonic consolidation, financial focus, and "
+"relationship evaluations. The core theme is finding value, alignment, and "
+"social peace.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1437
+msgid ""
+"A dynamic, highly friction-based, and action-heavy period. This year demands "
+"intense physical courage, independent initiatives, and cutting away dead "
+"weight.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1440
+msgid ""
+"The year of expansion, philosophical growth, and providential opportunities. "
+"A benevolent energy wraps around your efforts, granting a protective "
+"buffer.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1443
+msgid ""
+"A sobering year of evaluation, heavy duty, consolidation, and setting "
+"limits. Time demands that you build structure and account for real-world "
+"responsibilities.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1450
+msgid ""
+"Expect opportunities for career promotion, leadership roles, and a surge in "
+"vital energy. Important encounters with authoritative figures are highly "
+"likely.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1453
+msgid ""
+"Strong indicators of real estate adjustments, changes in the household or "
+"family dynamics, and events that will test and restructure your emotional "
+"resilience.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1456
+msgid ""
+"Excellent periods for signing contracts, negotiating business deals, "
+"academic pursuits, writing, and multiple short-distance travels or "
+"structural moves.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1459
+msgid ""
+"Favorable timelines for artistic endeavors, income enhancement, entering "
+"strategic alliances, and experiencing a profound growth in your active "
+"romantic life.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1462
+msgid ""
+"Overcoming major obstacles through raw effort, launch of independent "
+"enterprises, but also a strong indicator of physical expenditures and "
+"competitive standoffs.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1465
+msgid ""
+"Financial expansion, legal resolutions rolling in your favor, publishing "
+"success, and meaningful long-distance journeys that broaden your entire "
+"existential worldview.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1468
+msgid ""
+"Hard, grinding work that yields long-term security, settling deep debts, "
+"dealing with administrative inheritances, and professional solidifications "
+"under pressure.\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1475
+msgid ""
+"Guard heavily against egotism, prideful power struggles, and burning out due "
+"to a neurotic need for constant public approval and validation.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1478
+msgid ""
+"Beware of volatile mood swings, hypersensitivity to external criticism, and "
+"the tendency to retreat into defensive, nostalgic isolation when friction "
+"arises.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1481
+msgid ""
+"High risk of nervous system exhaustion, acute mental anxiety, split focus, "
+"and the danger of over-rationalizing critical decisions that require "
+"emotional depth.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1484
+msgid ""
+"Watch out for financial extravagance, lazy self-indulgence, and avoiding "
+"necessary confrontations out of a codependent desire to keep up superficial "
+"appearances.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1487
+msgid ""
+"Prone to acute accidents due to rash haste, explosive outbursts of anger, "
+"unnecessary litigations, and burnouts caused by operating in perpetual "
+"survival mode.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1490
+msgid ""
+"Severe risk of over-expansion and arrogance. Blind, naive optimism that "
+"ignores material safety nets, leading to over-leveraging and ideological "
+"dogmatism.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1493
+msgid ""
+"Prone to chronic fatigue, paralyzing fear of failure, bouts of deep "
+"melancholy, and feeling crushed under structural delays or burdens that are "
+"not yours to carry.\n"
+"\n"
+"\n"
+msgstr ""
+
+#: src/almuten.c:1502
+msgid "Central focus, visibility and vitality in the year."
+msgstr ""
+
+#: src/almuten.c:1503
+msgid "Routine, Physical Health, Emotions, and Home Throughout the Year."
+msgstr ""
+
+#: src/almuten.c:1504
+msgid "Stance, Initiatives, and Primary Health Care."
+msgstr ""
+
+#: src/almuten.c:1505
+msgid "Finances and External Circumstances."
+msgstr ""
+
+#: src/almuten.c:1506
+msgid "Underlying Tone and Foundational Conditions of the Solar Year."
+msgstr ""
+
+#: src/almuten.c:1523
+msgid ""
+"This solar year emphasizes personal visibility, leadership, and clear "
+"conscious direction. Opportunities arise to step forward, assume authority, "
+"and strengthen overall vitality."
+msgstr ""
+
+#: src/almuten.c:1524
+msgid ""
+"Annual goals and public standing are closely tied to shifting circumstances, "
+"public reception, and family or community matters. Adaptability is key to "
+"maintaining momentum this year."
+msgstr ""
+
+#: src/almuten.c:1525
+msgid ""
+"The year's central focus revolves around study, communication, planning, and "
+"technical skill. Recognition comes through mental agility, writing, "
+"negotiation, or solving practical problems."
+msgstr ""
+
+#: src/almuten.c:1526
+msgid ""
+"Harmony, diplomacy, and social or artistic pursuits take center stage this "
+"year. Personal objectives advance smoothly through cooperation, alliances, "
+"and cultivating goodwill."
+msgstr ""
+
+#: src/almuten.c:1527
+msgid ""
+"A dynamic and demanding year calling for courage, decisive initiative, and "
+"direct effort. Vitality is channeled into overcoming obstacles, launching "
+"new ventures, or defending priorities."
+msgstr ""
+
+#: src/almuten.c:1528
+msgid ""
+"The year favors expansion, ethical leadership, teaching, or long-range "
+"vision. Personal standing is elevated through generosity, sound counsel, and "
+"broadening horizons."
+msgstr ""
+
+#: src/almuten.c:1529
+msgid ""
+"This year calls for sobriety, structural discipline, and patient "
+"consolidation. Authority and vitality are strengthened by fulfilling "
+"responsibilities and building lasting foundations."
+msgstr ""
+
+#: src/almuten.c:1537
+msgid ""
+"Daily routines and domestic life seek greater order, clarity, and autonomy "
+"this year. Physical well-being improves through structured habits and "
+"conscious self-care."
+msgstr ""
+
+#: src/almuten.c:1538
+msgid ""
+"Heightened emotional sensitivity and significant developments involving "
+"home, family, or living arrangements. Physical energy fluctuates with the "
+"immediate environment, favoring rest and nourishment."
+msgstr ""
+
+#: src/almuten.c:1539
+msgid ""
+"A busy, changeable year for daily habits, short travels, and domestic "
+"communication. Regulating nervous tension and keeping the mind "
+"constructively occupied supports physical balance."
+msgstr ""
+
+#: src/almuten.c:1540
+msgid ""
+"Domestic life and emotional well-being are blessed with comfort, affection, "
+"and pleasant social gatherings. A favorable year for beautifying the home "
+"and restoring physical harmony."
+msgstr ""
+
+#: src/almuten.c:1541
+msgid ""
+"Domestic routines and emotional reactions carry extra heat and urgency this "
+"year. Constructive physical activity helps release tension and prevents "
+"inflammatory strain or household friction."
+msgstr ""
+
+#: src/almuten.c:1542
+msgid ""
+"A supportive year for home life, family growth, and emotional optimism. "
+"Physical resilience is bolstered by abundance, hospitality, and a positive "
+"outlook."
+msgstr ""
+
+#: src/almuten.c:1543
+msgid ""
+"Emotional life and daily routines trend toward quietness, moderation, and "
+"self-containment. Physical stamina benefits from steady discipline, proper "
+"rest, and simplifying commitments."
+msgstr ""
+
+#: src/almuten.c:1551
+msgid ""
+"You approach this year with heightened confidence, visibility, and desire "
+"for self-expression. Personal initiatives carry natural authority and draw "
+"attention."
+msgstr ""
+
+#: src/almuten.c:1552
+msgid ""
+"Your posture this year is receptive, observant, and responsive to changing "
+"conditions. Success comes from reading the environment accurately rather "
+"than forcing outcomes."
+msgstr ""
+
+#: src/almuten.c:1553
+msgid ""
+"Curiosity, versatility, and swift communication define your approach over "
+"the next twelve months. A strong year for learning, networking, and handling "
+"multiple tasks."
+msgstr ""
+
+#: src/almuten.c:1554
+msgid ""
+"Charm, tact, and aesthetic sensibility guide your interactions this year. "
+"You attract cooperation easily and prefer resolving challenges through "
+"diplomacy and balance."
+msgstr ""
+
+#: src/almuten.c:1555
+msgid ""
+"An active, competitive year marked by boldness, frankness, and decisive "
+"action. Physical energy is high, favoring independent initiatives and "
+"tackling direct challenges."
+msgstr ""
+
+#: src/almuten.c:1556
+msgid ""
+"Optimism, generosity, and broad perspective shape your demeanor this year. "
+"You naturally step into a supportive or advisory role, attracting trust and "
+"goodwill."
+msgstr ""
+
+#: src/almuten.c:1557
+msgid ""
+"A serious, focused year emphasizing prudence, self-control, and long-term "
+"strategy. You conserve energy carefully and prioritize tangible, durable "
+"results."
+msgstr ""
+
+#: src/almuten.c:1565
+msgid ""
+"Material gains and favorable external circumstances are linked to "
+"reputation, leadership, and visible projects. Financial standing improves "
+"through positions of responsibility."
+msgstr ""
+
+#: src/almuten.c:1566
+msgid ""
+"Material flow reflects public demand, commerce, real estate, or fluctuating "
+"external conditions. Financial stability benefits from flexibility and "
+"attentive timing."
+msgstr ""
+
+#: src/almuten.c:1567
+msgid ""
+"Financial opportunities arise through trade, intellectual work, contracts, "
+"writing, or technical services. Information and adaptability are your "
+"strongest material assets this year."
+msgstr ""
+
+#: src/almuten.c:1568
+msgid ""
+"Prosperity is favored through partnerships, artistic or social ventures, "
+"hospitality, and harmonious collaborations. Material resources tend to "
+"arrive with less friction."
+msgstr ""
+
+#: src/almuten.c:1569
+msgid ""
+"Financial gains require active enterprise, technical skill, and calculated "
+"risk this year. Competitive effort drives income, though impulsive spending "
+"should be watched."
+msgstr ""
+
+#: src/almuten.c:1570
+msgid ""
+"A fortunate year for material expansion, patronage, legal or educational "
+"ventures, and wise investments. Resources grow through ethical dealings and "
+"broad vision."
+msgstr ""
+
+#: src/almuten.c:1571
+msgid ""
+"Material security is built through steady budgeting, administration, "
+"property, or long-term commitments. Prudence and patience protect against "
+"unexpected expenses."
+msgstr ""
+
+#: src/almuten.c:1579
+msgid ""
+"The underlying current of the year emphasizes clarity of purpose, integrity, "
+"and stepping into greater visibility. Background circumstances support self-"
+"reliance."
+msgstr ""
+
+#: src/almuten.c:1580
+msgid ""
+"Background conditions revolve around family ties, emotional memory, and "
+"adapting to subtle shifts in the environment. Inner receptivity guides your "
+"adjustments throughout the year."
+msgstr ""
+
+#: src/almuten.c:1581
+msgid ""
+"The year's underlying theme centers on exchange of ideas, study, and mental "
+"reorientation. Background events encourage observation, analysis, and clear "
+"communication."
+msgstr ""
+
+#: src/almuten.c:1582
+msgid ""
+"Underlying circumstances favor reconciliation, social harmony, and "
+"strengthening key relationships. Aesthetic and relational values quietly "
+"shape the year's direction."
+msgstr ""
+
+#: src/almuten.c:1583
+msgid ""
+"Background currents carry urgency, courage, and the need to clear away "
+"stagnant situations. Deep resilience helps you navigate friction and emerge "
+"stronger."
+msgstr ""
+
+#: src/almuten.c:1584
+msgid ""
+"A protective and meaningful undercurrent supports personal growth, faith, "
+"and philosophical perspective. Background circumstances open doors for "
+"learning and renewal."
+msgstr ""
+
+#: src/almuten.c:1585
+msgid ""
+"The year rests on lessons of duty, patience, and structural endurance. Quiet "
+"perseverance in the background consolidates long-term maturity and stability."
+msgstr ""
+
+#: src/almuten.c:1619
 msgid " Solar Return Almuten: Lord of the Year "
 msgstr ""
 
-#: src/almuten.c:1364
+#: src/almuten.c:1656
 msgid " THE LORD OF THE YEAR (ALMUTEN OF SOLAR RETURN) \n"
 msgstr ""
 
-#: src/almuten.c:1371
+#: src/almuten.c:1663
 msgid ""
 "Unlike your Natal Almuten, which rules over your entire lifetime and soul "
 "blueprint, the Almuten of the Solar Return operates as the temporal manager "
@@ -388,13 +1114,13 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/almuten.c:1379
+#: src/almuten.c:1671
 msgid ""
 "CO-REGENCY DETECTED: Shared Annual Focus\n"
 "\n"
 msgstr ""
 
-#: src/almuten.c:1383
+#: src/almuten.c:1675
 msgid ""
 "Two or more planetary archetypes share equal operational strength this year. "
 "Your experiences will be double-sided, forcing you to balance both planetary "
@@ -402,235 +1128,62 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/almuten.c:1397
+#: src/almuten.c:1689
 msgid " ANNUAL OPERATIONAL RULER "
 msgstr ""
 
-#: src/almuten.c:1399
+#: src/almuten.c:1691
 msgid "(THE SUN - ☉ ) \n"
 msgstr ""
 
-#: src/almuten.c:1400
+#: src/almuten.c:1692
 msgid "(THE MOON - ☾ ) \n"
 msgstr ""
 
-#: src/almuten.c:1401
+#: src/almuten.c:1693
 msgid "(MERCURY - ☿ ) \n"
 msgstr ""
 
-#: src/almuten.c:1402
+#: src/almuten.c:1694
 msgid "(VENUS - ♀ ) \n"
 msgstr ""
 
-#: src/almuten.c:1403
+#: src/almuten.c:1695
 msgid "(MARS - ♂ ) \n"
 msgstr ""
 
-#: src/almuten.c:1404
+#: src/almuten.c:1696
 msgid "(JUPITER - ♃ ) \n"
 msgstr ""
 
-#: src/almuten.c:1405
+#: src/almuten.c:1697
 msgid "(SATURN - ♄ ) \n"
 msgstr ""
 
-#: src/almuten.c:1414 src/almuten.c:1436 src/almuten.c:1453 src/almuten.c:1470
-#: src/almuten.c:1487 src/almuten.c:1504 src/almuten.c:1525
+#: src/almuten.c:1706
 #, fuzzy
 msgid ""
 "The Focus of the Year:\n"
 "\n"
 msgstr "Save the Chart"
 
-#: src/almuten.c:1418
-msgid ""
-"This is a year of high visibility, core awakening, and personal sovereignty. "
-"Circumstances will push you to step into the center stage of your own life, "
-"demanding absolute clarity of purpose and professional recognition.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1422 src/almuten.c:1441 src/almuten.c:1458 src/almuten.c:1475
-#: src/almuten.c:1492 src/almuten.c:1509 src/almuten.c:1533
+#: src/almuten.c:1713
 msgid ""
 "Practical Manifestations:\n"
 "\n"
 msgstr ""
 
-#: src/almuten.c:1425
-msgid ""
-"Expect opportunities for career promotion, leadership roles, and a surge in "
-"vital energy. Important encounters with authoritative figures are highly "
-"likely.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1428 src/almuten.c:1446 src/almuten.c:1463 src/almuten.c:1480
-#: src/almuten.c:1497 src/almuten.c:1516 src/almuten.c:1541
+#: src/almuten.c:1719
 msgid ""
 "Annual Warnings:\n"
 "\n"
 msgstr ""
 
-#: src/almuten.c:1432
-msgid ""
-"Guard heavily against egotism, prideful power struggles, and burning out due "
-"to a neurotic need for constant public approval and validation.\n"
-"\n"
-"\n"
+#: src/almuten.c:1730
+msgid " THE ALMUTEN OF HYLEGIACAL POINTS IN SOLAR RETURN \n"
 msgstr ""
 
-#: src/almuten.c:1439
-msgid ""
-"A highly personal, internal, and emotional 12-month chapter. The focus "
-"shifts entirely toward foundations, family, domestic stability, and inner "
-"security.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1444
-msgid ""
-"Strong indicators of real estate adjustments, changes in the household or "
-"family dynamics, and events that will test and restructure your emotional "
-"resilience.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1449
-msgid ""
-"Beware of volatile mood swings, hypersensitivity to external criticism, and "
-"the tendency to retreat into defensive, nostalgic isolation when friction "
-"arises.\n"
-"\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1456
-msgid ""
-"A year driven by intense mental activity, intellectual output, and "
-"networking. Your analytical skills and communication channels will be highly "
-"accelerated.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1461
-msgid ""
-"Excellent periods for signing contracts, negotiating business deals, "
-"academic pursuits, writing, and multiple short-distance travels or "
-"structural moves.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1466
-msgid ""
-"High risk of nervous system exhaustion, acute mental anxiety, split focus, "
-"and the danger of over-rationalizing critical decisions that require "
-"emotional depth.\n"
-"\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1473
-msgid ""
-"A year designated for harmonic consolidation, financial focus, and "
-"relationship evaluations. The core theme is finding value, alignment, and "
-"social peace.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1478
-msgid ""
-"Favorable timelines for artistic endeavors, income enhancement, entering "
-"strategic alliances, and experiencing a profound growth in your active "
-"romantic life.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1483
-msgid ""
-"Watch out for financial extravagance, lazy self-indulgence, and avoiding "
-"necessary confrontations out of a codependent desire to keep up superficial "
-"appearances.\n"
-"\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1490
-msgid ""
-"A dynamic, highly friction-based, and action-heavy period. This year demands "
-"intense physical courage, independent initiatives, and cutting away dead "
-"weight.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1495
-msgid ""
-"Overcoming major obstacles through raw effort, launch of independent "
-"enterprises, but also a strong indicator of physical expenditures and "
-"competitive standoffs.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1500
-msgid ""
-"Prone to acute accidents due to rash haste, explosive outbursts of anger, "
-"unnecessary litigations, and burnouts caused by operating in perpetual "
-"survival mode.\n"
-"\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1507
-msgid ""
-"The year of expansion, philosophical growth, and providential opportunities. "
-"A benevolent energy wraps around your efforts, granting a protective "
-"buffer.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1512
-msgid ""
-"Financial expansion, legal resolutions rolling in your favor, publishing "
-"success, and meaningful long-distance journeys that broaden your entire "
-"existential worldview.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1520
-msgid ""
-"Severe risk of over-expansion and arrogance. Blind, naive optimism that "
-"ignores material safety nets, leading to over-leveraging and ideological "
-"dogmatism.\n"
-"\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1529
-msgid ""
-"A sobering year of evaluation, heavy duty, consolidation, and setting "
-"limits. Time demands that you build structure and account for real-world "
-"responsibilities.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1537
-msgid ""
-"Hard, grinding work that yields long-term security, settling deep debts, "
-"dealing with administrative inheritances, and professional solidifications "
-"under pressure.\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1545
-msgid ""
-"Prone to chronic fatigue, paralyzing fear of failure, bouts of deep "
-"melancholy, and feeling crushed under structural delays or burdens that are "
-"not yours to carry.\n"
-"\n"
-"\n"
-msgstr ""
-
-#: src/almuten.c:1552
+#: src/almuten.c:1798
 msgid ""
 "  [NARRATIVE END] - Press 'Q' or ESC to return to the Solar Return panel.\n"
 msgstr ""
@@ -6174,7 +6727,7 @@ msgid "Here And Now"
 msgstr ""
 
 #: src/menu-box.c:3792 src/menu-box.c:3980 src/menu-box.c:4042
-#: src/menu-box.c:4096 src/menu-box.c:4158 src/menu-box.c:4270
+#: src/menu-box.c:4096 src/menu-box.c:4158 src/menu-box.c:4296
 #, fuzzy
 msgid " Q or ESC: return to the main menu "
 msgstr "Press [ESC] to cancel"
@@ -6184,108 +6737,108 @@ msgstr "Press [ESC] to cancel"
 msgid "Are you sure you want to OPEN this link?"
 msgstr "Are you sure you want to SAVE the chart"
 
-#: src/menu-box.c:4360
+#: src/menu-box.c:4386
 msgid "Help file could not be loaded!"
 msgstr "Help file could not be loaded."
 
-#: src/menu-box.c:4364 src/menu-box.c:4583
+#: src/menu-box.c:4390 src/menu-box.c:4609
 msgid "Help"
 msgstr "Help"
 
-#: src/menu-box.c:4382
+#: src/menu-box.c:4408
 msgid "Topics file could not be loaded!"
 msgstr "Topics file could not be loaded."
 
-#: src/menu-box.c:4386 src/menu-box.c:4584
+#: src/menu-box.c:4412 src/menu-box.c:4610
 msgid "Technical Topics"
 msgstr "Technical Topics"
 
-#: src/menu-box.c:4397
+#: src/menu-box.c:4423
 msgid "Settings unchanged!"
 msgstr "Settings unchanged!"
 
-#: src/menu-box.c:4433
+#: src/menu-box.c:4459
 msgid "Settings updated!"
 msgstr "Settings updated!"
 
-#: src/menu-box.c:4575
+#: src/menu-box.c:4601
 msgid "Quick Chart"
 msgstr "Quick Chart"
 
-#: src/menu-box.c:4575
+#: src/menu-box.c:4601
 msgid "View the chart for the current moment in the default city."
 msgstr "View the chart for the current moment in the default city."
 
-#: src/menu-box.c:4576
+#: src/menu-box.c:4602
 msgid "New Chart"
 msgstr "New Chart"
 
-#: src/menu-box.c:4576
+#: src/menu-box.c:4602
 msgid "Set the data to load a new chart."
 msgstr "Set the data to load a new chart."
 
-#: src/menu-box.c:4577
+#: src/menu-box.c:4603
 msgid "Load Chart"
 msgstr "Load Chart"
 
-#: src/menu-box.c:4577
+#: src/menu-box.c:4603
 msgid "Load a previously saved chart."
 msgstr "Load a previously saved chart."
 
-#: src/menu-box.c:4578
+#: src/menu-box.c:4604
 msgid "Save the Chart"
 msgstr "Save the Chart"
 
-#: src/menu-box.c:4578
+#: src/menu-box.c:4604
 msgid "Save the current chart."
 msgstr "Save the current chart."
 
-#: src/menu-box.c:4579
+#: src/menu-box.c:4605
 msgid "Delete Chart"
 msgstr "Delete Chart"
 
-#: src/menu-box.c:4579
+#: src/menu-box.c:4605
 msgid "Delete a previously saved chart."
 msgstr "Delete a previously saved chart."
 
-#: src/menu-box.c:4580
+#: src/menu-box.c:4606
 msgid "Display Chart"
 msgstr "Display Chart"
 
-#: src/menu-box.c:4580
+#: src/menu-box.c:4606
 msgid "Display the current chart."
 msgstr "Display the current chart."
 
-#: src/menu-box.c:4581
+#: src/menu-box.c:4607
 msgid "Change the Default Location"
 msgstr "Change the Default Location"
 
-#: src/menu-box.c:4581
+#: src/menu-box.c:4607
 msgid "Select a new city as default for the Quick Chart."
 msgstr "Select a new city as default for the Quick Chart."
 
-#: src/menu-box.c:4582
+#: src/menu-box.c:4608
 msgid "Settings"
 msgstr "Settings"
 
-#: src/menu-box.c:4582
+#: src/menu-box.c:4608
 msgid "Modify the default settings."
 msgstr "Modify the default settings."
 
-#: src/menu-box.c:4583
+#: src/menu-box.c:4609
 msgid "See the help window for this application."
 msgstr "See the help window for this application."
 
-#: src/menu-box.c:4584
+#: src/menu-box.c:4610
 #, fuzzy
 msgid "Some technical topics used in this program."
 msgstr "Technical topics used in this program."
 
-#: src/menu-box.c:4585
+#: src/menu-box.c:4611
 msgid "Exit"
 msgstr "Exit"
 
-#: src/menu-box.c:4585
+#: src/menu-box.c:4611
 msgid "Exit the program."
 msgstr "Exit the program."
 

@@ -4229,27 +4229,53 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                 if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
 
                                 if (start_line != novo_offset) {
-                                    int old_line = start_line;
+                                    //int old_line = start_line;
                                     start_line = novo_offset;
 
-                                    if (start_line != old_line) {
-                                        for (int i = 0; i < topic_count; i++) {
-                                            if (start_line >= indices[i]) {
-                                                if (i < topic_count - 1) {
-                                                    if (start_line < indices[i+1]) {
-                                                        index = i;
-                                                        break;
-                                                    }
-                                                } else {
+                                    if (start_line >= indices[index]) {
+                                        for (int i = index; i < topic_count; i++) {
+                                            if (i < topic_count - 1) {
+                                                if (start_line < indices[i+1]) {
                                                     index = i;
                                                     break;
-                                                } 
-                                            } else if (start_line == 0) {
+                                                }
+                                            } else {
+                                                index = i;
+                                                break;
+                                            } 
+                                        }
+                                    } else {                                        
+                                        for (int i = index; i >= 0; i--) {
+                                            if (i > 0) {
+                                                if (start_line >= indices[i-1]) {
+                                                    index = i - 1;
+                                                    break;
+                                                }
+                                            } else {
                                                 index = 0;
                                                 break;
-                                            }
+                                            }                                        
                                         }
-                                    }                                
+                                    }
+
+                                    // if (start_line != old_line) {
+                                    //     for (int i = 0; i < topic_count; i++) {
+                                    //         if (start_line >= indices[i]) {
+                                    //             if (i < topic_count - 1) {
+                                    //                 if (start_line < indices[i+1]) {
+                                    //                     index = i;
+                                    //                     break;
+                                    //                 }
+                                    //             } else {
+                                    //                 index = i;
+                                    //                 break;
+                                    //             } 
+                                    //         } else if (start_line == 0) {
+                                    //             index = 0;
+                                    //             break;
+                                    //         }
+                                    //     }
+                                    // }                                
 
                                     title2 = &help_lines[indices[index]-1][10];
                                     snprintf(title0, txt_w, "%s - %s", title, title2);

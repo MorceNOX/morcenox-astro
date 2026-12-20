@@ -561,6 +561,16 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
     const char *nomes_pontos[5] = {_("Sol "), _("Luna"), _("Ascendant"), _("Part of Fortune"), _("Previous Syzygy")};
     double lons_pontos[5] = {pontos.sol_lon, pontos.lua_lon, pontos.asc_lon, pontos.fortuna_lon, pontos.sizigia_lon};
 
+    int res_almuten_hyleg[6][7];
+    memset(res_almuten_hyleg, 0, sizeof(res_almuten_hyleg));
+
+    for (int i = 0; i < 6; i++) {
+        memset(res_almuten_hyleg[i], 0, sizeof(res_almuten_hyleg[i]));
+    }
+    int qtd_vencedores_hyleg[6];
+    memset(qtd_vencedores_hyleg, 0, sizeof(qtd_vencedores_hyleg));
+
+
     for (int i = 0; i < 5; i++) {
         if (i == 0) wattron(table_win, COLOR_PAIR(6));
         else wattron(table_win, COLOR_PAIR(10));
@@ -578,12 +588,41 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
         int res_almuten[12] = {0};
         qtd = get_almuten(lons_pontos[i], res_almuten, aspecto_matriz, pontos, plots);
     
+        qtd_vencedores_hyleg[i+1] = qtd;
+
         char almuten_str[50] = "";
         if (qtd == 1) {
             snprintf(almuten_str, sizeof(almuten_str), "%s", obter_glifo_planeta_por_id(res_almuten[0]));
-        } else {
+            res_almuten_hyleg[i+1][0] = res_almuten[0];
+        } else if (qtd == 2) {
             snprintf(almuten_str, sizeof(almuten_str), "%s / %s (%s)", 
                      obter_glifo_planeta_por_id(res_almuten[0]), obter_glifo_planeta_por_id(res_almuten[1]), _("Tie"));
+        
+            res_almuten_hyleg[i+1][0] = res_almuten[0];
+            res_almuten_hyleg[i+1][1] = res_almuten[1];
+        
+        } else if (qtd == 3) {
+            snprintf(almuten_str, sizeof(almuten_str), "%s / %s / %s (%s)", 
+                     obter_glifo_planeta_por_id(res_almuten[0]), 
+                     obter_glifo_planeta_por_id(res_almuten[1]), 
+                     obter_glifo_planeta_por_id(res_almuten[2]),
+                     _("Tie"));
+        
+            res_almuten_hyleg[i+1][0] = res_almuten[0];
+            res_almuten_hyleg[i+1][1] = res_almuten[1];
+            res_almuten_hyleg[i+1][2] = res_almuten[2];
+        } else if (qtd == 4) {
+            snprintf(almuten_str, sizeof(almuten_str), "%s / %s / %s / %s (%s)", 
+                     obter_glifo_planeta_por_id(res_almuten[0]), 
+                     obter_glifo_planeta_por_id(res_almuten[1]), 
+                     obter_glifo_planeta_por_id(res_almuten[2]),
+                     obter_glifo_planeta_por_id(res_almuten[3]),
+                     _("Tie"));
+        
+            res_almuten_hyleg[i+1][0] = res_almuten[0];
+            res_almuten_hyleg[i+1][1] = res_almuten[1];
+            res_almuten_hyleg[i+1][2] = res_almuten[2];
+            res_almuten_hyleg[i+1][3] = res_almuten[3];
         }
     
 
@@ -690,10 +729,10 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
         /* GATILHO: Se pressionar 'i', abre o relatório corrido */
         if (ch == 'i' || ch == 'I') {
             if (!mapa_retorno) {
-                abrir_janela_interpretacao_almuten(res_figuris,  qtd_figuris);
+                abrir_janela_interpretacao_almuten(res_figuris,  qtd_figuris, res_almuten_hyleg, qtd_vencedores_hyleg);
             } 
             else {
-                abrir_janela_interpretacao_almuten_revolucao(res_figuris, qtd_figuris);
+                abrir_janela_interpretacao_almuten_revolucao(res_figuris, qtd_figuris, res_almuten_hyleg, qtd_vencedores_hyleg);
             }
             
             /* Ao fechar o relatório, redesenha a janela do painel para limpar resíduos */
@@ -741,7 +780,175 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
 
 
 
-void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores) {
+char *spiritual_essences[] = {
+    "",
+    N_("The soul seeks the expression of pure individuality, truth, and integrity. "
+      "There is an intrinsic calling to become a source of light, clarity, and "
+      "centrality for yourself and others.\n\n"
+    ),
+    N_("The spiritual path is realized through nurturing, cosmic alignment, and a "
+      "deep connection to the emotional tides of the world. The soul protects.\n\n"
+    ),
+    N_("Evolution occurs via the intellect, the translation of reality, and the "
+       "unraveling of the laws that weave and connect all structural data.\n\n"
+    ),
+    N_("The soul seeks beauty, balance, absolute justice, love, and the sacred "
+       "reconciliation of opposites. Growth mirrors through deep relationships.\n\n"
+    ),
+    N_("The soul refines itself through friction, righteous combat, courage, "
+       "and severing stagnant attachments. Vital force demands protection of the weak.\n\n"
+    ),
+    N_("The journey is bound to higher consciousness expansion, unwavering faith "
+       "in natural law, philosophy, and magnifying the spirit of benevolence.\n\n"
+    ),
+    N_("The soul elected absolute mastery via self-discipline, heavy responsibility, "
+       "the laws of time, hard boundaries, and wisdom etched directly into stone.\n\n"
+    )
+};
+
+char *character_impact[] = {
+    "",
+    N_("Confers natural nobility, personal magnetism, generosity, and a sharp "
+       "sense of destiny or mission. The native leads through dignified actions.\n\n"
+    ),
+    N_("Grants extreme empathy, razor-sharp intuition, a bond with ancestry, "
+       "and a rich imagination. Highly adept at reading environmental atmospheres.\n\n"
+    ),
+    N_("Brings a brilliant mind, precise adaptability, and an elite talent for "
+       "the written or spoken word. An eternal learner and master problem solver.\n\n"
+    ),
+    N_("Confers authentic charm, innate diplomacy, refined aesthetic taste, and "
+       "magnetic attraction. You attract assets, art, and peace with comfort.\n\n"
+    ),
+    N_("Grants unyielding determination, executive focus, wild independence, and "
+       "pioneering drives. The native actively thrives under extreme pressure.\n\n"
+    ),
+    N_("Brings infectious optimism, a broad structural worldview, accidental luck, "
+       "and deep ethical codes. Acts as a natural, comforting counselor.\n\n"
+    ),
+    N_("Confers exceptional sobriety, titanic resilience, strategic patience, and "
+       "pragmatism. Built to harvest true success and authority in maturity.\n\n"
+    )
+};
+
+char *hurdles[] = {
+    "",
+    N_("Avoid the trap of excessive pride, egocentrism, vanity, or a neurotic "
+       "need for constant external validation and applause.\n\n\n"
+    ),
+    N_("Mastering unstable mood swings, hypersensitivity, over-attachment to the "
+       "past, and a natural tendency to slide into passive dependency.\n\n\n"
+    ),
+    N_("Guarding against nervous system exhaustion, oscillating opinions, "
+       "intellectual duplicity, and a tendency to rationalize true emotions.\n\n\n"
+    ),
+    N_("Evading superficiality, self-indulgence, a chronic fear of confrontation "
+       "(which breeds false diplomacy), and codependency.\n\n\n"
+    ),
+    N_("Channelling destructive wrath, chronic impatience, verbal aggression, "
+       "and the base impulse to act tyrannically or purely out of self-interest.\n\n\n"
+    ),
+    N_("Controlling the slope toward excess (dogmatism, over-spending), naive "
+       "optimism that miscalculates physical danger, and intellectual arrogance.\n\n\n"
+    ),
+    N_("Avoiding chronic pessimism, paralyzing melancholy, fear of material failure, "
+       "mental rigidity, and crushing yourself under unearned guilt.\n\n\n"
+    )
+};
+
+
+const char *hyleg_almuten_meaning[6] = {
+    "",
+    N_("Core vitality, purpose, honor, and the paternal figure. The planet that holds essential rulership over the Sun’s degree reveals how the individual seeks recognition, authority, and conscious direction, as well as the quality of their fundamental life force."),
+    N_("Physical body, nutrition, emotions, habits, and the maternal figure. The Almuten of the Moon governs the somatic constitution (the humors), emotional receptivity, domestic life, the fluctuations of daily existence, and adaptability to one's environment."),
+    N_("Manifest personality, appearance, bodily temperament, and manner of acting. It is the immediate filter through which the native interacts with the world; its Almuten describes one’s stance toward life, innate talents, and primary physical health."),
+    N_("Material prosperity, external circumstances, and bodily assets. While the Ascendant reveals what the native does, the Almuten of Fortune indicates what happens to the native on the material and financial plane, as well as the practical opportunities brought about by their environment."),
+    N_("The root of incarnation, inherited predispositions, and collective/familial destiny. As it precedes birth, the Almuten of the Syzygy indicates the foundational conditions with which the native enters the world, their deep-seated constitutional resilience, and the underlying patterns that shape the beginning of life.")
+};
+
+
+// Índices dos Pontos Hilegíacos:
+// 1 = Sol | 2 = Lua | 3 = Ascendente | 4 = Parte da Fortuna | 5 = Sizígia Pré-Natal (SAN)
+//
+// Índices dos Planetas (mesma ordem do Almuten Figuris):
+// 1 = Sol | 2 = Lua | 3 = Mercúrio | 4 = Vênus | 5 = Marte | 6 = Júpiter | 7 = Saturno
+
+const char *hyleg_almuten_natal[6][8] = {
+    { "", "", "", "", "", "", "", "" },
+
+    // =========================================================================
+    // 1. ALMUTEN DO SOL (Vitalidade, Propósito, Honra e Autoridade)
+    // =========================================================================
+    {
+        "",
+        N_("Vitality, personal honor, and conscious direction are strongly centralized. The native possesses natural leadership, dignity, and a clear sense of purpose, thriving when given autonomy and recognition."),
+        N_("Identity and life direction are deeply tied to emotional tides, public receptivity, and care for others. Vitality fluctuates with the environment, favoring roles involving nurturing, adaptability, or community."),
+        N_("Purpose and authority are expressed through intellect, eloquence, skill, and continuous study. The native builds recognition by analyzing, communicating, and solving complex problems."),
+        N_("Vitality and honor flourish through harmony, artistic sensibility, diplomacy, and social grace. Success comes by building alliances, cultivating beauty, and acting as a conciliator."),
+        N_("Life force is driven by courage, initiative, and direct action. The native asserts authority through pioneering effort, resilience in conflict, and the ability to execute decisive tasks."),
+        N_("Purpose is guided by wisdom, ethics, generosity, and broad vision. Honor and vitality are reinforced through teaching, counseling, or upholding higher principles and justice."),
+        N_("Vitality and authority are forged through discipline, patience, and enduring responsibility. Recognition arrives steadily over time via mastery, structure, and practical wisdom.")
+    },
+
+    // =========================================================================
+    // 2. ALMUTEN DA LUA (Corpo Físico, Emoções, Hábitos e Vida Doméstica)
+    // =========================================================================
+    {
+        "",
+        N_("Emotional life and daily habits seek clarity, dignity, and stable structure. The native's physical constitution and domestic environment benefit from order, warmth, and conscious self-direction."),
+        N_("Heightened sensitivity, strong intuition, and deep attachment to home, family, and ancestry. Emotional rhythms and somatic health are closely linked to surrounding atmospheres."),
+        N_("The emotional body is filtered through curiosity, mental agility, and constant movement. Health and domestic routines improve when the mind stays engaged and nervous tension is regulated."),
+        N_("Physical well-being and emotional security thrive on comfort, affection, and aesthetic harmony. The native seeks peaceful domestic surroundings and restores energy through pleasant company."),
+        N_("Emotional reactions are immediate, intense, and protective. Physical constitution is active and fiery, requiring constructive physical outlets to prevent agitation or inflammatory strain."),
+        N_("Emotional disposition is generous, resilient, and optimistic. The body and home life are supported by abundance, faith, and a natural inclination toward hospitality and growth."),
+        N_("Emotional responses are reserved, cautious, and self-contained. Somatic constitution favors endurance over speed, benefiting from regular routines, moderation, and quiet solitude.")
+    },
+
+    // =========================================================================
+    // 3. ALMUTEN DO ASCENDENTE (Personalidade Manifesta, Postura e Saúde Primária)
+    // =========================================================================
+    {
+        "",
+        N_("Projects natural presence, confidence, and nobility in personal demeanor. The native approaches the world directly, valuing integrity, visibility, and self-reliance."),
+        N_("Presents an adaptable, receptive, and observant demeanor. First impressions reflect empathy and approachability, with physical energy responding closely to changes in environment."),
+        N_("Characterized by alertness, versatility, and verbal or manual dexterity. The native interacts with the world primarily through inquiry, wit, and swift adaptation."),
+        N_("Conveys charm, poise, and natural diplomacy. Personal style favors balance and refinement, attracting cooperation and smoothing friction in immediate encounters."),
+        N_("Projects determination, boldness, and physical vigor. The native meets life head-on with competitive drive, frankness, and readiness to take the initiative."),
+        N_("Emanates warmth, benevolence, and broad-mindedness. Personal demeanor inspires trust and optimism, naturally stepping into a guiding or protective role."),
+        N_("Presents a serious, composed, and strategic demeanor. The native acts with prudence, self-control, and long-term focus, gaining strength and stature with age.")
+    },
+
+    // =========================================================================
+    // 4. ALMUTEN DA PARTE DA FORTUNA (Prosperidade Material e Circunstâncias Externas)
+    // =========================================================================
+    {
+        "",
+        N_("Material prosperity and favorable circumstances arise through leadership, reputation, and visible achievements. Financial stability grows when the native occupies positions of trust or authority."),
+        N_("Material resources flow through public fluctuations, commerce, real estate, or caregiving activities. Prosperity depends on adaptability and timing with changing external conditions."),
+        N_("Financial gain and practical opportunities stem from intellectual skills, trade, writing, calculation, or negotiation. Versatility and information are the primary assets."),
+        N_("Material fortune is favored by artistic pursuits, partnerships, hospitality, and social connections. Resources tend to arrive smoothly through cooperation and refined offerings."),
+        N_("Prosperity is won through enterprise, technical exertion, risk-taking, and decisive action. Material gains require active effort and flourish in competitive or pioneering ventures."),
+        N_("Material circumstances are supported by expansion, patronage, legal or educational affairs, and sound judgment. Fortune tends to multiply through generosity and ethical dealings."),
+        N_("Wealth and material security are built slowly through persistence, land, architecture, administration, or long-term investments. Prudence protects against sudden losses.")
+    },
+
+    // =========================================================================
+    // 5. ALMUTEN DA SIZÍGIA PRÉ-NATAL (Raiz Constitucional e Padrões de Fundo)
+    // =========================================================================
+    {
+        "",
+        N_("Foundational vitality is anchored in clarity of spirit, pride, and ancestral honor. The native enters life with a strong core drive to establish identity and stand out."),
+        N_("Deep-seated constitutional sensitivity and strong inherited memory. Background circumstances in early life revolve around family bonds, adaptability, and emotional resilience."),
+        N_("Inherited predispositions emphasize mental acuity, adaptability, and communication. The native's foundational pattern is oriented toward learning, exchange, and observation."),
+        N_("Underlying life patterns favor reconciliation, sociability, and appreciation of harmony. Early environmental conditioning emphasizes relationships, taste, and mutual support."),
+        N_("Constitutional roots carry strong survival instinct, vigor, and readiness to overcome obstacles. Early life patterns forge courage, independence, and resistance to adversity."),
+        N_("Foundational background is marked by protective providence, moral orientation, and a drive for meaning. Inherited patterns support growth, learning, and constructive faith."),
+        N_("Deep constitutional endurance paired with early lessons in duty, patience, and self-reliance. Background patterns build lasting resilience and mastery over material constraints.")
+    }
+};
+
+
+void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores, int res_almuten_hyleg[6][7], int qtd_vencedores_hyleg[5]) {
     int p_max_y, p_max_x;
     getmaxyx(stdscr, p_max_y, p_max_x); 
 
@@ -796,7 +1003,7 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores)
     doupdate();
 
     // 4. CRIAÇÃO DA PAD INTERNA PARA SCROLL
-    int pad_lines = 180; // Espaço vertical estendido para casos de múltiplos planetas
+    int pad_lines = 300; // Espaço vertical estendido para casos de múltiplos planetas
     int pad_cols = i_width - 6; 
     WINDOW *pad = newpad(pad_lines, pad_cols);
     wbkgd(pad, COLOR_PAIR(13) | FLAGS);
@@ -867,185 +1074,101 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores)
         line_count += 3;
 
         // IMPRESSÃO DOS TEXTOS DE ACORDO COM O ID DO PLANETA
-        if (id_planeta == 1) { // SOL
-            wattron(pad, A_BOLD); wprintw(pad, _("Spiritual Essence:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
 
-            snprintf(str, 512, _("The soul seeks the expression of pure individuality, truth, and integrity. "
-                         "There is an intrinsic calling to become a source of light, clarity, and "
-                         "centrality for yourself and others.\n\n"));
-            
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
+        wattron(pad, A_BOLD); wprintw(pad, _("Spiritual Essence:\n\n")); wattroff(pad, A_BOLD);
+        line_count += 2;
 
-            wattron(pad, A_BOLD); wprintw(pad, _("Character Impact:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-            
-            snprintf(str, 512,  _("Confers natural nobility, personal magnetism, generosity, and a sharp "
-                         "sense of destiny or mission. The native leads through dignified actions.\n\n"));
-            
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
+        snprintf(str, 512, _(spiritual_essences[id_planeta]));
+        
+        line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
 
-            wattron(pad, A_BOLD); wprintw(pad, _("Evolutionary Hurdles:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
+        wattron(pad, A_BOLD); wprintw(pad, _("Character Impact:\n\n")); wattroff(pad, A_BOLD);
+        line_count += 2;
+        
+        snprintf(str, 512,  _(character_impact[id_planeta]));
+        
+        line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
 
-            snprintf(str, 512,  _("Avoid the trap of excessive pride, egocentrism, vanity, or a neurotic "
-                         "need for constant external validation and applause.\n\n\n"));
+        wattron(pad, A_BOLD); wprintw(pad, _("Evolutionary Hurdles:\n\n")); wattroff(pad, A_BOLD);
+        line_count += 2;
 
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
+        snprintf(str, 512,  _(hurdles[id_planeta]));
 
-        }
-        else if (id_planeta == 2) { // LUA
-            wattron(pad, A_BOLD); wprintw(pad, _("Spiritual Essence:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("The spiritual path is realized through nurturing, cosmic alignment, and a "
-                         "deep connection to the emotional tides of the world. The soul protects.\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-            wattron(pad, A_BOLD); wprintw(pad, _("Character Impact:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("Grants extreme empathy, razor-sharp intuition, a bond with ancestry, "
-                         "and a rich imagination. Highly adept at reading environmental atmospheres.\n\n"));
-            
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-            wattron(pad, A_BOLD); wprintw(pad, _("Evolutionary Hurdles:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("Mastering unstable mood swings, hypersensitivity, over-attachment to the "
-                         "past, and a natural tendency to slide into passive dependency.\n\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-        }
-        else if (id_planeta == 3) { // MERCÚRIO
-            wattron(pad, A_BOLD); wprintw(pad, _("Spiritual Essence:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("Evolution occurs via the intellect, the translation of reality, and the "
-                         "unraveling of the laws that weave and connect all structural data.\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-            wattron(pad, A_BOLD); wprintw(pad, _("Character Impact:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("Brings a brilliant mind, precise adaptability, and an elite talent for "
-                         "the written or spoken word. An eternal learner and master problem solver.\n\n"));
-
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-            wattron(pad, A_BOLD); wprintw(pad, _("Evolutionary Hurdles:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("Guarding against nervous system exhaustion, oscillating opinions, "
-                         "intellectual duplicity, and a tendency to rationalize true emotions.\n\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-        }
-        else if (id_planeta == 4) { // VÊNUS
-            wattron(pad, A_BOLD); wprintw(pad, _("Spiritual Essence:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("The soul seeks beauty, balance, absolute justice, love, and the sacred "
-                         "reconciliation of opposites. Growth mirrors through deep relationships.\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-            wattron(pad, A_BOLD); wprintw(pad, _("Character Impact:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("Confers authentic charm, innate diplomacy, refined aesthetic taste, and "
-                         "magnetic attraction. You attract assets, art, and peace with comfort.\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-            wattron(pad, A_BOLD); wprintw(pad, _("Evolutionary Hurdles:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("Evading superficiality, self-indulgence, a chronic fear of confrontation "
-                         "(which breeds false diplomacy), and codependency.\n\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-        }
-        else if (id_planeta == 5) { // MARTE
-            wattron(pad, A_BOLD); wprintw(pad, _("Spiritual Essence:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("The soul refines itself through friction, righteous combat, courage, "
-                         "and severing stagnant attachments. Vital force demands protection of the weak.\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-            wattron(pad, A_BOLD); wprintw(pad, _("Character Impact:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("Grants unyielding determination, executive focus, wild independence, and "
-                         "pioneering drives. The native actively thrives under extreme pressure.\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-            wattron(pad, A_BOLD); wprintw(pad, _("Evolutionary Hurdles:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("Channelling destructive wrath, chronic impatience, verbal aggression, "
-                         "and the base impulse to act tyrannically or purely out of self-interest.\n\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-        }
-        else if (id_planeta == 6) { // JÚPITER
-            wattron(pad, A_BOLD); wprintw(pad, _("Spiritual Essence:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("The journey is bound to higher consciousness expansion, unwavering faith "
-                         "in natural law, philosophy, and magnifying the spirit of benevolence.\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-            wattron(pad, A_BOLD); wprintw(pad, _("Character Impact:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 2;
-
-            snprintf(str, 512, _("Brings infectious optimism, a broad structural worldview, accidental luck, "
-                         "and deep ethical codes. Acts as a natural, comforting counselor.\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
+        line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
 
 
-            wattron(pad, A_BOLD); 
-            wprintw(pad, _("Evolutionary Hurdles:\n\n")); 
-            line_count += 2;
-            wattroff(pad, A_BOLD);
-            
-            snprintf(str, 512, _("Controlling the slope toward excess (dogmatism, over-spending), naive "
-                        "optimism that miscalculates physical danger, and intellectual arrogance.\n\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-        }
-        else if (id_planeta == 7) { // SATURNO
-            wattron(pad, A_BOLD); 
-            wprintw(pad, _("Spiritual Essence:\n\n")); 
-            line_count += 2;
-            wattroff(pad, A_BOLD);
-            
-            snprintf(str, 512, _("The soul elected absolute mastery via self-discipline, heavy responsibility, "
-                        "the laws of time, hard boundaries, and wisdom etched directly into stone.\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-    
-            wattron(pad, A_BOLD); 
-            wprintw(pad, _("Character Impact:\n\n")); 
-            line_count += 2;
-            wattroff(pad, A_BOLD);
-            
-            snprintf(str, 512, _("Confers exceptional sobriety, titanic resilience, strategic patience, and "
-                        "pragmatism. Built to harvest true success and authority in maturity.\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-    
-            wattron(pad, A_BOLD); 
-            wprintw(pad, _("Evolutionary Hurdles:\n\n")); 
-            line_count += 2;
-            wattroff(pad, A_BOLD);
-            
-            snprintf(str, 512, _("Avoiding chronic pessimism, paralyzing melancholy, fear of material failure, "
-                        "mental rigidity, and crushing yourself under unearned guilt.\n\n\n"));
-            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
-
-        }
     }
+
+    wprintw(pad, "\n\n\n");
+
+    wattron(pad, A_BOLD | COLOR_PAIR(15));
+    wprintw(pad, _(" THE ALMUTEN OF HYLEGIACAL POINTS \n"));
+    wattroff(pad, A_BOLD | COLOR_PAIR(15));
+    wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+    
+    line_count += 5;
+
+    for (int h = 1; h <= 5; h++) {
+        wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        if (h == 1) wprintw(pad, _("(THE SUN - ☉ )\n"));
+        else if (h == 2) wprintw(pad, _("(THE MOON - ☾ )\n"));
+        else if (h == 3) wprintw(pad, _("(THE ASCENDANT - AC )\n"));
+        else if (h == 4) wprintw(pad, _("(THE PART OF FORTUNE - 🝴 )\n"));
+        else if (h == 5) wprintw(pad, _("(THE PRENATAL SYZYGY - SAN )\n"));
+        
+        wattroff(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n\n");
+
+        line_count += 3;
+
+        wattron(pad, A_BOLD);
+        wprintw(pad, _("Meaning:\n"));
+        snprintf(str, 512, _(hyleg_almuten_meaning[h]));
+        wattroff(pad, A_BOLD);
+
+        line_count++;
+
+        line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
+
+        for (int p = 0; p < qtd_vencedores_hyleg[h]; p++) {
+            int id_planeta = res_almuten_hyleg[h][p];
+            const char *glifo = obter_glifo_planeta_por_id(id_planeta);
+    
+            wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+            
+            line_count++;
+    
+            wattron(pad, A_BOLD);
+            wprintw(pad, " %s  %s ", glifo, _("RULER OF THE POINT"));
+
+            // Define o título nominal baseado no ID astronômico da Swiss Ephemeris
+            if (id_planeta == 1) wprintw(pad, _("(THE SUN - ☉ )\n"));
+            else if (id_planeta == 2) wprintw(pad, _("(THE MOON - ☾ )\n"));
+            else if (id_planeta == 3) wprintw(pad, _("(MERCURY - ☿ )\n"));
+            else if (id_planeta == 4) wprintw(pad, _("(VENUS - ♀ )\n"));
+            else if (id_planeta == 5) wprintw(pad, _("(MARS - ♂ )\n"));
+            else if (id_planeta == 6) wprintw(pad, _("(JUPITER - ♃ )\n"));
+            else if (id_planeta == 7) wprintw(pad, _("(SATURN - ♄ )\n"));
+            wattroff(pad, A_BOLD);
+            wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n\n");
+
+            line_count += 3;
+
+            // IMPRESSÃO DOS TEXTOS DE ACORDO COM O ID DO PLANETA
+            snprintf(str, 512, _(hyleg_almuten_natal[h][id_planeta]));
+            
+            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
+
+            wprintw(pad, "\n\n\n");
+            line_count += 3;
+        }
+
+    }
+
+
+
+
+
     
     wattron(pad, A_DIM);
     wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
@@ -1296,8 +1419,177 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores)
     
 
 
+char *focus[] = {
+    "",
+    N_("This is a year of high visibility, core awakening, and personal sovereignty. "
+       "Circumstances will push you to step into the center stage of your own life, "
+       "demanding absolute clarity of purpose and professional recognition.\n\n"
+    ),
+    N_("A highly personal, internal, and emotional 12-month chapter. The focus shifts "
+       "entirely toward foundations, family, domestic stability, and inner security.\n\n"
+    ),
+    N_("A year driven by intense mental activity, intellectual output, and networking. "
+       "Your analytical skills and communication channels will be highly accelerated.\n\n"
+    ),
+    N_("A year designated for harmonic consolidation, financial focus, and relationship "
+       "evaluations. The core theme is finding value, alignment, and social peace.\n\n"
+    ),
+    N_("A dynamic, highly friction-based, and action-heavy period. This year demands "
+       "intense physical courage, independent initiatives, and cutting away dead weight.\n\n"
+    ),
+    N_("The year of expansion, philosophical growth, and providential opportunities. "
+       "A benevolent energy wraps around your efforts, granting a protective buffer.\n\n"
+    ),
+    N_("A sobering year of evaluation, heavy duty, consolidation, and setting limits. "
+       "Time demands that you build structure and account for real-world responsibilities.\n\n"
+    )
+};
 
-void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_vencedores) {
+char *practical[] = {
+    "",
+    N_("Expect opportunities for career promotion, leadership roles, and a surge in "
+       "vital energy. Important encounters with authoritative figures are highly likely.\n\n"
+    ),
+    N_("Strong indicators of real estate adjustments, changes in the household or family "
+       "dynamics, and events that will test and restructure your emotional resilience.\n\n"
+    ),
+    N_("Excellent periods for signing contracts, negotiating business deals, academic "
+       "pursuits, writing, and multiple short-distance travels or structural moves.\n\n"
+    ),
+    N_("Favorable timelines for artistic endeavors, income enhancement, entering strategic "
+       "alliances, and experiencing a profound growth in your active romantic life.\n\n"
+    ),
+    N_("Overcoming major obstacles through raw effort, launch of independent enterprises, "
+       "but also a strong indicator of physical expenditures and competitive standoffs.\n\n"
+    ),
+    N_("Financial expansion, legal resolutions rolling in your favor, publishing success, "
+       "and meaningful long-distance journeys that broaden your entire existential worldview.\n\n"
+    ),
+    N_("Hard, grinding work that yields long-term security, settling deep debts, dealing "
+       "with administrative inheritances, and professional solidifications under pressure.\n\n"
+    )
+};
+
+char *warnings[] = {
+    "",
+    N_("Guard heavily against egotism, prideful power struggles, and burning out due to "
+       "a neurotic need for constant public approval and validation.\n\n\n"
+    ),
+    N_("Beware of volatile mood swings, hypersensitivity to external criticism, and the "
+       "tendency to retreat into defensive, nostalgic isolation when friction arises.\n\n\n"
+    ),
+    N_("High risk of nervous system exhaustion, acute mental anxiety, split focus, and "
+       "the danger of over-rationalizing critical decisions that require emotional depth.\n\n\n"
+    ),
+    N_("Watch out for financial extravagance, lazy self-indulgence, and avoiding necessary "
+       "confrontations out of a codependent desire to keep up superficial appearances.\n\n\n"
+    ),
+    N_("Prone to acute accidents due to rash haste, explosive outbursts of anger, "
+       "unnecessary litigations, and burnouts caused by operating in perpetual survival mode.\n\n\n"
+    ),
+    N_("Severe risk of over-expansion and arrogance. Blind, naive optimism that ignores "
+       "material safety nets, leading to over-leveraging and ideological dogmatism.\n\n\n"
+    ),
+    N_("Prone to chronic fatigue, paralyzing fear of failure, bouts of deep melancholy, "
+       "and feeling crushed under structural delays or burdens that are not yours to carry.\n\n\n"
+    )
+};
+
+
+
+const char *hyleg_almuten_meaning_solar_return[6] = {
+    "",
+    N_("Central focus, visibility and vitality in the year."),
+    N_("Routine, Physical Health, Emotions, and Home Throughout the Year."),
+    N_("Stance, Initiatives, and Primary Health Care."),
+    N_("Finances and External Circumstances."),
+    N_("Underlying Tone and Foundational Conditions of the Solar Year.")
+};
+
+// Índices dos Pontos Hilegíacos Anuais (Revolução Solar):
+// 1 = Sol | 2 = Lua | 3 = Ascendente Anual | 4 = Parte da Fortuna Anual | 5 = Sizígia Pré-Retorno (SAN)
+//
+// Índices dos Planetas (mesma ordem do Almuten Figuris):
+// 1 = Sol | 2 = Lua | 3 = Mercúrio | 4 = Vênus | 5 = Marte | 6 = Júpiter | 7 = Saturno
+
+const char *hyleg_almuten_solar_return[6][8] = {
+    { "", "", "", "", "", "", "", "" },
+
+    // =========================================================================
+    // 1. ALMUTEN DO SOL ANUAL (Foco Central, Visibilidade e Vitalidade no Ano)
+    // =========================================================================
+    {
+        "",
+        N_("This solar year emphasizes personal visibility, leadership, and clear conscious direction. Opportunities arise to step forward, assume authority, and strengthen overall vitality."),
+        N_("Annual goals and public standing are closely tied to shifting circumstances, public reception, and family or community matters. Adaptability is key to maintaining momentum this year."),
+        N_("The year's central focus revolves around study, communication, planning, and technical skill. Recognition comes through mental agility, writing, negotiation, or solving practical problems."),
+        N_("Harmony, diplomacy, and social or artistic pursuits take center stage this year. Personal objectives advance smoothly through cooperation, alliances, and cultivating goodwill."),
+        N_("A dynamic and demanding year calling for courage, decisive initiative, and direct effort. Vitality is channeled into overcoming obstacles, launching new ventures, or defending priorities."),
+        N_("The year favors expansion, ethical leadership, teaching, or long-range vision. Personal standing is elevated through generosity, sound counsel, and broadening horizons."),
+        N_("This year calls for sobriety, structural discipline, and patient consolidation. Authority and vitality are strengthened by fulfilling responsibilities and building lasting foundations.")
+    },
+
+    // =========================================================================
+    // 2. ALMUTEN DA LUA ANUAL (Rotina, Saúde Física, Emoções e Lar no Ano)
+    // =========================================================================
+    {
+        "",
+        N_("Daily routines and domestic life seek greater order, clarity, and autonomy this year. Physical well-being improves through structured habits and conscious self-care."),
+        N_("Heightened emotional sensitivity and significant developments involving home, family, or living arrangements. Physical energy fluctuates with the immediate environment, favoring rest and nourishment."),
+        N_("A busy, changeable year for daily habits, short travels, and domestic communication. Regulating nervous tension and keeping the mind constructively occupied supports physical balance."),
+        N_("Domestic life and emotional well-being are blessed with comfort, affection, and pleasant social gatherings. A favorable year for beautifying the home and restoring physical harmony."),
+        N_("Domestic routines and emotional reactions carry extra heat and urgency this year. Constructive physical activity helps release tension and prevents inflammatory strain or household friction."),
+        N_("A supportive year for home life, family growth, and emotional optimism. Physical resilience is bolstered by abundance, hospitality, and a positive outlook."),
+        N_("Emotional life and daily routines trend toward quietness, moderation, and self-containment. Physical stamina benefits from steady discipline, proper rest, and simplifying commitments.")
+    },
+
+    // =========================================================================
+    // 3. ALMUTEN DO ASCENDENTE ANUAL (Postura, Iniciativas e Saúde Primária)
+    // =========================================================================
+    {
+        "",
+        N_("You approach this year with heightened confidence, visibility, and desire for self-expression. Personal initiatives carry natural authority and draw attention."),
+        N_("Your posture this year is receptive, observant, and responsive to changing conditions. Success comes from reading the environment accurately rather than forcing outcomes."),
+        N_("Curiosity, versatility, and swift communication define your approach over the next twelve months. A strong year for learning, networking, and handling multiple tasks."),
+        N_("Charm, tact, and aesthetic sensibility guide your interactions this year. You attract cooperation easily and prefer resolving challenges through diplomacy and balance."),
+        N_("An active, competitive year marked by boldness, frankness, and decisive action. Physical energy is high, favoring independent initiatives and tackling direct challenges."),
+        N_("Optimism, generosity, and broad perspective shape your demeanor this year. You naturally step into a supportive or advisory role, attracting trust and goodwill."),
+        N_("A serious, focused year emphasizing prudence, self-control, and long-term strategy. You conserve energy carefully and prioritize tangible, durable results.")
+    },
+
+    // =========================================================================
+    // 4. ALMUTEN DA PARTE DA FORTUNA ANUAL (Finanças e Circunstâncias Externas)
+    // =========================================================================
+    {
+        "",
+        N_("Material gains and favorable external circumstances are linked to reputation, leadership, and visible projects. Financial standing improves through positions of responsibility."),
+        N_("Material flow reflects public demand, commerce, real estate, or fluctuating external conditions. Financial stability benefits from flexibility and attentive timing."),
+        N_("Financial opportunities arise through trade, intellectual work, contracts, writing, or technical services. Information and adaptability are your strongest material assets this year."),
+        N_("Prosperity is favored through partnerships, artistic or social ventures, hospitality, and harmonious collaborations. Material resources tend to arrive with less friction."),
+        N_("Financial gains require active enterprise, technical skill, and calculated risk this year. Competitive effort drives income, though impulsive spending should be watched."),
+        N_("A fortunate year for material expansion, patronage, legal or educational ventures, and wise investments. Resources grow through ethical dealings and broad vision."),
+        N_("Material security is built through steady budgeting, administration, property, or long-term commitments. Prudence and patience protect against unexpected expenses.")
+    },
+
+    // =========================================================================
+    // 5. ALMUTEN DA SIZÍGIA PRÉ-RETORNO (Clima de Fundo e Condições de Base do Ano)
+    // =========================================================================
+    {
+        "",
+        N_("The underlying current of the year emphasizes clarity of purpose, integrity, and stepping into greater visibility. Background circumstances support self-reliance."),
+        N_("Background conditions revolve around family ties, emotional memory, and adapting to subtle shifts in the environment. Inner receptivity guides your adjustments throughout the year."),
+        N_("The year's underlying theme centers on exchange of ideas, study, and mental reorientation. Background events encourage observation, analysis, and clear communication."),
+        N_("Underlying circumstances favor reconciliation, social harmony, and strengthening key relationships. Aesthetic and relational values quietly shape the year's direction."),
+        N_("Background currents carry urgency, courage, and the need to clear away stagnant situations. Deep resilience helps you navigate friction and emerge stronger."),
+        N_("A protective and meaningful undercurrent supports personal growth, faith, and philosophical perspective. Background circumstances open doors for learning and renewal."),
+        N_("The year rests on lessons of duty, patience, and structural endurance. Quiet perseverance in the background consolidates long-term maturity and stability.")
+    }
+};
+
+
+
+
+void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_vencedores, int res_almuten_hyleg[6][7], int qtd_vencedores_hyleg[5]) {
     int p_max_y, p_max_x;
     getmaxyx(stdscr, p_max_y, p_max_x); 
 
@@ -1409,142 +1701,96 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n\n");
         line_count += 2;
 
-        if (id_planeta == 1) { // SOL
-            wattron(pad, A_BOLD); 
-            wprintw(pad, _("The Focus of the Year:\n\n"));
-            line_count += 3;
 
+        wattron(pad, A_BOLD); 
+        wprintw(pad, _("The Focus of the Year:\n\n"));
+        line_count += 3;
+
+        wattroff(pad, A_BOLD);
+        line_count += print_split_lines(pad, _(focus[id_planeta]), MAX_LINE_WIDTH);
+        
+        wattron(pad, A_BOLD); 
+        wprintw(pad, _("Practical Manifestations:\n\n"));
+        line_count += 3; 
+        wattroff(pad, A_BOLD);
+        line_count += print_split_lines(pad, _(practical[id_planeta]), MAX_LINE_WIDTH);
+        
+        wattron(pad, A_BOLD); 
+        wprintw(pad, _("Annual Warnings:\n\n"));
+        line_count += 3;
+
+        wattroff(pad, A_BOLD);
+        line_count += print_split_lines(pad, _(warnings[id_planeta]), MAX_LINE_WIDTH);
+        
+    }
+
+    wprintw(pad, "\n\n\n");
+
+    wattron(pad, A_BOLD | COLOR_PAIR(15));
+    wprintw(pad, _(" THE ALMUTEN OF HYLEGIACAL POINTS IN SOLAR RETURN \n"));
+    wattroff(pad, A_BOLD | COLOR_PAIR(15));
+    wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+    
+    line_count += 5;
+
+    for (int h = 1; h <= 5; h++) {
+        wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        if (h == 1) wprintw(pad, _("(THE SUN - ☉ )\n"));
+        else if (h == 2) wprintw(pad, _("(THE MOON - ☾ )\n"));
+        else if (h == 3) wprintw(pad, _("(THE ASCENDANT - AC )\n"));
+        else if (h == 4) wprintw(pad, _("(THE PART OF FORTUNE - 🝴 )\n"));
+        else if (h == 5) wprintw(pad, _("(THE PRENATAL SYZYGY - SAN )\n"));
+        
+        wattroff(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n\n");
+
+        line_count += 3;
+
+        char str[512];
+        memset(str, 0, sizeof(str));
+        
+        wattron(pad, A_BOLD);
+        wprintw(pad, _("Meaning:\n"));
+        snprintf(str, 512, _(hyleg_almuten_meaning_solar_return[h]));
+        wattroff(pad, A_BOLD);
+
+        line_count++;
+
+        line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
+
+        for (int p = 0; p < qtd_vencedores_hyleg[h]; p++) {
+            int id_planeta = res_almuten_hyleg[h][p];
+            const char *glifo = obter_glifo_planeta_por_id(id_planeta);
+    
+            wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
+            
+            line_count++;
+    
+            wattron(pad, A_BOLD);
+            wprintw(pad, " %s  %s ", glifo, _("RULER OF THE POINT"));
+
+            // Define o título nominal baseado no ID astronômico da Swiss Ephemeris
+            if (id_planeta == 1) wprintw(pad, _("(THE SUN - ☉ )\n"));
+            else if (id_planeta == 2) wprintw(pad, _("(THE MOON - ☾ )\n"));
+            else if (id_planeta == 3) wprintw(pad, _("(MERCURY - ☿ )\n"));
+            else if (id_planeta == 4) wprintw(pad, _("(VENUS - ♀ )\n"));
+            else if (id_planeta == 5) wprintw(pad, _("(MARS - ♂ )\n"));
+            else if (id_planeta == 6) wprintw(pad, _("(JUPITER - ♃ )\n"));
+            else if (id_planeta == 7) wprintw(pad, _("(SATURN - ♄ )\n"));
             wattroff(pad, A_BOLD);
-            line_count += print_split_lines(pad, _("This is a year of high visibility, core awakening, and personal sovereignty. "
-                         "Circumstances will push you to step into the center stage of your own life, "
-                         "demanding absolute clarity of purpose and professional recognition.\n\n"), MAX_LINE_WIDTH);
-            wattron(pad, A_BOLD); 
-            wprintw(pad, _("Practical Manifestations:\n\n"));
-            line_count += 3; 
-            wattroff(pad, A_BOLD);
-            line_count += print_split_lines(pad, _("Expect opportunities for career promotion, leadership roles, and a surge in "
-                         "vital energy. Important encounters with authoritative figures are highly likely.\n\n"), MAX_LINE_WIDTH);
-            wattron(pad, A_BOLD); 
-            wprintw(pad, _("Annual Warnings:\n\n"));
+            wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n\n");
+
             line_count += 3;
 
-            wattroff(pad, A_BOLD);
-            line_count += print_split_lines(pad, _("Guard heavily against egotism, prideful power struggles, and burning out due to "
-                         "a neurotic need for constant public approval and validation.\n\n\n"), MAX_LINE_WIDTH);
+            // IMPRESSÃO DOS TEXTOS DE ACORDO COM O ID DO PLANETA
+            snprintf(str, 512, _(hyleg_almuten_solar_return[h][id_planeta]));
+            
+            line_count += print_split_lines(pad, str, MAX_LINE_WIDTH);
+
+            wprintw(pad, "\n\n\n");
+            line_count += 3;
         }
-        else if (id_planeta == 2) { // LUA
-            wattron(pad, A_BOLD); wprintw(pad, _("The Focus of the Year:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
 
-            line_count += print_split_lines(pad, _("A highly personal, internal, and emotional 12-month chapter. The focus shifts "
-                         "entirely toward foundations, family, domestic stability, and inner security.\n\n"), MAX_LINE_WIDTH);
-            wattron(pad, A_BOLD); wprintw(pad, _("Practical Manifestations:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("Strong indicators of real estate adjustments, changes in the household or family "
-                         "dynamics, and events that will test and restructure your emotional resilience.\n\n"), MAX_LINE_WIDTH);
-            wattron(pad, A_BOLD); wprintw(pad, _("Annual Warnings:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("Beware of volatile mood swings, hypersensitivity to external criticism, and the "
-                         "tendency to retreat into defensive, nostalgic isolation when friction arises.\n\n\n"), MAX_LINE_WIDTH);
-        }
-        else if (id_planeta == 3) { // MERCÚRIO
-            wattron(pad, A_BOLD); wprintw(pad, _("The Focus of the Year:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("A year driven by intense mental activity, intellectual output, and networking. "
-                         "Your analytical skills and communication channels will be highly accelerated.\n\n"), MAX_LINE_WIDTH);
-            wattron(pad, A_BOLD); wprintw(pad, _("Practical Manifestations:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("Excellent periods for signing contracts, negotiating business deals, academic "
-                         "pursuits, writing, and multiple short-distance travels or structural moves.\n\n"), MAX_LINE_WIDTH);
-            wattron(pad, A_BOLD); wprintw(pad, _("Annual Warnings:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("High risk of nervous system exhaustion, acute mental anxiety, split focus, and "
-                         "the danger of over-rationalizing critical decisions that require emotional depth.\n\n\n"), MAX_LINE_WIDTH);
-        }
-        else if (id_planeta == 4) { // VÊNUS
-            wattron(pad, A_BOLD); wprintw(pad, _("The Focus of the Year:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("A year designated for harmonic consolidation, financial focus, and relationship "
-                         "evaluations. The core theme is finding value, alignment, and social peace.\n\n"), MAX_LINE_WIDTH);
-            wattron(pad, A_BOLD); wprintw(pad, _("Practical Manifestations:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("Favorable timelines for artistic endeavors, income enhancement, entering strategic "
-                         "alliances, and experiencing a profound growth in your active romantic life.\n\n"), MAX_LINE_WIDTH);
-            wattron(pad, A_BOLD); wprintw(pad, _("Annual Warnings:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("Watch out for financial extravagance, lazy self-indulgence, and avoiding necessary "
-                         "confrontations out of a codependent desire to keep up superficial appearances.\n\n\n"), MAX_LINE_WIDTH);
-        }
-        else if (id_planeta == 5) { // MARTE
-            wattron(pad, A_BOLD); wprintw(pad, _("The Focus of the Year:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("A dynamic, highly friction-based, and action-heavy period. This year demands "
-                         "intense physical courage, independent initiatives, and cutting away dead weight.\n\n"), MAX_LINE_WIDTH);
-            wattron(pad, A_BOLD); wprintw(pad, _("Practical Manifestations:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("Overcoming major obstacles through raw effort, launch of independent enterprises, "
-                         "but also a strong indicator of physical expenditures and competitive standoffs.\n\n"), MAX_LINE_WIDTH);
-            wattron(pad, A_BOLD); wprintw(pad, _("Annual Warnings:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("Prone to acute accidents due to rash haste, explosive outbursts of anger, "
-                         "unnecessary litigations, and burnouts caused by operating in perpetual survival mode.\n\n\n"), MAX_LINE_WIDTH);
-        }
-        else if (id_planeta == 6) { // JÚPITER
-            wattron(pad, A_BOLD); wprintw(pad, _("The Focus of the Year:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("The year of expansion, philosophical growth, and providential opportunities. "
-                         "A benevolent energy wraps around your efforts, granting a protective buffer.\n\n"), MAX_LINE_WIDTH);
-            wattron(pad, A_BOLD); wprintw(pad, _("Practical Manifestations:\n\n")); wattroff(pad, A_BOLD);
-            line_count += 3;
-
-            line_count += print_split_lines(pad, _("Financial expansion, legal resolutions rolling in your favor, publishing success, "
-                         "and meaningful long-distance journeys that broaden your entire existential worldview.\n\n"), MAX_LINE_WIDTH);
-
-            wattron(pad, A_BOLD); 
-            wprintw(pad, _("Annual Warnings:\n\n"));
-            line_count += 3;
-
-            wattroff(pad, A_BOLD);
-            line_count += print_split_lines(pad, _("Severe risk of over-expansion and arrogance. Blind, naive optimism that ignores "
-                            "material safety nets, leading to over-leveraging and ideological dogmatism.\n\n\n"), MAX_LINE_WIDTH);
-        }
-        else if (id_planeta == 7) { // SATURNO
-            wattron(pad, A_BOLD); 
-            wprintw(pad, _("The Focus of the Year:\n\n"));
-            line_count += 3;
-
-            wattroff(pad, A_BOLD);
-            line_count += print_split_lines(pad, _("A sobering year of evaluation, heavy duty, consolidation, and setting limits. "
-                           "Time demands that you build structure and account for real-world responsibilities.\n\n"), MAX_LINE_WIDTH);
-
-            wattron(pad, A_BOLD); 
-            wprintw(pad, _("Practical Manifestations:\n\n"));
-            line_count += 3;
-
-            wattroff(pad, A_BOLD);
-            line_count += print_split_lines(pad, _("Hard, grinding work that yields long-term security, settling deep debts, dealing "
-                           "with administrative inheritances, and professional solidifications under pressure.\n\n"), MAX_LINE_WIDTH);
-
-            wattron(pad, A_BOLD); 
-            wprintw(pad, _("Annual Warnings:\n\n"));
-            line_count += 3;
-
-            wattroff(pad, A_BOLD);
-            line_count += print_split_lines(pad, _("Prone to chronic fatigue, paralyzing fear of failure, bouts of deep melancholy, "
-                           "and feeling crushed under structural delays or burdens that are not yours to carry.\n\n\n"), MAX_LINE_WIDTH);
-        }
     }
 
     wattron(pad, A_DIM);

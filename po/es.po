@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 22:59-0300\n"
+"POT-Creation-Date: 2026-12-19 23:38-0300\n"
 "PO-Revision-Date: 2026-12-14 20:45-0300\n"
 "Last-Translator:  <>\n"
 "Language-Team: Spanish\n"
@@ -50,67 +50,729 @@ msgstr "Parte de la Fortuna"
 msgid "Previous Syzygy"
 msgstr "Sizigia anterior"
 
-#: src/almuten.c:586 src/eclipse.c:1251
+#: src/almuten.c:599 src/almuten.c:609 src/almuten.c:620 src/eclipse.c:1251
 msgid "Tie"
 msgstr "Empate"
 
-#: src/almuten.c:606 src/draw-chart.c:2653
+#: src/almuten.c:645 src/draw-chart.c:2653
 msgid "Planetary"
 msgstr "Regente"
 
-#: src/almuten.c:606 src/directions.c:3980 src/directions.c:5073
+#: src/almuten.c:645 src/directions.c:3980 src/directions.c:5073
 #: src/draw-chart.c:2653 src/draw-chart.c:6238 src/selections.c:5413
 #: src/selections.c:5742
 msgid "Day"
 msgstr "Día"
 
-#: src/almuten.c:606 src/draw-chart.c:2653 src/draw-chart.c:6238
+#: src/almuten.c:645 src/draw-chart.c:2653 src/draw-chart.c:6238
 #: src/draw-chart.c:6266
 msgid "Night"
 msgstr "Noche"
 
-#: src/almuten.c:606 src/draw-chart.c:2653 src/draw-chart.c:6238
+#: src/almuten.c:645 src/draw-chart.c:2653 src/draw-chart.c:6238
 #: src/draw-chart.c:6266 src/selections.c:6058
 msgid "Hour"
 msgstr "Hora"
 
-#: src/almuten.c:629
+#: src/almuten.c:668
 msgid "ALMUTEN FIGURIS (Lord of the Chart): "
 msgstr "ALMUTEN FIGURIS (regente de la carta): "
 
-#: src/almuten.c:631
+#: src/almuten.c:670
 msgid "(Tie)"
 msgstr "(Empate)"
 
-#: src/almuten.c:672
+#: src/almuten.c:711
 #, c-format
 msgid "Score:  %d"
 msgstr "Puntuación:  %d"
 
-#: src/almuten.c:676 src/draw-chart.c:6275 src/temperament.c:861
+#: src/almuten.c:715 src/draw-chart.c:6275 src/temperament.c:861
 msgid "        Press [i] to Open Interpretation Window"
 msgstr " Pulse [i] abrir la ventana de interpretación"
 
-#: src/almuten.c:677
+#: src/almuten.c:716
 msgid "Press ESC to return to chart - [i] to open interpretation window"
 msgstr ""
 "Presione ESC para volver al mapa - [i] para abrir la ventana de "
 "interpretación"
 
-#: src/almuten.c:771
+#: src/almuten.c:785
+msgid ""
+"The soul seeks the expression of pure individuality, truth, and integrity. "
+"There is an intrinsic calling to become a source of light, clarity, and "
+"centrality for yourself and others.\n"
+"\n"
+msgstr ""
+"El alma busca la expresión de pura individualidad, verdad e integridad. Hay "
+"un llamado intrínseco para convertirse en una fuente de luz, claridad y "
+"centralidad para usted y otros.\n"
+"\n"
+
+#: src/almuten.c:789
+msgid ""
+"The spiritual path is realized through nurturing, cosmic alignment, and a "
+"deep connection to the emotional tides of the world. The soul protects.\n"
+"\n"
+msgstr ""
+"El camino espiritual se realiza a través de la crianza, alineación cósmica, "
+"y una profunda conexión con las mareas emocionales del mundo. El alma "
+"protege.\n"
+"\n"
+
+#: src/almuten.c:792
+msgid ""
+"Evolution occurs via the intellect, the translation of reality, and the "
+"unraveling of the laws that weave and connect all structural data.\n"
+"\n"
+msgstr ""
+"La evolución ocurre a través del intelecto, la traducción de la realidad, y "
+"el desentrañamiento de las leyes que tejen y conectan todos los datos "
+"estructurales.\n"
+"\n"
+
+#: src/almuten.c:795
+msgid ""
+"The soul seeks beauty, balance, absolute justice, love, and the sacred "
+"reconciliation of opposites. Growth mirrors through deep relationships.\n"
+"\n"
+msgstr ""
+"El alma busca belleza, equilibrio, justicia absoluta, amor y la sagrada "
+"reconciliación de los opuestos. Espejos de crecimiento a través de "
+"relaciones profundas.\n"
+"\n"
+
+#: src/almuten.c:798
+msgid ""
+"The soul refines itself through friction, righteous combat, courage, and "
+"severing stagnant attachments. Vital force demands protection of the weak.\n"
+"\n"
+msgstr ""
+"El alma se perfecciona a través de la fricción, el combate justo, el coraje "
+"y la separación de apegos estancados. La fuerza vital exige protección de "
+"los débiles.\n"
+"\n"
+
+#: src/almuten.c:801
+msgid ""
+"The journey is bound to higher consciousness expansion, unwavering faith in "
+"natural law, philosophy, and magnifying the spirit of benevolence.\n"
+"\n"
+msgstr ""
+"El viaje está destinado a una mayor expansión de la conciencia, una fe "
+"inquebrantable en la ley natural, la filosofía y la ampliación del espíritu "
+"de benevolencia.\n"
+"\n"
+
+#: src/almuten.c:804
+msgid ""
+"The soul elected absolute mastery via self-discipline, heavy responsibility, "
+"the laws of time, hard boundaries, and wisdom etched directly into stone.\n"
+"\n"
+msgstr ""
+"El alma eligió el dominio absoluto a través de la autodisciplina, la "
+"responsabilidad pesada, las leyes del tiempo, los límites duros, y la "
+"sabiduría grabado directamente en piedra.\n"
+"\n"
+
+#: src/almuten.c:811
+msgid ""
+"Confers natural nobility, personal magnetism, generosity, and a sharp sense "
+"of destiny or mission. The native leads through dignified actions.\n"
+"\n"
+msgstr ""
+"Confiere la nobleza natural, el magnetismo personal, la generosidad y un "
+"sentido agudo del destino o la misión. El nativo conduce a acciones dignas.\n"
+"\n"
+
+#: src/almuten.c:814
+msgid ""
+"Grants extreme empathy, razor-sharp intuition, a bond with ancestry, and a "
+"rich imagination. Highly adept at reading environmental atmospheres.\n"
+"\n"
+msgstr ""
+"Concede la empatía extrema, la intuición de afeitar, un vínculo con la "
+"ascendencia y una imaginación rica. Muy dependiente en la lectura de "
+"ambientes ambientales.\n"
+"\n"
+
+#: src/almuten.c:817
+msgid ""
+"Brings a brilliant mind, precise adaptability, and an elite talent for the "
+"written or spoken word. An eternal learner and master problem solver.\n"
+"\n"
+msgstr ""
+"Trae una mente brillante, adaptabilidad precisa y un talento de élite para "
+"la palabra escrita o hablada. Un eterno estudiante y maestro problema "
+"solucionador.\n"
+"\n"
+
+#: src/almuten.c:820
+msgid ""
+"Confers authentic charm, innate diplomacy, refined aesthetic taste, and "
+"magnetic attraction. You attract assets, art, and peace with comfort.\n"
+"\n"
+msgstr ""
+"Confiere auténtico encanto, diplomacia innata, sabor estético refinado y "
+"atracción magnética. Usted atrae activos, arte y paz con comodidad.\n"
+"\n"
+
+#: src/almuten.c:823
+msgid ""
+"Grants unyielding determination, executive focus, wild independence, and "
+"pioneering drives. The native actively thrives under extreme pressure.\n"
+"\n"
+msgstr ""
+"Otorga determinación inquebrantable, enfoque ejecutivo, independencia "
+"salvaje y impulsos pioneros. El nativo prospera activamente bajo extrema "
+"presión.\n"
+"\n"
+
+#: src/almuten.c:826
+msgid ""
+"Brings infectious optimism, a broad structural worldview, accidental luck, "
+"and deep ethical codes. Acts as a natural, comforting counselor.\n"
+"\n"
+msgstr ""
+"Trae optimismo infeccioso, una amplia cosmovisión estructural, suerte "
+"accidental y códigos éticos profundos. Actúa como consejero natural y "
+"reconfortante.\n"
+"\n"
+
+#: src/almuten.c:829
+msgid ""
+"Confers exceptional sobriety, titanic resilience, strategic patience, and "
+"pragmatism. Built to harvest true success and authority in maturity.\n"
+"\n"
+msgstr ""
+"Confiere una sobriedad excepcional, resistencia titánica, paciencia "
+"estratégica y pragmatismo. Construido para cosechar verdadero éxito y "
+"autoridad en la madurez.\n"
+"\n"
+
+#: src/almuten.c:836
+msgid ""
+"Avoid the trap of excessive pride, egocentrism, vanity, or a neurotic need "
+"for constant external validation and applause.\n"
+"\n"
+"\n"
+msgstr ""
+"Evite la trampa del orgullo excesivo, egocentrismo, vanidad o necesidad "
+"neurótica de validación y aplausos externos constantes.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:839
+msgid ""
+"Mastering unstable mood swings, hypersensitivity, over-attachment to the "
+"past, and a natural tendency to slide into passive dependency.\n"
+"\n"
+"\n"
+msgstr ""
+"Dominar cambios de humor inestables, hipersensibilidad, sobreapego al "
+"pasado, y una tendencia natural a deslizarse en dependencia pasiva.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:842
+msgid ""
+"Guarding against nervous system exhaustion, oscillating opinions, "
+"intellectual duplicity, and a tendency to rationalize true emotions.\n"
+"\n"
+"\n"
+msgstr ""
+"Proteger contra el agotamiento del sistema nervioso, las opiniones "
+"oscilantes, la duplicidad intelectual y la tendencia a racionalizar las "
+"verdaderas emociones.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:845
+msgid ""
+"Evading superficiality, self-indulgence, a chronic fear of confrontation "
+"(which breeds false diplomacy), and codependency.\n"
+"\n"
+"\n"
+msgstr ""
+"Evadir la superficialidad, la auto-indulgencia, un miedo crónico de la "
+"confrontación (que genera la falsa diplomacia) y la codependencia.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:848
+msgid ""
+"Channelling destructive wrath, chronic impatience, verbal aggression, and "
+"the base impulse to act tyrannically or purely out of self-interest.\n"
+"\n"
+"\n"
+msgstr ""
+"Canalizar la ira destructiva, la impaciencia crónica, la agresión verbal, y "
+"el impulso básico para actuar de forma tiránica o puramente fuera del "
+"interés propio.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:851
+msgid ""
+"Controlling the slope toward excess (dogmatism, over-spending), naive "
+"optimism that miscalculates physical danger, and intellectual arrogance.\n"
+"\n"
+"\n"
+msgstr ""
+"Controlar la pendiente hacia el exceso (dogmatismo, exceso de gasto), "
+"optimismo ingenuo que calcule el peligro físico y la arrogancia "
+"intelectual.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:854
+msgid ""
+"Avoiding chronic pessimism, paralyzing melancholy, fear of material failure, "
+"mental rigidity, and crushing yourself under unearned guilt.\n"
+"\n"
+"\n"
+msgstr ""
+"Evitar el pesimismo crónico, paralizar la melancolía, el miedo al fracaso "
+"material, la rigidez mental y aplastarse bajo la culpa sin sentido.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:862
+msgid ""
+"Core vitality, purpose, honor, and the paternal figure. The planet that "
+"holds essential rulership over the Sun’s degree reveals how the individual "
+"seeks recognition, authority, and conscious direction, as well as the "
+"quality of their fundamental life force."
+msgstr ""
+"Vitalidad esencial, propósito, honor y la figura paterna. El planeta que "
+"ejerce el dominio fundamental sobre el grado en que se encuentra el Sol "
+"revela cómo el individuo busca reconocimiento, autoridad y una dirección "
+"consciente, así como la cualidad de su fuerza vital fundamental."
+
+#: src/almuten.c:863
+msgid ""
+"Physical body, nutrition, emotions, habits, and the maternal figure. The "
+"Almuten of the Moon governs the somatic constitution (the humors), emotional "
+"receptivity, domestic life, the fluctuations of daily existence, and "
+"adaptability to one's environment."
+msgstr ""
+"El cuerpo físico, la nutrición, las emociones, los hábitos y la figura "
+"materna. El Almuten de la Luna rige la constitución somática (los humores), "
+"la receptividad emocional, la vida doméstica, las fluctuaciones de la "
+"existencia cotidiana y la adaptabilidad al propio entorno."
+
+#: src/almuten.c:864
+msgid ""
+"Manifest personality, appearance, bodily temperament, and manner of acting. "
+"It is the immediate filter through which the native interacts with the "
+"world; its Almuten describes one’s stance toward life, innate talents, and "
+"primary physical health."
+msgstr ""
+"Manifiesta la personalidad, la apariencia, el temperamento corporal y la "
+"forma de actuar.Es el filtro inmediato a través del cual el nativo "
+"interactúa con el mundo; su Almuten describe la postura de la persona ante "
+"la vida, sus talentos innatos y su estado de salud física fundamental."
+
+#: src/almuten.c:865
+msgid ""
+"Material prosperity, external circumstances, and bodily assets. While the "
+"Ascendant reveals what the native does, the Almuten of Fortune indicates "
+"what happens to the native on the material and financial plane, as well as "
+"the practical opportunities brought about by their environment."
+msgstr ""
+"Prosperidad material, circunstancias externas y recursos físicos. Mientras "
+"que el Ascendente revela lo que la persona hace, el Almuten de la Fortuna "
+"indica lo que le sucede a la persona en el plano material y financiero, así "
+"como las oportunidades prácticas que le brinda su entorno."
+
+#: src/almuten.c:866
+msgid ""
+"The root of incarnation, inherited predispositions, and collective/familial "
+"destiny. As it precedes birth, the Almuten of the Syzygy indicates the "
+"foundational conditions with which the native enters the world, their deep-"
+"seated constitutional resilience, and the underlying patterns that shape the "
+"beginning of life."
+msgstr ""
+"La raíz de la encarnación, las predisposiciones heredadas y el destino "
+"colectivo o familiar. Dado que precede al nacimiento, el Almuten de la "
+"Sizigia indica las condiciones fundamentales con las que el nativo llega al "
+"mundo, su resiliencia constitucional profundamente arraigada y los patrones "
+"subyacentes que configuran el comienzo de la vida."
+
+#: src/almuten.c:884
+msgid ""
+"Vitality, personal honor, and conscious direction are strongly centralized. "
+"The native possesses natural leadership, dignity, and a clear sense of "
+"purpose, thriving when given autonomy and recognition."
+msgstr ""
+"La vitalidad, el honor personal y la dirección consciente se encuentran "
+"fuertemente centralizados. La persona posee un liderazgo natural, dignidad y "
+"un claro sentido de propósito; prospera cuando se le otorga autonomía y "
+"reconocimiento."
+
+#: src/almuten.c:885
+msgid ""
+"Identity and life direction are deeply tied to emotional tides, public "
+"receptivity, and care for others. Vitality fluctuates with the environment, "
+"favoring roles involving nurturing, adaptability, or community."
+msgstr ""
+"La identidad y el rumbo vital están profundamente vinculados a las mareas "
+"emocionales, a la receptividad del entorno y al cuidado de los demás. La "
+"vitalidad fluctúa según el contexto, favoreciendo roles que implican el "
+"cultivo, la adaptabilidad o la vida en comunidad."
+
+#: src/almuten.c:886
+msgid ""
+"Purpose and authority are expressed through intellect, eloquence, skill, and "
+"continuous study. The native builds recognition by analyzing, communicating, "
+"and solving complex problems."
+msgstr ""
+"El propósito y la autoridad se expresan a través del intelecto, la "
+"elocuencia, la destreza y el estudio continuo. La persona se gana el "
+"reconocimiento mediante el análisis, la comunicación y la resolución de "
+"problemas complejos."
+
+#: src/almuten.c:887
+msgid ""
+"Vitality and honor flourish through harmony, artistic sensibility, "
+"diplomacy, and social grace. Success comes by building alliances, "
+"cultivating beauty, and acting as a conciliator."
+msgstr ""
+"La vitalidad y el honor florecen a través de la armonía, la sensibilidad "
+"artística, la diplomacia y la elegancia social. El éxito se alcanza forjando "
+"alianzas, cultivando la belleza y actuando como conciliador."
+
+#: src/almuten.c:888
+msgid ""
+"Life force is driven by courage, initiative, and direct action. The native "
+"asserts authority through pioneering effort, resilience in conflict, and the "
+"ability to execute decisive tasks."
+msgstr ""
+"La fuerza vital se nutre del valor, la iniciativa y la acción directa. La "
+"persona en cuestión afirma su autoridad mediante una labor pionera, "
+"resiliencia ante el conflicto y la capacidad de llevar a cabo tareas "
+"decisivas."
+
+#: src/almuten.c:889
+msgid ""
+"Purpose is guided by wisdom, ethics, generosity, and broad vision. Honor and "
+"vitality are reinforced through teaching, counseling, or upholding higher "
+"principles and justice."
+msgstr ""
+"El propósito se guía por la sabiduría, la ética, la generosidad y una visión "
+"amplia. El honor y la vitalidad se ven reforzados mediante la enseñanza, el "
+"asesoramiento o la defensa de principios elevados y la justicia."
+
+#: src/almuten.c:890
+msgid ""
+"Vitality and authority are forged through discipline, patience, and enduring "
+"responsibility. Recognition arrives steadily over time via mastery, "
+"structure, and practical wisdom."
+msgstr ""
+"La vitalidad y la autoridad se forjan mediante la disciplina, la paciencia y "
+"una responsabilidad duradera. El reconocimiento llega de forma constante con "
+"el paso del tiempo, a través del dominio, la estructura y la sabiduría "
+"práctica."
+
+#: src/almuten.c:898
+msgid ""
+"Emotional life and daily habits seek clarity, dignity, and stable structure. "
+"The native's physical constitution and domestic environment benefit from "
+"order, warmth, and conscious self-direction."
+msgstr ""
+"La vida emocional y los hábitos cotidianos buscan claridad, dignidad y una "
+"estructura estable. La constitución física y el entorno doméstico de la "
+"persona se benefician de el orden, la calidez y una autogestión consciente."
+
+#: src/almuten.c:899
+msgid ""
+"Heightened sensitivity, strong intuition, and deep attachment to home, "
+"family, and ancestry. Emotional rhythms and somatic health are closely "
+"linked to surrounding atmospheres."
+msgstr ""
+"Una sensibilidad acentuada, una intuición fuerte y un profundo apego al "
+"hogar, a la familia y a los ancestros. Los ritmos emocionales y la salud "
+"somática están estrechamente vinculados a los ambientes que nos rodean."
+
+#: src/almuten.c:900
+msgid ""
+"The emotional body is filtered through curiosity, mental agility, and "
+"constant movement. Health and domestic routines improve when the mind stays "
+"engaged and nervous tension is regulated."
+msgstr ""
+"El cuerpo emocional se filtra a través de la curiosidad, la agilidad mental "
+"y el movimiento constante. La salud y las rutinas domésticas mejoran cuando "
+"la mente se mantiene activa y la tensión nerviosa se regula."
+
+#: src/almuten.c:901
+msgid ""
+"Physical well-being and emotional security thrive on comfort, affection, and "
+"aesthetic harmony. The native seeks peaceful domestic surroundings and "
+"restores energy through pleasant company."
+msgstr ""
+"El bienestar físico y la seguridad emocional prosperan gracias al confort, "
+"el afecto y la armonía estética. La persona busca un entorno doméstico "
+"tranquilo y recupera sus energías mediante una compañía agradable."
+
+#: src/almuten.c:902
+msgid ""
+"Emotional reactions are immediate, intense, and protective. Physical "
+"constitution is active and fiery, requiring constructive physical outlets to "
+"prevent agitation or inflammatory strain."
+msgstr ""
+"Las reacciones emocionales son inmediatas, intensas y protectoras. La "
+"constitución física es activa y fogosa, lo que requiere vías de desahogo "
+"físico constructivas para evitar la agitación o una tensión de carácter "
+"inflamatorio."
+
+#: src/almuten.c:903
+msgid ""
+"Emotional disposition is generous, resilient, and optimistic. The body and "
+"home life are supported by abundance, faith, and a natural inclination "
+"toward hospitality and growth."
+msgstr ""
+"La disposición emocional es generosa, resiliente y optimista. El cuerpo y la "
+"vida en el hogar se ven favorecidos por la abundancia, la fe y una "
+"inclinación natural hacia la hospitalidad y el crecimiento."
+
+#: src/almuten.c:904
+msgid ""
+"Emotional responses are reserved, cautious, and self-contained. Somatic "
+"constitution favors endurance over speed, benefiting from regular routines, "
+"moderation, and quiet solitude."
+msgstr ""
+"Las respuestas emocionales son reservadas, cautelosas y contenidas. La "
+"constitución somática favorece la resistencia por encima de la velocidad, "
+"beneficiándose de rutinas regulares, la moderación y una soledad tranquila."
+
+#: src/almuten.c:912
+msgid ""
+"Projects natural presence, confidence, and nobility in personal demeanor. "
+"The native approaches the world directly, valuing integrity, visibility, and "
+"self-reliance."
+msgstr ""
+"Proyecta una presencia natural, confianza y nobleza en su forma de ser. La "
+"persona aborda el mundo de manera directa, valorando la integridad, la "
+"visibilidad y la autosuficiencia."
+
+#: src/almuten.c:913
+msgid ""
+"Presents an adaptable, receptive, and observant demeanor. First impressions "
+"reflect empathy and approachability, with physical energy responding closely "
+"to changes in environment."
+msgstr ""
+"Muestra una actitud adaptable, receptiva y observadora. Las primeras "
+"impresiones reflejan empatía y accesibilidad, con una energía física que "
+"responde de manera directa a los cambios en el entorno."
+
+#: src/almuten.c:914
+msgid ""
+"Characterized by alertness, versatility, and verbal or manual dexterity. The "
+"native interacts with the world primarily through inquiry, wit, and swift "
+"adaptation."
+msgstr ""
+"Se caracteriza por el estado de alerta, la versatilidad y la destreza, ya "
+"sea verbal o manual. El individuo interactúa con el mundo principalmente a "
+"través de la indagación, el ingenio y una rápida adaptación."
+
+#: src/almuten.c:915
+msgid ""
+"Conveys charm, poise, and natural diplomacy. Personal style favors balance "
+"and refinement, attracting cooperation and smoothing friction in immediate "
+"encounters."
+msgstr ""
+"Transmite encanto, aplomo y una diplomacia natural. Su estilo personal "
+"favorece el equilibrio y el refinamiento, lo que propicia la cooperación y "
+"suaviza las fricciones en los encuentros inmediatos."
+
+#: src/almuten.c:916
+msgid ""
+"Projects determination, boldness, and physical vigor. The native meets life "
+"head-on with competitive drive, frankness, and readiness to take the "
+"initiative."
+msgstr ""
+"Denota determinación, audacia y vigor físico. La persona afronta la vida de "
+"frente, con espíritu competitivo, franqueza y disposición para tomar la "
+"iniciativa."
+
+#: src/almuten.c:917
+msgid ""
+"Emanates warmth, benevolence, and broad-mindedness. Personal demeanor "
+"inspires trust and optimism, naturally stepping into a guiding or protective "
+"role."
+msgstr ""
+"Irradia calidez, benevolencia y amplitud de criterio. Su forma de ser "
+"inspira confianza y optimismo, asumiendo de manera natural un papel de guía "
+"o de protector."
+
+#: src/almuten.c:918
+msgid ""
+"Presents a serious, composed, and strategic demeanor. The native acts with "
+"prudence, self-control, and long-term focus, gaining strength and stature "
+"with age."
+msgstr ""
+"Muestra una actitud seria, serena y estratégica. La persona actúa con "
+"prudencia, autocontrol y una visión a largo plazo, ganando fuerza y ​​"
+"envergadura con el paso de los años."
+
+#: src/almuten.c:926
+msgid ""
+"Material prosperity and favorable circumstances arise through leadership, "
+"reputation, and visible achievements. Financial stability grows when the "
+"native occupies positions of trust or authority."
+msgstr ""
+"La prosperidad material y las circunstancias favorables surgen gracias al "
+"liderazgo, la reputación y los logros visibles. La estabilidad financiera "
+"aumenta cuando la persona ocupa cargos de confianza o autoridad."
+
+#: src/almuten.c:927
+msgid ""
+"Material resources flow through public fluctuations, commerce, real estate, "
+"or caregiving activities. Prosperity depends on adaptability and timing with "
+"changing external conditions."
+msgstr ""
+"Los recursos materiales fluyen a través de las fluctuaciones públicas, el "
+"comercio, el sector inmobiliario o las actividades de cuidado. La "
+"prosperidad depende de la capacidad de adaptación y de saber actuar en el "
+"momento oportuno ante las cambiantes condiciones externas."
+
+#: src/almuten.c:928
+msgid ""
+"Financial gain and practical opportunities stem from intellectual skills, "
+"trade, writing, calculation, or negotiation. Versatility and information are "
+"the primary assets."
+msgstr ""
+"El beneficio económico y las oportunidades prácticas surgen de las "
+"habilidades intelectuales, el comercio, la escritura, el cálculo o la "
+"negociación. La versatilidad y la información son los activos principales."
+
+#: src/almuten.c:929
+msgid ""
+"Material fortune is favored by artistic pursuits, partnerships, hospitality, "
+"and social connections. Resources tend to arrive smoothly through "
+"cooperation and refined offerings."
+msgstr ""
+"La fortuna material se ve favorecida por las actividades artísticas, las "
+"asociaciones, la hospitalidad y las relaciones sociales. Los recursos "
+"tienden a llegar de manera fluida a través de la cooperación y de propuestas "
+"refinadas."
+
+#: src/almuten.c:930
+msgid ""
+"Prosperity is won through enterprise, technical exertion, risk-taking, and "
+"decisive action. Material gains require active effort and flourish in "
+"competitive or pioneering ventures."
+msgstr ""
+"La prosperidad se conquista mediante la iniciativa, el esfuerzo técnico, la "
+"asunción de riesgos y la acción decisiva. Los logros materiales requieren un "
+"esfuerzo activo y prosperan en emprendimientos competitivos o pioneros."
+
+#: src/almuten.c:931
+msgid ""
+"Material circumstances are supported by expansion, patronage, legal or "
+"educational affairs, and sound judgment. Fortune tends to multiply through "
+"generosity and ethical dealings."
+msgstr ""
+"Las circunstancias materiales se ven favorecidas por la expansión, el "
+"mecenazgo, los asuntos legales o educativos, y un buen criterio. La fortuna "
+"tiende a multiplicarse mediante la generosidad y un proceder ético."
+
+#: src/almuten.c:932
+msgid ""
+"Wealth and material security are built slowly through persistence, land, "
+"architecture, administration, or long-term investments. Prudence protects "
+"against sudden losses."
+msgstr ""
+"La riqueza y la seguridad material se construyen lentamente mediante la "
+"perseverancia, la tierra, la arquitectura, la administración o las "
+"inversiones a largo plazo. La prudencia protege frente a pérdidas repentinas."
+
+#: src/almuten.c:940
+msgid ""
+"Foundational vitality is anchored in clarity of spirit, pride, and ancestral "
+"honor. The native enters life with a strong core drive to establish identity "
+"and stand out."
+msgstr ""
+"La vitalidad fundamental se ancla en la claridad de espíritu, el orgullo y "
+"el honor ancestral. El individuo llega a la vida con un impulso central "
+"intenso por establecer su identidad y destacar."
+
+#: src/almuten.c:941
+msgid ""
+"Deep-seated constitutional sensitivity and strong inherited memory. "
+"Background circumstances in early life revolve around family bonds, "
+"adaptability, and emotional resilience."
+msgstr ""
+"Una sensibilidad constitucional profundamente arraigada y una fuerte memoria "
+"heredada. Las circunstancias del entorno en las primeras etapas de la vida "
+"giran en torno a los vínculos familiares, la capacidad de adaptación y la "
+"resiliencia emocional."
+
+#: src/almuten.c:942
+msgid ""
+"Inherited predispositions emphasize mental acuity, adaptability, and "
+"communication. The native's foundational pattern is oriented toward "
+"learning, exchange, and observation."
+msgstr ""
+"Las predisposiciones heredadas ponen de relieve la agudeza mental, la "
+"adaptabilidad y la comunicación. El patrón fundamental de la persona está "
+"orientado hacia el aprendizaje, el intercambio y la observación."
+
+#: src/almuten.c:943
+msgid ""
+"Underlying life patterns favor reconciliation, sociability, and appreciation "
+"of harmony. Early environmental conditioning emphasizes relationships, "
+"taste, and mutual support."
+msgstr ""
+"Los patrones vitales subyacentes favorecen la reconciliación, la "
+"sociabilidad y el aprecio por la armonía. El condicionamiento ambiental "
+"temprano pone el énfasis en las relaciones, el gusto y el apoyo mutuo."
+
+#: src/almuten.c:944
+msgid ""
+"Constitutional roots carry strong survival instinct, vigor, and readiness to "
+"overcome obstacles. Early life patterns forge courage, independence, and "
+"resistance to adversity."
+msgstr ""
+"Las raíces constitucionales conllevan un fuerte instinto de supervivencia, "
+"vigor y disposición para superar obstáculos. Los patrones de las primeras "
+"etapas de la vida forjan valentía, independencia y resistencia ante la "
+"adversidad."
+
+#: src/almuten.c:945
+msgid ""
+"Foundational background is marked by protective providence, moral "
+"orientation, and a drive for meaning. Inherited patterns support growth, "
+"learning, and constructive faith."
+msgstr ""
+"El trasfondo fundamental se caracteriza por una providencia protectora, una "
+"orientación moral y una búsqueda de sentido. Los patrones heredados "
+"favorecen el crecimiento, el aprendizaje y una fe constructiva."
+
+#: src/almuten.c:946
+msgid ""
+"Deep constitutional endurance paired with early lessons in duty, patience, "
+"and self-reliance. Background patterns build lasting resilience and mastery "
+"over material constraints."
+msgstr ""
+"Una profunda resistencia constitucional, sumada a lecciones tempranas sobre "
+"el deber, la paciencia y la autosuficiencia. Estos patrones de base forjan "
+"una resiliencia duradera y el dominio sobre las limitaciones materiales."
+
+#: src/almuten.c:978
 msgid " Almuten Figuris Spiritual Guide "
 msgstr " Almuten Figuras Guía Espiritual "
 
-#: src/almuten.c:793 src/almuten.c:1345 src/fixed_stars.c:1952
+#: src/almuten.c:1000 src/almuten.c:1637 src/fixed_stars.c:1952
 #: src/solar_return.c:564 src/solar_return.c:1504
 msgid " [↓↑|JK: Scroll | Q|ESC: Return to Chart] "
 msgstr " [↓↑|JK: Desplazarse | Q|ESC: Volver al mapa] "
 
-#: src/almuten.c:815
+#: src/almuten.c:1022
 msgid " THE LORD OF THE CHART (ALMUTEN FIGURIS) \n"
 msgstr " EL SEÑOR DE LA CARTA (ALMUTEN FIGURIS)\n"
 
-#: src/almuten.c:821
+#: src/almuten.c:1028
 #, c-format
 msgid ""
 "The Almuten Figuris acts as the supreme ruler of your natal chart, "
@@ -125,7 +787,7 @@ msgstr ""
 "talentos latentes y el camino hacia el dominio interior.\n"
 "\n"
 
-#: src/almuten.c:831 src/solar_return.c:608
+#: src/almuten.c:1038 src/solar_return.c:608
 msgid ""
 "CO-REGENCY DETECTED: Spiritual Conjunction\n"
 "\n"
@@ -133,7 +795,7 @@ msgstr ""
 "CO-REGENCIA DETECTADA: Conjunción espiritual\n"
 "\n"
 
-#: src/almuten.c:836 src/solar_return.c:613
+#: src/almuten.c:1043 src/solar_return.c:613
 #, c-format
 msgid ""
 "Your chart presents a rare cosmic occurrence: a shared throne. Multiple "
@@ -146,40 +808,41 @@ msgstr ""
 "que integren ambas corrientes de conciencia para alcanzar su destino.\n"
 "\n"
 
-#: src/almuten.c:854
+#: src/almuten.c:1061
 msgid "ARCHETYPAL RULER"
 msgstr "SEÑOR ARQUETÍPICO"
 
-#: src/almuten.c:857
+#: src/almuten.c:1064 src/almuten.c:1113 src/almuten.c:1145 src/almuten.c:1738
+#: src/almuten.c:1773
 msgid "(THE SUN - ☉ )\n"
 msgstr "(EL SOL - ☉ )\n"
 
-#: src/almuten.c:858
+#: src/almuten.c:1065 src/almuten.c:1114 src/almuten.c:1146 src/almuten.c:1739
+#: src/almuten.c:1774
 msgid "(THE MOON - ☾ )\n"
 msgstr "(LA LUNA - ☾ )\n"
 
-#: src/almuten.c:859
+#: src/almuten.c:1066 src/almuten.c:1147 src/almuten.c:1775
 msgid "(MERCURY - ☿ )\n"
 msgstr "(MERCURIO - ☿ )\n"
 
-#: src/almuten.c:860
+#: src/almuten.c:1067 src/almuten.c:1148 src/almuten.c:1776
 msgid "(VENUS - ♀ )\n"
 msgstr "(VENUS - ♀ )\n"
 
-#: src/almuten.c:861
+#: src/almuten.c:1068 src/almuten.c:1149 src/almuten.c:1777
 msgid "(MARS - ♂ )\n"
 msgstr "(MARTE - ♂ )\n"
 
-#: src/almuten.c:862
+#: src/almuten.c:1069 src/almuten.c:1150 src/almuten.c:1778
 msgid "(JUPITER - ♃ )\n"
 msgstr "(JÚPITER - ♃ )\n"
 
-#: src/almuten.c:863
+#: src/almuten.c:1070 src/almuten.c:1151 src/almuten.c:1779
 msgid "(SATURN - ♄ )\n"
 msgstr "(SATURNO - ♄ )\n"
 
-#: src/almuten.c:871 src/almuten.c:898 src/almuten.c:922 src/almuten.c:946
-#: src/almuten.c:969 src/almuten.c:992 src/almuten.c:1019
+#: src/almuten.c:1078
 msgid ""
 "Spiritual Essence:\n"
 "\n"
@@ -187,21 +850,7 @@ msgstr ""
 "Esencia espiritual:\n"
 "\n"
 
-#: src/almuten.c:874
-#, c-format
-msgid ""
-"The soul seeks the expression of pure individuality, truth, and integrity. "
-"There is an intrinsic calling to become a source of light, clarity, and "
-"centrality for yourself and others.\n"
-"\n"
-msgstr ""
-"El alma busca la expresión de pura individualidad, verdad e integridad. Hay "
-"un llamado intrínseco para convertirse en una fuente de luz, claridad y "
-"centralidad para usted y otros.\n"
-"\n"
-
-#: src/almuten.c:880 src/almuten.c:905 src/almuten.c:929 src/almuten.c:953
-#: src/almuten.c:976 src/almuten.c:999 src/almuten.c:1029
+#: src/almuten.c:1085
 msgid ""
 "Character Impact:\n"
 "\n"
@@ -209,19 +858,7 @@ msgstr ""
 "Impacto del carácter:\n"
 "\n"
 
-#: src/almuten.c:883
-#, c-format
-msgid ""
-"Confers natural nobility, personal magnetism, generosity, and a sharp sense "
-"of destiny or mission. The native leads through dignified actions.\n"
-"\n"
-msgstr ""
-"Confiere la nobleza natural, el magnetismo personal, la generosidad y un "
-"sentido agudo del destino o la misión. El nativo conduce a acciones dignas.\n"
-"\n"
-
-#: src/almuten.c:888 src/almuten.c:913 src/almuten.c:937 src/almuten.c:960
-#: src/almuten.c:983 src/almuten.c:1008 src/almuten.c:1039
+#: src/almuten.c:1092
 msgid ""
 "Evolutionary Hurdles:\n"
 "\n"
@@ -229,257 +866,626 @@ msgstr ""
 "Obstáculos evolutivos:\n"
 "\n"
 
-#: src/almuten.c:891
-#, c-format
-msgid ""
-"Avoid the trap of excessive pride, egocentrism, vanity, or a neurotic need "
-"for constant external validation and applause.\n"
-"\n"
-"\n"
-msgstr ""
-"Evite la trampa del orgullo excesivo, egocentrismo, vanidad o necesidad "
-"neurótica de validación y aplausos externos constantes.\n"
-"\n"
-"\n"
+#: src/almuten.c:1105
+msgid " THE ALMUTEN OF HYLEGIACAL POINTS \n"
+msgstr " EL ALMUTÉN DE LOS PUNTOS HYLEGÍACOS \n"
 
-#: src/almuten.c:901
-#, c-format
-msgid ""
-"The spiritual path is realized through nurturing, cosmic alignment, and a "
-"deep connection to the emotional tides of the world. The soul protects.\n"
-"\n"
-msgstr ""
-"El camino espiritual se realiza a través de la crianza, alineación cósmica, "
-"y una profunda conexión con las mareas emocionales del mundo. El alma "
-"protege.\n"
-"\n"
+#: src/almuten.c:1115 src/almuten.c:1740
+msgid "(THE ASCENDANT - AC )\n"
+msgstr "(EL ASCENDENTE - AC )\n"
 
-#: src/almuten.c:908
-#, c-format
-msgid ""
-"Grants extreme empathy, razor-sharp intuition, a bond with ancestry, and a "
-"rich imagination. Highly adept at reading environmental atmospheres.\n"
-"\n"
-msgstr ""
-"Concede la empatía extrema, la intuición de afeitar, un vínculo con la "
-"ascendencia y una imaginación rica. Muy dependiente en la lectura de "
-"ambientes ambientales.\n"
-"\n"
+#: src/almuten.c:1116 src/almuten.c:1741
+msgid "(THE PART OF FORTUNE - 🝴 )\n"
+msgstr "(LA PARTE DE LA FORTUNA - 🝴)\n"
 
-#: src/almuten.c:916
-#, c-format
-msgid ""
-"Mastering unstable mood swings, hypersensitivity, over-attachment to the "
-"past, and a natural tendency to slide into passive dependency.\n"
-"\n"
-"\n"
-msgstr ""
-"Dominar cambios de humor inestables, hipersensibilidad, sobreapego al "
-"pasado, y una tendencia natural a deslizarse en dependencia pasiva.\n"
-"\n"
-"\n"
+#: src/almuten.c:1117 src/almuten.c:1742
+msgid "(THE PRENATAL SYZYGY - SAN )\n"
+msgstr "(LA SIZIGIA PRE-NATAL - SAN)\n"
 
-#: src/almuten.c:925
-#, c-format
-msgid ""
-"Evolution occurs via the intellect, the translation of reality, and the "
-"unraveling of the laws that weave and connect all structural data.\n"
-"\n"
-msgstr ""
-"La evolución ocurre a través del intelecto, la traducción de la realidad, y "
-"el desentrañamiento de las leyes que tejen y conectan todos los datos "
-"estructurales.\n"
-"\n"
+#: src/almuten.c:1125 src/almuten.c:1753
+msgid "Meaning:\n"
+msgstr "Significado:\n"
 
-#: src/almuten.c:932
-#, c-format
-msgid ""
-"Brings a brilliant mind, precise adaptability, and an elite talent for the "
-"written or spoken word. An eternal learner and master problem solver.\n"
-"\n"
-msgstr ""
-"Trae una mente brillante, adaptabilidad precisa y un talento de élite para "
-"la palabra escrita o hablada. Un eterno estudiante y maestro problema "
-"solucionador.\n"
-"\n"
+#: src/almuten.c:1142 src/almuten.c:1770
+msgid "RULER OF THE POINT"
+msgstr "REGENTE DEL PUNTO"
 
-#: src/almuten.c:940
-#, c-format
-msgid ""
-"Guarding against nervous system exhaustion, oscillating opinions, "
-"intellectual duplicity, and a tendency to rationalize true emotions.\n"
-"\n"
-"\n"
-msgstr ""
-"Proteger contra el agotamiento del sistema nervioso, las opiniones "
-"oscilantes, la duplicidad intelectual y la tendencia a racionalizar las "
-"verdaderas emociones.\n"
-"\n"
-"\n"
-
-#: src/almuten.c:949
-#, c-format
-msgid ""
-"The soul seeks beauty, balance, absolute justice, love, and the sacred "
-"reconciliation of opposites. Growth mirrors through deep relationships.\n"
-"\n"
-msgstr ""
-"El alma busca belleza, equilibrio, justicia absoluta, amor y la sagrada "
-"reconciliación de los opuestos. Espejos de crecimiento a través de "
-"relaciones profundas.\n"
-"\n"
-
-#: src/almuten.c:956
-#, c-format
-msgid ""
-"Confers authentic charm, innate diplomacy, refined aesthetic taste, and "
-"magnetic attraction. You attract assets, art, and peace with comfort.\n"
-"\n"
-msgstr ""
-"Confiere auténtico encanto, diplomacia innata, sabor estético refinado y "
-"atracción magnética. Usted atrae activos, arte y paz con comodidad.\n"
-"\n"
-
-#: src/almuten.c:963
-#, c-format
-msgid ""
-"Evading superficiality, self-indulgence, a chronic fear of confrontation "
-"(which breeds false diplomacy), and codependency.\n"
-"\n"
-"\n"
-msgstr ""
-"Evadir la superficialidad, la auto-indulgencia, un miedo crónico de la "
-"confrontación (que genera la falsa diplomacia) y la codependencia.\n"
-"\n"
-"\n"
-
-#: src/almuten.c:972
-#, c-format
-msgid ""
-"The soul refines itself through friction, righteous combat, courage, and "
-"severing stagnant attachments. Vital force demands protection of the weak.\n"
-"\n"
-msgstr ""
-"El alma se perfecciona a través de la fricción, el combate justo, el coraje "
-"y la separación de apegos estancados. La fuerza vital exige protección de "
-"los débiles.\n"
-"\n"
-
-#: src/almuten.c:979
-#, c-format
-msgid ""
-"Grants unyielding determination, executive focus, wild independence, and "
-"pioneering drives. The native actively thrives under extreme pressure.\n"
-"\n"
-msgstr ""
-"Otorga determinación inquebrantable, enfoque ejecutivo, independencia "
-"salvaje y impulsos pioneros. El nativo prospera activamente bajo extrema "
-"presión.\n"
-"\n"
-
-#: src/almuten.c:986
-#, c-format
-msgid ""
-"Channelling destructive wrath, chronic impatience, verbal aggression, and "
-"the base impulse to act tyrannically or purely out of self-interest.\n"
-"\n"
-"\n"
-msgstr ""
-"Canalizar la ira destructiva, la impaciencia crónica, la agresión verbal, y "
-"el impulso básico para actuar de forma tiránica o puramente fuera del "
-"interés propio.\n"
-"\n"
-"\n"
-
-#: src/almuten.c:995
-#, c-format
-msgid ""
-"The journey is bound to higher consciousness expansion, unwavering faith in "
-"natural law, philosophy, and magnifying the spirit of benevolence.\n"
-"\n"
-msgstr ""
-"El viaje está destinado a una mayor expansión de la conciencia, una fe "
-"inquebrantable en la ley natural, la filosofía y la ampliación del espíritu "
-"de benevolencia.\n"
-"\n"
-
-#: src/almuten.c:1002
-#, c-format
-msgid ""
-"Brings infectious optimism, a broad structural worldview, accidental luck, "
-"and deep ethical codes. Acts as a natural, comforting counselor.\n"
-"\n"
-msgstr ""
-"Trae optimismo infeccioso, una amplia cosmovisión estructural, suerte "
-"accidental y códigos éticos profundos. Actúa como consejero natural y "
-"reconfortante.\n"
-"\n"
-
-#: src/almuten.c:1012
-#, c-format
-msgid ""
-"Controlling the slope toward excess (dogmatism, over-spending), naive "
-"optimism that miscalculates physical danger, and intellectual arrogance.\n"
-"\n"
-"\n"
-msgstr ""
-"Controlar la pendiente hacia el exceso (dogmatismo, exceso de gasto), "
-"optimismo ingenuo que calcule el peligro físico y la arrogancia "
-"intelectual.\n"
-"\n"
-"\n"
-
-#: src/almuten.c:1023
-#, c-format
-msgid ""
-"The soul elected absolute mastery via self-discipline, heavy responsibility, "
-"the laws of time, hard boundaries, and wisdom etched directly into stone.\n"
-"\n"
-msgstr ""
-"El alma eligió el dominio absoluto a través de la autodisciplina, la "
-"responsabilidad pesada, las leyes del tiempo, los límites duros, y la "
-"sabiduría grabado directamente en piedra.\n"
-"\n"
-
-#: src/almuten.c:1033
-#, c-format
-msgid ""
-"Confers exceptional sobriety, titanic resilience, strategic patience, and "
-"pragmatism. Built to harvest true success and authority in maturity.\n"
-"\n"
-msgstr ""
-"Confiere una sobriedad excepcional, resistencia titánica, paciencia "
-"estratégica y pragmatismo. Construido para cosechar verdadero éxito y "
-"autoridad en la madurez.\n"
-"\n"
-
-#: src/almuten.c:1043
-#, c-format
-msgid ""
-"Avoiding chronic pessimism, paralyzing melancholy, fear of material failure, "
-"mental rigidity, and crushing yourself under unearned guilt.\n"
-"\n"
-"\n"
-msgstr ""
-"Evitar el pesimismo crónico, paralizar la melancolía, el miedo al fracaso "
-"material, la rigidez mental y aplastarse bajo la culpa sin sentido.\n"
-"\n"
-"\n"
-
-#: src/almuten.c:1052
+#: src/almuten.c:1175
 msgid "  [NARRATIVE END] - Press 'Q' or ESC to return to the Almuten panel.\n"
 msgstr ""
 " [FIN DE LA NARRACIÓN] - Pulsa «Q» o ESC para volver al panel de Almuten.\n"
 
-#: src/almuten.c:1327
+#: src/almuten.c:1424
+msgid ""
+"This is a year of high visibility, core awakening, and personal sovereignty. "
+"Circumstances will push you to step into the center stage of your own life, "
+"demanding absolute clarity of purpose and professional recognition.\n"
+"\n"
+msgstr ""
+"Este es un año de alta visibilidad, despertar central y soberanía personal. "
+"Las circunstancias te empujarán a entrar en la etapa central de tu propia "
+"vida, exigiendo claridad absoluta de propósito y reconocimiento "
+"profesional.\n"
+"\n"
+
+#: src/almuten.c:1428
+msgid ""
+"A highly personal, internal, and emotional 12-month chapter. The focus "
+"shifts entirely toward foundations, family, domestic stability, and inner "
+"security.\n"
+"\n"
+msgstr ""
+"Un capítulo de 12 meses altamente personal, interno y emocional. El enfoque "
+"cambia completamente hacia las fundaciones, la familia, la estabilidad "
+"doméstica y la seguridad interior.\n"
+"\n"
+
+#: src/almuten.c:1431
+msgid ""
+"A year driven by intense mental activity, intellectual output, and "
+"networking. Your analytical skills and communication channels will be highly "
+"accelerated.\n"
+"\n"
+msgstr ""
+"Un año impulsado por una intensa actividad mental, producción intelectual y "
+"networking. Sus habilidades analíticas y canales de comunicación serán "
+"altamente acelerados.\n"
+"\n"
+
+#: src/almuten.c:1434
+msgid ""
+"A year designated for harmonic consolidation, financial focus, and "
+"relationship evaluations. The core theme is finding value, alignment, and "
+"social peace.\n"
+"\n"
+msgstr ""
+"Un año designado para la consolidación armónica, el enfoque financiero y las "
+"evaluaciones de relaciones. El tema central es encontrar valor, alineación y "
+"paz social.\n"
+"\n"
+
+#: src/almuten.c:1437
+msgid ""
+"A dynamic, highly friction-based, and action-heavy period. This year demands "
+"intense physical courage, independent initiatives, and cutting away dead "
+"weight.\n"
+"\n"
+msgstr ""
+"Un período dinámico, altamente basado en la fricción y lleno de acción. Este "
+"año exige un intenso valor físico, iniciativas independientes y un corte de "
+"peso muerto.\n"
+"\n"
+
+#: src/almuten.c:1440
+msgid ""
+"The year of expansion, philosophical growth, and providential opportunities. "
+"A benevolent energy wraps around your efforts, granting a protective "
+"buffer.\n"
+"\n"
+msgstr ""
+"El año de expansión, crecimiento filosófico y oportunidades providenciales. "
+"Una energía benevolente envuelve sus esfuerzos, otorgando un búfer "
+"protector.\n"
+"\n"
+
+#: src/almuten.c:1443
+msgid ""
+"A sobering year of evaluation, heavy duty, consolidation, and setting "
+"limits. Time demands that you build structure and account for real-world "
+"responsibilities.\n"
+"\n"
+msgstr ""
+"Un año sobrio de evaluación, deber pesado, consolidación y límites de "
+"fijación. El tiempo exige que usted construya la estructura y cuenta las "
+"responsabilidades del mundo real.\n"
+"\n"
+
+#: src/almuten.c:1450
+msgid ""
+"Expect opportunities for career promotion, leadership roles, and a surge in "
+"vital energy. Important encounters with authoritative figures are highly "
+"likely.\n"
+"\n"
+msgstr ""
+"Espere oportunidades para la promoción de la carrera, funciones de liderazgo "
+"y un aumento de la energía vital. Los encuentros importantes con figuras "
+"autorizadas son muy probables.\n"
+"\n"
+
+#: src/almuten.c:1453
+msgid ""
+"Strong indicators of real estate adjustments, changes in the household or "
+"family dynamics, and events that will test and restructure your emotional "
+"resilience.\n"
+"\n"
+msgstr ""
+"Indicadores fuertes de ajustes inmobiliarios, cambios en la dinámica "
+"familiar o familiar, y eventos que probarán y reestructurarán su resiliencia "
+"emocional.\n"
+"\n"
+
+#: src/almuten.c:1456
+msgid ""
+"Excellent periods for signing contracts, negotiating business deals, "
+"academic pursuits, writing, and multiple short-distance travels or "
+"structural moves.\n"
+"\n"
+msgstr ""
+"Excelentes períodos para firmar contratos, negociar acuerdos comerciales, "
+"persecuciones académicas, escritura y múltiples viajes de corta distancia o "
+"movimientos estructurales.\n"
+"\n"
+
+#: src/almuten.c:1459
+msgid ""
+"Favorable timelines for artistic endeavors, income enhancement, entering "
+"strategic alliances, and experiencing a profound growth in your active "
+"romantic life.\n"
+"\n"
+msgstr ""
+"Líneas de tiempo favorables para los esfuerzos artísticos, la mejora de los "
+"ingresos, la entrada de alianzas estratégicas y la experimentación de un "
+"crecimiento profundo en su vida romántica activa.\n"
+"\n"
+
+#: src/almuten.c:1462
+msgid ""
+"Overcoming major obstacles through raw effort, launch of independent "
+"enterprises, but also a strong indicator of physical expenditures and "
+"competitive standoffs.\n"
+"\n"
+msgstr ""
+"Superando los principales obstáculos mediante el esfuerzo crudo, el "
+"lanzamiento de empresas independientes, pero también un fuerte indicador de "
+"los gastos físicos y los enfrentamientos competitivos.\n"
+"\n"
+
+#: src/almuten.c:1465
+msgid ""
+"Financial expansion, legal resolutions rolling in your favor, publishing "
+"success, and meaningful long-distance journeys that broaden your entire "
+"existential worldview.\n"
+"\n"
+msgstr ""
+"Expansión financiera, resoluciones legales rodando a su favor, publicando "
+"éxito y viajes significativos de larga distancia que amplían toda su "
+"cosmovisión existencial.\n"
+"\n"
+
+#: src/almuten.c:1468
+msgid ""
+"Hard, grinding work that yields long-term security, settling deep debts, "
+"dealing with administrative inheritances, and professional solidifications "
+"under pressure.\n"
+"\n"
+msgstr ""
+"Trabajo duro de rectificado que rinde seguridad a largo plazo, liquidando "
+"deudas profundas, tratando con herencias administrativas y solidificaciones "
+"profesionales bajo presión.\n"
+"\n"
+
+#: src/almuten.c:1475
+msgid ""
+"Guard heavily against egotism, prideful power struggles, and burning out due "
+"to a neurotic need for constant public approval and validation.\n"
+"\n"
+"\n"
+msgstr ""
+"Protege fuertemente contra el egoísmo, las luchas de poder orgullosas, y "
+"arde debido a una necesidad neurótica de aprobación y validación públicas "
+"constantes.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:1478
+msgid ""
+"Beware of volatile mood swings, hypersensitivity to external criticism, and "
+"the tendency to retreat into defensive, nostalgic isolation when friction "
+"arises.\n"
+"\n"
+"\n"
+msgstr ""
+"Cuidado con los cambios volátiles de humor, hipersensibilidad a la crítica "
+"externa, y la tendencia a retroceder en aislamiento defensivo y nostálgico "
+"cuando surge la fricción.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:1481
+msgid ""
+"High risk of nervous system exhaustion, acute mental anxiety, split focus, "
+"and the danger of over-rationalizing critical decisions that require "
+"emotional depth.\n"
+"\n"
+"\n"
+msgstr ""
+"Alto riesgo de agotamiento del sistema nervioso, ansiedad mental aguda, "
+"enfoque dividido y el peligro de exceso de racionalización de decisiones "
+"críticas que requieren profundidad emocional.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:1484
+msgid ""
+"Watch out for financial extravagance, lazy self-indulgence, and avoiding "
+"necessary confrontations out of a codependent desire to keep up superficial "
+"appearances.\n"
+"\n"
+"\n"
+msgstr ""
+"Cuidado con la extravagancia financiera, la perezosa auto-indulgencia, y "
+"evitando las confrontaciones necesarias de un deseo codependiente de "
+"mantener las apariencias superficiales.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:1487
+msgid ""
+"Prone to acute accidents due to rash haste, explosive outbursts of anger, "
+"unnecessary litigations, and burnouts caused by operating in perpetual "
+"survival mode.\n"
+"\n"
+"\n"
+msgstr ""
+"Prone to acute accidents due to rash haste, explosive outbursts of hatred, "
+"unnecessary litigations, and burnouts caused by operating in perpetual "
+"survival mode.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:1490
+msgid ""
+"Severe risk of over-expansion and arrogance. Blind, naive optimism that "
+"ignores material safety nets, leading to over-leveraging and ideological "
+"dogmatism.\n"
+"\n"
+"\n"
+msgstr ""
+"Riesgo grave de sobreexpansión y arrogancia. Un optimismo ciego e ingenuo "
+"que ignora las redes de seguridad material, que conduce al dogmatismo "
+"ideológico y sobre-promedio.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:1493
+msgid ""
+"Prone to chronic fatigue, paralyzing fear of failure, bouts of deep "
+"melancholy, and feeling crushed under structural delays or burdens that are "
+"not yours to carry.\n"
+"\n"
+"\n"
+msgstr ""
+"Propensa a la fatiga crónica, paralizar el miedo al fracaso, brotes de "
+"melancolía profunda, y sentirse aplastado bajo retrasos estructurales o "
+"cargas que no son suyas para llevar.\n"
+"\n"
+"\n"
+
+#: src/almuten.c:1502
+msgid "Central focus, visibility and vitality in the year."
+msgstr "Enfoque central, visibilidad y vitalidad a lo largo del año."
+
+#: src/almuten.c:1503
+msgid "Routine, Physical Health, Emotions, and Home Throughout the Year."
+msgstr "Rutina, salud física, emociones y hogar a lo largo del año."
+
+#: src/almuten.c:1504
+msgid "Stance, Initiatives, and Primary Health Care."
+msgstr "Postura, iniciativas y atención primaria de salud."
+
+#: src/almuten.c:1505
+msgid "Finances and External Circumstances."
+msgstr "Finanzas y circunstancias externas."
+
+#: src/almuten.c:1506
+msgid "Underlying Tone and Foundational Conditions of the Solar Year."
+msgstr "Clima de Fondo y Condiciones de Base del Año."
+
+#: src/almuten.c:1523
+msgid ""
+"This solar year emphasizes personal visibility, leadership, and clear "
+"conscious direction. Opportunities arise to step forward, assume authority, "
+"and strengthen overall vitality."
+msgstr ""
+"Este año solar pone el énfasis en la visibilidad personal, el liderazgo y una dirección clara y consciente. Surgen oportunidades para dar un paso al frente, asumir la autoridad y fortalecer la vitalidad general."
+
+#: src/almuten.c:1524
+msgid ""
+"Annual goals and public standing are closely tied to shifting circumstances, "
+"public reception, and family or community matters. Adaptability is key to "
+"maintaining momentum this year."
+msgstr ""
+"Los objetivos anuales y la posición pública están estrechamente vinculados a circunstancias cambiantes, "
+"a la percepción pública y a asuntos familiares o comunitarios. La capacidad de adaptación es clave para "
+"mantener el impulso este año»."
+
+#: src/almuten.c:1525
+msgid ""
+"The year's central focus revolves around study, communication, planning, and "
+"technical skill. Recognition comes through mental agility, writing, "
+"negotiation, or solving practical problems."
+msgstr ""
+"El eje central del año gira en torno al estudio, la comunicación, la planificación y las habilidades técnicas. El reconocimiento llega a través de la agilidad mental, la escritura, la negociación o la resolución de problemas prácticos."
+
+#: src/almuten.c:1526
+msgid ""
+"Harmony, diplomacy, and social or artistic pursuits take center stage this "
+"year. Personal objectives advance smoothly through cooperation, alliances, "
+"and cultivating goodwill."
+msgstr ""
+"La armonía, la diplomacia y las actividades sociales o artísticas ocupan un lugar central este año. Los objetivos personales avanzan sin contratiempos gracias a la cooperación, las alianzas y el fomento de la buena voluntad."
+
+#: src/almuten.c:1527
+msgid ""
+"A dynamic and demanding year calling for courage, decisive initiative, and "
+"direct effort. Vitality is channeled into overcoming obstacles, launching "
+"new ventures, or defending priorities."
+msgstr ""
+"Un año dinámico y exigente que requiere valentía, una iniciativa decidida y un esfuerzo directo. La vitalidad se canaliza hacia la superación de obstáculos, el lanzamiento de nuevos proyectos o la defensa de las prioridades."
+
+#: src/almuten.c:1528
+msgid ""
+"The year favors expansion, ethical leadership, teaching, or long-range "
+"vision. Personal standing is elevated through generosity, sound counsel, and "
+"broadening horizons."
+msgstr ""
+"El año favorece la expansión, el liderazgo ético, la enseñanza o la visión a largo plazo. La posición personal se eleva mediante la generosidad, el buen consejo y la ampliación de horizontes."
+
+#: src/almuten.c:1529
+msgid ""
+"This year calls for sobriety, structural discipline, and patient "
+"consolidation. Authority and vitality are strengthened by fulfilling "
+"responsibilities and building lasting foundations."
+msgstr ""
+"Este año exige sobriedad, disciplina estructural y una consolidación paciente. La autoridad y la vitalidad se fortalecen mediante el cumplimiento de las responsabilidades y la construcción de bases duraderas."
+
+#: src/almuten.c:1537
+msgid ""
+"Daily routines and domestic life seek greater order, clarity, and autonomy "
+"this year. Physical well-being improves through structured habits and "
+"conscious self-care."
+msgstr ""
+"Las rutinas diarias y la vida doméstica buscan un mayor orden, claridad y autonomía "
+"este año. El bienestar físico mejora mediante hábitos estructurados y "
+"un autocuidado consciente»."
+
+#: src/almuten.c:1538
+msgid ""
+"Heightened emotional sensitivity and significant developments involving "
+"home, family, or living arrangements. Physical energy fluctuates with the "
+"immediate environment, favoring rest and nourishment."
+msgstr ""
+"Una mayor sensibilidad emocional y cambios significativos relacionados con el hogar, la familia o las condiciones de vida. La energía física fluctúa en función del entorno inmediato, lo que favorece el descanso y la alimentación."
+
+#: src/almuten.c:1539
+msgid ""
+"A busy, changeable year for daily habits, short travels, and domestic "
+"communication. Regulating nervous tension and keeping the mind "
+"constructively occupied supports physical balance."
+msgstr ""
+"Un año ajetreado y cambiante en lo que respecta a los hábitos cotidianos, los viajes cortos y la comunicación en el ámbito doméstico. Regular la tensión nerviosa y mantener la mente ocupada de manera constructiva favorece el equilibrio físico."
+
+#: src/almuten.c:1540
+msgid ""
+"Domestic life and emotional well-being are blessed with comfort, affection, "
+"and pleasant social gatherings. A favorable year for beautifying the home "
+"and restoring physical harmony."
+msgstr ""
+"La vida doméstica y el bienestar emocional se ven favorecidos por el confort, el afecto y los encuentros sociales agradables. Es un año propicio para embellecer el hogar y recuperar la armonía física."
+
+#: src/almuten.c:1541
+msgid ""
+"Domestic routines and emotional reactions carry extra heat and urgency this "
+"year. Constructive physical activity helps release tension and prevents "
+"inflammatory strain or household friction."
+msgstr ""
+"Las rutinas domésticas y las reacciones emocionales conllevan una mayor intensidad y urgencia este año. La actividad física constructiva ayuda a liberar tensiones y previene el desgaste provocado por la tensión o los roces en el hogar."
+
+#: src/almuten.c:1542
+msgid ""
+"A supportive year for home life, family growth, and emotional optimism. "
+"Physical resilience is bolstered by abundance, hospitality, and a positive "
+"outlook."
+msgstr ""
+"Un año propicio para la vida en el hogar, el crecimiento familiar y el optimismo emocional. "
+"La resiliencia física se ve reforzada por la abundancia, la hospitalidad y una perspectiva positiva."
+
+#: src/almuten.c:1543
+msgid ""
+"Emotional life and daily routines trend toward quietness, moderation, and "
+"self-containment. Physical stamina benefits from steady discipline, proper "
+"rest, and simplifying commitments."
+msgstr ""
+"La vida emocional y las rutinas diarias tienden hacia la tranquilidad, la moderación y la contención. La resistencia física se beneficia de una disciplina constante, un descanso adecuado y la simplificación de los compromisos."
+
+#: src/almuten.c:1551
+msgid ""
+"You approach this year with heightened confidence, visibility, and desire "
+"for self-expression. Personal initiatives carry natural authority and draw "
+"attention."
+msgstr ""
+"Afrontas este año con una mayor confianza, visibilidad y deseo "
+"de autoexpresión. Tus iniciativas personales conllevan una autoridad natural y atraen "
+"la atención."
+
+#: src/almuten.c:1552
+msgid ""
+"Your posture this year is receptive, observant, and responsive to changing "
+"conditions. Success comes from reading the environment accurately rather "
+"than forcing outcomes."
+msgstr ""
+"Tu postura este año es receptiva, observante y receptiva ante las condiciones cambiantes. El éxito proviene de interpretar el entorno con precisión, en lugar de forzar los resultados."
+
+#: src/almuten.c:1553
+msgid ""
+"Curiosity, versatility, and swift communication define your approach over "
+"the next twelve months. A strong year for learning, networking, and handling "
+"multiple tasks."
+msgstr ""
+"La curiosidad, la versatilidad y la comunicación ágil definen tu enfoque durante los próximos doce meses. Será un año propicio para el aprendizaje, el establecimiento de contactos y la gestión de múltiples tareas."
+
+#: src/almuten.c:1554
+msgid ""
+"Charm, tact, and aesthetic sensibility guide your interactions this year. "
+"You attract cooperation easily and prefer resolving challenges through "
+"diplomacy and balance."
+msgstr ""
+"El encanto, el tacto y la sensibilidad estética guían tus interacciones este año. "
+"Atraes la cooperación con facilidad y prefieres resolver los desafíos mediante "
+"la diplomacia y el equilibrio."
+
+#: src/almuten.c:1555
+msgid ""
+"An active, competitive year marked by boldness, frankness, and decisive "
+"action. Physical energy is high, favoring independent initiatives and "
+"tackling direct challenges."
+msgstr ""
+"An active, competitive year marked by boldness, frankness, and decisive "
+"action. Physical energy is high, favoring independent initiatives and "
+"tackling direct challenges."
+
+#: src/almuten.c:1556
+msgid ""
+"Optimism, generosity, and broad perspective shape your demeanor this year. "
+"You naturally step into a supportive or advisory role, attracting trust and "
+"goodwill."
+msgstr ""
+"El optimismo, la generosidad y una visión amplia definen tu actitud este año. "
+"Adoptas de forma natural un papel de apoyo o de asesoramiento, lo que te granjea confianza y "
+"buena voluntad."
+
+#: src/almuten.c:1557
+msgid ""
+"A serious, focused year emphasizing prudence, self-control, and long-term "
+"strategy. You conserve energy carefully and prioritize tangible, durable "
+"results."
+msgstr ""
+"Un año serio y centrado, que pone el énfasis en la prudencia, el autocontrol y la estrategia a largo plazo. Conservas tu energía con cuidado y priorizas resultados tangibles y duraderos."
+
+#: src/almuten.c:1565
+msgid ""
+"Material gains and favorable external circumstances are linked to "
+"reputation, leadership, and visible projects. Financial standing improves "
+"through positions of responsibility."
+msgstr ""
+"Los beneficios materiales y las circunstancias externas favorables están vinculados a la reputación, el liderazgo y los proyectos visibles. La situación financiera mejora a través de puestos de responsabilidad."
+
+#: src/almuten.c:1566
+msgid ""
+"Material flow reflects public demand, commerce, real estate, or fluctuating "
+"external conditions. Financial stability benefits from flexibility and "
+"attentive timing."
+msgstr ""
+"El flujo de materiales refleja la demanda pública, el comercio, el sector inmobiliario o unas condiciones externas fluctuantes. La estabilidad financiera se beneficia de la flexibilidad y de una sincronización atenta."
+
+#: src/almuten.c:1567
+msgid ""
+"Financial opportunities arise through trade, intellectual work, contracts, "
+"writing, or technical services. Information and adaptability are your "
+"strongest material assets this year."
+msgstr ""
+"Surgen oportunidades financieras a través del comercio, el trabajo intelectual, los contratos, "
+"la escritura o los servicios técnicos. La información y la capacidad de adaptación son tus "
+"activos materiales más sólidos este año."
+
+#: src/almuten.c:1568
+msgid ""
+"Prosperity is favored through partnerships, artistic or social ventures, "
+"hospitality, and harmonious collaborations. Material resources tend to "
+"arrive with less friction."
+msgstr ""
+"La prosperidad se ve favorecida a través de asociaciones, iniciativas artísticas o sociales, la hospitalidad y las colaboraciones armoniosas. Los recursos materiales tienden a llegar con menos fricción."
+
+#: src/almuten.c:1569
+msgid ""
+"Financial gains require active enterprise, technical skill, and calculated "
+"risk this year. Competitive effort drives income, though impulsive spending "
+"should be watched."
+msgstr ""
+"Este año, obtener ganancias financieras requiere una actividad emprendedora, destreza técnica y asumir riesgos calculados. El esfuerzo competitivo impulsa los ingresos, aunque conviene vigilar los gastos impulsivos."
+
+#: src/almuten.c:1570
+msgid ""
+"A fortunate year for material expansion, patronage, legal or educational "
+"ventures, and wise investments. Resources grow through ethical dealings and "
+"broad vision."
+msgstr ""
+"Un año propicio para la expansión material, el mecenazgo, las iniciativas legales o educativas, y las inversiones acertadas. Los recursos crecen mediante tratos éticos y una visión amplia."
+
+#: src/almuten.c:1571
+msgid ""
+"Material security is built through steady budgeting, administration, "
+"property, or long-term commitments. Prudence and patience protect against "
+"unexpected expenses."
+msgstr ""
+"La seguridad material se construye mediante una planificación presupuestaria constante, la gestión, la propiedad o los compromisos a largo plazo. La prudencia y la paciencia protegen frente a gastos imprevistos."
+
+#: src/almuten.c:1579
+msgid ""
+"The underlying current of the year emphasizes clarity of purpose, integrity, "
+"and stepping into greater visibility. Background circumstances support self-"
+"reliance."
+msgstr ""
+"La tendencia subyacente del año pone el énfasis en la claridad de propósito, la integridad y el avance hacia una mayor visibilidad. Las circunstancias de fondo favorecen la autosuficiencia."
+
+#: src/almuten.c:1580
+msgid ""
+"Background conditions revolve around family ties, emotional memory, and "
+"adapting to subtle shifts in the environment. Inner receptivity guides your "
+"adjustments throughout the year."
+msgstr ""
+"Las condiciones de fondo giran en torno a los vínculos familiares, la memoria emocional y la adaptación a cambios sutiles en el entorno. La receptividad interior guía tus ajustes a lo largo del año."
+
+#: src/almuten.c:1581
+msgid ""
+"The year's underlying theme centers on exchange of ideas, study, and mental "
+"reorientation. Background events encourage observation, analysis, and clear "
+"communication."
+msgstr ""
+"El tema subyacente del año se centra en el intercambio de ideas, el estudio y la reorientación mental. Los acontecimientos de fondo fomentan la observación, el análisis y la comunicación clara."
+
+#: src/almuten.c:1582
+msgid ""
+"Underlying circumstances favor reconciliation, social harmony, and "
+"strengthening key relationships. Aesthetic and relational values quietly "
+"shape the year's direction."
+msgstr ""
+"Las circunstancias subyacentes favorecen la reconciliación, la armonía social y el fortalecimiento de relaciones clave. Los valores estéticos y relacionales moldean, de manera silenciosa, el rumbo del año."
+
+#: src/almuten.c:1583
+msgid ""
+"Background currents carry urgency, courage, and the need to clear away "
+"stagnant situations. Deep resilience helps you navigate friction and emerge "
+"stronger."
+msgstr ""
+"Las corrientes de fondo conllevan urgencia, valentía y la necesidad de disipar situaciones estancadas. Una profunda resiliencia te ayuda a sortear las fricciones y a salir fortalecido."
+
+#: src/almuten.c:1584
+msgid ""
+"A protective and meaningful undercurrent supports personal growth, faith, "
+"and philosophical perspective. Background circumstances open doors for "
+"learning and renewal."
+msgstr ""
+"Un trasfondo protector y significativo sustenta el crecimiento personal, la fe "
+"y la perspectiva filosófica. Las circunstancias del entorno abren puertas al "
+"aprendizaje y a la renovación."
+
+#: src/almuten.c:1585
+msgid ""
+"The year rests on lessons of duty, patience, and structural endurance. Quiet "
+"perseverance in the background consolidates long-term maturity and stability."
+msgstr ""
+"El año se asienta sobre lecciones de deber, paciencia y resistencia estructural. Una perseverancia silenciosa, que actúa en segundo plano, consolida la madurez y la estabilidad a largo plazo."
+
+#: src/almuten.c:1619
 msgid " Solar Return Almuten: Lord of the Year "
 msgstr " Almuten del Retorno Solar: Señor del Año "
 
-#: src/almuten.c:1364
+#: src/almuten.c:1656
 msgid " THE LORD OF THE YEAR (ALMUTEN OF SOLAR RETURN) \n"
 msgstr " EL SEÑOR DEL AÑO (ALMUTEN DE RETORNO SOLAR) \n"
 
-#: src/almuten.c:1371
+#: src/almuten.c:1663
 msgid ""
 "Unlike your Natal Almuten, which rules over your entire lifetime and soul "
 "blueprint, the Almuten of the Solar Return operates as the temporal manager "
@@ -495,7 +1501,7 @@ msgstr ""
 "estos 12 meses específicos.\n"
 "\n"
 
-#: src/almuten.c:1379
+#: src/almuten.c:1671
 msgid ""
 "CO-REGENCY DETECTED: Shared Annual Focus\n"
 "\n"
@@ -503,7 +1509,7 @@ msgstr ""
 "CORREGENCIA DETECTADA: Enfoque anual compartido\n"
 "\n"
 
-#: src/almuten.c:1383
+#: src/almuten.c:1675
 msgid ""
 "Two or more planetary archetypes share equal operational strength this year. "
 "Your experiences will be double-sided, forcing you to balance both planetary "
@@ -515,40 +1521,39 @@ msgstr ""
 "planetarios simultáneamente para navegar con eficacia los desafíos del año.\n"
 "\n"
 
-#: src/almuten.c:1397
+#: src/almuten.c:1689
 msgid " ANNUAL OPERATIONAL RULER "
 msgstr " SEÑOR OPERATIVO ANUAL "
 
-#: src/almuten.c:1399
+#: src/almuten.c:1691
 msgid "(THE SUN - ☉ ) \n"
 msgstr "(EL SOL - ☉ )\n"
 
-#: src/almuten.c:1400
+#: src/almuten.c:1692
 msgid "(THE MOON - ☾ ) \n"
 msgstr "(LA LUNA - ☾ )\n"
 
-#: src/almuten.c:1401
+#: src/almuten.c:1693
 msgid "(MERCURY - ☿ ) \n"
 msgstr "(MERCURIO - ☿ )\n"
 
-#: src/almuten.c:1402
+#: src/almuten.c:1694
 msgid "(VENUS - ♀ ) \n"
 msgstr "(VENUS - ♀ )\n"
 
-#: src/almuten.c:1403
+#: src/almuten.c:1695
 msgid "(MARS - ♂ ) \n"
 msgstr "(MARTE - ♂ )\n"
 
-#: src/almuten.c:1404
+#: src/almuten.c:1696
 msgid "(JUPITER - ♃ ) \n"
 msgstr "(JÚPITER - ♃ )\n"
 
-#: src/almuten.c:1405
+#: src/almuten.c:1697
 msgid "(SATURN - ♄ ) \n"
 msgstr "(SATURNO - ♄ )\n"
 
-#: src/almuten.c:1414 src/almuten.c:1436 src/almuten.c:1453 src/almuten.c:1470
-#: src/almuten.c:1487 src/almuten.c:1504 src/almuten.c:1525
+#: src/almuten.c:1706
 msgid ""
 "The Focus of the Year:\n"
 "\n"
@@ -556,21 +1561,7 @@ msgstr ""
 "El foco del año:\n"
 "\n"
 
-#: src/almuten.c:1418
-msgid ""
-"This is a year of high visibility, core awakening, and personal sovereignty. "
-"Circumstances will push you to step into the center stage of your own life, "
-"demanding absolute clarity of purpose and professional recognition.\n"
-"\n"
-msgstr ""
-"Este es un año de alta visibilidad, despertar central y soberanía personal. "
-"Las circunstancias te empujarán a entrar en la etapa central de tu propia "
-"vida, exigiendo claridad absoluta de propósito y reconocimiento "
-"profesional.\n"
-"\n"
-
-#: src/almuten.c:1422 src/almuten.c:1441 src/almuten.c:1458 src/almuten.c:1475
-#: src/almuten.c:1492 src/almuten.c:1509 src/almuten.c:1533
+#: src/almuten.c:1713
 msgid ""
 "Practical Manifestations:\n"
 "\n"
@@ -578,20 +1569,7 @@ msgstr ""
 "Manifestaciones prácticas:\n"
 "\n"
 
-#: src/almuten.c:1425
-msgid ""
-"Expect opportunities for career promotion, leadership roles, and a surge in "
-"vital energy. Important encounters with authoritative figures are highly "
-"likely.\n"
-"\n"
-msgstr ""
-"Espere oportunidades para la promoción de la carrera, funciones de liderazgo "
-"y un aumento de la energía vital. Los encuentros importantes con figuras "
-"autorizadas son muy probables.\n"
-"\n"
-
-#: src/almuten.c:1428 src/almuten.c:1446 src/almuten.c:1463 src/almuten.c:1480
-#: src/almuten.c:1497 src/almuten.c:1516 src/almuten.c:1541
+#: src/almuten.c:1719
 msgid ""
 "Annual Warnings:\n"
 "\n"
@@ -599,248 +1577,11 @@ msgstr ""
 "Advertencias anuales:\n"
 "\n"
 
-#: src/almuten.c:1432
-msgid ""
-"Guard heavily against egotism, prideful power struggles, and burning out due "
-"to a neurotic need for constant public approval and validation.\n"
-"\n"
-"\n"
-msgstr ""
-"Protege fuertemente contra el egoísmo, las luchas de poder orgullosas, y "
-"arde debido a una necesidad neurótica de aprobación y validación públicas "
-"constantes.\n"
-"\n"
-"\n"
+#: src/almuten.c:1730
+msgid " THE ALMUTEN OF HYLEGIACAL POINTS IN SOLAR RETURN \n"
+msgstr " EL ALMUTÉN DE LOS PUNTOS HYLEGÍACOS EN EL RETORNO SOLAR\n"
 
-#: src/almuten.c:1439
-msgid ""
-"A highly personal, internal, and emotional 12-month chapter. The focus "
-"shifts entirely toward foundations, family, domestic stability, and inner "
-"security.\n"
-"\n"
-msgstr ""
-"Un capítulo de 12 meses altamente personal, interno y emocional. El enfoque "
-"cambia completamente hacia las fundaciones, la familia, la estabilidad "
-"doméstica y la seguridad interior.\n"
-"\n"
-
-#: src/almuten.c:1444
-msgid ""
-"Strong indicators of real estate adjustments, changes in the household or "
-"family dynamics, and events that will test and restructure your emotional "
-"resilience.\n"
-"\n"
-msgstr ""
-"Indicadores fuertes de ajustes inmobiliarios, cambios en la dinámica "
-"familiar o familiar, y eventos que probarán y reestructurarán su resiliencia "
-"emocional.\n"
-"\n"
-
-#: src/almuten.c:1449
-msgid ""
-"Beware of volatile mood swings, hypersensitivity to external criticism, and "
-"the tendency to retreat into defensive, nostalgic isolation when friction "
-"arises.\n"
-"\n"
-"\n"
-msgstr ""
-"Cuidado con los cambios volátiles de humor, hipersensibilidad a la crítica "
-"externa, y la tendencia a retroceder en aislamiento defensivo y nostálgico "
-"cuando surge la fricción.\n"
-"\n"
-"\n"
-
-#: src/almuten.c:1456
-msgid ""
-"A year driven by intense mental activity, intellectual output, and "
-"networking. Your analytical skills and communication channels will be highly "
-"accelerated.\n"
-"\n"
-msgstr ""
-"Un año impulsado por una intensa actividad mental, producción intelectual y "
-"networking. Sus habilidades analíticas y canales de comunicación serán "
-"altamente acelerados.\n"
-"\n"
-
-#: src/almuten.c:1461
-msgid ""
-"Excellent periods for signing contracts, negotiating business deals, "
-"academic pursuits, writing, and multiple short-distance travels or "
-"structural moves.\n"
-"\n"
-msgstr ""
-"Excelentes períodos para firmar contratos, negociar acuerdos comerciales, "
-"persecuciones académicas, escritura y múltiples viajes de corta distancia o "
-"movimientos estructurales.\n"
-"\n"
-
-#: src/almuten.c:1466
-msgid ""
-"High risk of nervous system exhaustion, acute mental anxiety, split focus, "
-"and the danger of over-rationalizing critical decisions that require "
-"emotional depth.\n"
-"\n"
-"\n"
-msgstr ""
-"Alto riesgo de agotamiento del sistema nervioso, ansiedad mental aguda, "
-"enfoque dividido y el peligro de exceso de racionalización de decisiones "
-"críticas que requieren profundidad emocional.\n"
-"\n"
-"\n"
-
-#: src/almuten.c:1473
-msgid ""
-"A year designated for harmonic consolidation, financial focus, and "
-"relationship evaluations. The core theme is finding value, alignment, and "
-"social peace.\n"
-"\n"
-msgstr ""
-"Un año designado para la consolidación armónica, el enfoque financiero y las "
-"evaluaciones de relaciones. El tema central es encontrar valor, alineación y "
-"paz social.\n"
-"\n"
-
-#: src/almuten.c:1478
-msgid ""
-"Favorable timelines for artistic endeavors, income enhancement, entering "
-"strategic alliances, and experiencing a profound growth in your active "
-"romantic life.\n"
-"\n"
-msgstr ""
-"Líneas de tiempo favorables para los esfuerzos artísticos, la mejora de los "
-"ingresos, la entrada de alianzas estratégicas y la experimentación de un "
-"crecimiento profundo en su vida romántica activa.\n"
-"\n"
-
-#: src/almuten.c:1483
-msgid ""
-"Watch out for financial extravagance, lazy self-indulgence, and avoiding "
-"necessary confrontations out of a codependent desire to keep up superficial "
-"appearances.\n"
-"\n"
-"\n"
-msgstr ""
-"Cuidado con la extravagancia financiera, la perezosa auto-indulgencia, y "
-"evitando las confrontaciones necesarias de un deseo codependiente de "
-"mantener las apariencias superficiales.\n"
-"\n"
-"\n"
-
-#: src/almuten.c:1490
-msgid ""
-"A dynamic, highly friction-based, and action-heavy period. This year demands "
-"intense physical courage, independent initiatives, and cutting away dead "
-"weight.\n"
-"\n"
-msgstr ""
-"Un período dinámico, altamente basado en la fricción y lleno de acción. Este "
-"año exige un intenso valor físico, iniciativas independientes y un corte de "
-"peso muerto.\n"
-"\n"
-
-#: src/almuten.c:1495
-msgid ""
-"Overcoming major obstacles through raw effort, launch of independent "
-"enterprises, but also a strong indicator of physical expenditures and "
-"competitive standoffs.\n"
-"\n"
-msgstr ""
-"Superando los principales obstáculos mediante el esfuerzo crudo, el "
-"lanzamiento de empresas independientes, pero también un fuerte indicador de "
-"los gastos físicos y los enfrentamientos competitivos.\n"
-"\n"
-
-#: src/almuten.c:1500
-msgid ""
-"Prone to acute accidents due to rash haste, explosive outbursts of anger, "
-"unnecessary litigations, and burnouts caused by operating in perpetual "
-"survival mode.\n"
-"\n"
-"\n"
-msgstr ""
-"Prone to acute accidents due to rash haste, explosive outbursts of hatred, "
-"unnecessary litigations, and burnouts caused by operating in perpetual "
-"survival mode.\n"
-"\n"
-"\n"
-
-#: src/almuten.c:1507
-msgid ""
-"The year of expansion, philosophical growth, and providential opportunities. "
-"A benevolent energy wraps around your efforts, granting a protective "
-"buffer.\n"
-"\n"
-msgstr ""
-"El año de expansión, crecimiento filosófico y oportunidades providenciales. "
-"Una energía benevolente envuelve sus esfuerzos, otorgando un búfer "
-"protector.\n"
-"\n"
-
-#: src/almuten.c:1512
-msgid ""
-"Financial expansion, legal resolutions rolling in your favor, publishing "
-"success, and meaningful long-distance journeys that broaden your entire "
-"existential worldview.\n"
-"\n"
-msgstr ""
-"Expansión financiera, resoluciones legales rodando a su favor, publicando "
-"éxito y viajes significativos de larga distancia que amplían toda su "
-"cosmovisión existencial.\n"
-"\n"
-
-#: src/almuten.c:1520
-msgid ""
-"Severe risk of over-expansion and arrogance. Blind, naive optimism that "
-"ignores material safety nets, leading to over-leveraging and ideological "
-"dogmatism.\n"
-"\n"
-"\n"
-msgstr ""
-"Riesgo grave de sobreexpansión y arrogancia. Un optimismo ciego e ingenuo "
-"que ignora las redes de seguridad material, que conduce al dogmatismo "
-"ideológico y sobre-promedio.\n"
-"\n"
-"\n"
-
-#: src/almuten.c:1529
-msgid ""
-"A sobering year of evaluation, heavy duty, consolidation, and setting "
-"limits. Time demands that you build structure and account for real-world "
-"responsibilities.\n"
-"\n"
-msgstr ""
-"Un año sobrio de evaluación, deber pesado, consolidación y límites de "
-"fijación. El tiempo exige que usted construya la estructura y cuenta las "
-"responsabilidades del mundo real.\n"
-"\n"
-
-#: src/almuten.c:1537
-msgid ""
-"Hard, grinding work that yields long-term security, settling deep debts, "
-"dealing with administrative inheritances, and professional solidifications "
-"under pressure.\n"
-"\n"
-msgstr ""
-"Trabajo duro de rectificado que rinde seguridad a largo plazo, liquidando "
-"deudas profundas, tratando con herencias administrativas y solidificaciones "
-"profesionales bajo presión.\n"
-"\n"
-
-#: src/almuten.c:1545
-msgid ""
-"Prone to chronic fatigue, paralyzing fear of failure, bouts of deep "
-"melancholy, and feeling crushed under structural delays or burdens that are "
-"not yours to carry.\n"
-"\n"
-"\n"
-msgstr ""
-"Propensa a la fatiga crónica, paralizar el miedo al fracaso, brotes de "
-"melancolía profunda, y sentirse aplastado bajo retrasos estructurales o "
-"cargas que no son suyas para llevar.\n"
-"\n"
-"\n"
-
-#: src/almuten.c:1552
+#: src/almuten.c:1798
 msgid ""
 "  [NARRATIVE END] - Press 'Q' or ESC to return to the Solar Return panel.\n"
 msgstr ""
@@ -6773,7 +7514,7 @@ msgid "Here And Now"
 msgstr "Aquí y ahora"
 
 #: src/menu-box.c:3792 src/menu-box.c:3980 src/menu-box.c:4042
-#: src/menu-box.c:4096 src/menu-box.c:4158 src/menu-box.c:4270
+#: src/menu-box.c:4096 src/menu-box.c:4158 src/menu-box.c:4296
 msgid " Q or ESC: return to the main menu "
 msgstr " Q o ESC: volver al menú principal "
 
@@ -6781,108 +7522,108 @@ msgstr " Q o ESC: volver al menú principal "
 msgid "Are you sure you want to OPEN this link?"
 msgstr "¿Seguro que quieres ABRIR este enlace?"
 
-#: src/menu-box.c:4360
+#: src/menu-box.c:4386
 msgid "Help file could not be loaded!"
 msgstr "No se pudo cargar el archivo de ayuda!"
 
-#: src/menu-box.c:4364 src/menu-box.c:4583
+#: src/menu-box.c:4390 src/menu-box.c:4609
 msgid "Help"
 msgstr "Ayuda"
 
-#: src/menu-box.c:4382
+#: src/menu-box.c:4408
 msgid "Topics file could not be loaded!"
 msgstr "¡No se ha podido cargar el archivo de temas!"
 
-#: src/menu-box.c:4386 src/menu-box.c:4584
+#: src/menu-box.c:4412 src/menu-box.c:4610
 msgid "Technical Topics"
 msgstr "Temas técnicos"
 
-#: src/menu-box.c:4397
+#: src/menu-box.c:4423
 msgid "Settings unchanged!"
 msgstr "Configuración sin cambios!"
 
-#: src/menu-box.c:4433
+#: src/menu-box.c:4459
 msgid "Settings updated!"
 msgstr "Ajustes guardados!"
 
-#: src/menu-box.c:4575
+#: src/menu-box.c:4601
 msgid "Quick Chart"
 msgstr "Carta de ahora"
 
-#: src/menu-box.c:4575
+#: src/menu-box.c:4601
 msgid "View the chart for the current moment in the default city."
 msgstr "Ver la carta astral del momento actual en la ciudad predeterminada."
 
-#: src/menu-box.c:4576
+#: src/menu-box.c:4602
 msgid "New Chart"
 msgstr "Nueva carta"
 
-#: src/menu-box.c:4576
+#: src/menu-box.c:4602
 msgid "Set the data to load a new chart."
 msgstr "Establezca los datos para cargar una nueva carta."
 
-#: src/menu-box.c:4577
+#: src/menu-box.c:4603
 msgid "Load Chart"
 msgstr "Cargar una carta"
 
-#: src/menu-box.c:4577
+#: src/menu-box.c:4603
 msgid "Load a previously saved chart."
 msgstr "Cargar una carta guardada anteriormente."
 
-#: src/menu-box.c:4578
+#: src/menu-box.c:4604
 msgid "Save the Chart"
 msgstr "Guardar la carta"
 
-#: src/menu-box.c:4578
+#: src/menu-box.c:4604
 msgid "Save the current chart."
 msgstr "Guardar la carta actual."
 
-#: src/menu-box.c:4579
+#: src/menu-box.c:4605
 msgid "Delete Chart"
 msgstr "Eliminar carta"
 
-#: src/menu-box.c:4579
+#: src/menu-box.c:4605
 msgid "Delete a previously saved chart."
 msgstr "Eliminar una carta guardada anteriormente."
 
-#: src/menu-box.c:4580
+#: src/menu-box.c:4606
 msgid "Display Chart"
 msgstr "Mostrar Carta"
 
-#: src/menu-box.c:4580
+#: src/menu-box.c:4606
 msgid "Display the current chart."
 msgstr "Mostrar la carta actual."
 
-#: src/menu-box.c:4581
+#: src/menu-box.c:4607
 msgid "Change the Default Location"
 msgstr "Cambiar la ubicación predeterminada"
 
-#: src/menu-box.c:4581
+#: src/menu-box.c:4607
 msgid "Select a new city as default for the Quick Chart."
 msgstr ""
 "Selecciona una nueva ciudad como predeterminada para el gráfico rápido."
 
-#: src/menu-box.c:4582
+#: src/menu-box.c:4608
 msgid "Settings"
 msgstr "Configuraciones"
 
-#: src/menu-box.c:4582
+#: src/menu-box.c:4608
 msgid "Modify the default settings."
 msgstr "Modificar la configuración predeterminada."
 
-#: src/menu-box.c:4583
+#: src/menu-box.c:4609
 msgid "See the help window for this application."
 msgstr "Consulta la ventana de ayuda de esta aplicación."
 
-#: src/menu-box.c:4584
+#: src/menu-box.c:4610
 msgid "Some technical topics used in this program."
 msgstr "Algunos temas técnicos utilizados en este programa."
 
-#: src/menu-box.c:4585
+#: src/menu-box.c:4611
 msgid "Exit"
 msgstr "Salir"
 
-#: src/menu-box.c:4585
+#: src/menu-box.c:4611
 msgid "Exit the program."
 msgstr "Salga del programa."
 
