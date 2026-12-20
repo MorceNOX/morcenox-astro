@@ -4233,12 +4233,20 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                     start_line = novo_offset;
 
                                     if (start_line != old_line) {
-                                        for (int i = 0; i < topic_count - 1; i++) {
+                                        for (int i = 0; i < topic_count; i++) {
                                             if (start_line >= indices[i]) {
-                                                if (start_line < indices[i+1]) {
+                                                if (i < topic_count - 1) {
+                                                    if (start_line < indices[i+1]) {
+                                                        index = i;
+                                                        break;
+                                                    }
+                                                } else {
                                                     index = i;
                                                     break;
-                                                }
+                                                } 
+                                            } else if (start_line == 0) {
+                                                index = 0;
+                                                break;
                                             }
                                         }
                                     }                                

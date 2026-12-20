@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:23-0300\n"
+"POT-Creation-Date: 2026-12-19 22:59-0300\n"
 "PO-Revision-Date: 2026-12-14 20:45-0300\n"
 "Last-Translator:  <>\n"
 "Language-Team: Spanish\n"
@@ -6773,7 +6773,7 @@ msgid "Here And Now"
 msgstr "Aquí y ahora"
 
 #: src/menu-box.c:3792 src/menu-box.c:3980 src/menu-box.c:4042
-#: src/menu-box.c:4096 src/menu-box.c:4158 src/menu-box.c:4262
+#: src/menu-box.c:4096 src/menu-box.c:4158 src/menu-box.c:4270
 msgid " Q or ESC: return to the main menu "
 msgstr " Q o ESC: volver al menú principal "
 
@@ -6781,108 +6781,108 @@ msgstr " Q o ESC: volver al menú principal "
 msgid "Are you sure you want to OPEN this link?"
 msgstr "¿Seguro que quieres ABRIR este enlace?"
 
-#: src/menu-box.c:4352
+#: src/menu-box.c:4360
 msgid "Help file could not be loaded!"
 msgstr "No se pudo cargar el archivo de ayuda!"
 
-#: src/menu-box.c:4356 src/menu-box.c:4575
+#: src/menu-box.c:4364 src/menu-box.c:4583
 msgid "Help"
 msgstr "Ayuda"
 
-#: src/menu-box.c:4374
+#: src/menu-box.c:4382
 msgid "Topics file could not be loaded!"
 msgstr "¡No se ha podido cargar el archivo de temas!"
 
-#: src/menu-box.c:4378 src/menu-box.c:4576
+#: src/menu-box.c:4386 src/menu-box.c:4584
 msgid "Technical Topics"
 msgstr "Temas técnicos"
 
-#: src/menu-box.c:4389
+#: src/menu-box.c:4397
 msgid "Settings unchanged!"
 msgstr "Configuración sin cambios!"
 
-#: src/menu-box.c:4425
+#: src/menu-box.c:4433
 msgid "Settings updated!"
 msgstr "Ajustes guardados!"
 
-#: src/menu-box.c:4567
+#: src/menu-box.c:4575
 msgid "Quick Chart"
 msgstr "Carta de ahora"
 
-#: src/menu-box.c:4567
+#: src/menu-box.c:4575
 msgid "View the chart for the current moment in the default city."
 msgstr "Ver la carta astral del momento actual en la ciudad predeterminada."
 
-#: src/menu-box.c:4568
+#: src/menu-box.c:4576
 msgid "New Chart"
 msgstr "Nueva carta"
 
-#: src/menu-box.c:4568
+#: src/menu-box.c:4576
 msgid "Set the data to load a new chart."
 msgstr "Establezca los datos para cargar una nueva carta."
 
-#: src/menu-box.c:4569
+#: src/menu-box.c:4577
 msgid "Load Chart"
 msgstr "Cargar una carta"
 
-#: src/menu-box.c:4569
+#: src/menu-box.c:4577
 msgid "Load a previously saved chart."
 msgstr "Cargar una carta guardada anteriormente."
 
-#: src/menu-box.c:4570
+#: src/menu-box.c:4578
 msgid "Save the Chart"
 msgstr "Guardar la carta"
 
-#: src/menu-box.c:4570
+#: src/menu-box.c:4578
 msgid "Save the current chart."
 msgstr "Guardar la carta actual."
 
-#: src/menu-box.c:4571
+#: src/menu-box.c:4579
 msgid "Delete Chart"
 msgstr "Eliminar carta"
 
-#: src/menu-box.c:4571
+#: src/menu-box.c:4579
 msgid "Delete a previously saved chart."
 msgstr "Eliminar una carta guardada anteriormente."
 
-#: src/menu-box.c:4572
+#: src/menu-box.c:4580
 msgid "Display Chart"
 msgstr "Mostrar Carta"
 
-#: src/menu-box.c:4572
+#: src/menu-box.c:4580
 msgid "Display the current chart."
 msgstr "Mostrar la carta actual."
 
-#: src/menu-box.c:4573
+#: src/menu-box.c:4581
 msgid "Change the Default Location"
 msgstr "Cambiar la ubicación predeterminada"
 
-#: src/menu-box.c:4573
+#: src/menu-box.c:4581
 msgid "Select a new city as default for the Quick Chart."
 msgstr ""
 "Selecciona una nueva ciudad como predeterminada para el gráfico rápido."
 
-#: src/menu-box.c:4574
+#: src/menu-box.c:4582
 msgid "Settings"
 msgstr "Configuraciones"
 
-#: src/menu-box.c:4574
+#: src/menu-box.c:4582
 msgid "Modify the default settings."
 msgstr "Modificar la configuración predeterminada."
 
-#: src/menu-box.c:4575
+#: src/menu-box.c:4583
 msgid "See the help window for this application."
 msgstr "Consulta la ventana de ayuda de esta aplicación."
 
-#: src/menu-box.c:4576
+#: src/menu-box.c:4584
 msgid "Some technical topics used in this program."
 msgstr "Algunos temas técnicos utilizados en este programa."
 
-#: src/menu-box.c:4577
+#: src/menu-box.c:4585
 msgid "Exit"
 msgstr "Salir"
 
-#: src/menu-box.c:4577
+#: src/menu-box.c:4585
 msgid "Exit the program."
 msgstr "Salga del programa."
 

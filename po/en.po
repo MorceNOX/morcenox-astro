@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:23-0300\n"
+"POT-Creation-Date: 2026-12-19 22:59-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -6174,7 +6174,7 @@ msgid "Here And Now"
 msgstr ""
 
 #: src/menu-box.c:3792 src/menu-box.c:3980 src/menu-box.c:4042
-#: src/menu-box.c:4096 src/menu-box.c:4158 src/menu-box.c:4262
+#: src/menu-box.c:4096 src/menu-box.c:4158 src/menu-box.c:4270
 #, fuzzy
 msgid " Q or ESC: return to the main menu "
 msgstr "Press [ESC] to cancel"
@@ -6184,108 +6184,108 @@ msgstr "Press [ESC] to cancel"
 msgid "Are you sure you want to OPEN this link?"
 msgstr "Are you sure you want to SAVE the chart"
 
-#: src/menu-box.c:4352
+#: src/menu-box.c:4360
 msgid "Help file could not be loaded!"
 msgstr "Help file could not be loaded."
 
-#: src/menu-box.c:4356 src/menu-box.c:4575
+#: src/menu-box.c:4364 src/menu-box.c:4583
 msgid "Help"
 msgstr "Help"
 
-#: src/menu-box.c:4374
+#: src/menu-box.c:4382
 msgid "Topics file could not be loaded!"
 msgstr "Topics file could not be loaded."
 
-#: src/menu-box.c:4378 src/menu-box.c:4576
+#: src/menu-box.c:4386 src/menu-box.c:4584
 msgid "Technical Topics"
 msgstr "Technical Topics"
 
-#: src/menu-box.c:4389
+#: src/menu-box.c:4397
 msgid "Settings unchanged!"
 msgstr "Settings unchanged!"
 
-#: src/menu-box.c:4425
+#: src/menu-box.c:4433
 msgid "Settings updated!"
 msgstr "Settings updated!"
 
-#: src/menu-box.c:4567
+#: src/menu-box.c:4575
 msgid "Quick Chart"
 msgstr "Quick Chart"
 
-#: src/menu-box.c:4567
+#: src/menu-box.c:4575
 msgid "View the chart for the current moment in the default city."
 msgstr "View the chart for the current moment in the default city."
 
-#: src/menu-box.c:4568
+#: src/menu-box.c:4576
 msgid "New Chart"
 msgstr "New Chart"
 
-#: src/menu-box.c:4568
+#: src/menu-box.c:4576
 msgid "Set the data to load a new chart."
 msgstr "Set the data to load a new chart."
 
-#: src/menu-box.c:4569
+#: src/menu-box.c:4577
 msgid "Load Chart"
 msgstr "Load Chart"
 
-#: src/menu-box.c:4569
+#: src/menu-box.c:4577
 msgid "Load a previously saved chart."
 msgstr "Load a previously saved chart."
 
-#: src/menu-box.c:4570
+#: src/menu-box.c:4578
 msgid "Save the Chart"
 msgstr "Save the Chart"
 
-#: src/menu-box.c:4570
+#: src/menu-box.c:4578
 msgid "Save the current chart."
 msgstr "Save the current chart."
 
-#: src/menu-box.c:4571
+#: src/menu-box.c:4579
 msgid "Delete Chart"
 msgstr "Delete Chart"
 
-#: src/menu-box.c:4571
+#: src/menu-box.c:4579
 msgid "Delete a previously saved chart."
 msgstr "Delete a previously saved chart."
 
-#: src/menu-box.c:4572
+#: src/menu-box.c:4580
 msgid "Display Chart"
 msgstr "Display Chart"
 
-#: src/menu-box.c:4572
+#: src/menu-box.c:4580
 msgid "Display the current chart."
 msgstr "Display the current chart."
 
-#: src/menu-box.c:4573
+#: src/menu-box.c:4581
 msgid "Change the Default Location"
 msgstr "Change the Default Location"
 
-#: src/menu-box.c:4573
+#: src/menu-box.c:4581
 msgid "Select a new city as default for the Quick Chart."
 msgstr "Select a new city as default for the Quick Chart."
 
-#: src/menu-box.c:4574
+#: src/menu-box.c:4582
 msgid "Settings"
 msgstr "Settings"
 
-#: src/menu-box.c:4574
+#: src/menu-box.c:4582
 msgid "Modify the default settings."
 msgstr "Modify the default settings."
 
-#: src/menu-box.c:4575
+#: src/menu-box.c:4583
 msgid "See the help window for this application."
 msgstr "See the help window for this application."
 
-#: src/menu-box.c:4576
+#: src/menu-box.c:4584
 #, fuzzy
 msgid "Some technical topics used in this program."
 msgstr "Technical topics used in this program."
 
-#: src/menu-box.c:4577
+#: src/menu-box.c:4585
 msgid "Exit"
 msgstr "Exit"
 
-#: src/menu-box.c:4577
+#: src/menu-box.c:4585
 msgid "Exit the program."
 msgstr "Exit the program."
 
