@@ -13,7 +13,7 @@ Index 01: Símbolos
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Símbolos
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 1
 
@@ -191,7 +191,7 @@ ViaCb - Lua em Via Combusta
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 02: Atalhos na Tela da Roda do Mapa
+Index 02: Atalhos
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -206,7 +206,7 @@ Index 02: Atalhos na Tela da Roda do Mapa
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Atalhos
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 2
 
@@ -377,7 +377,7 @@ Index 03: Visão Geral
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Visão Geral
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 3
 
@@ -461,7 +461,7 @@ Index 04: A Tela Inicial e o Menu Principal
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+A Tela Inicial e o Menu Principal
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 4
 
@@ -690,7 +690,7 @@ Navegação do Menu:
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 05: A Roda do Mapa Astrológico
+Index 05: A Roda Astrológica
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -705,11 +705,11 @@ Index 05: A Roda do Mapa Astrológico
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+A Roda Astrológica
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 5
 
-• A Roda do Mapa Astrológico:
+• A Roda Astrológica:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Quando um mapa é carregado, a roda astrológica é calculada de acordo com os dados previamente salvos ou selecionados e, então, é devidamente exibida.
@@ -873,7 +873,7 @@ Acesse este recurso sempre que quiser encontrar a posição de um ou mais objeto
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 06: Os Módulos, Tabelas e Painéis Disponíveis
+Index 06: Os Módulos Disponíveis
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -888,14 +888,14 @@ Index 06: Os Módulos, Tabelas e Painéis Disponíveis
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Os Módulos Disponíveis
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 6
 
 • Os Módulos, Tabelas e Painéis Disponíveis:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-As teclas de função F1 a F9 e F12, F13 a F21, os numerais de 0 a 9 e as letras i, x, s, v, f, c, t, o, e & y carregam os módulos abaixo. Eles calculam e criam tabelas, painéis e relatórios quando a tecla correspondente é pressionada na tela da Roda do Mapa.
+As teclas de função F1 a F9 e F12, F13 a F21, os numerais de 0 a 9 e as letras i, x, s, v, f, c, t, o, e, y e z carregam os módulos abaixo. Eles calculam e criam tabelas, painéis e relatórios quando a tecla correspondente é pressionada na tela da Roda do Mapa.
 
 As teclas são atalhos, mas você também pode acessar os módulos pressionando [M] na tela da Roda do Mapa e escolhendo o desejado com as setas e [ENTER], ou clicando sobre o botão [  MENU  ] na tela da roda astrológica.
 
@@ -903,7 +903,7 @@ As teclas são atalhos, mas você também pode acessar os módulos pressionando 
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 07: Módulo de Dados do Mapa
+Index 07: Dados do Mapa
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -918,7 +918,7 @@ Index 07: Módulo de Dados do Mapa
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Dados do Mapa
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 7
 
@@ -957,7 +957,7 @@ Se o mapa carregado ou a SAN estiverem sob eclipse um alerta visual será dispar
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 08: Tabela de Posições, Dignidades e Regências (F2)
+Index 08: Posições, Dignidades e Regências
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -972,7 +972,7 @@ Index 08: Tabela de Posições, Dignidades e Regências (F2)
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Posições, Dignidades e Regências
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 8
 
@@ -1130,7 +1130,7 @@ Use [↓↑] para deslizar a tabela.
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 09: A Força dos Planetas
+Index 09: Força dos Planetas
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1145,7 +1145,7 @@ Index 09: A Força dos Planetas
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Força dos Planetas
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 9
 
@@ -1187,7 +1187,7 @@ Index 10: Perfil de Energia Planetária
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Perfil de Energia Planetária
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 10
 
@@ -1223,7 +1223,7 @@ Index 11: Aspectos
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Aspectos
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 11
 
@@ -1342,7 +1342,7 @@ Index 12: Horas Planetárias
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Horas Planetárias
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 12
 
@@ -1371,7 +1371,7 @@ Além da interpretação, o módulo analisa a força e a capacidade operacional 
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 13: Horários de Ascensão, Ocaso, Culminação e Anti-Culminação
+Index 13: Ascensão, Ocaso & Culminação
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1386,7 +1386,7 @@ Index 13: Horários de Ascensão, Ocaso, Culminação e Anti-Culminação
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Ascensão, Ocaso & Culminação
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 13
 
@@ -1418,7 +1418,7 @@ Index 14: Casas
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Casas
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 14
 
@@ -1450,7 +1450,7 @@ Index 15: Almuten
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Almuten
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 15
 
@@ -1501,7 +1501,7 @@ Index 16: Temperamento
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Temperamento
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 16
 
@@ -1564,7 +1564,7 @@ Index 17: Profecções Anuais
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Profecções Anuais
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 17
 
@@ -1604,7 +1604,7 @@ Index 18: Firdária
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Firdária
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 18
 
@@ -1644,7 +1644,7 @@ Index 19: Cronocratas Vitais: Hyleg & Alcochoden
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Cronocratas Vitais: Hyleg & Alcochoden
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 19
 
@@ -1684,7 +1684,7 @@ Index 20: Ameaças Vitais: O Anareta
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Ameaças Vitais: O Anareta
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 20
 
@@ -1718,7 +1718,7 @@ Index 21: Direções Primárias
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Direções Primárias
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 21
 
@@ -1871,7 +1871,7 @@ Index 22: Partes Árabes
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Partes Árabes
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 22
 
@@ -1936,7 +1936,7 @@ Index 23: Mente Natal & Análise Psicológica
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Mente Natal & Análise Psicológica
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 23
 
@@ -1968,7 +1968,7 @@ Index 24: Retorno Solar
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Retorno Solar
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 24
 
@@ -2057,7 +2057,7 @@ No Mapa de Retorno Solar, os módulos de previsão não estão disponíveis, ass
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 25: Confronto Retorno Solar-Radix de Partes Árabes
+Index 25: Partes Árabes do Retorno Solar
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -2072,7 +2072,7 @@ Index 25: Confronto Retorno Solar-Radix de Partes Árabes
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Partes Árabes do Retorno Solar
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 25
 
@@ -2102,7 +2102,7 @@ Index 26: Motivação Primária
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Motivação Primária
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 26
 
@@ -2119,7 +2119,7 @@ A Casa do dispositor indica a área da vida à qual a motivação é aplicada ou
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 27: Módulo de Estrelas Fixas
+Index 27: Estrelas Fixas
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -2134,7 +2134,7 @@ Index 27: Módulo de Estrelas Fixas
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Estrelas Fixas
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 27
 
@@ -2223,7 +2223,7 @@ Index 28: Mansão Lunar
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Mansão Lunar
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 28
 
@@ -2291,7 +2291,7 @@ Index 29: Eclipses
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Eclipses
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 29
 
@@ -2318,7 +2318,7 @@ Pressionando-se [ENTER], abre-se a janela de detalhes do eclipse selecionado.
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 30: Licenças
+Index 31: Notas Técnicas
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -2333,9 +2333,133 @@ Index 30: Licenças
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Pressione Q ou ESC para retornar ao menu principal.
+Notas Técnicas
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+31
+
+• Notas Técnicas
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Rigor Astronômico — Sistema Topocêntrico: 
+
+O MorceNOX™ ASTRO calcula todas as posições planetárias no sistema topocêntrico, ajustado para as coordenadas geográficas e a altitude exatas do observador. Considerar a paralaxe diurna da Lua (de até ~1°) garante total autoconsistência na Sizígia Pré-Natal (ao levantar o mapa para o instante exato da sizígia, Sol e Lua aparecem rigorosamente no mesmo grau ou em oposição exata) e máxima precisão nas Direções Primárias que envolvem a Lua, conforme a metodologia astronômica clássica.
+
+Essa escolha também está alinhada com autores clássicos e modernos rigorosos das Direções Primárias:
+
+Na teoria das Direções Primárias (baseada na rotação diurna da esfera local e na passagem dos corpos pelos círculos de posição do horizonte e meridiano do observador), o que importa é a posição aparente real do astro no céu local (com refração/paralaxe), e não uma projeção teórica vista do centro da Terra.
+
+Autores como Ptolomeu (no Almagesto e Tetrabiblos, ao tratar das tábuas de paralaxe lunar para conjunções e direções), Plácido de Titi, Morin de Villefranche e Martin Gansten (Primary Directions: Astrology's Oldest Master Technique) destacam explicitamente que, para a Lua, a paralaxe horizontal (~57' em média) altera significativamente o momento em que ela cruza o Ascendente, o Meio do Céu ou um círculo de posição — exigindo o cálculo topocêntrico (ou a aplicação da paralaxe) para que o arco de direção corresponda ao evento real.
+
+• Todos os cálculos que incluem os Nodos Lunares são baseados nos Nodos Veradeiros e não nos médios.
+
+• Lotes e Partes Árabes nas Direções Primárias:
+
+Os Lotes e as Partes Árabes, quando utilizados como significadores — assim como a Parte da Fortuna, que também é empregada como promissor —, são recalculados especificamente para fins das Direções Primárias. Esse cálculo leva em conta não apenas as longitudes, mas também a ascensão reta e a declinação (as coordenadas equatoriais) do Sol, da Lua e dos demais corpos celestes que compõem suas respectivas fórmulas.
+
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Index 30: A Sizígia Anterior
+                    ▖  ▖        ▖ ▖▄▖▖▖TM           
+                    ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
+                    ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
+                                                    
+       ▄▄▄        ██████ ▄▄▄█████▓ ██▀███   ▒█████  
+      ▒████▄    ▒██    ▒ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒
+      ▒██  ▀█▄  ░ ▓██▄   ▒ ▓██░ ▒░▓██ ░▄█ ▒▒██░  ██▒
+      ░██▄▄▄▄██   ▒   ██▒░ ▓██▓ ░ ▒██▀▀█▄  ▒██   ██░
+       ▓█   ▓██▒▒██████▒▒  ▒██▒ ░ ░██▓ ▒██▒░ ████▓▒░
+       ▒▒   ▓▒█░▒ ▒▓▒ ▒ ░  ▒ ░░   ░ ▒▓ ░▒▓░░ ▒░▒░▒░ 
+        ▒   ▒▒ ░░ ░▒  ░ ░    ░      ░▒ ░ ▒░  ░ ▒ ▒░ 
+        ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
+            ░  ░      ░              ░         ░ ░  
+    
+A Sizígia Anterior
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 30
+
+• A Sizígia Anterior
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Este programa calcula e exibe por padrão a Sizígia anterior em todos os Mapas, radicais ou de retorno solar, estando ela inclusa automaticamente nas rodas astrológicas, no painel de dados do mapa, nas tabelas de posições, de dignidades, de força planetária, perfil planetário, bem como nas matrizes de aspecto e nas direções primárias como um dos significadores disponíveis.
+
+O módulo dos almutens também calcula e exibe o Almuten da Sizígia Anterior, juntamente com os dos outros pontos hylegíacos.
+
+Ela também está presente no cálculo e nas tabelas de eclipses, que indicam se o mapa da Sizígia anterior estava ou não sob eclipse.
+
+Nas rodas astrológicas e nas tabelas e painéis em que a sizígia aparece, você verá o ícone de lua nova ( 🌑 ) ou de lua cheia ( 🌕 ) representando a mesma, de acordo com o tipo de lunação que foi a Sizígia Anterior, Conjuncional, para Lua Nova, ou Prevencional, para Lua Cheia.
+
+O módulo de dados do mapa exibe as principais informações sobre a Sizígia, como data e horário, tipo de lunação, longitude zodiacal e se foi ou não um eclipse.
+
+Para maiores detalhes, e por conveniência caso queiram analisar melhor a Sizígia Pré-Natal, ou a Sizígia Pré-Retorno Solar, na tela da Roda Astrológica pressione a tecla [Z], ou o respectivo item no Menu de Ações, e o mapa da Sizígia Anterior aparecerá com todos os módulos normais disponíveis, de modo a viabilizar qualquer delineação em que o mapa da sizígia anterior seja relevante para o astrólogo.
+
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Index 31: Notas Técnicas
+                    ▖  ▖        ▖ ▖▄▖▖▖TM           
+                    ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
+                    ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
+                                                    
+       ▄▄▄        ██████ ▄▄▄█████▓ ██▀███   ▒█████  
+      ▒████▄    ▒██    ▒ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒
+      ▒██  ▀█▄  ░ ▓██▄   ▒ ▓██░ ▒░▓██ ░▄█ ▒▒██░  ██▒
+      ░██▄▄▄▄██   ▒   ██▒░ ▓██▓ ░ ▒██▀▀█▄  ▒██   ██░
+       ▓█   ▓██▒▒██████▒▒  ▒██▒ ░ ░██▓ ▒██▒░ ████▓▒░
+       ▒▒   ▓▒█░▒ ▒▓▒ ▒ ░  ▒ ░░   ░ ▒▓ ░▒▓░░ ▒░▒░▒░ 
+        ▒   ▒▒ ░░ ░▒  ░ ░    ░      ░▒ ░ ▒░  ░ ▒ ▒░ 
+        ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
+            ░  ░      ░              ░         ░ ░  
+    
+Notas Técnicas
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+31
+
+• Notas Técnicas
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Rigor Astronômico — Sistema Topocêntrico: 
+
+O MorceNOX™ ASTRO calcula todas as posições planetárias no sistema topocêntrico, ajustado para as coordenadas geográficas e a altitude exatas do observador. Considerar a paralaxe diurna da Lua (de até ~1°) garante total autoconsistência na Sizígia Pré-Natal (ao levantar o mapa para o instante exato da sizígia, Sol e Lua aparecem rigorosamente no mesmo grau ou em oposição exata) e máxima precisão nas Direções Primárias que envolvem a Lua, conforme a metodologia astronômica clássica.
+
+Essa escolha também está alinhada com autores clássicos e modernos rigorosos das Direções Primárias:
+
+Na teoria das Direções Primárias (baseada na rotação diurna da esfera local e na passagem dos corpos pelos círculos de posição do horizonte e meridiano do observador), o que importa é a posição aparente real do astro no céu local (com refração/paralaxe), e não uma projeção teórica vista do centro da Terra.
+
+Autores como Ptolomeu (no Almagesto e Tetrabiblos, ao tratar das tábuas de paralaxe lunar para conjunções e direções), Plácido de Titi, Morin de Villefranche e Martin Gansten (Primary Directions: Astrology's Oldest Master Technique) destacam explicitamente que, para a Lua, a paralaxe horizontal (~57' em média) altera significativamente o momento em que ela cruza o Ascendente, o Meio do Céu ou um círculo de posição — exigindo o cálculo topocêntrico (ou a aplicação da paralaxe) para que o arco de direção corresponda ao evento real.
+
+• Todos os cálculos que incluem os Nodos Lunares são baseados nos Nodos Veradeiros e não nos médios.
+
+• Lotes e Partes Árabes nas Direções Primárias:
+
+Os Lotes e as Partes Árabes, quando utilizados como significadores — assim como a Parte da Fortuna, que também é empregada como promissor —, são recalculados especificamente para fins das Direções Primárias. Esse cálculo leva em conta não apenas as longitudes, mas também a ascensão reta e a declinação (as coordenadas equatoriais) do Sol, da Lua e dos demais corpos celestes que compõem suas respectivas fórmulas. 
+
+O método de cálculo empregado para as partes árabes nas direções primárias segue o padrão definido para o cálculo das direções, Placidus (direções calculadas pelo métido Plácidus), ou Regiomontanus (quando as direções são calculadas tanto pelo método de Regiomontanus quanto pelo Topocêntrico).
+
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Index 32: Licenças
+                    ▖  ▖        ▖ ▖▄▖▖▖TM           
+                    ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
+                    ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
+                                                    
+       ▄▄▄        ██████ ▄▄▄█████▓ ██▀███   ▒█████  
+      ▒████▄    ▒██    ▒ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒
+      ▒██  ▀█▄  ░ ▓██▄   ▒ ▓██░ ▒░▓██ ░▄█ ▒▒██░  ██▒
+      ░██▄▄▄▄██   ▒   ██▒░ ▓██▓ ░ ▒██▀▀█▄  ▒██   ██░
+       ▓█   ▓██▒▒██████▒▒  ▒██▒ ░ ░██▓ ▒██▒░ ████▓▒░
+       ▒▒   ▓▒█░▒ ▒▓▒ ▒ ░  ▒ ░░   ░ ▒▓ ░▒▓░░ ▒░▒░▒░ 
+        ▒   ▒▒ ░░ ░▒  ░ ░    ░      ░▒ ░ ▒░  ░ ▒ ▒░ 
+        ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
+            ░  ░      ░              ░         ░ ░  
+    
+Licenças
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+32
 
 • Licenças
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

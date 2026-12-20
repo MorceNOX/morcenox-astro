@@ -74,7 +74,7 @@ Index 02: House Systems
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+House Systems
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • House Systems - a brief explanation:
@@ -129,7 +129,7 @@ Press Q or ESC to return to the main menu.
               
               
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 03: Triplicity Systems & Rulership
+Index 03: Triplicity Systems
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -144,7 +144,7 @@ Index 03: Triplicity Systems & Rulership
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Triplicity Systems
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • Triplicity Systems & Rulership: 
@@ -233,7 +233,7 @@ Philosophical and Technical Logics
       
       
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 04: Syzygy Ante Nativitatem (SAN)
+Index 04: Syzygy Ante Nativitatem
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -248,7 +248,7 @@ Index 04: Syzygy Ante Nativitatem (SAN)
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Syzygy Ante Nativitatem
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • Syzygy Ante Nativitatem (SAN)
@@ -298,7 +298,7 @@ Index 05: The Moon's Temperament
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+The Moon's Temperament
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • The Moon's Temperament
@@ -382,7 +382,7 @@ For example, if you have a natal chart dominated by Earth signs (which are dry),
 
    
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 06: Natal Temperament Module
+Index 06: Natal Temperament
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -397,7 +397,7 @@ Index 06: Natal Temperament Module
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Natal Temperament
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 •  Natal Temperament Module (Galenic Intensity Method)
@@ -505,7 +505,7 @@ Index 07: Natal Mind & Psychological Analysis
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Natal Mind & Psychological Analysis
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • Natal Mind & Psychological Analysis
@@ -610,7 +610,7 @@ Index 08: Vertex
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Vertex
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  
 • Vertex (Vx or 🜊)
@@ -705,7 +705,7 @@ Index 09: Part of Fortune
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Part of Fortune
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • Part of Fortune
@@ -773,7 +773,7 @@ Index 10: Vital Chronocrators: Hyleg & Alcochoden
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Vital Chronocrators: Hyleg & Alcochoden
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -821,7 +821,7 @@ The Hyleg (Giver of Life) and Alcochoden (Giver of Years) form the foundation of
      Planetary rays to the Alcochoden dynamically modify the timeline. Benefics (Jupiter/Venus) add their lesser years; Malefics (Saturn/Mars) subtract their lesser years.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 11: Vital Threats: The Anareta & Dominus Mortis
+Index 11: Vital Threats
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -836,7 +836,7 @@ Index 11: Vital Threats: The Anareta & Dominus Mortis
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Vital Threats
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -895,7 +895,7 @@ Index 12: Feral & Void of Course Planets
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Feral & Void of Course Planets
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -958,7 +958,7 @@ Index 13: Hayz & Haym
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Hayz & Haym
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -1001,7 +1001,7 @@ The planet gains an additional 2 points of accidental dignity if it is in Hayz a
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 14: Primary Directions Module
+Index 14: Primary Directions
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1016,11 +1016,11 @@ Index 14: Primary Directions Module
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Primary Directions
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
-• Primary Directions Module
+• Primary Directions
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 (THIS SECTION NEEDS TO BE UPDATED! PLEASE REFER TO THE CORRESPONDING SECTION IN THE HELP MODULE!)
 
@@ -1085,7 +1085,7 @@ To eliminate modern generic warnings and preserve traditional predictive rigor, 
    
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 15: Primary Directions: Direct vs. Converse Mechanics
+Index 15: Primary Directions: Direct vs. Converse
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1100,7 +1100,7 @@ Index 15: Primary Directions: Direct vs. Converse Mechanics
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Primary Directions: Direct vs. Converse
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -1155,7 +1155,7 @@ Index 16: Arabic Parts
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Arabic Parts
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -1456,7 +1456,7 @@ When astrologers look at these 7 lots, they use a quick hierarchy to determine w
 
    
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 17: Arabic Parts in the Solar Revolution Chart
+Index 17: Arabic Parts in Solar Return
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1471,7 +1471,7 @@ Index 17: Arabic Parts in the Solar Revolution Chart
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Arabic Parts in Solar Return
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -1545,7 +1545,7 @@ Index 18: Fixed Stars
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Fixed Stars
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -1608,7 +1608,7 @@ Index 19: Copyright
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Copyright
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 MorceNOX™ ASTRO - Your astrological companion!
   

@@ -74,7 +74,7 @@ Index 02: Sistemas de Casas
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Sistemas de Casas
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • Sistemas de Casas: una breve explicación.
@@ -128,7 +128,7 @@ Presione Q o ESC para volver al menú principal.
               
               
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 03: Sistemas de Triplicidad y Dominio Planetario
+Index 03: Sistemas de Triplicidad
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -143,7 +143,7 @@ Index 03: Sistemas de Triplicidad y Dominio Planetario
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Sistemas de Triplicidad
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • Sistemas de Triplicidad y Dominio Planetario:
@@ -233,7 +233,7 @@ Lógicas Filosóficas y Técnicas
       
       
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 04: Sizigia Ante Nativitatem (SAN)
+Index 04: Sizigia Ante Nativitatem
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -248,7 +248,7 @@ Index 04: Sizigia Ante Nativitatem (SAN)
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Sizigia Ante Nativitatem
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • Sizigia anterior al nacimiento
@@ -298,7 +298,7 @@ Index 05: El Temperamento de la Luna
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+El Temperamento de la Luna
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • El Temperamento de la Luna
@@ -378,7 +378,7 @@ Por ejemplo, si tu carta natal está dominada por signos terrestres (que son sec
 
    
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 06: Módulo de Temperamento Natal
+Index 06: Temperamento Natal
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -393,7 +393,7 @@ Index 06: Módulo de Temperamento Natal
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Temperamento Natal
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • Módulo de Temperamento Natal (Método de Intensidad Galénica)
@@ -495,7 +495,7 @@ Index 07: Mente natal y análisis psicológico
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Mente natal y análisis psicológico
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • Análisis de la mente natal y psicológico
@@ -599,7 +599,7 @@ Index 08: Vértex
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Vértex
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  
 • Vértex (Vx o 🜊)
@@ -691,7 +691,7 @@ Index 09: Parte de la Fortuna
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Parte de la Fortuna
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • Parte de la Fortuna
@@ -759,7 +759,7 @@ Index 10: Cronócratas Vitales: Hyleg y Alcocodén
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Cronócratas Vitales: Hyleg y Alcocodén
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -808,7 +808,7 @@ El Hyleg (Dador de Vida) y el Alcocodén (Dador de Años) constituyen la base de
      Los rayos planetarios que inciden sobre el Alcocodén modifican dinámicamente la línea temporal. Los planetas beneficiosos (Júpiter/Venus) añaden sus años menos favorables; los planetas perjudiciales (Saturno/Marte) restan sus años menos favorables.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 11: Amenazas vitales: El Anareta y el Dominus Mortis
+Index 11: Amenazas vitales
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -823,7 +823,7 @@ Index 11: Amenazas vitales: El Anareta y el Dominus Mortis
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Amenazas vitales
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -880,7 +880,7 @@ Index 12: Planetas Ferales y Vacíos de Curso
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Planetas Ferales y Vacíos de Curso
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -942,7 +942,7 @@ Index 13: Hayz y Haym
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Hayz y Haym
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -985,7 +985,7 @@ El planeta obtiene 2 puntos adicionales de dignidad accidental si se encuentra e
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 14: Módulo de Direcciones Primarias
+Index 14: Direcciones Primarias
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1000,7 +1000,7 @@ Index 14: Módulo de Direcciones Primarias
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Direcciones Primarias
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -1064,7 +1064,7 @@ Para eliminar las advertencias genéricas modernas y preservar el rigor predicti
    
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 15: Direcciones Primarias: Mecánica Directa vs. Conversa
+Index 15: Direcciones Primarias: Directa vs. Conversa
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1079,7 +1079,7 @@ Index 15: Direcciones Primarias: Mecánica Directa vs. Conversa
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Direcciones Primarias: Directa vs. Conversa
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -1131,7 +1131,7 @@ Index 16: Partes árabes
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Partes árabes
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -1434,7 +1434,7 @@ Cuando los astrólogos analizan estos 7 elementos, utilizan una jerarquía senci
 
    
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 17: Partes árabes en la carta de la revolución solar
+Index 17: Partes árabes en la revolución solar
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1449,11 +1449,11 @@ Index 17: Partes árabes en la carta de la revolución solar
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Partes árabes en la revolución solar
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
-• Partes árabes en la carta de la revolución solar
+• Partes árabes en la revolución solar
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
 
 En la astrología predictiva tradicional (específicamente siguiendo los maestros persa-árabes como Abu Ma’shar), al analizar un mapa de Revolución Solar (Retorno Solar), es absolutamente necesario considerar ambos aspectos.
@@ -1530,7 +1530,7 @@ Index 18: Estrellas Fijas
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Estrellas Fijas
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 
@@ -1593,7 +1593,7 @@ Index 19: Derechos de autor
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Presione Q o ESC para volver al menú principal.
+Derechos de autor
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 MorceNOX™ ASTRO: ¡Tu compañero astrológico!
   

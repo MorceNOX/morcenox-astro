@@ -13,7 +13,7 @@ Index 01: Symbols
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Symbols
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 1
 
@@ -192,7 +192,7 @@ ViaCb - Moon in Via Combusta
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 02: Shortcuts in the Chart Wheel Screen
+Index 02: Shortcuts
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -207,7 +207,7 @@ Index 02: Shortcuts in the Chart Wheel Screen
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Shortcuts
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 2
 
@@ -379,7 +379,7 @@ Index 03: Overview
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Overview
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 3
 
@@ -456,7 +456,7 @@ Index 04: The Initial Screen and The Main Menu
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+The Initial Screen and The Main Menu
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 4
 
@@ -711,7 +711,7 @@ Index 05: The Chart Wheel
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+The Chart Wheel
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 5
 
@@ -869,7 +869,7 @@ Access this resource whenever you want to find the position of one or more objec
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 06: The Available Modules, the Tables and Panels 
+Index 06: Available Modules
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -884,22 +884,22 @@ Index 06: The Available Modules, the Tables and Panels
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Available Modules
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 6
 
 • The Available Modules, the Tables and Panels:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Function keys F1 to F9 and F12, F13 to F21, numerals from 0 to 9, and the letters i, x, s, v, f, c, t, o, e & y load the following modules that calculate and create tables, panels and reports when the respective key is pressed in the Chart Wheel screen. 
+Function keys F1 to F9 and F12, F13 to F21, numerals from 0 to 9, and the letters i, x, s, v, f, c, t, o, e, y & z load the following modules that calculate and create tables, panels and reports when the respective key is pressed in the Chart Wheel screen. 
 
-The keys are shortcuts, but you can also access the modules by pressing [M] in the Chart Wheel screen and choose the desired one with the arrow keys and [ENTER].
+The keys are shortcuts, but you can also access the modules by pressing [M] in the Chart Wheel screen and choose the desired one with the arrow keys and [ENTER], or double click.
 
 
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 07: Chart Data Module 
+Index 07: Chart Data
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -914,7 +914,7 @@ Index 07: Chart Data Module
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Chart Data
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 7
 
@@ -955,7 +955,7 @@ If the Chart or the SAN is under eclipse a visual alert will be displayed in thi
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 08: Positions, Dignities & Rulership Module 
+Index 08: Positions, Dignities & Rulership
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -970,7 +970,7 @@ Index 08: Positions, Dignities & Rulership Module
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Positions, Dignities & Rulership
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 8
 
@@ -1135,7 +1135,7 @@ Index 09: Planetary Strength
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Planetary Strength
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 9
 
@@ -1177,7 +1177,7 @@ Index 10: Planetary Energy Profile
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Planetary Energy Profile
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 10
 
@@ -1214,7 +1214,7 @@ Index 11: Aspects
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Aspects
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 11
 
@@ -1335,7 +1335,7 @@ Index 12: Planetary Hours
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Planetary Hours
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 12
 
@@ -1364,7 +1364,7 @@ In addition to the interpretation, the module analyzes the strength and operatio
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 13: Rising, Setting, Culmination & Anticulmination Times
+Index 13: Rising, Setting, & Culmination Times
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -1379,7 +1379,7 @@ Index 13: Rising, Setting, Culmination & Anticulmination Times
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Rising, Setting, & Culmination Times
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 13
 
@@ -1411,7 +1411,7 @@ Index 14: Houses
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Houses
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 14
 
@@ -1443,7 +1443,7 @@ Index 15: Almuten
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Almuten
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 15
 
@@ -1497,7 +1497,7 @@ Index 16: Temperament
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Temperament
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 16
 
@@ -1560,7 +1560,7 @@ Index 17: Annual Profections
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Annual Profections
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 17
 
@@ -1598,7 +1598,7 @@ Index 18: Firdaria
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Firdaria
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 18
 
@@ -1636,7 +1636,7 @@ Index 19: Vital Chronocrators: Hyleg & Alcochoden
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Vital Chronocrators: Hyleg & Alcochoden
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 19
 
@@ -1676,7 +1676,7 @@ Index 20: Vital Threats: The Anareta
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Vital Threats: The Anareta
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 20
 
@@ -1710,7 +1710,7 @@ Index 21: Primary Directions
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Primary Directions
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 21
 
@@ -1860,7 +1860,7 @@ Index 22: Arabic Parts
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Arabic Parts
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 22
 
@@ -1924,7 +1924,7 @@ Index 23: Natal Mind & Psychological Analysis
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Natal Mind & Psychological Analysis
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 23
 
@@ -1956,7 +1956,7 @@ Index 24: Solar Return
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Solar Return
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 • Solar Return Module: 
@@ -2044,7 +2044,7 @@ In the Solar Return Chart the prediction modules are not available, as well as t
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 25: Arabic Parts Solar Return Radix Confrontation
+Index 25: Arabic Parts of Solar Return
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -2059,7 +2059,7 @@ Index 25: Arabic Parts Solar Return Radix Confrontation
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Arabic Parts of Solar Return
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 25
 
@@ -2089,7 +2089,7 @@ Index 26: Primary Motivation
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Primary Motivation
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 26
 
@@ -2121,7 +2121,7 @@ Index 27: Fixed Stars
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Fixed Stars
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 27
 
@@ -2210,7 +2210,7 @@ Index 28: Lunar Mansion
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Lunar Mansion
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 28
 
@@ -2278,7 +2278,7 @@ Index 29: Eclipses
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Eclipses
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 29
 
@@ -2305,7 +2305,7 @@ Pressing [ENTER] you can open the Eclipse Details window, and there you can see 
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Index 30: Licenses
+Index 30: Previous Syzygy
                     ▖  ▖        ▖ ▖▄▖▖▖TM           
                     ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
                     ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
@@ -2320,9 +2320,91 @@ Index 30: Licenses
         ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
             ░  ░      ░              ░         ░ ░  
     
-Press Q or ESC to return to the main menu.
+Previous Syzygy
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 30
+
+• Previous Syzygy:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+By default, this program calculates and displays the previous Syzygy for all charts—whether radical or solar return. It is automatically included in astrological wheels, the chart data panel, tables of positions, dignities, planetary strength, and planetary profiles, as well as in aspect matrices and as an available significator for primary directions.
+
+The Almutens module also calculates and displays the Almuten of the preceding Syzygy, alongside those of other hylegiacal points.
+
+It is also factored into eclipse calculations and tables, which indicate whether the chart of the preceding Syzygy coincided with an eclipse.
+
+In astrological wheels, tables, and panels where the Syzygy appears, you will see a new moon ( 🌑 ) or full moon ( 🌕 ) icon, depending on the type of lunation: a "conjunctional" Syzygy for a new moon, or a "preventional" Syzygy for a full moon.
+
+The chart data module displays key information about the Syzygy, such as its date and time, the type of lunation, its zodiacal longitude, and whether or not it involved an eclipse.
+
+For further detail—or if you wish to conduct a more in-depth analysis of the prenatal Syzygy or the Syzygy preceding a solar return—simply press the [Z] key while viewing the astrological wheel (or select the corresponding option from the Actions menu). The chart for the preceding Syzygy will then appear, complete with all standard modules, allowing for any type of delineation where the Syzygy chart may be relevant to the astrologer.
+
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Index 31: Technical Notes
+                    ▖  ▖        ▖ ▖▄▖▖▖TM           
+                    ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
+                    ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
+                                                    
+       ▄▄▄        ██████ ▄▄▄█████▓ ██▀███   ▒█████  
+      ▒████▄    ▒██    ▒ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒
+      ▒██  ▀█▄  ░ ▓██▄   ▒ ▓██░ ▒░▓██ ░▄█ ▒▒██░  ██▒
+      ░██▄▄▄▄██   ▒   ██▒░ ▓██▓ ░ ▒██▀▀█▄  ▒██   ██░
+       ▓█   ▓██▒▒██████▒▒  ▒██▒ ░ ░██▓ ▒██▒░ ████▓▒░
+       ▒▒   ▓▒█░▒ ▒▓▒ ▒ ░  ▒ ░░   ░ ▒▓ ░▒▓░░ ▒░▒░▒░ 
+        ▒   ▒▒ ░░ ░▒  ░ ░    ░      ░▒ ░ ▒░  ░ ▒ ▒░ 
+        ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
+            ░  ░      ░              ░         ░ ░  
+    
+Technical Notes
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+31
+
+• Technical Notes:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Astronomical Rigor — Topocentric System: 
+
+MorceNOX™ ASTRO computes all planetary positions in the topocentric system, adjusted for the observer's exact geographic coordinates and elevation. Accounting for lunar diurnal parallax (up to ~1°) ensures complete self-consistency in the Pre-Natal Syzygy (casting a chart for the exact syzygy timestamp places the Sun and Moon at the exact same degree or opposition) and strict accuracy in Primary Directions involving the Moon, in accordance with classical astronomical methodology.
+
+This choice is also consistent with both classical and modern authorities who have rigorously studied Primary Directions:
+
+In the theory of Primary Directions—which is based on the diurnal rotation of the local celestial sphere and the passage of celestial bodies across the circles of position defined by an observer’s horizon and meridian—what matters is the actual apparent position of a celestial body in the local sky (accounting for refraction and parallax), rather than a theoretical projection as viewed from the center of the Earth.
+
+Authors such as Ptolemy (in the Almagest and Tetrabiblos, particularly when discussing lunar parallax tables for conjunctions and directions), Placidus de Titi, Morin de Villefranche, and Martin Gansten (in Primary Directions: Astrology's Oldest Master Technique) explicitly point out that, in the case of the Moon, horizontal parallax (averaging approximately 57') significantly alters the moment it crosses the Ascendant, the Midheaven, or any other circle of position. Consequently, a topocentric calculation—or the explicit application of parallax—is required to ensure that the arc of direction corresponds to the actual event.
+
+• All calculations that include the Lunar Nodes are based on the True Nodes, rather than the mean ones.
+
+• Lots and Arabic Parts in Primary Directions:
+
+The lots and Arabic Parts when used as significators, and the Part of Fortune which is also used as a promissor, are recalculated specifically in the purpose of the Primary Directions, considering also the retascension and the declination (the equatorial coodinates) of the Sun, Moon and other bodies which are part of their respective formulae, and not only their longitudes.
+
+The calculation method employed for Arabic parts in primary directions follows the standard defined for the calculation of directions—either Placidus (directions calculated using the Placidus method) or Regiomontanus (when directions are calculated using either the Regiomontanus or the Topocentric method).
+
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Index 32: Licenses
+                    ▖  ▖        ▖ ▖▄▖▖▖TM           
+                    ▛▖▞▌▛▌▛▘▛▘█▌▛▖▌▌▌▚▘             
+                    ▌▝ ▌▙▌▌ ▙▖▙▖▌▝▌▙▌▌▌             
+                                                    
+       ▄▄▄        ██████ ▄▄▄█████▓ ██▀███   ▒█████  
+      ▒████▄    ▒██    ▒ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒
+      ▒██  ▀█▄  ░ ▓██▄   ▒ ▓██░ ▒░▓██ ░▄█ ▒▒██░  ██▒
+      ░██▄▄▄▄██   ▒   ██▒░ ▓██▓ ░ ▒██▀▀█▄  ▒██   ██░
+       ▓█   ▓██▒▒██████▒▒  ▒██▒ ░ ░██▓ ▒██▒░ ████▓▒░
+       ▒▒   ▓▒█░▒ ▒▓▒ ▒ ░  ▒ ░░   ░ ▒▓ ░▒▓░░ ▒░▒░▒░ 
+        ▒   ▒▒ ░░ ░▒  ░ ░    ░      ░▒ ░ ▒░  ░ ▒ ▒░ 
+        ░   ▒   ░  ░  ░    ░        ░░   ░ ░ ░ ░ ▒  
+            ░  ░      ░              ░         ░ ░  
+    
+Licenses
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+32
 
 • Licenses:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

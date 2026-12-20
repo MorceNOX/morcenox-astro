@@ -3699,6 +3699,27 @@ void show_text_file(const char* filename, const char* title, int from_line) {
         return;
     }
 
+
+
+    char **topics = NULL;
+    int *indices;
+    int topic_count = 0;
+    
+    indices = get_topics_grep_split(&topics, &topic_count, (char *)filename, win_w - 4);
+
+    char *title2 = "";
+    int index = 0;
+    for (int i = 0; i < topic_count; i++) {
+        if (indices[i] == from_line) {
+            index = i;
+            title2 = &help_lines[indices[i]-1][10];
+            break;
+        }
+    }
+
+    char title0[txt_w];
+    snprintf(title0, txt_w, "%s - %s", title, title2);
+
     wbkgd(shadow_win, COLOR_PAIR(24));
     wnoutrefresh(shadow_win);
     
@@ -3707,7 +3728,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
 
     box(help_win, 0, 0);
     wattron(help_win, A_BOLD);
-    mvwprintw(help_win, 0, (win_w - get_visual_width(title)) / 2, title);
+    mvwprintw(help_win, 0, (win_w - get_visual_width(title0)) / 2, title0);
     wattroff(help_win, A_BOLD);
    
     // Calculate how many lines we can display
@@ -3742,6 +3763,14 @@ void show_text_file(const char* filename, const char* title, int from_line) {
     
     while (!done) {
         werase(txt_win);
+
+        title2 = &help_lines[indices[index]-1][10];
+        snprintf(title0, txt_w, "%s - %s", title, title2);
+
+        box(help_win, 0, 0);
+        wattron(help_win, A_BOLD);
+        mvwprintw(help_win, 0, (win_w - get_visual_width(title0)) / 2, title0);
+        wattroff(help_win, A_BOLD);
         
         mvwprintw(help_win, 0, col_fechar, "[");
         mvwprintw(help_win, 0, col_fechar + 2, "]");
@@ -3759,6 +3788,8 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                 display_lines++;
             }
         }
+
+        mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
         
         // Draw scrollbar if needed
         //if (line_count > max_lines) {
@@ -3792,11 +3823,23 @@ void show_text_file(const char* filename, const char* title, int from_line) {
             case KEY_UP:
                 if (start_line > 0) {
                     start_line--;
+
+                    if (index > 0) {
+                        if (start_line < indices[index]) {
+                            index--;
+                        }
+                    }
                 }
                 break;
             case KEY_DOWN:
                 if (start_line < line_count - max_lines) {
                     start_line++;
+
+                    if (index < topic_count - 1) {
+                        if (start_line >= indices[index+1]) {
+                            index++;
+                        }
+                    }
                 }
                 break;
             case KEY_PPAGE:
@@ -3804,6 +3847,11 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                     start_line -= max_lines;
                 } else {
                     start_line = 0;
+                }
+                if (index > 0) {
+                    if (start_line < indices[index]) {
+                        index--;
+                    }
                 }
                 break;
             case KEY_NPAGE:
@@ -3813,6 +3861,12 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                     start_line = line_count - max_lines;
                 }
                 if (start_line < 0) start_line = 0;
+
+                if (index < topic_count - 1) {
+                    if (start_line >= indices[index+1]) {
+                        index++;
+                    }
+                }
                 break;
             case KEY_MOUSE: {
                 MEVENT event;
@@ -3901,6 +3955,29 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                             while (1) {
                                 if (start_line > 0) {
                                     start_line--; // Rola 1 por 1 ou 2 por 2 enquanto pressionado
+
+                                    if (index > 0) {
+                                        if (start_line < indices[index]) {
+                                            index--;
+                                        }
+                                    }
+
+                                    title2 = &help_lines[indices[index]-1][10];
+                                    snprintf(title0, txt_w, "%s - %s", title, title2);
+
+                                    box(help_win, 0, 0);
+                                    wattron(help_win, A_BOLD);
+                                    mvwprintw(help_win, 0, (win_w - get_visual_width(title0)) / 2, title0);
+                                    wattroff(help_win, A_BOLD);
+                                    
+                                    mvwprintw(help_win, 0, col_fechar, "[");
+                                    mvwprintw(help_win, 0, col_fechar + 2, "]");
+                                
+                                    wattron(help_win, A_BOLD);
+                                    mvwprintw(help_win, 0, col_fechar + 1, "✖");
+                                    wattroff(help_win, A_BOLD);
+
+                                    mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
                                     
                                     // Atualiza a tela para o usuário ver o texto subindo em tempo real
                                     werase(txt_win);
@@ -3939,6 +4016,31 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                             nodelay(help_win, TRUE);
                             if (start_line > 0) {
                                 start_line--; // Rola 1 por 1 ou 2 por 2 enquanto pressionado
+
+                                if (index > 0) {
+                                    if (start_line < indices[index]) {
+                                        index--;
+                                    }
+                                }
+
+                                title2 = &help_lines[indices[index]-1][10];
+                                snprintf(title0, txt_w, "%s - %s", title, title2);
+
+
+                                box(help_win, 0, 0);
+                                wattron(help_win, A_BOLD);
+                                mvwprintw(help_win, 0, (win_w - get_visual_width(title0)) / 2, title0);
+                                wattroff(help_win, A_BOLD);
+                                
+                                mvwprintw(help_win, 0, col_fechar, "[");
+                                mvwprintw(help_win, 0, col_fechar + 2, "]");
+                            
+                                wattron(help_win, A_BOLD);
+                                mvwprintw(help_win, 0, col_fechar + 1, "✖");
+                                wattroff(help_win, A_BOLD);
+
+                                mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
+                                    
                                 
                                 // Atualiza a tela para o usuário ver o texto subindo em tempo real
                                 werase(txt_win);
@@ -3968,7 +4070,32 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                             while (1) {
                                 if (start_line < line_count - max_lines) {
                                     start_line++;
+
+                                    if (index < topic_count - 1) {
+                                        if (start_line >= indices[index+1]) {
+                                            index++;
+                                        }
+                                    }
+
+                                    title2 = &help_lines[indices[index]-1][10];
+                                    snprintf(title0, txt_w, "%s - %s", title, title2);
+
                                     
+                                    box(help_win, 0, 0);
+                                    wattron(help_win, A_BOLD);
+                                    mvwprintw(help_win, 0, (win_w - get_visual_width(title0)) / 2, title0);
+                                    wattroff(help_win, A_BOLD);
+                                    
+                                    mvwprintw(help_win, 0, col_fechar, "[");
+                                    mvwprintw(help_win, 0, col_fechar + 2, "]");
+                                
+                                    wattron(help_win, A_BOLD);
+                                    mvwprintw(help_win, 0, col_fechar + 1, "✖");
+                                    wattroff(help_win, A_BOLD);
+
+                                    mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
+                                    
+
                                     werase(txt_win);
                                     int display_lines = 0;
                                     for (int i = start_line; i < line_count && display_lines < max_lines; i++) {
@@ -4005,7 +4132,33 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                             nodelay(help_win, TRUE);
                             if (start_line < line_count - max_lines) {
                                 start_line++;
+
+                                if (index < topic_count - 1) {
+                                    if (start_line >= indices[index+1]) {
+                                        index++;
+                                    }
+                                }
                                 
+                                title2 = &help_lines[indices[index]-1][10];
+                                snprintf(title0, txt_w, "%s - %s", title, title2);
+
+
+                                box(help_win, 0, 0);
+                                wattron(help_win, A_BOLD);
+                                mvwprintw(help_win, 0, (win_w - get_visual_width(title0)) / 2, title0);
+                                wattroff(help_win, A_BOLD);
+                                
+                                mvwprintw(help_win, 0, col_fechar, "[");
+                                mvwprintw(help_win, 0, col_fechar + 2, "]");
+                            
+                                wattron(help_win, A_BOLD);
+                                mvwprintw(help_win, 0, col_fechar + 1, "✖");
+                                wattroff(help_win, A_BOLD);
+
+                                mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
+                                
+
+
                                 werase(txt_win);
                                 int display_lines = 0;
                                 for (int i = start_line; i < line_count && display_lines < max_lines; i++) {
@@ -4076,7 +4229,39 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                 if (novo_offset > max_scroll_y) novo_offset = max_scroll_y;
 
                                 if (start_line != novo_offset) {
+                                    int old_line = start_line;
                                     start_line = novo_offset;
+
+                                    if (start_line != old_line) {
+                                        for (int i = 0; i < topic_count - 1; i++) {
+                                            if (start_line >= indices[i]) {
+                                                if (start_line < indices[i+1]) {
+                                                    index = i;
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                    }                                
+
+                                    title2 = &help_lines[indices[index]-1][10];
+                                    snprintf(title0, txt_w, "%s - %s", title, title2);
+
+
+                                    box(help_win, 0, 0);
+                                    wattron(help_win, A_BOLD);
+                                    mvwprintw(help_win, 0, (win_w - get_visual_width(title0)) / 2, title0);
+                                    wattroff(help_win, A_BOLD);
+                                    
+                                    mvwprintw(help_win, 0, col_fechar, "[");
+                                    mvwprintw(help_win, 0, col_fechar + 2, "]");
+                                
+                                    wattron(help_win, A_BOLD);
+                                    mvwprintw(help_win, 0, col_fechar + 1, "✖");
+                                    wattroff(help_win, A_BOLD);
+
+                                    mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
+                                    
+
 
                                     // Redesenha a interface
                                     werase(txt_win);
@@ -4128,6 +4313,14 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                 done = 1;
                 break;
         }
+    }
+
+    if (topic_count > 0) {
+        for (int i = 0; i < topic_count; i++) {
+            free(topics[i]);
+        }
+        free(topics);                    
+        free(indices);
     }
     
     // Clean up
