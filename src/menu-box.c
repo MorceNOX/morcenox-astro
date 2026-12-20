@@ -3705,7 +3705,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
     int *indices;
     int topic_count = 0;
     
-    indices = get_topics_grep_split(&topics, &topic_count, (char *)filename, win_w - 4);
+    indices = get_topics_grep_split(&topics, &topic_count, help_path, win_w - 4);
 
     char *title2 = "";
     int index = 0;
