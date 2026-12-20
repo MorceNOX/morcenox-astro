@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 04:38-0300\n"
+"POT-Creation-Date: 2026-12-20 06:22-0300\n"
 "PO-Revision-Date: 2026-12-14 20:45-0300\n"
 "Last-Translator:  <>\n"
 "Language-Team: Spanish\n"
@@ -35,14 +35,14 @@ msgid "Luna"
 msgstr "Luna"
 
 #: src/almuten.c:561 src/draw-chart.c:1620 src/draw-chart.c:7742
-#: src/draw-chart.c:10826 src/draw-chart.c:10901
+#: src/draw-chart.c:10827 src/draw-chart.c:10902
 msgid "Ascendant"
 msgstr "Ascendente"
 
 #: src/almuten.c:561 src/directions.c:3511 src/directions.c:4589
 #: src/draw-chart.c:456 src/draw-chart.c:1624 src/draw-chart.c:7696
-#: src/draw-chart.c:10557 src/draw-chart.c:10575 src/draw-chart.c:10611
-#: src/draw-chart.c:10683 src/draw-chart.c:10801 src/draw-chart.c:10884
+#: src/draw-chart.c:10558 src/draw-chart.c:10576 src/draw-chart.c:10612
+#: src/draw-chart.c:10684 src/draw-chart.c:10802 src/draw-chart.c:10885
 msgid "Part of Fortune"
 msgstr "Parte de la Fortuna"
 
@@ -3354,23 +3354,23 @@ msgstr "🌓 Cuarto Menguante"
 msgid "🌒 Waning Crescent"
 msgstr "🌒 Luna Menguante"
 
-#: src/draw-chart.c:1621 src/draw-chart.c:7765 src/draw-chart.c:10827
-#: src/draw-chart.c:10902
+#: src/draw-chart.c:1621 src/draw-chart.c:7765 src/draw-chart.c:10828
+#: src/draw-chart.c:10903
 msgid "Midheaven"
 msgstr "Medio cielo"
 
-#: src/draw-chart.c:1622 src/draw-chart.c:7811 src/draw-chart.c:10827
-#: src/draw-chart.c:10902
+#: src/draw-chart.c:1622 src/draw-chart.c:7811 src/draw-chart.c:10828
+#: src/draw-chart.c:10903
 msgid "Nadir"
 msgstr "Nadir"
 
-#: src/draw-chart.c:1623 src/draw-chart.c:7788 src/draw-chart.c:10826
-#: src/draw-chart.c:10901
+#: src/draw-chart.c:1623 src/draw-chart.c:7788 src/draw-chart.c:10827
+#: src/draw-chart.c:10902
 msgid "Descendant"
 msgstr "Descendente"
 
-#: src/draw-chart.c:1625 src/draw-chart.c:7719 src/draw-chart.c:10761
-#: src/draw-chart.c:10844
+#: src/draw-chart.c:1625 src/draw-chart.c:7719 src/draw-chart.c:10762
+#: src/draw-chart.c:10845
 msgid "SAN"
 msgstr "SAN"
 
@@ -3461,7 +3461,7 @@ msgstr "Anim.: A ␣  | Menú: M "
 msgid "Aspect: / *| Speed: ]/[ | Quit: Q "
 msgstr "Aspecto: / *| Veloc: ]/[ | Salir: Q "
 
-#: src/draw-chart.c:2669 src/draw-chart.c:11955 src/draw-chart.c:11966
+#: src/draw-chart.c:2669 src/draw-chart.c:11956 src/draw-chart.c:11967
 msgid "[    MENU    ]"
 msgstr "[    MENÚ    ]"
 
@@ -3481,18 +3481,18 @@ msgstr "Proporción de aspecto: "
 msgid "▶️  Running"
 msgstr "▶️  Rodando"
 
-#: src/draw-chart.c:2704 src/draw-chart.c:11247 src/draw-chart.c:11286
-#: src/draw-chart.c:11307 src/draw-chart.c:11320 src/draw-chart.c:11333
-#: src/draw-chart.c:11347 src/draw-chart.c:11360 src/draw-chart.c:11400
-#: src/draw-chart.c:11413 src/draw-chart.c:11427 src/draw-chart.c:11508
-#: src/draw-chart.c:11525 src/draw-chart.c:11585 src/draw-chart.c:11598
-#: src/draw-chart.c:11609 src/draw-chart.c:11620 src/draw-chart.c:11631
-#: src/draw-chart.c:11642 src/draw-chart.c:11654 src/draw-chart.c:11667
-#: src/draw-chart.c:11680 src/draw-chart.c:11694 src/draw-chart.c:11708
-#: src/draw-chart.c:11722 src/draw-chart.c:11736 src/draw-chart.c:11749
-#: src/draw-chart.c:11762 src/draw-chart.c:11784 src/draw-chart.c:11811
-#: src/draw-chart.c:11823 src/draw-chart.c:11854 src/draw-chart.c:11876
-#: src/draw-chart.c:11949
+#: src/draw-chart.c:2704 src/draw-chart.c:11248 src/draw-chart.c:11287
+#: src/draw-chart.c:11308 src/draw-chart.c:11321 src/draw-chart.c:11334
+#: src/draw-chart.c:11348 src/draw-chart.c:11361 src/draw-chart.c:11401
+#: src/draw-chart.c:11414 src/draw-chart.c:11428 src/draw-chart.c:11509
+#: src/draw-chart.c:11526 src/draw-chart.c:11586 src/draw-chart.c:11599
+#: src/draw-chart.c:11610 src/draw-chart.c:11621 src/draw-chart.c:11632
+#: src/draw-chart.c:11643 src/draw-chart.c:11655 src/draw-chart.c:11668
+#: src/draw-chart.c:11681 src/draw-chart.c:11695 src/draw-chart.c:11709
+#: src/draw-chart.c:11723 src/draw-chart.c:11737 src/draw-chart.c:11750
+#: src/draw-chart.c:11763 src/draw-chart.c:11785 src/draw-chart.c:11812
+#: src/draw-chart.c:11824 src/draw-chart.c:11855 src/draw-chart.c:11877
+#: src/draw-chart.c:11950
 msgid "⏸️  Stopped"
 msgstr "⏸️  En pausa"
 
@@ -3722,11 +3722,11 @@ msgstr "Latitud:"
 msgid "Longitude:"
 msgstr "Longitud:"
 
-#: src/draw-chart.c:4611 src/menu-box.c:926
+#: src/draw-chart.c:4611 src/menu-box.c:928
 msgid "Elevation:"
 msgstr "Altitud:"
 
-#: src/draw-chart.c:4617 src/menu-box.c:873
+#: src/draw-chart.c:4617 src/menu-box.c:875
 msgid "Timezone:"
 msgstr "Zona horaria:"
 
@@ -3859,7 +3859,7 @@ msgstr "Dignidad"
 msgid "Gen/Sect/Quad"
 msgstr "Gen/Sect/Cuad"
 
-#: src/draw-chart.c:4871 src/draw-chart.c:10117
+#: src/draw-chart.c:4871 src/draw-chart.c:10118
 msgid "Orient"
 msgstr "Orient"
 
@@ -4783,313 +4783,313 @@ msgid "Warning: Star catalog (sefstars.txt) not found!"
 msgstr ""
 "Advertencia: ¡No se ha encontrado el catálogo de estrellas (sefstars.txt)!"
 
-#: src/draw-chart.c:9216
+#: src/draw-chart.c:9217
 msgid "Chart under"
 msgstr "Carta bajo"
 
-#: src/draw-chart.c:9216 src/draw-chart.c:9231
+#: src/draw-chart.c:9217 src/draw-chart.c:9232
 msgid "Solar Eclipse"
 msgstr "Eclipse solar"
 
-#: src/draw-chart.c:9216 src/draw-chart.c:9231
+#: src/draw-chart.c:9217 src/draw-chart.c:9232
 msgid "Lunar Eclipse"
 msgstr "Eclipse lunar"
 
-#: src/draw-chart.c:9231
+#: src/draw-chart.c:9232
 msgid "Pre-natal Syzygy was"
 msgstr "Prenatal Syzygy fue"
 
-#: src/draw-chart.c:9708
+#: src/draw-chart.c:9709
 msgid "Dom "
 msgstr "Dom "
 
-#: src/draw-chart.c:9724
+#: src/draw-chart.c:9725
 msgid "Exalt "
 msgstr "Exalt "
 
-#: src/draw-chart.c:9740
+#: src/draw-chart.c:9741
 msgid "Tri "
 msgstr "Tri "
 
-#: src/draw-chart.c:9754
+#: src/draw-chart.c:9755
 msgid "Dec "
 msgstr "Dec "
 
-#: src/draw-chart.c:9768
+#: src/draw-chart.c:9769
 msgid "Term "
 msgstr "Term "
 
-#: src/draw-chart.c:9784
+#: src/draw-chart.c:9785
 msgid "Exile "
 msgstr "Exilio "
 
-#: src/draw-chart.c:9796
+#: src/draw-chart.c:9797
 msgid "Fall "
 msgstr "Caída "
 
-#: src/draw-chart.c:9816
+#: src/draw-chart.c:9817
 msgid "pilgrim "
 msgstr "peregrino "
 
-#: src/draw-chart.c:10121
+#: src/draw-chart.c:10122
 msgid "Occid"
 msgstr "Occid"
 
-#: src/draw-chart.c:10173
+#: src/draw-chart.c:10174
 msgid "Spring"
 msgstr "Primavera"
 
-#: src/draw-chart.c:10173 src/draw-chart.c:10192
+#: src/draw-chart.c:10174 src/draw-chart.c:10193
 msgid "Sanguine"
 msgstr "Sanguíneo"
 
-#: src/draw-chart.c:10176
+#: src/draw-chart.c:10177
 msgid "Summer"
 msgstr "Verano"
 
-#: src/draw-chart.c:10176 src/draw-chart.c:10196
+#: src/draw-chart.c:10177 src/draw-chart.c:10197
 msgid "Choleric"
 msgstr "Colérico"
 
-#: src/draw-chart.c:10179
+#: src/draw-chart.c:10180
 msgid "Autumn"
 msgstr "Otoño"
 
-#: src/draw-chart.c:10179 src/draw-chart.c:10200
+#: src/draw-chart.c:10180 src/draw-chart.c:10201
 msgid "Melancholic"
 msgstr "Melancólico"
 
-#: src/draw-chart.c:10182
+#: src/draw-chart.c:10183
 msgid "Winter"
 msgstr "Invierno"
 
-#: src/draw-chart.c:10182 src/draw-chart.c:10204
+#: src/draw-chart.c:10183 src/draw-chart.c:10205
 msgid "Phlegmatic"
 msgstr "Flemático"
 
-#: src/draw-chart.c:10536
+#: src/draw-chart.c:10537
 msgid "Mundane Part of Fortune"
 msgstr "Parte de la Fortuna Mundana"
 
-#: src/draw-chart.c:10628
+#: src/draw-chart.c:10629
 #, c-format
 msgid "Cusp %d"
 msgstr "Cúspide %d"
 
-#: src/draw-chart.c:11366 src/draw-chart.c:11433 src/draw-chart.c:11829
-#: src/draw-chart.c:11860 src/draw-chart.c:12835 src/draw-chart.c:12850
-#: src/draw-chart.c:12884 src/fixed_stars.c:241 src/fixed_stars.c:430
+#: src/draw-chart.c:11367 src/draw-chart.c:11434 src/draw-chart.c:11830
+#: src/draw-chart.c:11861 src/draw-chart.c:12836 src/draw-chart.c:12851
+#: src/draw-chart.c:12885 src/fixed_stars.c:241 src/fixed_stars.c:430
 msgid "Check if 'sefstars.txt' is inside your ephe folder."
 msgstr "Comprueba si «sefstars.txt» está dentro de tu carpeta «ephe»."
 
-#: src/draw-chart.c:11367 src/draw-chart.c:11434 src/draw-chart.c:11830
-#: src/draw-chart.c:11861 src/draw-chart.c:12836 src/draw-chart.c:12851
-#: src/draw-chart.c:12885 src/fixed_stars.c:242 src/fixed_stars.c:431
+#: src/draw-chart.c:11368 src/draw-chart.c:11435 src/draw-chart.c:11831
+#: src/draw-chart.c:11862 src/draw-chart.c:12837 src/draw-chart.c:12852
+#: src/draw-chart.c:12886 src/fixed_stars.c:242 src/fixed_stars.c:431
 msgid "Fixed Stars catalog not loaded!"
 msgstr "¡No se ha cargado el catálogo de estrellas fijas!"
 
-#: src/draw-chart.c:11555 src/draw-chart.c:13034
+#: src/draw-chart.c:11556 src/draw-chart.c:13035
 msgid "Pre solar return syzygy"
 msgstr "Syzigia pre retorno solar"
 
-#: src/draw-chart.c:11555 src/draw-chart.c:13179
+#: src/draw-chart.c:11556 src/draw-chart.c:13180
 msgid "Pre-Natal Syzygy"
 msgstr "Prenatal Syzigia"
 
-#: src/draw-chart.c:12110 src/draw-chart.c:12150
+#: src/draw-chart.c:12111 src/draw-chart.c:12151
 msgid "01. Chart Data Panel"
 msgstr "01. Panel de datos del gráfico"
 
-#: src/draw-chart.c:12111 src/draw-chart.c:12151
+#: src/draw-chart.c:12112 src/draw-chart.c:12152
 msgid "02. Speculum"
 msgstr "02. Espéculo"
 
-#: src/draw-chart.c:12112 src/draw-chart.c:12152
+#: src/draw-chart.c:12113 src/draw-chart.c:12153
 msgid "03. Dignities & Rulerships"
 msgstr "03. Dignidades y regencias"
 
-#: src/draw-chart.c:12113 src/draw-chart.c:12153
+#: src/draw-chart.c:12114 src/draw-chart.c:12154
 msgid "04. Accidental Dignities"
 msgstr "04. Dignidades accidentales"
 
-#: src/draw-chart.c:12114 src/draw-chart.c:12154
+#: src/draw-chart.c:12115 src/draw-chart.c:12155
 msgid "05. Strength of the Planets"
 msgstr "05. Fuerza de los planetas"
 
-#: src/draw-chart.c:12115 src/draw-chart.c:12155
+#: src/draw-chart.c:12116 src/draw-chart.c:12156
 msgid "06. Planetary Energy Profile"
 msgstr "06. Perfil energético planetario"
 
-#: src/draw-chart.c:12116 src/draw-chart.c:12156
+#: src/draw-chart.c:12117 src/draw-chart.c:12157
 msgid "07. Houses"
 msgstr "07. Casas"
 
-#: src/draw-chart.c:12117 src/draw-chart.c:12157
+#: src/draw-chart.c:12118 src/draw-chart.c:12158
 msgid "08. Aspects"
 msgstr "08. Aspectos"
 
-#: src/draw-chart.c:12118 src/draw-chart.c:12158
+#: src/draw-chart.c:12119 src/draw-chart.c:12159
 msgid "09. Declination Aspects"
 msgstr "09. Aspectos de declinación"
 
-#: src/draw-chart.c:12119 src/draw-chart.c:12159
+#: src/draw-chart.c:12120 src/draw-chart.c:12160
 msgid "10. Aspects by Sign"
 msgstr "10. Aspectos por signo"
 
-#: src/draw-chart.c:12120 src/draw-chart.c:12160
+#: src/draw-chart.c:12121 src/draw-chart.c:12161
 msgid "11. Aspects to Antiscia"
 msgstr "11. Aspectos a los antiscia"
 
-#: src/draw-chart.c:12121 src/draw-chart.c:12161
+#: src/draw-chart.c:12122 src/draw-chart.c:12162
 msgid "12. Aspects to Contrantiscia"
 msgstr "12. Aspectos a Contrantiscia"
 
-#: src/draw-chart.c:12122 src/draw-chart.c:12162
+#: src/draw-chart.c:12123 src/draw-chart.c:12163
 msgid "13. Conjunctions with Fixed Stars"
 msgstr "13. Conjunciones con estrellas fijas"
 
-#: src/draw-chart.c:12123 src/draw-chart.c:12163
+#: src/draw-chart.c:12124 src/draw-chart.c:12164
 msgid "14. Declination Aspects with Fixed Stars"
 msgstr "14. Aspectos de declinación con estrellas fijas"
 
-#: src/draw-chart.c:12124 src/draw-chart.c:12164
+#: src/draw-chart.c:12125 src/draw-chart.c:12165
 msgid "15. Rising, Setting & Culmination Times"
 msgstr "15. Tiempos de Orto, Ocaso y Culminación"
 
-#: src/draw-chart.c:12125 src/draw-chart.c:12165
+#: src/draw-chart.c:12126 src/draw-chart.c:12166
 msgid "16. Hylegiacal & Figuris Almuten"
 msgstr "16. Hylegiacal y Figuris Almuten"
 
-#: src/draw-chart.c:12126
+#: src/draw-chart.c:12127
 msgid "17. Temperament Analysis"
 msgstr "17. Análisis del temperamento"
 
-#: src/draw-chart.c:12127
+#: src/draw-chart.c:12128
 msgid "18. Mind Analysis"
 msgstr "18. Análisis de la mente"
 
-#: src/draw-chart.c:12128
+#: src/draw-chart.c:12129
 msgid "19. Primary Motivation"
 msgstr "19. Motivación principal"
 
-#: src/draw-chart.c:12129
+#: src/draw-chart.c:12130
 msgid "20. Planetary Hours"
 msgstr "20. Horas planetarias"
 
-#: src/draw-chart.c:12130
+#: src/draw-chart.c:12131
 msgid "21. Arabic Parts"
 msgstr "21. Partes árabes"
 
-#: src/draw-chart.c:12131
+#: src/draw-chart.c:12132
 msgid "22. Annual Profections"
 msgstr "22. Profecciones anuales"
 
-#: src/draw-chart.c:12132
+#: src/draw-chart.c:12133
 msgid "23. Firdaria"
 msgstr "23. Firdaria"
 
-#: src/draw-chart.c:12133
+#: src/draw-chart.c:12134
 msgid "24. Vital Chronocrators: Life Givers"
 msgstr "24. Cronocratores vitales: dadores de vida"
 
-#: src/draw-chart.c:12134
+#: src/draw-chart.c:12135
 msgid "25. Vital Threats: The Anareta"
 msgstr "25. Amenazas vitales: la anareta"
 
-#: src/draw-chart.c:12135
+#: src/draw-chart.c:12136
 msgid "26. Primary Directions"
 msgstr "26. Direcciones primarias"
 
-#: src/draw-chart.c:12136
+#: src/draw-chart.c:12137
 msgid "27. Prymary Directions to Arabic Parts"
 msgstr "27. Direcciones primarias a las partes árabes"
 
-#: src/draw-chart.c:12137
+#: src/draw-chart.c:12138
 msgid "28. Solar Revolution"
 msgstr "28. Revolución solar"
 
-#: src/draw-chart.c:12138
+#: src/draw-chart.c:12139
 msgid "29. Fixed Stars Parans"
 msgstr "29. Parans de estrellas fijas"
 
-#: src/draw-chart.c:12139
+#: src/draw-chart.c:12140
 msgid "30. Heliacal Phases & Stars Visibility"
 msgstr "30. Fases helíacas y visibilidad de las estrellas"
 
-#: src/draw-chart.c:12140
+#: src/draw-chart.c:12141
 msgid "31. Activated Fixed Stars & Delineation"
 msgstr "31. Estrellas fijas activadas y delineación"
 
-#: src/draw-chart.c:12141
+#: src/draw-chart.c:12142
 msgid "32. Aspects to House Cusps"
 msgstr "32. Aspectos a las cúspides de las casas"
 
-#: src/draw-chart.c:12142
+#: src/draw-chart.c:12143
 msgid "33. Lunar Mansion"
 msgstr "33. Mansión lunar"
 
-#: src/draw-chart.c:12143
+#: src/draw-chart.c:12144
 msgid "34. Eclipses"
 msgstr "34. Eclipses"
 
-#: src/draw-chart.c:12144
+#: src/draw-chart.c:12145
 msgid "35. Pre-Natal Syzygy Chart"
 msgstr "35. Carta de la Syzigia Prenatal"
 
-#: src/draw-chart.c:12166
+#: src/draw-chart.c:12167
 msgid "17. Planetary Hours"
 msgstr "17. Horas planetarias"
 
-#: src/draw-chart.c:12167
+#: src/draw-chart.c:12168
 msgid "18. Arabic Parts"
 msgstr "18. Partes árabes"
 
-#: src/draw-chart.c:12168
+#: src/draw-chart.c:12169
 msgid "19. Arabic Parts Solar Return Radix Confrontation"
 msgstr "19. Confrontación de partes árabes: natal/revolución solar"
 
-#: src/draw-chart.c:12169
+#: src/draw-chart.c:12170
 msgid "20. Radix Confrontation: Solar Return Integration"
 msgstr "20. Confrontación con la carta natal / revolución solar"
 
-#: src/draw-chart.c:12170
+#: src/draw-chart.c:12171
 msgid "21. Annual Transits & Radical Projections"
 msgstr "21. Tránsitos anuales y proyecciones radicales"
 
-#: src/draw-chart.c:12171
+#: src/draw-chart.c:12172
 msgid "22. Fixed Stars Parans"
 msgstr "22. Parans de estrellas fijas"
 
-#: src/draw-chart.c:12172
+#: src/draw-chart.c:12173
 msgid "23. Heliacal Phases & Stars Visibility"
 msgstr "23. Fases helíacas y visibilidad de las estrellas"
 
-#: src/draw-chart.c:12173
+#: src/draw-chart.c:12174
 msgid "24. Activated Stars On Solar Revolution"
 msgstr "24. Estrellas activadas en la Revolución Solar"
 
-#: src/draw-chart.c:12174
+#: src/draw-chart.c:12175
 msgid "25. Activated Fixed Stars in SR & Delineation"
 msgstr "25. Estrellas fijas activadas en la RS y delineación"
 
-#: src/draw-chart.c:12175
+#: src/draw-chart.c:12176
 msgid "26. Aspects to House Cusps"
 msgstr "26. Aspectos a las cúspides de las casas"
 
-#: src/draw-chart.c:12176
+#: src/draw-chart.c:12177
 msgid "27. Lunar Mansion"
 msgstr "27. Mansión lunar"
 
-#: src/draw-chart.c:12177
+#: src/draw-chart.c:12178
 msgid "28. Eclipses"
 msgstr "28. Eclipses"
 
-#: src/draw-chart.c:12178
+#: src/draw-chart.c:12179
 msgid "29. Pre-Solar Return Syzygy Chart"
 msgstr "29. Carta de Syzigia pre retorno solar"
 
-#: src/draw-chart.c:12258 src/draw-chart.c:12392 src/draw-chart.c:12466
-#: src/draw-chart.c:12602
+#: src/draw-chart.c:12259 src/draw-chart.c:12393 src/draw-chart.c:12467
+#: src/draw-chart.c:12603
 msgid " Select a Module or Action "
 msgstr " Seleccionar un módulo o una acción "
 
@@ -7423,267 +7423,275 @@ msgstr "No se encontraron Mansiones."
 msgid " Press ESC to return | ENTER show details "
 msgstr " Pulsa ESC para volver  | ENTER mostrar detalles "
 
-#: src/menu-box.c:805
+#: src/menu-box.c:807
 msgid "Location not found!"
 msgstr "¡Ubicación no encontrada!"
 
-#: src/menu-box.c:805
+#: src/menu-box.c:807
 msgid "Do you want to search for location again?"
 msgstr "¿Quieres buscar la ubicación de nuevo?"
 
-#: src/menu-box.c:826
+#: src/menu-box.c:828
 msgid "To continue you have to enter the coordinates or restart the operation."
 msgstr ""
 "Para continuar, debes introducir las coordenadas o reiniciar la operación."
 
-#: src/menu-box.c:826
+#: src/menu-box.c:828
 msgid "Do you want to enter the coordinates of the location?"
 msgstr "¿Quieres introducir las coordenadas de la ubicación?"
 
-#: src/menu-box.c:887
+#: src/menu-box.c:889
 msgid "Country not found!"
 msgstr "País no encontrado!"
 
-#: src/menu-box.c:887
+#: src/menu-box.c:889
 msgid "Please, verify the coordinates!"
 msgstr "¡Comprueba las coordenadas!"
 
-#: src/menu-box.c:902 src/menu-box.c:976 src/menu-box.c:996 src/menu-box.c:1055
-#: src/menu-box.c:1074 src/menu-box.c:1136 src/menu-box.c:1153
-#: src/menu-box.c:1170 src/menu-box.c:1210 src/menu-box.c:1231
-#: src/menu-box.c:1292 src/menu-box.c:1313
+#: src/menu-box.c:904 src/menu-box.c:978 src/menu-box.c:998 src/menu-box.c:1057
+#: src/menu-box.c:1076 src/menu-box.c:1138 src/menu-box.c:1155
+#: src/menu-box.c:1172 src/menu-box.c:1212 src/menu-box.c:1233
+#: src/menu-box.c:1294 src/menu-box.c:1315
 msgid "Data have not been changed."
 msgstr "Los datos no se han modificado."
 
-#: src/menu-box.c:912
+#: src/menu-box.c:914
 msgid "Country:"
 msgstr "País:"
 
-#: src/menu-box.c:925
+#: src/menu-box.c:927
 msgid "State:"
 msgstr "Estado:"
 
-#: src/menu-box.c:951 src/menu-box.c:1029 src/menu-box.c:1185
-#: src/menu-box.c:1267
+#: src/menu-box.c:953 src/menu-box.c:1031 src/menu-box.c:1187
+#: src/menu-box.c:1269
 msgid "Select the date again?"
 msgstr "¿Seleccionar la fecha de nuevo?"
 
-#: src/menu-box.c:951 src/menu-box.c:1185
+#: src/menu-box.c:953 src/menu-box.c:1187
 msgid "The chosen year is not a leap year!"
 msgstr "¡El año elegido no es bisiesto!"
 
-#: src/menu-box.c:1029 src/menu-box.c:1267
+#: src/menu-box.c:1031 src/menu-box.c:1269
 msgid "Invalid date! (It was suppressed during calendar transition)"
 msgstr "¡Fecha no válida! (Se suprimió durante la transición del calendario)"
 
-#: src/menu-box.c:1375
+#: src/menu-box.c:1377
 msgid "City could not be saved!"
 msgstr "¡No se pudo guardar la ciudad!"
 
-#: src/menu-box.c:1375 src/menu-box.c:1376 src/menu-box.c:1394
-#: src/menu-box.c:1400
+#: src/menu-box.c:1377 src/menu-box.c:1378 src/menu-box.c:1396
+#: src/menu-box.c:1402
 #, c-format
 msgid "Chart not saved!"
 msgstr "¡La Carta no se ha guardado!"
 
-#: src/menu-box.c:1398
+#: src/menu-box.c:1400
 msgid "Are you sure you want to SAVE the chart"
 msgstr "¿Seguro que quieres GUARDAR la carta"
 
-#: src/menu-box.c:1445
+#: src/menu-box.c:1447
 msgid "Chart not saved! (Prepare error)"
 msgstr "¡La Carta no se ha guardado! (Error de preparación)"
 
-#: src/menu-box.c:1494
+#: src/menu-box.c:1496
 msgid "Chart saved!"
 msgstr "¡Carta guardada!"
 
-#: src/menu-box.c:1495
+#: src/menu-box.c:1497
 msgid "Chart saved successfully!"
 msgstr "¡La Carta se ha guardado correctamente!"
 
-#: src/menu-box.c:1497
+#: src/menu-box.c:1499
 msgid "Chart not saved completely!"
 msgstr "¡La Carta no se ha guardado por completo!"
 
-#: src/menu-box.c:1498
+#: src/menu-box.c:1500
 msgid "Failed saving chart to Disk!"
 msgstr "¡No se ha podido guardar la carta en el disco!"
 
-#: src/menu-box.c:1542 src/menu-box.c:2263
+#: src/menu-box.c:1544 src/menu-box.c:2265
 msgid "No charts available."
 msgstr "No hay cartas disponibles."
 
-#: src/menu-box.c:1624
+#: src/menu-box.c:1626
 msgid " Select Chart to Delete "
 msgstr " Seleccionar carta para eliminar "
 
-#: src/menu-box.c:1762 src/menu-box.c:1840 src/menu-box.c:1979
-#: src/menu-box.c:2348 src/menu-box.c:2488 src/menu-box.c:2566
-#: src/menu-box.c:2705
+#: src/menu-box.c:1764 src/menu-box.c:1842 src/menu-box.c:1981
+#: src/menu-box.c:2350 src/menu-box.c:2490 src/menu-box.c:2568
+#: src/menu-box.c:2707
 msgid " Select Chart to Load "
 msgstr " Seleccionar la carta que se va a cargar "
 
-#: src/menu-box.c:2139
+#: src/menu-box.c:2141
 msgid "No chart deleted!"
 msgstr "¡No se ha eliminado ninguna carta!"
 
-#: src/menu-box.c:2199
+#: src/menu-box.c:2201
 msgid "Error deleting chart."
 msgstr "Error al eliminar la carta."
 
-#: src/menu-box.c:2208
+#: src/menu-box.c:2210
 msgid "Chart deleted successfully."
 msgstr "La carta se ha eliminado correctamente."
 
-#: src/menu-box.c:2928
+#: src/menu-box.c:2930
 msgid "Chart not found!"
 msgstr "No se encontró ninguna carta!"
 
-#: src/menu-box.c:3240
+#: src/menu-box.c:3242
 msgid "Location: "
 msgstr "Ubicación: "
 
-#: src/menu-box.c:3248
+#: src/menu-box.c:3250
 msgid "┃ Date/Time: "
 msgstr "┃ Fecha/hora: "
 
-#: src/menu-box.c:3256
+#: src/menu-box.c:3258
 msgid "┃ Dst: "
 msgstr "┃ HdV: "
 
-#: src/menu-box.c:3260 src/selections.c:9016 src/selections.c:9166
+#: src/menu-box.c:3262 src/selections.c:9016 src/selections.c:9166
 msgid "Yes "
 msgstr "Sí  "
 
-#: src/menu-box.c:3260 src/selections.c:9015 src/selections.c:9169
+#: src/menu-box.c:3262 src/selections.c:9015 src/selections.c:9169
 msgid "No  "
 msgstr "No  "
 
-#: src/menu-box.c:3260 src/selections.c:4802 src/selections.c:9014
+#: src/menu-box.c:3262 src/selections.c:4802 src/selections.c:9014
 msgid "Auto"
 msgstr "Auto"
 
-#: src/menu-box.c:3264
+#: src/menu-box.c:3266
 msgid "┃ Gen: "
 msgstr "┃ Gén: "
 
-#: src/menu-box.c:3477
+#: src/menu-box.c:3479
 #, c-format
 msgid "Here And Now"
 msgstr "Aquí y ahora"
 
-#: src/menu-box.c:3792 src/menu-box.c:3980 src/menu-box.c:4042
-#: src/menu-box.c:4096 src/menu-box.c:4158 src/menu-box.c:4296
+#: src/menu-box.c:3794 src/menu-box.c:3982 src/menu-box.c:4044
+#: src/menu-box.c:4098 src/menu-box.c:4160 src/menu-box.c:4298
 msgid " Q or ESC: return to the main menu "
 msgstr " Q o ESC: volver al menú principal "
 
-#: src/menu-box.c:3898
+#: src/menu-box.c:3900
 msgid "Are you sure you want to OPEN this link?"
 msgstr "¿Seguro que quieres ABRIR este enlace?"
 
-#: src/menu-box.c:4386
+#: src/menu-box.c:4388
 msgid "Help file could not be loaded!"
 msgstr "No se pudo cargar el archivo de ayuda!"
 
-#: src/menu-box.c:4390 src/menu-box.c:4609
+#: src/menu-box.c:4392 src/menu-box.c:4416
+msgid "Showing help file."
+msgstr "Mostrando archivo de ayuda."
+
+#: src/menu-box.c:4399 src/menu-box.c:4623
 msgid "Help"
 msgstr "Ayuda"
 
-#: src/menu-box.c:4408
+#: src/menu-box.c:4416
 msgid "Topics file could not be loaded!"
 msgstr "¡No se ha podido cargar el archivo de temas!"
 
-#: src/menu-box.c:4412 src/menu-box.c:4610
+#: src/menu-box.c:4421
+msgid "Showing topics file."
+msgstr "Mostrando archivo de temas."
+
+#: src/menu-box.c:4428 src/menu-box.c:4624
 msgid "Technical Topics"
 msgstr "Temas técnicos"
 
-#: src/menu-box.c:4423
+#: src/menu-box.c:4437
 msgid "Settings unchanged!"
 msgstr "Configuración sin cambios!"
 
-#: src/menu-box.c:4459
+#: src/menu-box.c:4473
 msgid "Settings updated!"
 msgstr "Ajustes guardados!"
 
-#: src/menu-box.c:4601
+#: src/menu-box.c:4615
 msgid "Quick Chart"
 msgstr "Carta de ahora"
 
-#: src/menu-box.c:4601
+#: src/menu-box.c:4615
 msgid "View the chart for the current moment in the default city."
 msgstr "Ver la carta astral del momento actual en la ciudad predeterminada."
 
-#: src/menu-box.c:4602
+#: src/menu-box.c:4616
 msgid "New Chart"
 msgstr "Nueva carta"
 
-#: src/menu-box.c:4602
+#: src/menu-box.c:4616
 msgid "Set the data to load a new chart."
 msgstr "Establezca los datos para cargar una nueva carta."
 
-#: src/menu-box.c:4603
+#: src/menu-box.c:4617
 msgid "Load Chart"
 msgstr "Cargar una carta"
 
-#: src/menu-box.c:4603
+#: src/menu-box.c:4617
 msgid "Load a previously saved chart."
 msgstr "Cargar una carta guardada anteriormente."
 
-#: src/menu-box.c:4604
+#: src/menu-box.c:4618
 msgid "Save the Chart"
 msgstr "Guardar la carta"
 
-#: src/menu-box.c:4604
+#: src/menu-box.c:4618
 msgid "Save the current chart."
 msgstr "Guardar la carta actual."
 
-#: src/menu-box.c:4605
+#: src/menu-box.c:4619
 msgid "Delete Chart"
 msgstr "Eliminar carta"
 
-#: src/menu-box.c:4605
+#: src/menu-box.c:4619
 msgid "Delete a previously saved chart."
 msgstr "Eliminar una carta guardada anteriormente."
 
-#: src/menu-box.c:4606
+#: src/menu-box.c:4620
 msgid "Display Chart"
 msgstr "Mostrar Carta"
 
-#: src/menu-box.c:4606
+#: src/menu-box.c:4620
 msgid "Display the current chart."
 msgstr "Mostrar la carta actual."
 
-#: src/menu-box.c:4607
+#: src/menu-box.c:4621
 msgid "Change the Default Location"
 msgstr "Cambiar la ubicación predeterminada"
 
-#: src/menu-box.c:4607
+#: src/menu-box.c:4621
 msgid "Select a new city as default for the Quick Chart."
 msgstr ""
 "Selecciona una nueva ciudad como predeterminada para el gráfico rápido."
 
-#: src/menu-box.c:4608
+#: src/menu-box.c:4622
 msgid "Settings"
 msgstr "Configuraciones"
 
-#: src/menu-box.c:4608
+#: src/menu-box.c:4622
 msgid "Modify the default settings."
 msgstr "Modificar la configuración predeterminada."
 
-#: src/menu-box.c:4609
+#: src/menu-box.c:4623
 msgid "See the help window for this application."
 msgstr "Consulta la ventana de ayuda de esta aplicación."
 
-#: src/menu-box.c:4610
+#: src/menu-box.c:4624
 msgid "Some technical topics used in this program."
 msgstr "Algunos temas técnicos utilizados en este programa."
 
-#: src/menu-box.c:4611
+#: src/menu-box.c:4625
 msgid "Exit"
 msgstr "Salir"
 
-#: src/menu-box.c:4611
+#: src/menu-box.c:4625
 msgid "Exit the program."
 msgstr "Salga del programa."
 

@@ -319,7 +319,9 @@ const char *capricorn_[] = {
 };
 
      
-WINDOW *shadow_bar, *bar_win;    
+WINDOW *shadow_bar, *bar_win;
+int msg_start_x = 0;
+int espaco_remanescente = 0;  
      
 
 const char *LOGO[] = {
@@ -3278,9 +3280,9 @@ int menu(MenuOption *options, int n_choices, int *highlight, int *delay) {
         }
         
         // === CÁLCULO DA MENSAGEM COM RETICÊNCIAS ===
-        int msg_start_x = 11 + city_width + 2 + 13 + 2 + 18 + 7 + 5 + 7 + 2 + 2 + 1;
+        msg_start_x = 11 + city_width + 2 + 13 + 2 + 18 + 7 + 5 + 7 + 2 + 2 + 1;
         int limite_borda_direita = bar_width - 1;
-        int espaco_remanescente = limite_borda_direita - msg_start_x;
+        espaco_remanescente = limite_borda_direita - msg_start_x;
 
         if (espaco_remanescente < 0) espaco_remanescente = 0;
 
@@ -4381,14 +4383,22 @@ void show_help_screen() {
     int win_w = (term_w > 71) ? MAX_HELP_LINE_WIDTH + 4 : term_w - 3;
 
     int line = select_topic(path, win_w - 4);
-
+    
     if (line < 0) {
         snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Help file could not be loaded!"));
         return;
     }
     else if (line > 0) {
+        wattron(bar_win, A_BOLD);
+        mvwprintw(bar_win, 1, msg_start_x, "%s%*s", _("Showing help file."), espaco_remanescente - 1 - get_visual_width(_("Showing help file.")), "");
+        wattroff(bar_win, A_BOLD);
+        touchwin(shadow_bar);
+        wnoutrefresh(shadow_bar);
+        touchwin(bar_win);
+        wnoutrefresh(bar_win);
+        doupdate();
+
         show_text_file(filename, _("Help"), line);
-        //snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Help file loaded successfully!"));
     }
 }
 
@@ -4403,15 +4413,23 @@ void show_topics() {
     int win_w = (term_w > 71) ? MAX_HELP_LINE_WIDTH + 4 : term_w - 3;
 
     int line = select_topic(path, win_w - 4);
-
+    
     if (line < 0) {
         snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Topics file could not be loaded!"));
         return;
     }
     else if (line > 0) {
-        show_text_file(filename, _("Technical Topics"), line);
-        //snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Topics file loaded successfully!"));
+        //snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Showing topics file."));
+        wattron(bar_win, A_BOLD);
+        mvwprintw(bar_win, 1, msg_start_x, "%s%*s", _("Showing topics file."), espaco_remanescente - 1 - get_visual_width(_("Showing topics file.")), "");
+        wattroff(bar_win, A_BOLD);
+        touchwin(shadow_bar);
+        wnoutrefresh(shadow_bar);
+        touchwin(bar_win);
+        wnoutrefresh(bar_win);
+        doupdate();
 
+        show_text_file(filename, _("Technical Topics"), line);        
     }
 }
     
