@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 23:38-0300\n"
+"POT-Creation-Date: 2026-12-20 04:38-0300\n"
 "PO-Revision-Date: 2026-12-14 20:45-0300\n"
 "Last-Translator:  <>\n"
 "Language-Team: Spanish\n"
@@ -30,19 +30,19 @@ msgstr "Sol "
 
 #: src/almuten.c:561 src/directions.c:1848 src/draw-chart.c:423
 #: src/draw-chart.c:647 src/draw-chart.c:664 src/draw-chart.c:1689
-#: src/draw-chart.c:7653 src/hyleg.c:338
+#: src/draw-chart.c:7651 src/hyleg.c:338
 msgid "Luna"
 msgstr "Luna"
 
-#: src/almuten.c:561 src/draw-chart.c:1620 src/draw-chart.c:7744
-#: src/draw-chart.c:10821 src/draw-chart.c:10896
+#: src/almuten.c:561 src/draw-chart.c:1620 src/draw-chart.c:7742
+#: src/draw-chart.c:10826 src/draw-chart.c:10901
 msgid "Ascendant"
 msgstr "Ascendente"
 
 #: src/almuten.c:561 src/directions.c:3511 src/directions.c:4589
-#: src/draw-chart.c:456 src/draw-chart.c:1624 src/draw-chart.c:7698
-#: src/draw-chart.c:10552 src/draw-chart.c:10570 src/draw-chart.c:10606
-#: src/draw-chart.c:10678 src/draw-chart.c:10796 src/draw-chart.c:10879
+#: src/draw-chart.c:456 src/draw-chart.c:1624 src/draw-chart.c:7696
+#: src/draw-chart.c:10557 src/draw-chart.c:10575 src/draw-chart.c:10611
+#: src/draw-chart.c:10683 src/draw-chart.c:10801 src/draw-chart.c:10884
 msgid "Part of Fortune"
 msgstr "Parte de la Fortuna"
 
@@ -50,54 +50,54 @@ msgstr "Parte de la Fortuna"
 msgid "Previous Syzygy"
 msgstr "Sizigia anterior"
 
-#: src/almuten.c:592 src/almuten.c:602 src/almuten.c:613 src/eclipse.c:1251
+#: src/almuten.c:599 src/almuten.c:609 src/almuten.c:620 src/eclipse.c:1251
 msgid "Tie"
 msgstr "Empate"
 
-#: src/almuten.c:638 src/draw-chart.c:2653
+#: src/almuten.c:645 src/draw-chart.c:2653
 msgid "Planetary"
 msgstr "Regente"
 
-#: src/almuten.c:638 src/directions.c:3980 src/directions.c:5073
-#: src/draw-chart.c:2653 src/draw-chart.c:6238 src/selections.c:5413
+#: src/almuten.c:645 src/directions.c:3980 src/directions.c:5073
+#: src/draw-chart.c:2653 src/draw-chart.c:6236 src/selections.c:5413
 #: src/selections.c:5742
 msgid "Day"
 msgstr "Día"
 
-#: src/almuten.c:638 src/draw-chart.c:2653 src/draw-chart.c:6238
-#: src/draw-chart.c:6266
+#: src/almuten.c:645 src/draw-chart.c:2653 src/draw-chart.c:6236
+#: src/draw-chart.c:6264
 msgid "Night"
 msgstr "Noche"
 
-#: src/almuten.c:638 src/draw-chart.c:2653 src/draw-chart.c:6238
-#: src/draw-chart.c:6266 src/selections.c:6058
+#: src/almuten.c:645 src/draw-chart.c:2653 src/draw-chart.c:6236
+#: src/draw-chart.c:6264 src/selections.c:6058
 msgid "Hour"
 msgstr "Hora"
 
-#: src/almuten.c:661
+#: src/almuten.c:668
 msgid "ALMUTEN FIGURIS (Lord of the Chart): "
 msgstr "ALMUTEN FIGURIS (regente de la carta): "
 
-#: src/almuten.c:663
+#: src/almuten.c:670
 msgid "(Tie)"
 msgstr "(Empate)"
 
-#: src/almuten.c:704
+#: src/almuten.c:711
 #, c-format
 msgid "Score:  %d"
 msgstr "Puntuación:  %d"
 
-#: src/almuten.c:708 src/draw-chart.c:6275 src/temperament.c:861
+#: src/almuten.c:715 src/draw-chart.c:6273 src/temperament.c:861
 msgid "        Press [i] to Open Interpretation Window"
 msgstr " Pulse [i] abrir la ventana de interpretación"
 
-#: src/almuten.c:709
+#: src/almuten.c:716
 msgid "Press ESC to return to chart - [i] to open interpretation window"
 msgstr ""
 "Presione ESC para volver al mapa - [i] para abrir la ventana de "
 "interpretación"
 
-#: src/almuten.c:778
+#: src/almuten.c:785
 msgid ""
 "The soul seeks the expression of pure individuality, truth, and integrity. "
 "There is an intrinsic calling to become a source of light, clarity, and "
@@ -109,7 +109,7 @@ msgstr ""
 "centralidad para usted y otros.\n"
 "\n"
 
-#: src/almuten.c:782
+#: src/almuten.c:789
 msgid ""
 "The spiritual path is realized through nurturing, cosmic alignment, and a "
 "deep connection to the emotional tides of the world. The soul protects.\n"
@@ -120,7 +120,7 @@ msgstr ""
 "protege.\n"
 "\n"
 
-#: src/almuten.c:785
+#: src/almuten.c:792
 msgid ""
 "Evolution occurs via the intellect, the translation of reality, and the "
 "unraveling of the laws that weave and connect all structural data.\n"
@@ -131,7 +131,7 @@ msgstr ""
 "estructurales.\n"
 "\n"
 
-#: src/almuten.c:788
+#: src/almuten.c:795
 msgid ""
 "The soul seeks beauty, balance, absolute justice, love, and the sacred "
 "reconciliation of opposites. Growth mirrors through deep relationships.\n"
@@ -142,7 +142,7 @@ msgstr ""
 "relaciones profundas.\n"
 "\n"
 
-#: src/almuten.c:791
+#: src/almuten.c:798
 msgid ""
 "The soul refines itself through friction, righteous combat, courage, and "
 "severing stagnant attachments. Vital force demands protection of the weak.\n"
@@ -153,7 +153,7 @@ msgstr ""
 "los débiles.\n"
 "\n"
 
-#: src/almuten.c:794
+#: src/almuten.c:801
 msgid ""
 "The journey is bound to higher consciousness expansion, unwavering faith in "
 "natural law, philosophy, and magnifying the spirit of benevolence.\n"
@@ -164,7 +164,7 @@ msgstr ""
 "de benevolencia.\n"
 "\n"
 
-#: src/almuten.c:797
+#: src/almuten.c:804
 msgid ""
 "The soul elected absolute mastery via self-discipline, heavy responsibility, "
 "the laws of time, hard boundaries, and wisdom etched directly into stone.\n"
@@ -175,7 +175,7 @@ msgstr ""
 "sabiduría grabado directamente en piedra.\n"
 "\n"
 
-#: src/almuten.c:804
+#: src/almuten.c:811
 msgid ""
 "Confers natural nobility, personal magnetism, generosity, and a sharp sense "
 "of destiny or mission. The native leads through dignified actions.\n"
@@ -185,7 +185,7 @@ msgstr ""
 "sentido agudo del destino o la misión. El nativo conduce a acciones dignas.\n"
 "\n"
 
-#: src/almuten.c:807
+#: src/almuten.c:814
 msgid ""
 "Grants extreme empathy, razor-sharp intuition, a bond with ancestry, and a "
 "rich imagination. Highly adept at reading environmental atmospheres.\n"
@@ -196,7 +196,7 @@ msgstr ""
 "ambientes ambientales.\n"
 "\n"
 
-#: src/almuten.c:810
+#: src/almuten.c:817
 msgid ""
 "Brings a brilliant mind, precise adaptability, and an elite talent for the "
 "written or spoken word. An eternal learner and master problem solver.\n"
@@ -207,7 +207,7 @@ msgstr ""
 "solucionador.\n"
 "\n"
 
-#: src/almuten.c:813
+#: src/almuten.c:820
 msgid ""
 "Confers authentic charm, innate diplomacy, refined aesthetic taste, and "
 "magnetic attraction. You attract assets, art, and peace with comfort.\n"
@@ -217,7 +217,7 @@ msgstr ""
 "atracción magnética. Usted atrae activos, arte y paz con comodidad.\n"
 "\n"
 
-#: src/almuten.c:816
+#: src/almuten.c:823
 msgid ""
 "Grants unyielding determination, executive focus, wild independence, and "
 "pioneering drives. The native actively thrives under extreme pressure.\n"
@@ -228,7 +228,7 @@ msgstr ""
 "presión.\n"
 "\n"
 
-#: src/almuten.c:819
+#: src/almuten.c:826
 msgid ""
 "Brings infectious optimism, a broad structural worldview, accidental luck, "
 "and deep ethical codes. Acts as a natural, comforting counselor.\n"
@@ -239,7 +239,7 @@ msgstr ""
 "reconfortante.\n"
 "\n"
 
-#: src/almuten.c:822
+#: src/almuten.c:829
 msgid ""
 "Confers exceptional sobriety, titanic resilience, strategic patience, and "
 "pragmatism. Built to harvest true success and authority in maturity.\n"
@@ -250,7 +250,7 @@ msgstr ""
 "autoridad en la madurez.\n"
 "\n"
 
-#: src/almuten.c:829
+#: src/almuten.c:836
 msgid ""
 "Avoid the trap of excessive pride, egocentrism, vanity, or a neurotic need "
 "for constant external validation and applause.\n"
@@ -262,7 +262,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:832
+#: src/almuten.c:839
 msgid ""
 "Mastering unstable mood swings, hypersensitivity, over-attachment to the "
 "past, and a natural tendency to slide into passive dependency.\n"
@@ -274,7 +274,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:835
+#: src/almuten.c:842
 msgid ""
 "Guarding against nervous system exhaustion, oscillating opinions, "
 "intellectual duplicity, and a tendency to rationalize true emotions.\n"
@@ -287,7 +287,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:838
+#: src/almuten.c:845
 msgid ""
 "Evading superficiality, self-indulgence, a chronic fear of confrontation "
 "(which breeds false diplomacy), and codependency.\n"
@@ -299,7 +299,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:841
+#: src/almuten.c:848
 msgid ""
 "Channelling destructive wrath, chronic impatience, verbal aggression, and "
 "the base impulse to act tyrannically or purely out of self-interest.\n"
@@ -312,7 +312,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:844
+#: src/almuten.c:851
 msgid ""
 "Controlling the slope toward excess (dogmatism, over-spending), naive "
 "optimism that miscalculates physical danger, and intellectual arrogance.\n"
@@ -325,7 +325,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:847
+#: src/almuten.c:854
 msgid ""
 "Avoiding chronic pessimism, paralyzing melancholy, fear of material failure, "
 "mental rigidity, and crushing yourself under unearned guilt.\n"
@@ -337,7 +337,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:855
+#: src/almuten.c:862
 msgid ""
 "Core vitality, purpose, honor, and the paternal figure. The planet that "
 "holds essential rulership over the Sun’s degree reveals how the individual "
@@ -349,7 +349,7 @@ msgstr ""
 "revela cómo el individuo busca reconocimiento, autoridad y una dirección "
 "consciente, así como la cualidad de su fuerza vital fundamental."
 
-#: src/almuten.c:856
+#: src/almuten.c:863
 msgid ""
 "Physical body, nutrition, emotions, habits, and the maternal figure. The "
 "Almuten of the Moon governs the somatic constitution (the humors), emotional "
@@ -361,7 +361,7 @@ msgstr ""
 "la receptividad emocional, la vida doméstica, las fluctuaciones de la "
 "existencia cotidiana y la adaptabilidad al propio entorno."
 
-#: src/almuten.c:857
+#: src/almuten.c:864
 msgid ""
 "Manifest personality, appearance, bodily temperament, and manner of acting. "
 "It is the immediate filter through which the native interacts with the "
@@ -373,7 +373,7 @@ msgstr ""
 "interactúa con el mundo; su Almuten describe la postura de la persona ante "
 "la vida, sus talentos innatos y su estado de salud física fundamental."
 
-#: src/almuten.c:858
+#: src/almuten.c:865
 msgid ""
 "Material prosperity, external circumstances, and bodily assets. While the "
 "Ascendant reveals what the native does, the Almuten of Fortune indicates "
@@ -385,7 +385,7 @@ msgstr ""
 "indica lo que le sucede a la persona en el plano material y financiero, así "
 "como las oportunidades prácticas que le brinda su entorno."
 
-#: src/almuten.c:859
+#: src/almuten.c:866
 msgid ""
 "The root of incarnation, inherited predispositions, and collective/familial "
 "destiny. As it precedes birth, the Almuten of the Syzygy indicates the "
@@ -399,7 +399,7 @@ msgstr ""
 "mundo, su resiliencia constitucional profundamente arraigada y los patrones "
 "subyacentes que configuran el comienzo de la vida."
 
-#: src/almuten.c:877
+#: src/almuten.c:884
 msgid ""
 "Vitality, personal honor, and conscious direction are strongly centralized. "
 "The native possesses natural leadership, dignity, and a clear sense of "
@@ -410,7 +410,7 @@ msgstr ""
 "un claro sentido de propósito; prospera cuando se le otorga autonomía y "
 "reconocimiento."
 
-#: src/almuten.c:878
+#: src/almuten.c:885
 msgid ""
 "Identity and life direction are deeply tied to emotional tides, public "
 "receptivity, and care for others. Vitality fluctuates with the environment, "
@@ -421,7 +421,7 @@ msgstr ""
 "vitalidad fluctúa según el contexto, favoreciendo roles que implican el "
 "cultivo, la adaptabilidad o la vida en comunidad."
 
-#: src/almuten.c:879
+#: src/almuten.c:886
 msgid ""
 "Purpose and authority are expressed through intellect, eloquence, skill, and "
 "continuous study. The native builds recognition by analyzing, communicating, "
@@ -432,7 +432,7 @@ msgstr ""
 "reconocimiento mediante el análisis, la comunicación y la resolución de "
 "problemas complejos."
 
-#: src/almuten.c:880
+#: src/almuten.c:887
 msgid ""
 "Vitality and honor flourish through harmony, artistic sensibility, "
 "diplomacy, and social grace. Success comes by building alliances, "
@@ -442,7 +442,7 @@ msgstr ""
 "artística, la diplomacia y la elegancia social. El éxito se alcanza forjando "
 "alianzas, cultivando la belleza y actuando como conciliador."
 
-#: src/almuten.c:881
+#: src/almuten.c:888
 msgid ""
 "Life force is driven by courage, initiative, and direct action. The native "
 "asserts authority through pioneering effort, resilience in conflict, and the "
@@ -453,7 +453,7 @@ msgstr ""
 "resiliencia ante el conflicto y la capacidad de llevar a cabo tareas "
 "decisivas."
 
-#: src/almuten.c:882
+#: src/almuten.c:889
 msgid ""
 "Purpose is guided by wisdom, ethics, generosity, and broad vision. Honor and "
 "vitality are reinforced through teaching, counseling, or upholding higher "
@@ -463,7 +463,7 @@ msgstr ""
 "amplia. El honor y la vitalidad se ven reforzados mediante la enseñanza, el "
 "asesoramiento o la defensa de principios elevados y la justicia."
 
-#: src/almuten.c:883
+#: src/almuten.c:890
 msgid ""
 "Vitality and authority are forged through discipline, patience, and enduring "
 "responsibility. Recognition arrives steadily over time via mastery, "
@@ -474,7 +474,7 @@ msgstr ""
 "el paso del tiempo, a través del dominio, la estructura y la sabiduría "
 "práctica."
 
-#: src/almuten.c:891
+#: src/almuten.c:898
 msgid ""
 "Emotional life and daily habits seek clarity, dignity, and stable structure. "
 "The native's physical constitution and domestic environment benefit from "
@@ -484,7 +484,7 @@ msgstr ""
 "estructura estable. La constitución física y el entorno doméstico de la "
 "persona se benefician de el orden, la calidez y una autogestión consciente."
 
-#: src/almuten.c:892
+#: src/almuten.c:899
 msgid ""
 "Heightened sensitivity, strong intuition, and deep attachment to home, "
 "family, and ancestry. Emotional rhythms and somatic health are closely "
@@ -494,7 +494,7 @@ msgstr ""
 "hogar, a la familia y a los ancestros. Los ritmos emocionales y la salud "
 "somática están estrechamente vinculados a los ambientes que nos rodean."
 
-#: src/almuten.c:893
+#: src/almuten.c:900
 msgid ""
 "The emotional body is filtered through curiosity, mental agility, and "
 "constant movement. Health and domestic routines improve when the mind stays "
@@ -504,7 +504,7 @@ msgstr ""
 "y el movimiento constante. La salud y las rutinas domésticas mejoran cuando "
 "la mente se mantiene activa y la tensión nerviosa se regula."
 
-#: src/almuten.c:894
+#: src/almuten.c:901
 msgid ""
 "Physical well-being and emotional security thrive on comfort, affection, and "
 "aesthetic harmony. The native seeks peaceful domestic surroundings and "
@@ -514,7 +514,7 @@ msgstr ""
 "el afecto y la armonía estética. La persona busca un entorno doméstico "
 "tranquilo y recupera sus energías mediante una compañía agradable."
 
-#: src/almuten.c:895
+#: src/almuten.c:902
 msgid ""
 "Emotional reactions are immediate, intense, and protective. Physical "
 "constitution is active and fiery, requiring constructive physical outlets to "
@@ -525,7 +525,7 @@ msgstr ""
 "físico constructivas para evitar la agitación o una tensión de carácter "
 "inflamatorio."
 
-#: src/almuten.c:896
+#: src/almuten.c:903
 msgid ""
 "Emotional disposition is generous, resilient, and optimistic. The body and "
 "home life are supported by abundance, faith, and a natural inclination "
@@ -535,7 +535,7 @@ msgstr ""
 "vida en el hogar se ven favorecidos por la abundancia, la fe y una "
 "inclinación natural hacia la hospitalidad y el crecimiento."
 
-#: src/almuten.c:897
+#: src/almuten.c:904
 msgid ""
 "Emotional responses are reserved, cautious, and self-contained. Somatic "
 "constitution favors endurance over speed, benefiting from regular routines, "
@@ -545,7 +545,7 @@ msgstr ""
 "constitución somática favorece la resistencia por encima de la velocidad, "
 "beneficiándose de rutinas regulares, la moderación y una soledad tranquila."
 
-#: src/almuten.c:905
+#: src/almuten.c:912
 msgid ""
 "Projects natural presence, confidence, and nobility in personal demeanor. "
 "The native approaches the world directly, valuing integrity, visibility, and "
@@ -555,7 +555,7 @@ msgstr ""
 "persona aborda el mundo de manera directa, valorando la integridad, la "
 "visibilidad y la autosuficiencia."
 
-#: src/almuten.c:906
+#: src/almuten.c:913
 msgid ""
 "Presents an adaptable, receptive, and observant demeanor. First impressions "
 "reflect empathy and approachability, with physical energy responding closely "
@@ -565,7 +565,7 @@ msgstr ""
 "impresiones reflejan empatía y accesibilidad, con una energía física que "
 "responde de manera directa a los cambios en el entorno."
 
-#: src/almuten.c:907
+#: src/almuten.c:914
 msgid ""
 "Characterized by alertness, versatility, and verbal or manual dexterity. The "
 "native interacts with the world primarily through inquiry, wit, and swift "
@@ -575,7 +575,7 @@ msgstr ""
 "sea verbal o manual. El individuo interactúa con el mundo principalmente a "
 "través de la indagación, el ingenio y una rápida adaptación."
 
-#: src/almuten.c:908
+#: src/almuten.c:915
 msgid ""
 "Conveys charm, poise, and natural diplomacy. Personal style favors balance "
 "and refinement, attracting cooperation and smoothing friction in immediate "
@@ -585,7 +585,7 @@ msgstr ""
 "favorece el equilibrio y el refinamiento, lo que propicia la cooperación y "
 "suaviza las fricciones en los encuentros inmediatos."
 
-#: src/almuten.c:909
+#: src/almuten.c:916
 msgid ""
 "Projects determination, boldness, and physical vigor. The native meets life "
 "head-on with competitive drive, frankness, and readiness to take the "
@@ -595,7 +595,7 @@ msgstr ""
 "frente, con espíritu competitivo, franqueza y disposición para tomar la "
 "iniciativa."
 
-#: src/almuten.c:910
+#: src/almuten.c:917
 msgid ""
 "Emanates warmth, benevolence, and broad-mindedness. Personal demeanor "
 "inspires trust and optimism, naturally stepping into a guiding or protective "
@@ -605,7 +605,7 @@ msgstr ""
 "inspira confianza y optimismo, asumiendo de manera natural un papel de guía "
 "o de protector."
 
-#: src/almuten.c:911
+#: src/almuten.c:918
 msgid ""
 "Presents a serious, composed, and strategic demeanor. The native acts with "
 "prudence, self-control, and long-term focus, gaining strength and stature "
@@ -615,7 +615,7 @@ msgstr ""
 "prudencia, autocontrol y una visión a largo plazo, ganando fuerza y ​​"
 "envergadura con el paso de los años."
 
-#: src/almuten.c:919
+#: src/almuten.c:926
 msgid ""
 "Material prosperity and favorable circumstances arise through leadership, "
 "reputation, and visible achievements. Financial stability grows when the "
@@ -625,7 +625,7 @@ msgstr ""
 "liderazgo, la reputación y los logros visibles. La estabilidad financiera "
 "aumenta cuando la persona ocupa cargos de confianza o autoridad."
 
-#: src/almuten.c:920
+#: src/almuten.c:927
 msgid ""
 "Material resources flow through public fluctuations, commerce, real estate, "
 "or caregiving activities. Prosperity depends on adaptability and timing with "
@@ -636,7 +636,7 @@ msgstr ""
 "prosperidad depende de la capacidad de adaptación y de saber actuar en el "
 "momento oportuno ante las cambiantes condiciones externas."
 
-#: src/almuten.c:921
+#: src/almuten.c:928
 msgid ""
 "Financial gain and practical opportunities stem from intellectual skills, "
 "trade, writing, calculation, or negotiation. Versatility and information are "
@@ -646,7 +646,7 @@ msgstr ""
 "habilidades intelectuales, el comercio, la escritura, el cálculo o la "
 "negociación. La versatilidad y la información son los activos principales."
 
-#: src/almuten.c:922
+#: src/almuten.c:929
 msgid ""
 "Material fortune is favored by artistic pursuits, partnerships, hospitality, "
 "and social connections. Resources tend to arrive smoothly through "
@@ -657,7 +657,7 @@ msgstr ""
 "tienden a llegar de manera fluida a través de la cooperación y de propuestas "
 "refinadas."
 
-#: src/almuten.c:923
+#: src/almuten.c:930
 msgid ""
 "Prosperity is won through enterprise, technical exertion, risk-taking, and "
 "decisive action. Material gains require active effort and flourish in "
@@ -667,7 +667,7 @@ msgstr ""
 "asunción de riesgos y la acción decisiva. Los logros materiales requieren un "
 "esfuerzo activo y prosperan en emprendimientos competitivos o pioneros."
 
-#: src/almuten.c:924
+#: src/almuten.c:931
 msgid ""
 "Material circumstances are supported by expansion, patronage, legal or "
 "educational affairs, and sound judgment. Fortune tends to multiply through "
@@ -677,7 +677,7 @@ msgstr ""
 "mecenazgo, los asuntos legales o educativos, y un buen criterio. La fortuna "
 "tiende a multiplicarse mediante la generosidad y un proceder ético."
 
-#: src/almuten.c:925
+#: src/almuten.c:932
 msgid ""
 "Wealth and material security are built slowly through persistence, land, "
 "architecture, administration, or long-term investments. Prudence protects "
@@ -687,7 +687,7 @@ msgstr ""
 "perseverancia, la tierra, la arquitectura, la administración o las "
 "inversiones a largo plazo. La prudencia protege frente a pérdidas repentinas."
 
-#: src/almuten.c:933
+#: src/almuten.c:940
 msgid ""
 "Foundational vitality is anchored in clarity of spirit, pride, and ancestral "
 "honor. The native enters life with a strong core drive to establish identity "
@@ -697,7 +697,7 @@ msgstr ""
 "el honor ancestral. El individuo llega a la vida con un impulso central "
 "intenso por establecer su identidad y destacar."
 
-#: src/almuten.c:934
+#: src/almuten.c:941
 msgid ""
 "Deep-seated constitutional sensitivity and strong inherited memory. "
 "Background circumstances in early life revolve around family bonds, "
@@ -708,7 +708,7 @@ msgstr ""
 "giran en torno a los vínculos familiares, la capacidad de adaptación y la "
 "resiliencia emocional."
 
-#: src/almuten.c:935
+#: src/almuten.c:942
 msgid ""
 "Inherited predispositions emphasize mental acuity, adaptability, and "
 "communication. The native's foundational pattern is oriented toward "
@@ -718,7 +718,7 @@ msgstr ""
 "adaptabilidad y la comunicación. El patrón fundamental de la persona está "
 "orientado hacia el aprendizaje, el intercambio y la observación."
 
-#: src/almuten.c:936
+#: src/almuten.c:943
 msgid ""
 "Underlying life patterns favor reconciliation, sociability, and appreciation "
 "of harmony. Early environmental conditioning emphasizes relationships, "
@@ -728,7 +728,7 @@ msgstr ""
 "sociabilidad y el aprecio por la armonía. El condicionamiento ambiental "
 "temprano pone el énfasis en las relaciones, el gusto y el apoyo mutuo."
 
-#: src/almuten.c:937
+#: src/almuten.c:944
 msgid ""
 "Constitutional roots carry strong survival instinct, vigor, and readiness to "
 "overcome obstacles. Early life patterns forge courage, independence, and "
@@ -739,7 +739,7 @@ msgstr ""
 "etapas de la vida forjan valentía, independencia y resistencia ante la "
 "adversidad."
 
-#: src/almuten.c:938
+#: src/almuten.c:945
 msgid ""
 "Foundational background is marked by protective providence, moral "
 "orientation, and a drive for meaning. Inherited patterns support growth, "
@@ -749,7 +749,7 @@ msgstr ""
 "orientación moral y una búsqueda de sentido. Los patrones heredados "
 "favorecen el crecimiento, el aprendizaje y una fe constructiva."
 
-#: src/almuten.c:939
+#: src/almuten.c:946
 msgid ""
 "Deep constitutional endurance paired with early lessons in duty, patience, "
 "and self-reliance. Background patterns build lasting resilience and mastery "
@@ -759,20 +759,20 @@ msgstr ""
 "el deber, la paciencia y la autosuficiencia. Estos patrones de base forjan "
 "una resiliencia duradera y el dominio sobre las limitaciones materiales."
 
-#: src/almuten.c:971
+#: src/almuten.c:978
 msgid " Almuten Figuris Spiritual Guide "
 msgstr " Almuten Figuras Guía Espiritual "
 
-#: src/almuten.c:993 src/almuten.c:1630 src/fixed_stars.c:1952
+#: src/almuten.c:1000 src/almuten.c:1637 src/fixed_stars.c:1952
 #: src/solar_return.c:564 src/solar_return.c:1504
 msgid " [↓↑|JK: Scroll | Q|ESC: Return to Chart] "
 msgstr " [↓↑|JK: Desplazarse | Q|ESC: Volver al mapa] "
 
-#: src/almuten.c:1015
+#: src/almuten.c:1022
 msgid " THE LORD OF THE CHART (ALMUTEN FIGURIS) \n"
 msgstr " EL SEÑOR DE LA CARTA (ALMUTEN FIGURIS)\n"
 
-#: src/almuten.c:1021
+#: src/almuten.c:1028
 #, c-format
 msgid ""
 "The Almuten Figuris acts as the supreme ruler of your natal chart, "
@@ -787,7 +787,7 @@ msgstr ""
 "talentos latentes y el camino hacia el dominio interior.\n"
 "\n"
 
-#: src/almuten.c:1031 src/solar_return.c:608
+#: src/almuten.c:1038 src/solar_return.c:608
 msgid ""
 "CO-REGENCY DETECTED: Spiritual Conjunction\n"
 "\n"
@@ -795,7 +795,7 @@ msgstr ""
 "CO-REGENCIA DETECTADA: Conjunción espiritual\n"
 "\n"
 
-#: src/almuten.c:1036 src/solar_return.c:613
+#: src/almuten.c:1043 src/solar_return.c:613
 #, c-format
 msgid ""
 "Your chart presents a rare cosmic occurrence: a shared throne. Multiple "
@@ -808,41 +808,41 @@ msgstr ""
 "que integren ambas corrientes de conciencia para alcanzar su destino.\n"
 "\n"
 
-#: src/almuten.c:1054
+#: src/almuten.c:1061
 msgid "ARCHETYPAL RULER"
 msgstr "SEÑOR ARQUETÍPICO"
 
-#: src/almuten.c:1057 src/almuten.c:1106 src/almuten.c:1138 src/almuten.c:1731
-#: src/almuten.c:1763
+#: src/almuten.c:1064 src/almuten.c:1113 src/almuten.c:1145 src/almuten.c:1738
+#: src/almuten.c:1773
 msgid "(THE SUN - ☉ )\n"
 msgstr "(EL SOL - ☉ )\n"
 
-#: src/almuten.c:1058 src/almuten.c:1107 src/almuten.c:1139 src/almuten.c:1732
-#: src/almuten.c:1764
+#: src/almuten.c:1065 src/almuten.c:1114 src/almuten.c:1146 src/almuten.c:1739
+#: src/almuten.c:1774
 msgid "(THE MOON - ☾ )\n"
 msgstr "(LA LUNA - ☾ )\n"
 
-#: src/almuten.c:1059 src/almuten.c:1140 src/almuten.c:1765
+#: src/almuten.c:1066 src/almuten.c:1147 src/almuten.c:1775
 msgid "(MERCURY - ☿ )\n"
 msgstr "(MERCURIO - ☿ )\n"
 
-#: src/almuten.c:1060 src/almuten.c:1141 src/almuten.c:1766
+#: src/almuten.c:1067 src/almuten.c:1148 src/almuten.c:1776
 msgid "(VENUS - ♀ )\n"
 msgstr "(VENUS - ♀ )\n"
 
-#: src/almuten.c:1061 src/almuten.c:1142 src/almuten.c:1767
+#: src/almuten.c:1068 src/almuten.c:1149 src/almuten.c:1777
 msgid "(MARS - ♂ )\n"
 msgstr "(MARTE - ♂ )\n"
 
-#: src/almuten.c:1062 src/almuten.c:1143 src/almuten.c:1768
+#: src/almuten.c:1069 src/almuten.c:1150 src/almuten.c:1778
 msgid "(JUPITER - ♃ )\n"
 msgstr "(JÚPITER - ♃ )\n"
 
-#: src/almuten.c:1063 src/almuten.c:1144 src/almuten.c:1769
+#: src/almuten.c:1070 src/almuten.c:1151 src/almuten.c:1779
 msgid "(SATURN - ♄ )\n"
 msgstr "(SATURNO - ♄ )\n"
 
-#: src/almuten.c:1071
+#: src/almuten.c:1078
 msgid ""
 "Spiritual Essence:\n"
 "\n"
@@ -850,7 +850,7 @@ msgstr ""
 "Esencia espiritual:\n"
 "\n"
 
-#: src/almuten.c:1078
+#: src/almuten.c:1085
 msgid ""
 "Character Impact:\n"
 "\n"
@@ -858,7 +858,7 @@ msgstr ""
 "Impacto del carácter:\n"
 "\n"
 
-#: src/almuten.c:1085
+#: src/almuten.c:1092
 msgid ""
 "Evolutionary Hurdles:\n"
 "\n"
@@ -866,36 +866,36 @@ msgstr ""
 "Obstáculos evolutivos:\n"
 "\n"
 
-#: src/almuten.c:1098
+#: src/almuten.c:1105
 msgid " THE ALMUTEN OF HYLEGIACAL POINTS \n"
 msgstr " EL ALMUTÉN DE LOS PUNTOS HYLEGÍACOS \n"
 
-#: src/almuten.c:1108 src/almuten.c:1733
+#: src/almuten.c:1115 src/almuten.c:1740
 msgid "(THE ASCENDANT - AC )\n"
 msgstr "(EL ASCENDENTE - AC )\n"
 
-#: src/almuten.c:1109 src/almuten.c:1734
+#: src/almuten.c:1116 src/almuten.c:1741
 msgid "(THE PART OF FORTUNE - 🝴 )\n"
 msgstr "(LA PARTE DE LA FORTUNA - 🝴)\n"
 
-#: src/almuten.c:1110 src/almuten.c:1735
+#: src/almuten.c:1117 src/almuten.c:1742
 msgid "(THE PRENATAL SYZYGY - SAN )\n"
 msgstr "(LA SIZIGIA PRE-NATAL - SAN)\n"
 
-#: src/almuten.c:1118 src/almuten.c:1743
+#: src/almuten.c:1125 src/almuten.c:1753
 msgid "Meaning:\n"
 msgstr "Significado:\n"
 
-#: src/almuten.c:1135 src/almuten.c:1760
+#: src/almuten.c:1142 src/almuten.c:1770
 msgid "RULER OF THE POINT"
 msgstr "REGENTE DEL PUNTO"
 
-#: src/almuten.c:1168
+#: src/almuten.c:1175
 msgid "  [NARRATIVE END] - Press 'Q' or ESC to return to the Almuten panel.\n"
 msgstr ""
 " [FIN DE LA NARRACIÓN] - Pulsa «Q» o ESC para volver al panel de Almuten.\n"
 
-#: src/almuten.c:1417
+#: src/almuten.c:1424
 msgid ""
 "This is a year of high visibility, core awakening, and personal sovereignty. "
 "Circumstances will push you to step into the center stage of your own life, "
@@ -908,7 +908,7 @@ msgstr ""
 "profesional.\n"
 "\n"
 
-#: src/almuten.c:1421
+#: src/almuten.c:1428
 msgid ""
 "A highly personal, internal, and emotional 12-month chapter. The focus "
 "shifts entirely toward foundations, family, domestic stability, and inner "
@@ -920,7 +920,7 @@ msgstr ""
 "doméstica y la seguridad interior.\n"
 "\n"
 
-#: src/almuten.c:1424
+#: src/almuten.c:1431
 msgid ""
 "A year driven by intense mental activity, intellectual output, and "
 "networking. Your analytical skills and communication channels will be highly "
@@ -932,7 +932,7 @@ msgstr ""
 "altamente acelerados.\n"
 "\n"
 
-#: src/almuten.c:1427
+#: src/almuten.c:1434
 msgid ""
 "A year designated for harmonic consolidation, financial focus, and "
 "relationship evaluations. The core theme is finding value, alignment, and "
@@ -944,7 +944,7 @@ msgstr ""
 "paz social.\n"
 "\n"
 
-#: src/almuten.c:1430
+#: src/almuten.c:1437
 msgid ""
 "A dynamic, highly friction-based, and action-heavy period. This year demands "
 "intense physical courage, independent initiatives, and cutting away dead "
@@ -956,7 +956,7 @@ msgstr ""
 "peso muerto.\n"
 "\n"
 
-#: src/almuten.c:1433
+#: src/almuten.c:1440
 msgid ""
 "The year of expansion, philosophical growth, and providential opportunities. "
 "A benevolent energy wraps around your efforts, granting a protective "
@@ -968,7 +968,7 @@ msgstr ""
 "protector.\n"
 "\n"
 
-#: src/almuten.c:1436
+#: src/almuten.c:1443
 msgid ""
 "A sobering year of evaluation, heavy duty, consolidation, and setting "
 "limits. Time demands that you build structure and account for real-world "
@@ -980,7 +980,7 @@ msgstr ""
 "responsabilidades del mundo real.\n"
 "\n"
 
-#: src/almuten.c:1443
+#: src/almuten.c:1450
 msgid ""
 "Expect opportunities for career promotion, leadership roles, and a surge in "
 "vital energy. Important encounters with authoritative figures are highly "
@@ -992,7 +992,7 @@ msgstr ""
 "autorizadas son muy probables.\n"
 "\n"
 
-#: src/almuten.c:1446
+#: src/almuten.c:1453
 msgid ""
 "Strong indicators of real estate adjustments, changes in the household or "
 "family dynamics, and events that will test and restructure your emotional "
@@ -1004,7 +1004,7 @@ msgstr ""
 "emocional.\n"
 "\n"
 
-#: src/almuten.c:1449
+#: src/almuten.c:1456
 msgid ""
 "Excellent periods for signing contracts, negotiating business deals, "
 "academic pursuits, writing, and multiple short-distance travels or "
@@ -1016,7 +1016,7 @@ msgstr ""
 "movimientos estructurales.\n"
 "\n"
 
-#: src/almuten.c:1452
+#: src/almuten.c:1459
 msgid ""
 "Favorable timelines for artistic endeavors, income enhancement, entering "
 "strategic alliances, and experiencing a profound growth in your active "
@@ -1028,7 +1028,7 @@ msgstr ""
 "crecimiento profundo en su vida romántica activa.\n"
 "\n"
 
-#: src/almuten.c:1455
+#: src/almuten.c:1462
 msgid ""
 "Overcoming major obstacles through raw effort, launch of independent "
 "enterprises, but also a strong indicator of physical expenditures and "
@@ -1040,7 +1040,7 @@ msgstr ""
 "los gastos físicos y los enfrentamientos competitivos.\n"
 "\n"
 
-#: src/almuten.c:1458
+#: src/almuten.c:1465
 msgid ""
 "Financial expansion, legal resolutions rolling in your favor, publishing "
 "success, and meaningful long-distance journeys that broaden your entire "
@@ -1052,7 +1052,7 @@ msgstr ""
 "cosmovisión existencial.\n"
 "\n"
 
-#: src/almuten.c:1461
+#: src/almuten.c:1468
 msgid ""
 "Hard, grinding work that yields long-term security, settling deep debts, "
 "dealing with administrative inheritances, and professional solidifications "
@@ -1064,7 +1064,7 @@ msgstr ""
 "profesionales bajo presión.\n"
 "\n"
 
-#: src/almuten.c:1468
+#: src/almuten.c:1475
 msgid ""
 "Guard heavily against egotism, prideful power struggles, and burning out due "
 "to a neurotic need for constant public approval and validation.\n"
@@ -1077,7 +1077,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:1471
+#: src/almuten.c:1478
 msgid ""
 "Beware of volatile mood swings, hypersensitivity to external criticism, and "
 "the tendency to retreat into defensive, nostalgic isolation when friction "
@@ -1091,7 +1091,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:1474
+#: src/almuten.c:1481
 msgid ""
 "High risk of nervous system exhaustion, acute mental anxiety, split focus, "
 "and the danger of over-rationalizing critical decisions that require "
@@ -1105,7 +1105,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:1477
+#: src/almuten.c:1484
 msgid ""
 "Watch out for financial extravagance, lazy self-indulgence, and avoiding "
 "necessary confrontations out of a codependent desire to keep up superficial "
@@ -1119,7 +1119,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:1480
+#: src/almuten.c:1487
 msgid ""
 "Prone to acute accidents due to rash haste, explosive outbursts of anger, "
 "unnecessary litigations, and burnouts caused by operating in perpetual "
@@ -1133,7 +1133,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:1483
+#: src/almuten.c:1490
 msgid ""
 "Severe risk of over-expansion and arrogance. Blind, naive optimism that "
 "ignores material safety nets, leading to over-leveraging and ideological "
@@ -1147,7 +1147,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:1486
+#: src/almuten.c:1493
 msgid ""
 "Prone to chronic fatigue, paralyzing fear of failure, bouts of deep "
 "melancholy, and feeling crushed under structural delays or burdens that are "
@@ -1161,291 +1161,391 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/almuten.c:1495
+#: src/almuten.c:1502
 msgid "Central focus, visibility and vitality in the year."
-msgstr ""
+msgstr "Enfoque central, visibilidad y vitalidad a lo largo del año."
 
-#: src/almuten.c:1496
+#: src/almuten.c:1503
 msgid "Routine, Physical Health, Emotions, and Home Throughout the Year."
-msgstr ""
+msgstr "Rutina, salud física, emociones y hogar a lo largo del año."
 
-#: src/almuten.c:1497
+#: src/almuten.c:1504
 msgid "Stance, Initiatives, and Primary Health Care."
-msgstr ""
+msgstr "Postura, iniciativas y atención primaria de salud."
 
-#: src/almuten.c:1498
+#: src/almuten.c:1505
 msgid "Finances and External Circumstances."
-msgstr ""
+msgstr "Finanzas y circunstancias externas."
 
-#: src/almuten.c:1499
-msgid "Background Climate and Baseline Conditions for the Year."
-msgstr ""
+#: src/almuten.c:1506
+msgid "Underlying Tone and Foundational Conditions of the Solar Year."
+msgstr "Clima de Fondo y Condiciones de Base del Año."
 
-#: src/almuten.c:1516
+#: src/almuten.c:1523
 msgid ""
 "This solar year emphasizes personal visibility, leadership, and clear "
 "conscious direction. Opportunities arise to step forward, assume authority, "
 "and strengthen overall vitality."
 msgstr ""
+"Este año solar pone el énfasis en la visibilidad personal, el liderazgo y "
+"una dirección clara y consciente. Surgen oportunidades para dar un paso al "
+"frente, asumir la autoridad y fortalecer la vitalidad general."
 
-#: src/almuten.c:1517
+#: src/almuten.c:1524
 msgid ""
 "Annual goals and public standing are closely tied to shifting circumstances, "
 "public reception, and family or community matters. Adaptability is key to "
 "maintaining momentum this year."
 msgstr ""
+"Los objetivos anuales y la posición pública están estrechamente vinculados a "
+"circunstancias cambiantes, a la percepción pública y a asuntos familiares o "
+"comunitarios. La capacidad de adaptación es clave para mantener el impulso "
+"este año»."
 
-#: src/almuten.c:1518
+#: src/almuten.c:1525
 msgid ""
 "The year's central focus revolves around study, communication, planning, and "
 "technical skill. Recognition comes through mental agility, writing, "
 "negotiation, or solving practical problems."
 msgstr ""
+"El eje central del año gira en torno al estudio, la comunicación, la "
+"planificación y las habilidades técnicas. El reconocimiento llega a través "
+"de la agilidad mental, la escritura, la negociación o la resolución de "
+"problemas prácticos."
 
-#: src/almuten.c:1519
+#: src/almuten.c:1526
 msgid ""
 "Harmony, diplomacy, and social or artistic pursuits take center stage this "
 "year. Personal objectives advance smoothly through cooperation, alliances, "
 "and cultivating goodwill."
 msgstr ""
+"La armonía, la diplomacia y las actividades sociales o artísticas ocupan un "
+"lugar central este año. Los objetivos personales avanzan sin contratiempos "
+"gracias a la cooperación, las alianzas y el fomento de la buena voluntad."
 
-#: src/almuten.c:1520
+#: src/almuten.c:1527
 msgid ""
 "A dynamic and demanding year calling for courage, decisive initiative, and "
 "direct effort. Vitality is channeled into overcoming obstacles, launching "
 "new ventures, or defending priorities."
 msgstr ""
+"Un año dinámico y exigente que requiere valentía, una iniciativa decidida y "
+"un esfuerzo directo. La vitalidad se canaliza hacia la superación de "
+"obstáculos, el lanzamiento de nuevos proyectos o la defensa de las "
+"prioridades."
 
-#: src/almuten.c:1521
+#: src/almuten.c:1528
 msgid ""
 "The year favors expansion, ethical leadership, teaching, or long-range "
 "vision. Personal standing is elevated through generosity, sound counsel, and "
 "broadening horizons."
 msgstr ""
+"El año favorece la expansión, el liderazgo ético, la enseñanza o la visión a "
+"largo plazo. La posición personal se eleva mediante la generosidad, el buen "
+"consejo y la ampliación de horizontes."
 
-#: src/almuten.c:1522
+#: src/almuten.c:1529
 msgid ""
 "This year calls for sobriety, structural discipline, and patient "
 "consolidation. Authority and vitality are strengthened by fulfilling "
 "responsibilities and building lasting foundations."
 msgstr ""
+"Este año exige sobriedad, disciplina estructural y una consolidación "
+"paciente. La autoridad y la vitalidad se fortalecen mediante el cumplimiento "
+"de las responsabilidades y la construcción de bases duraderas."
 
-#: src/almuten.c:1530
+#: src/almuten.c:1537
 msgid ""
 "Daily routines and domestic life seek greater order, clarity, and autonomy "
 "this year. Physical well-being improves through structured habits and "
 "conscious self-care."
 msgstr ""
+"Las rutinas diarias y la vida doméstica buscan un mayor orden, claridad y "
+"autonomía este año. El bienestar físico mejora mediante hábitos "
+"estructurados y un autocuidado consciente»."
 
-#: src/almuten.c:1531
+#: src/almuten.c:1538
 msgid ""
 "Heightened emotional sensitivity and significant developments involving "
 "home, family, or living arrangements. Physical energy fluctuates with the "
 "immediate environment, favoring rest and nourishment."
 msgstr ""
+"Una mayor sensibilidad emocional y cambios significativos relacionados con "
+"el hogar, la familia o las condiciones de vida. La energía física fluctúa en "
+"función del entorno inmediato, lo que favorece el descanso y la alimentación."
 
-#: src/almuten.c:1532
+#: src/almuten.c:1539
 msgid ""
 "A busy, changeable year for daily habits, short travels, and domestic "
 "communication. Regulating nervous tension and keeping the mind "
 "constructively occupied supports physical balance."
 msgstr ""
+"Un año ajetreado y cambiante en lo que respecta a los hábitos cotidianos, "
+"los viajes cortos y la comunicación en el ámbito doméstico. Regular la "
+"tensión nerviosa y mantener la mente ocupada de manera constructiva favorece "
+"el equilibrio físico."
 
-#: src/almuten.c:1533
+#: src/almuten.c:1540
 msgid ""
 "Domestic life and emotional well-being are blessed with comfort, affection, "
 "and pleasant social gatherings. A favorable year for beautifying the home "
 "and restoring physical harmony."
 msgstr ""
+"La vida doméstica y el bienestar emocional se ven favorecidos por el "
+"confort, el afecto y los encuentros sociales agradables. Es un año propicio "
+"para embellecer el hogar y recuperar la armonía física."
 
-#: src/almuten.c:1534
+#: src/almuten.c:1541
 msgid ""
 "Domestic routines and emotional reactions carry extra heat and urgency this "
 "year. Constructive physical activity helps release tension and prevents "
 "inflammatory strain or household friction."
 msgstr ""
+"Las rutinas domésticas y las reacciones emocionales conllevan una mayor "
+"intensidad y urgencia este año. La actividad física constructiva ayuda a "
+"liberar tensiones y previene el desgaste provocado por la tensión o los "
+"roces en el hogar."
 
-#: src/almuten.c:1535
+#: src/almuten.c:1542
 msgid ""
 "A supportive year for home life, family growth, and emotional optimism. "
 "Physical resilience is bolstered by abundance, hospitality, and a positive "
 "outlook."
 msgstr ""
+"Un año propicio para la vida en el hogar, el crecimiento familiar y el "
+"optimismo emocional. La resiliencia física se ve reforzada por la "
+"abundancia, la hospitalidad y una perspectiva positiva."
 
-#: src/almuten.c:1536
+#: src/almuten.c:1543
 msgid ""
 "Emotional life and daily routines trend toward quietness, moderation, and "
 "self-containment. Physical stamina benefits from steady discipline, proper "
 "rest, and simplifying commitments."
 msgstr ""
+"La vida emocional y las rutinas diarias tienden hacia la tranquilidad, la "
+"moderación y la contención. La resistencia física se beneficia de una "
+"disciplina constante, un descanso adecuado y la simplificación de los "
+"compromisos."
 
-#: src/almuten.c:1544
+#: src/almuten.c:1551
 msgid ""
 "You approach this year with heightened confidence, visibility, and desire "
 "for self-expression. Personal initiatives carry natural authority and draw "
 "attention."
 msgstr ""
+"Afrontas este año con una mayor confianza, visibilidad y deseo de "
+"autoexpresión. Tus iniciativas personales conllevan una autoridad natural y "
+"atraen la atención."
 
-#: src/almuten.c:1545
+#: src/almuten.c:1552
 msgid ""
 "Your posture this year is receptive, observant, and responsive to changing "
 "conditions. Success comes from reading the environment accurately rather "
 "than forcing outcomes."
 msgstr ""
+"Tu postura este año es receptiva, observante y receptiva ante las "
+"condiciones cambiantes. El éxito proviene de interpretar el entorno con "
+"precisión, en lugar de forzar los resultados."
 
-#: src/almuten.c:1546
+#: src/almuten.c:1553
 msgid ""
 "Curiosity, versatility, and swift communication define your approach over "
 "the next twelve months. A strong year for learning, networking, and handling "
 "multiple tasks."
 msgstr ""
+"La curiosidad, la versatilidad y la comunicación ágil definen tu enfoque "
+"durante los próximos doce meses. Será un año propicio para el aprendizaje, "
+"el establecimiento de contactos y la gestión de múltiples tareas."
 
-#: src/almuten.c:1547
+#: src/almuten.c:1554
 msgid ""
 "Charm, tact, and aesthetic sensibility guide your interactions this year. "
 "You attract cooperation easily and prefer resolving challenges through "
 "diplomacy and balance."
 msgstr ""
+"El encanto, el tacto y la sensibilidad estética guían tus interacciones este "
+"año. Atraes la cooperación con facilidad y prefieres resolver los desafíos "
+"mediante la diplomacia y el equilibrio."
 
-#: src/almuten.c:1548
+#: src/almuten.c:1555
 msgid ""
 "An active, competitive year marked by boldness, frankness, and decisive "
 "action. Physical energy is high, favoring independent initiatives and "
 "tackling direct challenges."
 msgstr ""
+"An active, competitive year marked by boldness, frankness, and decisive "
+"action. Physical energy is high, favoring independent initiatives and "
+"tackling direct challenges."
 
-#: src/almuten.c:1549
+#: src/almuten.c:1556
 msgid ""
 "Optimism, generosity, and broad perspective shape your demeanor this year. "
 "You naturally step into a supportive or advisory role, attracting trust and "
 "goodwill."
 msgstr ""
+"El optimismo, la generosidad y una visión amplia definen tu actitud este "
+"año. Adoptas de forma natural un papel de apoyo o de asesoramiento, lo que "
+"te granjea confianza y buena voluntad."
 
-#: src/almuten.c:1550
+#: src/almuten.c:1557
 msgid ""
 "A serious, focused year emphasizing prudence, self-control, and long-term "
 "strategy. You conserve energy carefully and prioritize tangible, durable "
 "results."
 msgstr ""
+"Un año serio y centrado, que pone el énfasis en la prudencia, el autocontrol "
+"y la estrategia a largo plazo. Conservas tu energía con cuidado y priorizas "
+"resultados tangibles y duraderos."
 
-#: src/almuten.c:1558
-#, fuzzy
+#: src/almuten.c:1565
 msgid ""
 "Material gains and favorable external circumstances are linked to "
 "reputation, leadership, and visible projects. Financial standing improves "
 "through positions of responsibility."
 msgstr ""
-"La prosperidad material y las circunstancias favorables surgen gracias al "
-"liderazgo, la reputación y los logros visibles. La estabilidad financiera "
-"aumenta cuando la persona ocupa cargos de confianza o autoridad."
+"Los beneficios materiales y las circunstancias externas favorables están "
+"vinculados a la reputación, el liderazgo y los proyectos visibles. La "
+"situación financiera mejora a través de puestos de responsabilidad."
 
-#: src/almuten.c:1559
+#: src/almuten.c:1566
 msgid ""
 "Material flow reflects public demand, commerce, real estate, or fluctuating "
 "external conditions. Financial stability benefits from flexibility and "
 "attentive timing."
 msgstr ""
+"El flujo de materiales refleja la demanda pública, el comercio, el sector "
+"inmobiliario o unas condiciones externas fluctuantes. La estabilidad "
+"financiera se beneficia de la flexibilidad y de una sincronización atenta."
 
-#: src/almuten.c:1560
+#: src/almuten.c:1567
 msgid ""
 "Financial opportunities arise through trade, intellectual work, contracts, "
 "writing, or technical services. Information and adaptability are your "
 "strongest material assets this year."
 msgstr ""
+"Surgen oportunidades financieras a través del comercio, el trabajo "
+"intelectual, los contratos, la escritura o los servicios técnicos. La "
+"información y la capacidad de adaptación son tus activos materiales más "
+"sólidos este año."
 
-#: src/almuten.c:1561
+#: src/almuten.c:1568
 msgid ""
 "Prosperity is favored through partnerships, artistic or social ventures, "
 "hospitality, and harmonious collaborations. Material resources tend to "
 "arrive with less friction."
 msgstr ""
+"La prosperidad se ve favorecida a través de asociaciones, iniciativas "
+"artísticas o sociales, la hospitalidad y las colaboraciones armoniosas. Los "
+"recursos materiales tienden a llegar con menos fricción."
 
-#: src/almuten.c:1562
+#: src/almuten.c:1569
 msgid ""
 "Financial gains require active enterprise, technical skill, and calculated "
 "risk this year. Competitive effort drives income, though impulsive spending "
 "should be watched."
 msgstr ""
+"Este año, obtener ganancias financieras requiere una actividad emprendedora, "
+"destreza técnica y asumir riesgos calculados. El esfuerzo competitivo "
+"impulsa los ingresos, aunque conviene vigilar los gastos impulsivos."
 
-#: src/almuten.c:1563
-#, fuzzy
+#: src/almuten.c:1570
 msgid ""
 "A fortunate year for material expansion, patronage, legal or educational "
 "ventures, and wise investments. Resources grow through ethical dealings and "
 "broad vision."
 msgstr ""
-"Las circunstancias materiales se ven favorecidas por la expansión, el "
-"mecenazgo, los asuntos legales o educativos, y un buen criterio. La fortuna "
-"tiende a multiplicarse mediante la generosidad y un proceder ético."
+"Un año propicio para la expansión material, el mecenazgo, las iniciativas "
+"legales o educativas, y las inversiones acertadas. Los recursos crecen "
+"mediante tratos éticos y una visión amplia."
 
-#: src/almuten.c:1564
-#, fuzzy
+#: src/almuten.c:1571
 msgid ""
 "Material security is built through steady budgeting, administration, "
 "property, or long-term commitments. Prudence and patience protect against "
 "unexpected expenses."
 msgstr ""
-"La riqueza y la seguridad material se construyen lentamente mediante la "
-"perseverancia, la tierra, la arquitectura, la administración o las "
-"inversiones a largo plazo. La prudencia protege frente a pérdidas repentinas."
+"La seguridad material se construye mediante una planificación presupuestaria "
+"constante, la gestión, la propiedad o los compromisos a largo plazo. La "
+"prudencia y la paciencia protegen frente a gastos imprevistos."
 
-#: src/almuten.c:1572
+#: src/almuten.c:1579
 msgid ""
 "The underlying current of the year emphasizes clarity of purpose, integrity, "
 "and stepping into greater visibility. Background circumstances support self-"
 "reliance."
 msgstr ""
+"La tendencia subyacente del año pone el énfasis en la claridad de propósito, "
+"la integridad y el avance hacia una mayor visibilidad. Las circunstancias de "
+"fondo favorecen la autosuficiencia."
 
-#: src/almuten.c:1573
+#: src/almuten.c:1580
 msgid ""
 "Background conditions revolve around family ties, emotional memory, and "
 "adapting to subtle shifts in the environment. Inner receptivity guides your "
 "adjustments throughout the year."
 msgstr ""
+"Las condiciones de fondo giran en torno a los vínculos familiares, la "
+"memoria emocional y la adaptación a cambios sutiles en el entorno. La "
+"receptividad interior guía tus ajustes a lo largo del año."
 
-#: src/almuten.c:1574
+#: src/almuten.c:1581
 msgid ""
 "The year's underlying theme centers on exchange of ideas, study, and mental "
 "reorientation. Background events encourage observation, analysis, and clear "
 "communication."
 msgstr ""
+"El tema subyacente del año se centra en el intercambio de ideas, el estudio "
+"y la reorientación mental. Los acontecimientos de fondo fomentan la "
+"observación, el análisis y la comunicación clara."
 
-#: src/almuten.c:1575
+#: src/almuten.c:1582
 msgid ""
 "Underlying circumstances favor reconciliation, social harmony, and "
 "strengthening key relationships. Aesthetic and relational values quietly "
 "shape the year's direction."
 msgstr ""
+"Las circunstancias subyacentes favorecen la reconciliación, la armonía "
+"social y el fortalecimiento de relaciones clave. Los valores estéticos y "
+"relacionales moldean, de manera silenciosa, el rumbo del año."
 
-#: src/almuten.c:1576
+#: src/almuten.c:1583
 msgid ""
 "Background currents carry urgency, courage, and the need to clear away "
 "stagnant situations. Deep resilience helps you navigate friction and emerge "
 "stronger."
 msgstr ""
+"Las corrientes de fondo conllevan urgencia, valentía y la necesidad de "
+"disipar situaciones estancadas. Una profunda resiliencia te ayuda a sortear "
+"las fricciones y a salir fortalecido."
 
-#: src/almuten.c:1577
+#: src/almuten.c:1584
 msgid ""
 "A protective and meaningful undercurrent supports personal growth, faith, "
 "and philosophical perspective. Background circumstances open doors for "
 "learning and renewal."
 msgstr ""
+"Un trasfondo protector y significativo sustenta el crecimiento personal, la "
+"fe y la perspectiva filosófica. Las circunstancias del entorno abren puertas "
+"al aprendizaje y a la renovación."
 
-#: src/almuten.c:1578
+#: src/almuten.c:1585
 msgid ""
 "The year rests on lessons of duty, patience, and structural endurance. Quiet "
 "perseverance in the background consolidates long-term maturity and stability."
 msgstr ""
+"El año se asienta sobre lecciones de deber, paciencia y resistencia "
+"estructural. Una perseverancia silenciosa, que actúa en segundo plano, "
+"consolida la madurez y la estabilidad a largo plazo."
 
-#: src/almuten.c:1612
+#: src/almuten.c:1619
 msgid " Solar Return Almuten: Lord of the Year "
 msgstr " Almuten del Retorno Solar: Señor del Año "
 
-#: src/almuten.c:1649
+#: src/almuten.c:1656
 msgid " THE LORD OF THE YEAR (ALMUTEN OF SOLAR RETURN) \n"
 msgstr " EL SEÑOR DEL AÑO (ALMUTEN DE RETORNO SOLAR) \n"
 
-#: src/almuten.c:1656
+#: src/almuten.c:1663
 msgid ""
 "Unlike your Natal Almuten, which rules over your entire lifetime and soul "
 "blueprint, the Almuten of the Solar Return operates as the temporal manager "
@@ -1461,7 +1561,7 @@ msgstr ""
 "estos 12 meses específicos.\n"
 "\n"
 
-#: src/almuten.c:1664
+#: src/almuten.c:1671
 msgid ""
 "CO-REGENCY DETECTED: Shared Annual Focus\n"
 "\n"
@@ -1469,7 +1569,7 @@ msgstr ""
 "CORREGENCIA DETECTADA: Enfoque anual compartido\n"
 "\n"
 
-#: src/almuten.c:1668
+#: src/almuten.c:1675
 msgid ""
 "Two or more planetary archetypes share equal operational strength this year. "
 "Your experiences will be double-sided, forcing you to balance both planetary "
@@ -1481,39 +1581,39 @@ msgstr ""
 "planetarios simultáneamente para navegar con eficacia los desafíos del año.\n"
 "\n"
 
-#: src/almuten.c:1682
+#: src/almuten.c:1689
 msgid " ANNUAL OPERATIONAL RULER "
 msgstr " SEÑOR OPERATIVO ANUAL "
 
-#: src/almuten.c:1684
+#: src/almuten.c:1691
 msgid "(THE SUN - ☉ ) \n"
 msgstr "(EL SOL - ☉ )\n"
 
-#: src/almuten.c:1685
+#: src/almuten.c:1692
 msgid "(THE MOON - ☾ ) \n"
 msgstr "(LA LUNA - ☾ )\n"
 
-#: src/almuten.c:1686
+#: src/almuten.c:1693
 msgid "(MERCURY - ☿ ) \n"
 msgstr "(MERCURIO - ☿ )\n"
 
-#: src/almuten.c:1687
+#: src/almuten.c:1694
 msgid "(VENUS - ♀ ) \n"
 msgstr "(VENUS - ♀ )\n"
 
-#: src/almuten.c:1688
+#: src/almuten.c:1695
 msgid "(MARS - ♂ ) \n"
 msgstr "(MARTE - ♂ )\n"
 
-#: src/almuten.c:1689
+#: src/almuten.c:1696
 msgid "(JUPITER - ♃ ) \n"
 msgstr "(JÚPITER - ♃ )\n"
 
-#: src/almuten.c:1690
+#: src/almuten.c:1697
 msgid "(SATURN - ♄ ) \n"
 msgstr "(SATURNO - ♄ )\n"
 
-#: src/almuten.c:1699
+#: src/almuten.c:1706
 msgid ""
 "The Focus of the Year:\n"
 "\n"
@@ -1521,7 +1621,7 @@ msgstr ""
 "El foco del año:\n"
 "\n"
 
-#: src/almuten.c:1706
+#: src/almuten.c:1713
 msgid ""
 "Practical Manifestations:\n"
 "\n"
@@ -1529,7 +1629,7 @@ msgstr ""
 "Manifestaciones prácticas:\n"
 "\n"
 
-#: src/almuten.c:1712
+#: src/almuten.c:1719
 msgid ""
 "Annual Warnings:\n"
 "\n"
@@ -1537,12 +1637,11 @@ msgstr ""
 "Advertencias anuales:\n"
 "\n"
 
-#: src/almuten.c:1723
-#, fuzzy
+#: src/almuten.c:1730
 msgid " THE ALMUTEN OF HYLEGIACAL POINTS IN SOLAR RETURN \n"
-msgstr " EL ALMUTÉN DE LOS PUNTOS HYLEGÍACOS \n"
+msgstr " EL ALMUTÉN DE LOS PUNTOS HYLEGÍACOS EN EL RETORNO SOLAR\n"
 
-#: src/almuten.c:1788
+#: src/almuten.c:1798
 msgid ""
 "  [NARRATIVE END] - Press 'Q' or ESC to return to the Solar Return panel.\n"
 msgstr ""
@@ -1588,13 +1687,13 @@ msgstr "Neutro"
 msgid "Part Name"
 msgstr "Nombre de la parte"
 
-#: src/arabic_parts.c:528 src/arabic_parts.c:1172 src/draw-chart.c:3936
-#: src/draw-chart.c:4867 src/fixed_stars.c:1466
+#: src/arabic_parts.c:528 src/arabic_parts.c:1172 src/draw-chart.c:3934
+#: src/draw-chart.c:4865 src/fixed_stars.c:1466
 msgid "Position"
 msgstr "Posición"
 
 #: src/arabic_parts.c:529 src/arabic_parts.c:1173 src/draw-chart.c:2766
-#: src/draw-chart.c:3941 src/draw-chart.c:4868 src/eclipse.c:469
+#: src/draw-chart.c:3939 src/draw-chart.c:4866 src/eclipse.c:469
 #: src/profections.c:345 src/profections.c:804
 msgid "House"
 msgstr "Casa"
@@ -1625,8 +1724,8 @@ msgstr ""
 "Use [↑/↓] Seleccionar | [e] Editar | [i] Incluir | [d] Eliminar | [x] "
 "Aspectos."
 
-#: src/arabic_parts.c:696 src/arabic_parts.c:1281 src/draw-chart.c:4770
-#: src/draw-chart.c:6042 src/draw-chart.c:7205 src/firdaria.c:463
+#: src/arabic_parts.c:696 src/arabic_parts.c:1281 src/draw-chart.c:4768
+#: src/draw-chart.c:6040 src/draw-chart.c:7203 src/firdaria.c:463
 #: src/fixed_stars.c:784 src/fixed_stars.c:827 src/fixed_stars.c:850
 #: src/fixed_stars.c:872 src/fixed_stars.c:894 src/fixed_stars.c:948
 #: src/fixed_stars.c:996 src/fixed_stars.c:1067 src/hyleg.c:844
@@ -2754,33 +2853,33 @@ msgid "Mundane"
 msgstr "Mundana"
 
 #: src/directions.c:1845 src/draw-chart.c:420 src/draw-chart.c:646
-#: src/draw-chart.c:663 src/draw-chart.c:1697 src/draw-chart.c:7653
+#: src/draw-chart.c:663 src/draw-chart.c:1697 src/draw-chart.c:7651
 #: src/hyleg.c:337
 msgid "Sol"
 msgstr "Sol"
 
-#: src/directions.c:1845 src/draw-chart.c:420 src/draw-chart.c:8205
+#: src/directions.c:1845 src/draw-chart.c:420 src/draw-chart.c:8203
 #: src/firdaria.c:97 src/hyleg.c:337 src/profections.c:705
 #: src/solar_return.c:1368 src/solar_return.c:1537
 msgid "Sun"
 msgstr "Sol"
 
-#: src/directions.c:1848 src/draw-chart.c:423 src/draw-chart.c:8208
+#: src/directions.c:1848 src/draw-chart.c:423 src/draw-chart.c:8206
 #: src/firdaria.c:98 src/hyleg.c:338 src/profections.c:704
 #: src/solar_return.c:1368 src/solar_return.c:1537
 msgid "Moon"
 msgstr "Luna"
 
 #: src/directions.c:1851 src/draw-chart.c:426 src/draw-chart.c:648
-#: src/draw-chart.c:665 src/draw-chart.c:1729 src/draw-chart.c:7653
-#: src/draw-chart.c:8207 src/firdaria.c:99 src/hyleg.c:339
+#: src/draw-chart.c:665 src/draw-chart.c:1729 src/draw-chart.c:7651
+#: src/draw-chart.c:8205 src/firdaria.c:99 src/hyleg.c:339
 #: src/profections.c:703 src/solar_return.c:1368 src/solar_return.c:1537
 msgid "Mercury"
 msgstr "Mercurio"
 
 #: src/directions.c:1854 src/directions.c:4042 src/directions.c:5130
 #: src/draw-chart.c:429 src/draw-chart.c:649 src/draw-chart.c:666
-#: src/draw-chart.c:1681 src/draw-chart.c:7654 src/draw-chart.c:8206
+#: src/draw-chart.c:1681 src/draw-chart.c:7652 src/draw-chart.c:8204
 #: src/firdaria.c:100 src/hyleg.c:340 src/hyleg.c:486 src/profections.c:702
 #: src/solar_return.c:1368 src/solar_return.c:1537 src/solar_return.c:1599
 #: src/solar_return.c:1757
@@ -2789,7 +2888,7 @@ msgstr "Venus"
 
 #: src/directions.c:1857 src/directions.c:4032 src/directions.c:5120
 #: src/draw-chart.c:432 src/draw-chart.c:650 src/draw-chart.c:667
-#: src/draw-chart.c:1705 src/draw-chart.c:7654 src/draw-chart.c:8211
+#: src/draw-chart.c:1705 src/draw-chart.c:7652 src/draw-chart.c:8209
 #: src/firdaria.c:101 src/hyleg.c:341 src/hyleg.c:489 src/profections.c:701
 #: src/solar_return.c:1368 src/solar_return.c:1537 src/solar_return.c:1596
 #: src/solar_return.c:1754
@@ -2798,7 +2897,7 @@ msgstr "Marte"
 
 #: src/directions.c:1860 src/directions.c:4041 src/directions.c:5129
 #: src/draw-chart.c:435 src/draw-chart.c:651 src/draw-chart.c:668
-#: src/draw-chart.c:1713 src/draw-chart.c:7654 src/draw-chart.c:8210
+#: src/draw-chart.c:1713 src/draw-chart.c:7652 src/draw-chart.c:8208
 #: src/firdaria.c:102 src/hyleg.c:342 src/hyleg.c:486 src/profections.c:706
 #: src/solar_return.c:1368 src/solar_return.c:1537 src/solar_return.c:1599
 #: src/solar_return.c:1757
@@ -2807,7 +2906,7 @@ msgstr "Júpiter"
 
 #: src/directions.c:1863 src/directions.c:4033 src/directions.c:5121
 #: src/draw-chart.c:438 src/draw-chart.c:652 src/draw-chart.c:669
-#: src/draw-chart.c:1721 src/draw-chart.c:7655 src/draw-chart.c:8209
+#: src/draw-chart.c:1721 src/draw-chart.c:7653 src/draw-chart.c:8207
 #: src/firdaria.c:103 src/hyleg.c:343 src/hyleg.c:489 src/profections.c:707
 #: src/solar_return.c:1368 src/solar_return.c:1537 src/solar_return.c:1596
 #: src/solar_return.c:1754
@@ -2815,26 +2914,26 @@ msgid "Saturn"
 msgstr "Saturno"
 
 #: src/directions.c:1866 src/draw-chart.c:441 src/draw-chart.c:653
-#: src/draw-chart.c:670 src/draw-chart.c:1666 src/draw-chart.c:7655
+#: src/draw-chart.c:670 src/draw-chart.c:1666 src/draw-chart.c:7653
 #: src/solar_return.c:1537
 msgid "Uranus"
 msgstr "Urano"
 
 #: src/directions.c:1869 src/draw-chart.c:444 src/draw-chart.c:654
-#: src/draw-chart.c:671 src/draw-chart.c:1651 src/draw-chart.c:7655
+#: src/draw-chart.c:671 src/draw-chart.c:1651 src/draw-chart.c:7653
 #: src/solar_return.c:1537
 msgid "Neptune"
 msgstr "Neptuno"
 
 #: src/directions.c:1872 src/draw-chart.c:447 src/draw-chart.c:655
-#: src/draw-chart.c:672 src/draw-chart.c:1636 src/draw-chart.c:7656
+#: src/draw-chart.c:672 src/draw-chart.c:1636 src/draw-chart.c:7654
 #: src/solar_return.c:1537
 msgid "Pluto"
 msgstr "Plutón"
 
 #: src/directions.c:1875 src/directions.c:1899 src/directions.c:4043
 #: src/directions.c:5131 src/draw-chart.c:450 src/draw-chart.c:656
-#: src/draw-chart.c:673 src/draw-chart.c:1737 src/draw-chart.c:7656
+#: src/draw-chart.c:673 src/draw-chart.c:1737 src/draw-chart.c:7654
 #: src/firdaria.c:104 src/solar_return.c:1537 src/solar_return.c:1599
 #: src/solar_return.c:1757
 msgid "North Node"
@@ -2842,7 +2941,7 @@ msgstr "Nodo norte"
 
 #: src/directions.c:1878 src/directions.c:1900 src/directions.c:4034
 #: src/directions.c:5122 src/draw-chart.c:453 src/draw-chart.c:657
-#: src/draw-chart.c:674 src/draw-chart.c:1737 src/draw-chart.c:7656
+#: src/draw-chart.c:674 src/draw-chart.c:1737 src/draw-chart.c:7654
 #: src/firdaria.c:105 src/solar_return.c:1537 src/solar_return.c:1596
 #: src/solar_return.c:1754
 msgid "South Node"
@@ -2894,7 +2993,7 @@ msgid "Planet"
 msgstr "Planeta"
 
 #: src/directions.c:3441 src/directions.c:4021 src/directions.c:5109
-#: src/draw-chart.c:4880
+#: src/draw-chart.c:4878
 msgid "Term"
 msgstr "Término"
 
@@ -3124,7 +3223,7 @@ msgstr " Direcciones primarias a las partes árabes "
 msgid "Topo"
 msgstr "Topo"
 
-#: src/directions.c:5662 src/draw-chart.c:5653
+#: src/directions.c:5662 src/draw-chart.c:5651
 msgid "Placidus"
 msgstr "Placidus"
 
@@ -3255,53 +3354,53 @@ msgstr "🌓 Cuarto Menguante"
 msgid "🌒 Waning Crescent"
 msgstr "🌒 Luna Menguante"
 
-#: src/draw-chart.c:1621 src/draw-chart.c:7767 src/draw-chart.c:10822
-#: src/draw-chart.c:10897
+#: src/draw-chart.c:1621 src/draw-chart.c:7765 src/draw-chart.c:10827
+#: src/draw-chart.c:10902
 msgid "Midheaven"
 msgstr "Medio cielo"
 
-#: src/draw-chart.c:1622 src/draw-chart.c:7813 src/draw-chart.c:10822
-#: src/draw-chart.c:10897
+#: src/draw-chart.c:1622 src/draw-chart.c:7811 src/draw-chart.c:10827
+#: src/draw-chart.c:10902
 msgid "Nadir"
 msgstr "Nadir"
 
-#: src/draw-chart.c:1623 src/draw-chart.c:7790 src/draw-chart.c:10821
-#: src/draw-chart.c:10896
+#: src/draw-chart.c:1623 src/draw-chart.c:7788 src/draw-chart.c:10826
+#: src/draw-chart.c:10901
 msgid "Descendant"
 msgstr "Descendente"
 
-#: src/draw-chart.c:1625 src/draw-chart.c:7721 src/draw-chart.c:10756
-#: src/draw-chart.c:10839
+#: src/draw-chart.c:1625 src/draw-chart.c:7719 src/draw-chart.c:10761
+#: src/draw-chart.c:10844
 msgid "SAN"
 msgstr "SAN"
 
-#: src/draw-chart.c:1626 src/draw-chart.c:7836
+#: src/draw-chart.c:1626 src/draw-chart.c:7834
 msgid "Vertex"
 msgstr "Vertex"
 
 #: src/draw-chart.c:2614 src/draw-chart.c:2651 src/draw-chart.c:2712
-#: src/draw-chart.c:4627 src/draw-chart.c:4701 src/lunar.c:217
+#: src/draw-chart.c:4625 src/draw-chart.c:4699 src/lunar.c:217
 msgid "(Jul) "
 msgstr "(Jul) "
 
 #: src/draw-chart.c:2614 src/draw-chart.c:2651 src/draw-chart.c:2712
-#: src/draw-chart.c:4627 src/draw-chart.c:4654 src/draw-chart.c:4660
-#: src/draw-chart.c:4666 src/draw-chart.c:4701 src/draw-chart.c:7101
-#: src/draw-chart.c:7439 src/lunar.c:218
+#: src/draw-chart.c:4625 src/draw-chart.c:4652 src/draw-chart.c:4658
+#: src/draw-chart.c:4664 src/draw-chart.c:4699 src/draw-chart.c:7099
+#: src/draw-chart.c:7437 src/lunar.c:218
 msgid "Local"
 msgstr "Local"
 
 #: src/draw-chart.c:2614 src/draw-chart.c:2651 src/draw-chart.c:2712
-#: src/draw-chart.c:4627 src/draw-chart.c:4654 src/draw-chart.c:4660
-#: src/draw-chart.c:4666 src/draw-chart.c:4701 src/draw-chart.c:7101
-#: src/draw-chart.c:7439 src/lunar.c:218
+#: src/draw-chart.c:4625 src/draw-chart.c:4652 src/draw-chart.c:4658
+#: src/draw-chart.c:4664 src/draw-chart.c:4699 src/draw-chart.c:7099
+#: src/draw-chart.c:7437 src/lunar.c:218
 msgid "LMT"
 msgstr "LMT"
 
 #: src/draw-chart.c:2614 src/draw-chart.c:2651 src/draw-chart.c:2712
-#: src/draw-chart.c:4627 src/draw-chart.c:4654 src/draw-chart.c:4660
-#: src/draw-chart.c:4666 src/draw-chart.c:4701 src/draw-chart.c:7101
-#: src/draw-chart.c:7439 src/lunar.c:218
+#: src/draw-chart.c:4625 src/draw-chart.c:4652 src/draw-chart.c:4658
+#: src/draw-chart.c:4664 src/draw-chart.c:4699 src/draw-chart.c:7099
+#: src/draw-chart.c:7437 src/lunar.c:218
 msgid "UTC"
 msgstr "UTC"
 
@@ -3362,7 +3461,7 @@ msgstr "Anim.: A ␣  | Menú: M "
 msgid "Aspect: / *| Speed: ]/[ | Quit: Q "
 msgstr "Aspecto: / *| Veloc: ]/[ | Salir: Q "
 
-#: src/draw-chart.c:2669 src/draw-chart.c:11950 src/draw-chart.c:11961
+#: src/draw-chart.c:2669 src/draw-chart.c:11955 src/draw-chart.c:11966
 msgid "[    MENU    ]"
 msgstr "[    MENÚ    ]"
 
@@ -3382,18 +3481,18 @@ msgstr "Proporción de aspecto: "
 msgid "▶️  Running"
 msgstr "▶️  Rodando"
 
-#: src/draw-chart.c:2704 src/draw-chart.c:11242 src/draw-chart.c:11281
-#: src/draw-chart.c:11302 src/draw-chart.c:11315 src/draw-chart.c:11328
-#: src/draw-chart.c:11342 src/draw-chart.c:11355 src/draw-chart.c:11395
-#: src/draw-chart.c:11408 src/draw-chart.c:11422 src/draw-chart.c:11503
-#: src/draw-chart.c:11520 src/draw-chart.c:11580 src/draw-chart.c:11593
-#: src/draw-chart.c:11604 src/draw-chart.c:11615 src/draw-chart.c:11626
-#: src/draw-chart.c:11637 src/draw-chart.c:11649 src/draw-chart.c:11662
-#: src/draw-chart.c:11675 src/draw-chart.c:11689 src/draw-chart.c:11703
-#: src/draw-chart.c:11717 src/draw-chart.c:11731 src/draw-chart.c:11744
-#: src/draw-chart.c:11757 src/draw-chart.c:11779 src/draw-chart.c:11806
-#: src/draw-chart.c:11818 src/draw-chart.c:11849 src/draw-chart.c:11871
-#: src/draw-chart.c:11944
+#: src/draw-chart.c:2704 src/draw-chart.c:11247 src/draw-chart.c:11286
+#: src/draw-chart.c:11307 src/draw-chart.c:11320 src/draw-chart.c:11333
+#: src/draw-chart.c:11347 src/draw-chart.c:11360 src/draw-chart.c:11400
+#: src/draw-chart.c:11413 src/draw-chart.c:11427 src/draw-chart.c:11508
+#: src/draw-chart.c:11525 src/draw-chart.c:11585 src/draw-chart.c:11598
+#: src/draw-chart.c:11609 src/draw-chart.c:11620 src/draw-chart.c:11631
+#: src/draw-chart.c:11642 src/draw-chart.c:11654 src/draw-chart.c:11667
+#: src/draw-chart.c:11680 src/draw-chart.c:11694 src/draw-chart.c:11708
+#: src/draw-chart.c:11722 src/draw-chart.c:11736 src/draw-chart.c:11749
+#: src/draw-chart.c:11762 src/draw-chart.c:11784 src/draw-chart.c:11811
+#: src/draw-chart.c:11823 src/draw-chart.c:11854 src/draw-chart.c:11876
+#: src/draw-chart.c:11949
 msgid "⏸️  Stopped"
 msgstr "⏸️  En pausa"
 
@@ -3401,87 +3500,87 @@ msgstr "⏸️  En pausa"
 msgid "Speed Animation"
 msgstr "Veloc. de animación"
 
-#: src/draw-chart.c:2998
+#: src/draw-chart.c:2996
 msgid "Aries"
 msgstr "Aries"
 
-#: src/draw-chart.c:2999
+#: src/draw-chart.c:2997
 msgid "Taurus"
 msgstr "Tauro"
 
-#: src/draw-chart.c:3000
+#: src/draw-chart.c:2998
 msgid "Gemini"
 msgstr "Gemini"
 
-#: src/draw-chart.c:3001
+#: src/draw-chart.c:2999
 msgid "Cancer"
 msgstr "Cáncer"
 
-#: src/draw-chart.c:3002
+#: src/draw-chart.c:3000
 msgid "Leo"
 msgstr "Leo"
 
-#: src/draw-chart.c:3003
+#: src/draw-chart.c:3001
 msgid "Virgo"
 msgstr "Virgo"
 
-#: src/draw-chart.c:3004
+#: src/draw-chart.c:3002
 msgid "Libra"
 msgstr "Libra"
 
-#: src/draw-chart.c:3005
+#: src/draw-chart.c:3003
 msgid "Scorpio"
 msgstr "Escorpio"
 
-#: src/draw-chart.c:3006
+#: src/draw-chart.c:3004
 msgid "Sagittarius"
 msgstr "Sagitario"
 
-#: src/draw-chart.c:3007
+#: src/draw-chart.c:3005
 msgid "Capricorn"
 msgstr "Capricornio"
 
-#: src/draw-chart.c:3008
+#: src/draw-chart.c:3006
 msgid "Aquarius"
 msgstr "Acuario"
 
-#: src/draw-chart.c:3009
+#: src/draw-chart.c:3007
 msgid "Pisces"
 msgstr "Piscis"
 
-#: src/draw-chart.c:3062 src/draw-chart.c:3066 src/draw-chart.c:3070
+#: src/draw-chart.c:3060 src/draw-chart.c:3064 src/draw-chart.c:3068
 #: src/motivation.c:432 src/temperament.c:71 src/temperament.c:774
 #: src/temperament.c:780 src/temperament.c:793 src/temperament.c:811
 #, c-format
 msgid "Fire"
 msgstr "Fuego"
 
-#: src/draw-chart.c:3063 src/draw-chart.c:3067 src/draw-chart.c:3071
+#: src/draw-chart.c:3061 src/draw-chart.c:3065 src/draw-chart.c:3069
 #: src/motivation.c:436 src/temperament.c:74 src/temperament.c:775
 #: src/temperament.c:783 src/temperament.c:799 src/temperament.c:819
 #, c-format
 msgid "Earth"
 msgstr "Tierra"
 
-#: src/draw-chart.c:3064 src/draw-chart.c:3068 src/draw-chart.c:3072
+#: src/draw-chart.c:3062 src/draw-chart.c:3066 src/draw-chart.c:3070
 #: src/motivation.c:440 src/temperament.c:73 src/temperament.c:768
 #: src/temperament.c:782 src/temperament.c:792 src/temperament.c:807
 #, c-format
 msgid "Air"
 msgstr "Aire"
 
-#: src/draw-chart.c:3065 src/draw-chart.c:3069 src/draw-chart.c:3073
+#: src/draw-chart.c:3063 src/draw-chart.c:3067 src/draw-chart.c:3071
 #: src/motivation.c:445 src/temperament.c:72 src/temperament.c:769
 #: src/temperament.c:781 src/temperament.c:798 src/temperament.c:815
 #, c-format
 msgid "Water"
 msgstr "Agua"
 
-#: src/draw-chart.c:3180
+#: src/draw-chart.c:3178
 msgid " Planetary Energy Profile "
 msgstr " Perfil energético planetario "
 
-#: src/draw-chart.c:3205
+#: src/draw-chart.c:3203
 msgid ""
 "Planet               Bar Chart Representation                              "
 "Points"
@@ -3489,298 +3588,298 @@ msgstr ""
 "Planeta              Gráfico de barras                                     "
 "Puntos"
 
-#: src/draw-chart.c:3282
+#: src/draw-chart.c:3280
 msgid "Press Q or ESC to return - Use [↓↑ / JK] to scroll"
 msgstr "Pulsa Q o ESC para volver - Usa [↓↑ / JK] para desplazarte"
 
-#: src/draw-chart.c:3549
+#: src/draw-chart.c:3547
 msgid " Planetary Strength "
 msgstr " Fuerza planetaria "
 
-#: src/draw-chart.c:3571
+#: src/draw-chart.c:3569
 msgid ""
 "Planet    Essential    Accidental        Score          Weight        "
 "Strength"
 msgstr ""
 "Planeta   Esencial     Accidental        Puntuación     Peso          Fuerza"
 
-#: src/draw-chart.c:3636
+#: src/draw-chart.c:3634
 msgid "Press Q or ESC to return - [↓↑] to scroll"
 msgstr "Pulsa Q o ESC para volver - [↓↑] para desplazarte"
 
-#: src/draw-chart.c:3912
+#: src/draw-chart.c:3910
 msgid " Accidental Dignities "
 msgstr " Dignidades accidentales "
 
-#: src/draw-chart.c:3935 src/draw-chart.c:4866 src/draw-chart.c:5397
+#: src/draw-chart.c:3933 src/draw-chart.c:4864 src/draw-chart.c:5395
 msgid "Object"
 msgstr "Objeto"
 
-#: src/draw-chart.c:3937
+#: src/draw-chart.c:3935
 msgid "Ess"
 msgstr "Ese"
 
-#: src/draw-chart.c:3938
+#: src/draw-chart.c:3936
 msgid "Acc"
 msgstr "Acc"
 
-#: src/draw-chart.c:3939 src/draw-chart.c:4869
+#: src/draw-chart.c:3937 src/draw-chart.c:4867
 msgid "Mov"
 msgstr "Mov"
 
-#: src/draw-chart.c:3940 src/draw-chart.c:4870
+#: src/draw-chart.c:3938 src/draw-chart.c:4868
 msgid "Speed"
 msgstr "Veloc"
 
-#: src/draw-chart.c:3942
+#: src/draw-chart.c:3940
 msgid "State / Conditions"
 msgstr "Estado/Condiciones"
 
-#: src/draw-chart.c:3943
+#: src/draw-chart.c:3941
 msgid "Aspects (B/M)"
 msgstr "Aspectos (B/M)"
 
-#: src/draw-chart.c:4044
+#: src/draw-chart.c:4042
 msgid "Sta"
 msgstr "Est"
 
-#: src/draw-chart.c:4054
+#: src/draw-chart.c:4052
 msgid "Fast"
 msgstr "Rápido"
 
-#: src/draw-chart.c:4054
+#: src/draw-chart.c:4052
 msgid "Mean"
 msgstr "Medio"
 
-#: src/draw-chart.c:4054
+#: src/draw-chart.c:4052
 msgid "Slow"
 msgstr "Lento"
 
-#: src/draw-chart.c:4109
+#: src/draw-chart.c:4107
 msgid "VoC "
 msgstr "VdC "
 
-#: src/draw-chart.c:4116
+#: src/draw-chart.c:4114
 msgid "Siege "
 msgstr "Asedio "
 
-#: src/draw-chart.c:4121
+#: src/draw-chart.c:4119
 msgid "Assist "
 msgstr "Asist "
 
-#: src/draw-chart.c:4127
+#: src/draw-chart.c:4125
 msgid "Joy "
 msgstr "Gozo "
 
-#: src/draw-chart.c:4132
+#: src/draw-chart.c:4130
 msgid "JoyS "
 msgstr "GozoS "
 
-#: src/draw-chart.c:4139
+#: src/draw-chart.c:4137
 msgid "ViaCb "
 msgstr "ViaCb "
 
-#: src/draw-chart.c:4154 src/draw-chart.c:4161
+#: src/draw-chart.c:4152 src/draw-chart.c:4159
 msgid "Occid "
 msgstr "Occid "
 
-#: src/draw-chart.c:4221
+#: src/draw-chart.c:4219
 msgid "Press ESC/Q to close - F3 Strength - F4 Energy Profile - [↓↑/JK] Scroll"
 msgstr ""
 "Pulsa ESC/Q para cerrar - F3 Fuerza - F4 Perfil energético - [↓↑/JK] "
 "Desplazarse"
 
-#: src/draw-chart.c:4543
+#: src/draw-chart.c:4541
 msgid " Chart Data "
 msgstr " Datos del mapa "
 
-#: src/draw-chart.c:4577
+#: src/draw-chart.c:4575
 #, c-format
 msgid "%s (Age: %8.4f)"
 msgstr "%s (Edad: %8.4f)"
 
-#: src/draw-chart.c:4577
+#: src/draw-chart.c:4575
 msgid "Solar Revolution Chart"
 msgstr "Carta de la revolución solar"
 
-#: src/draw-chart.c:4582
+#: src/draw-chart.c:4580
 msgid "Radix Chart"
 msgstr "Carta natal"
 
-#: src/draw-chart.c:4587
+#: src/draw-chart.c:4585
 msgid "Previous Syzygy Chart"
 msgstr "Carta de la Sizigia anterior"
 
-#: src/draw-chart.c:4595
+#: src/draw-chart.c:4593
 msgid "Location:"
 msgstr "Ubicación:"
 
-#: src/draw-chart.c:4601
+#: src/draw-chart.c:4599
 msgid "Latitude:"
 msgstr "Latitud:"
 
-#: src/draw-chart.c:4607
+#: src/draw-chart.c:4605
 msgid "Longitude:"
 msgstr "Longitud:"
 
-#: src/draw-chart.c:4613 src/menu-box.c:926
+#: src/draw-chart.c:4611 src/menu-box.c:926
 msgid "Elevation:"
 msgstr "Altitud:"
 
-#: src/draw-chart.c:4619 src/menu-box.c:873
+#: src/draw-chart.c:4617 src/menu-box.c:873
 msgid "Timezone:"
 msgstr "Zona horaria:"
 
-#: src/draw-chart.c:4624
+#: src/draw-chart.c:4622
 msgid "Date/Time: "
 msgstr "Fecha/hora: "
 
-#: src/draw-chart.c:4629
+#: src/draw-chart.c:4627
 msgid "Julian Day: "
 msgstr "Día Juliano: "
 
-#: src/draw-chart.c:4638
+#: src/draw-chart.c:4636
 msgid "Sidereal Time: "
 msgstr "Tiempo sidéreo: "
 
-#: src/draw-chart.c:4646
+#: src/draw-chart.c:4644
 msgid "Obliquity of Ecliptic:"
 msgstr "Oblicuidad de la Eclíptica:"
 
-#: src/draw-chart.c:4651
+#: src/draw-chart.c:4649
 msgid "Sunrise:"
 msgstr "Salida del Sol:"
 
-#: src/draw-chart.c:4657
+#: src/draw-chart.c:4655
 msgid "Sunset:"
 msgstr "Puesta del Sol:"
 
-#: src/draw-chart.c:4663
+#: src/draw-chart.c:4661
 msgid "Next Sunrise:"
 msgstr "Próx. Salida del Sol:"
 
-#: src/draw-chart.c:4669
+#: src/draw-chart.c:4667
 msgid "Local Apparent Solar Time:"
 msgstr "Hora solar aparente local:"
 
-#: src/draw-chart.c:4675
+#: src/draw-chart.c:4673
 msgid "Moon Phase:"
 msgstr "Fase lunar:"
 
-#: src/draw-chart.c:4681
+#: src/draw-chart.c:4679
 msgid "Syzygy Ante-Nativitatem:"
 msgstr "Sizigia ante-nativitatem:"
 
-#: src/draw-chart.c:4698
+#: src/draw-chart.c:4696
 msgid "Syzygy Date/Time: "
 msgstr "Fecha/hora de la Syzigia: "
 
-#: src/draw-chart.c:4704
+#: src/draw-chart.c:4702
 msgid "Syzygy Julian Day: "
 msgstr "Día Juliano de la Sizigia: "
 
-#: src/draw-chart.c:4710
+#: src/draw-chart.c:4708
 msgid "Syzygy Type: "
 msgstr "Tipo de Sizigia: "
 
-#: src/draw-chart.c:4714
+#: src/draw-chart.c:4712
 msgid "Conjunctional pre-natal syzygy - New Moon"
 msgstr "Sizigia prenatal de conjunción - Luna nueva"
 
-#: src/draw-chart.c:4717
+#: src/draw-chart.c:4715
 msgid "Preventional pre-natal syzygy - Full Moon"
 msgstr "Sizigia prenatal preventiva - Luna llena"
 
-#: src/draw-chart.c:4721
+#: src/draw-chart.c:4719
 msgid "Astrological Season: "
 msgstr "Estación astrológica: "
 
-#: src/draw-chart.c:4723
+#: src/draw-chart.c:4721
 #, c-format
 msgid "%s (North Hemisphere)"
 msgstr "%s (hemisferio norte)"
 
-#: src/draw-chart.c:4731
+#: src/draw-chart.c:4729
 msgid "Vertex: "
 msgstr "Vértex: "
 
-#: src/draw-chart.c:4738
+#: src/draw-chart.c:4736
 msgid "East Point: "
 msgstr "Ascendente Ecuatorial: "
 
-#: src/draw-chart.c:4744
+#: src/draw-chart.c:4742
 msgid "Last Eclipse: "
 msgstr "Último Eclipse: "
 
-#: src/draw-chart.c:4748 src/eclipse.c:525 src/eclipse.c:1054
+#: src/draw-chart.c:4746 src/eclipse.c:525 src/eclipse.c:1054
 msgid "Solar"
 msgstr "Solar"
 
-#: src/draw-chart.c:4748 src/eclipse.c:525 src/eclipse.c:1054
+#: src/draw-chart.c:4746 src/eclipse.c:525 src/eclipse.c:1054
 msgid "Lunar"
 msgstr "Lunar"
 
-#: src/draw-chart.c:4754
+#: src/draw-chart.c:4752
 msgid "Diurnal chart (Civil time)"
 msgstr "Carta diurna (hora civil)"
 
-#: src/draw-chart.c:4757
+#: src/draw-chart.c:4755
 msgid "Nocturnal chart (Civil time)"
 msgstr "Carta nocturna (hora civil)"
 
-#: src/draw-chart.c:4761
+#: src/draw-chart.c:4759
 msgid "Diurnal chart (Astronomical time)"
 msgstr "Carta diurna (hora astronómica)"
 
-#: src/draw-chart.c:4764
+#: src/draw-chart.c:4762
 msgid "Nocturnal chart (Astronomical time)"
 msgstr "Carta nocturna (hora astronómica)"
 
-#: src/draw-chart.c:4767
+#: src/draw-chart.c:4765
 msgid "Masculine chart"
 msgstr "Carta masculina"
 
-#: src/draw-chart.c:4767
+#: src/draw-chart.c:4765
 msgid "Feminine chart"
 msgstr "Carta femenina"
 
-#: src/draw-chart.c:4767
+#: src/draw-chart.c:4765
 msgid "Neuter gender chart"
 msgstr "Carta de género neutro"
 
-#: src/draw-chart.c:4845
+#: src/draw-chart.c:4843
 msgid " Dignities & Rulership "
 msgstr " Dignidades y regencias "
 
-#: src/draw-chart.c:4871
+#: src/draw-chart.c:4869
 msgid "Dignity"
 msgstr "Dignidad"
 
-#: src/draw-chart.c:4872
+#: src/draw-chart.c:4870
 msgid "Gen/Sect/Quad"
 msgstr "Gen/Sect/Cuad"
 
-#: src/draw-chart.c:4873 src/draw-chart.c:10112
+#: src/draw-chart.c:4871 src/draw-chart.c:10117
 msgid "Orient"
 msgstr "Orient"
 
-#: src/draw-chart.c:4876
+#: src/draw-chart.c:4874
 msgid "Dec"
 msgstr "Dec"
 
-#: src/draw-chart.c:4884
+#: src/draw-chart.c:4882
 msgid "Trip"
 msgstr "Trip"
 
-#: src/draw-chart.c:4888
+#: src/draw-chart.c:4886
 msgid "Dom/Ex"
 msgstr "Dom/Ex"
 
-#: src/draw-chart.c:4892
+#: src/draw-chart.c:4890
 msgid "Mut.Rec"
 msgstr "Rec. mut"
 
-#: src/draw-chart.c:5032
+#: src/draw-chart.c:5030
 msgid ""
 "Press ESC/Q to close ─ F2 Speculum ─ F3 Dignities ─ F4 Strength ─ F5 Energy "
 "Profile ─ [↓↑/JK] Scroll"
@@ -3788,184 +3887,184 @@ msgstr ""
 "Pulsa ESC/Q para cerrar ─ F2 Espéculo ─ F3 Dignidades ─ F4 Fortaleza ─ F5 "
 "Perfil energético ─ [↓↑/JK] Desplazarse"
 
-#: src/draw-chart.c:5377
+#: src/draw-chart.c:5375
 msgid " Speculum "
 msgstr " Espéculo "
 
-#: src/draw-chart.c:5398 src/eclipse.c:468
+#: src/draw-chart.c:5396 src/eclipse.c:468
 msgid "Zod. Long."
 msgstr "Zod. Long."
 
-#: src/draw-chart.c:5399
+#: src/draw-chart.c:5397
 msgid "House Pos."
 msgstr "Pos. Casa"
 
-#: src/draw-chart.c:5400 src/fixed_stars.c:1502 src/solar_return.c:2178
+#: src/draw-chart.c:5398 src/fixed_stars.c:1502 src/solar_return.c:2178
 msgid "Longitude"
 msgstr "Longitud"
 
-#: src/draw-chart.c:5401
+#: src/draw-chart.c:5399
 msgid "Latitude"
 msgstr "Latitud"
 
-#: src/draw-chart.c:5402
+#: src/draw-chart.c:5400
 msgid "Declination"
 msgstr "Declinación"
 
-#: src/draw-chart.c:5403
+#: src/draw-chart.c:5401
 msgid "Right Ascension"
 msgstr "Ascensión recta"
 
-#: src/draw-chart.c:5404
+#: src/draw-chart.c:5402
 msgid "Semi-Arc (Day)"
 msgstr "Medio arco (día)"
 
-#: src/draw-chart.c:5405
+#: src/draw-chart.c:5403
 msgid "Mund. Pos."
 msgstr "Pos. mund."
 
-#: src/draw-chart.c:5406
+#: src/draw-chart.c:5404
 msgid "Hourly Dist."
 msgstr "Dist. horária"
 
-#: src/draw-chart.c:5653
+#: src/draw-chart.c:5651
 msgid "Regiomontanus"
 msgstr "Regiomontano"
 
-#: src/draw-chart.c:5654
+#: src/draw-chart.c:5652
 #, c-format
 msgid "(**)PM & HD according to %s."
 msgstr "(**)MP y DH según %s."
 
-#: src/draw-chart.c:5654
+#: src/draw-chart.c:5652
 msgid "Method Placidus"
 msgstr "Método Placidus"
 
-#: src/draw-chart.c:5654
+#: src/draw-chart.c:5652
 msgid "Method Regiomontanus"
 msgstr "Método de Regiomontano"
 
-#: src/draw-chart.c:5654
+#: src/draw-chart.c:5652
 msgid "Method Topocentric"
 msgstr "Método topocéntrico"
 
-#: src/draw-chart.c:5656
+#: src/draw-chart.c:5654
 msgid "Press ESC/Q to return - [↓↑/JK] Scroll"
 msgstr "Pulsa ESC/Q para volver - [↓↑/JK] Desplazarse"
 
-#: src/draw-chart.c:5925
+#: src/draw-chart.c:5923
 msgid " Houses "
 msgstr " Casas "
 
-#: src/draw-chart.c:5946
+#: src/draw-chart.c:5944
 msgid "   House    Cusp         Rulers(Dom/Exalt)  Objects in the House "
 msgstr "   Casa      Cúspide    Regentes (Dom/Exalt)  Objetos en la casa "
 
-#: src/draw-chart.c:6034
+#: src/draw-chart.c:6032
 msgid "House System: "
 msgstr "Sistema de casas: "
 
-#: src/draw-chart.c:6041
+#: src/draw-chart.c:6039
 msgid "           Press F3 or [x]: Aspects with Cusps"
 msgstr " Pulsar F3 o [x]: Aspectos con cúspides"
 
-#: src/draw-chart.c:6123
+#: src/draw-chart.c:6121
 msgid " Planetary Hours "
 msgstr " Horas planetarias "
 
-#: src/draw-chart.c:6143
+#: src/draw-chart.c:6141
 msgid "Day:"
 msgstr "Día:"
 
-#: src/draw-chart.c:6144
+#: src/draw-chart.c:6142
 msgid "Night:"
 msgstr "Noche:"
 
-#: src/draw-chart.c:6218
+#: src/draw-chart.c:6216
 msgid "Next day (hour 1):"
 msgstr "Día siguiente (hora 1):"
 
-#: src/draw-chart.c:6232
+#: src/draw-chart.c:6230
 msgid "  Hour length (Day)"
 msgstr " Duración de la hora (día)"
 
-#: src/draw-chart.c:6233
+#: src/draw-chart.c:6231
 msgid "Hour length (Night)"
 msgstr "Duración en horas (noche)"
 
-#: src/draw-chart.c:6238
+#: src/draw-chart.c:6236
 msgid "Chart's Planetary"
 msgstr "Regente Planetario"
 
-#: src/draw-chart.c:6266
+#: src/draw-chart.c:6264
 msgid " Day"
 msgstr " Día"
 
-#: src/draw-chart.c:6266
+#: src/draw-chart.c:6264
 msgid "  Hour"
 msgstr "  Hora"
 
-#: src/draw-chart.c:6276
+#: src/draw-chart.c:6274
 msgid "Press ESC to return to chart | [i] for interpretation."
 msgstr "Pulse ESC para volver al gráfico | [i] para ver la interpretación."
 
-#: src/draw-chart.c:6382
+#: src/draw-chart.c:6380
 msgid " Planetary Hours Analysis "
 msgstr " Análisis de las horas planetarias "
 
-#: src/draw-chart.c:6401
+#: src/draw-chart.c:6399
 msgid " [↓↑|JK: Scroll | Q|ESC: Return] "
 msgstr " [↓↑|JK: Desplazarse | Q|ESC: Volver] "
 
-#: src/draw-chart.c:6430
+#: src/draw-chart.c:6428
 #, c-format
 msgid "  1. REGENT OF THE %s: %s  \n"
 msgstr "  1. REGENTE DEL %s: %s\n"
 
-#: src/draw-chart.c:6430
+#: src/draw-chart.c:6428
 msgid "DAY"
 msgstr "DÍA"
 
-#: src/draw-chart.c:6430
+#: src/draw-chart.c:6428
 msgid "NIGHT"
 msgstr "NOCHE"
 
-#: src/draw-chart.c:6438
+#: src/draw-chart.c:6436
 msgid "Leadership and visibility."
 msgstr "Liderazgo y visibilidad."
 
-#: src/draw-chart.c:6441
+#: src/draw-chart.c:6439
 msgid "A day marked by a certain restlessness and heightened sensitivity."
 msgstr "Un día marcado por cierta inquietud y una sensibilidad acentuada."
 
-#: src/draw-chart.c:6444
+#: src/draw-chart.c:6442
 msgid "A day for communications, studies, business, and partnerships."
 msgstr ""
 "Un día para las comunicaciones, los estudios, los negocios y las "
 "colaboraciones."
 
-#: src/draw-chart.c:6447
+#: src/draw-chart.c:6445
 msgid "A day associated with pleasure and comfort."
 msgstr "Un día asociado al placer y al confort."
 
-#: src/draw-chart.c:6450
+#: src/draw-chart.c:6448
 msgid "Beginnings, action, competition, achievements, and discipline."
 msgstr "Inicios, acción, competición, logros y disciplina."
 
-#: src/draw-chart.c:6453
+#: src/draw-chart.c:6451
 msgid "A favorable day for any undertaking."
 msgstr "Un día propicio para cualquier empresa."
 
-#: src/draw-chart.c:6456
+#: src/draw-chart.c:6454
 msgid "Discipline, patience, and deep reflection."
 msgstr "Disciplina, paciencia y profunda reflexión."
 
-#: src/draw-chart.c:6465
+#: src/draw-chart.c:6463
 #, c-format
 msgid "  2. REGENT OF THE HOUR: %s  \n"
 msgstr "  2. REGENTE DE LA HORA: %s  \n"
 
-#: src/draw-chart.c:6473
+#: src/draw-chart.c:6471
 #, c-format
 msgid ""
 "This is a favorable time for energetic activities or those involving "
@@ -3984,7 +4083,7 @@ msgstr ""
 "construcción.\n"
 "\n"
 
-#: src/draw-chart.c:6477
+#: src/draw-chart.c:6475
 #, c-format
 msgid ""
 "Time to shine. It favors activities requiring energy or matters related to "
@@ -4000,7 +4099,7 @@ msgstr ""
 "prosperidad y los negocios, así como para buscar trabajo, hacer planes de "
 "futuro y comprar cosas nuevas.\n"
 
-#: src/draw-chart.c:6483
+#: src/draw-chart.c:6481
 #, c-format
 msgid ""
 "A favorable time for all domestic activities (especially buying food) and "
@@ -4017,7 +4116,7 @@ msgstr ""
 "Un momento propicio para tareas que requieren una ejecución rápida. \n"
 "Desfavorable para tareas que requieren estabilidad.\n"
 
-#: src/draw-chart.c:6488
+#: src/draw-chart.c:6486
 #, c-format
 msgid ""
 "Ideal for routine tasks. It is a good time to review and re-evaluate your "
@@ -4033,7 +4132,7 @@ msgstr ""
 "viajar para visitar a familiares. Sin embargo, no es un buen momento para "
 "mudarte de casa.\n"
 
-#: src/draw-chart.c:6494
+#: src/draw-chart.c:6492
 #, c-format
 msgid ""
 "Mercury is suitable for communication, as well as for sending, signing, and "
@@ -4055,7 +4154,7 @@ msgstr ""
 "especialmente aquellos relacionados con los negocios.\n"
 "\n"
 
-#: src/draw-chart.c:6499
+#: src/draw-chart.c:6497
 #, c-format
 msgid ""
 "Time for communication. It is an excellent time for sending documents and "
@@ -4071,7 +4170,7 @@ msgstr ""
 "oficiales, participar en actividades relacionadas con el estudio o la "
 "enseñanza en general y memorizar textos.\n"
 
-#: src/draw-chart.c:6506
+#: src/draw-chart.c:6504
 #, c-format
 msgid ""
 "A suitable time for harmony and beauty, and ideal for pleasure, social "
@@ -4093,7 +4192,7 @@ msgstr ""
 "seriedad, concentración o esfuerzo.\n"
 "\n"
 
-#: src/draw-chart.c:6514
+#: src/draw-chart.c:6512
 #, c-format
 msgid ""
 "A time for harmony and matters related to beauty. It is ideal for activities "
@@ -4111,7 +4210,7 @@ msgstr ""
 "vida? Este es el momento perfecto para comprar artículos para tu hogar, "
 "renovar tu armario o fijar una fecha para tu compromiso o una feliz boda.\n"
 
-#: src/draw-chart.c:6522
+#: src/draw-chart.c:6520
 #, c-format
 msgid ""
 "A time for action, achievements, and new beginnings. Ideal for starting "
@@ -4133,7 +4232,7 @@ msgstr ""
 "autoridades, ni establecer asociaciones.\n"
 "\n"
 
-#: src/draw-chart.c:6528
+#: src/draw-chart.c:6526
 #, c-format
 msgid ""
 "A time for action, achievements, and picking up where you left off. It is "
@@ -4146,7 +4245,7 @@ msgstr ""
 "espíritu competitivo. Se recomienda tener precaución con las discusiones, "
 "los accidentes y los incendios, dada la poderosa energía de esta hora.\n"
 
-#: src/draw-chart.c:6534
+#: src/draw-chart.c:6532
 #, c-format
 msgid ""
 "An auspicious time to launch any type of venture or project. An ideal moment "
@@ -4167,7 +4266,7 @@ msgstr ""
 "armonía, la amistad y la gestión o el gobierno.\n"
 "\n"
 
-#: src/draw-chart.c:6539
+#: src/draw-chart.c:6537
 #, c-format
 msgid ""
 "It is time to expand toward new horizons and find happiness. It brings "
@@ -4180,7 +4279,7 @@ msgstr ""
 "gestionar asuntos relacionados con el dinero, la abundancia y la "
 "prosperidad, así como para agilizar cuestiones legales.\n"
 
-#: src/draw-chart.c:6544
+#: src/draw-chart.c:6542
 #, c-format
 msgid ""
 "A suitable time for deep reflection, organizing ideas, and carrying out "
@@ -4206,7 +4305,7 @@ msgstr ""
 "asociaciones (como emprendimientos comerciales o matrimonios).\n"
 "\n"
 
-#: src/draw-chart.c:6552
+#: src/draw-chart.c:6550
 #, c-format
 msgid ""
 "It is time to resolve matters. This period calls for deep reflection, a "
@@ -4225,211 +4324,211 @@ msgstr ""
 "cualquier propuesta que te hagan. Es un momento excelente para concluir "
 "asuntos, pero pésimo para empezar cosas nuevas.\n"
 
-#: src/draw-chart.c:6571
+#: src/draw-chart.c:6569
 msgid "  3. PLANETARY ALIGNMENT SYNTHESIS:  \n"
 msgstr "  3. SÍNTESIS DE LA ALINEACIÓN PLANETARIA:  \n"
 
-#: src/draw-chart.c:6583
+#: src/draw-chart.c:6581
 msgid "A moment of peak vitality and visible leadership."
 msgstr "Un momento de máxima vitalidad y liderazgo visible."
 
-#: src/draw-chart.c:6584
+#: src/draw-chart.c:6582
 msgid "Emotional sensitivity meets outward energy."
 msgstr "La sensibilidad emocional se une a la energía extrovertida."
 
-#: src/draw-chart.c:6585
+#: src/draw-chart.c:6583
 msgid "Communicative leadership; a time to speak with authority."
 msgstr "Liderazgo comunicativo: un momento para hablar con autoridad."
 
-#: src/draw-chart.c:6586
+#: src/draw-chart.c:6584
 msgid "A beautiful moment for public displays of affection or art."
 msgstr "Un momento perfecto para las muestras públicas de afecto o de arte."
 
-#: src/draw-chart.c:6587
+#: src/draw-chart.c:6585
 msgid "Aggressive leadership; use your power with caution."
 msgstr "Liderazgo agresivo; usa tu poder con cautela."
 
-#: src/draw-chart.c:6588
+#: src/draw-chart.c:6586
 msgid "Expanding your influence through visible action."
 msgstr "Ampliar su influencia mediante acciones visibles."
 
-#: src/draw-chart.c:6589
+#: src/draw-chart.c:6587
 msgid "Structured success; leading with discipline."
 msgstr "Éxito estructurado; liderar con disciplina."
 
-#: src/draw-chart.c:6594
+#: src/draw-chart.c:6592
 msgid "Action driven by intuition."
 msgstr "Acción impulsada por la intuición."
 
-#: src/draw-chart.c:6595
+#: src/draw-chart.c:6593
 msgid "A quiet, reflective moment of domestic peace."
 msgstr "Un momento tranquilo y reflexivo de paz doméstica."
 
-#: src/draw-chart.c:6596
+#: src/draw-chart.c:6594
 msgid "Quick changes in moods; perfect for writing or chatting."
 msgstr "Cambios rápidos de estado de ánimo; perfecto para escribir o charlar."
 
-#: src/draw-chart.c:6597
+#: src/draw-chart.c:6595
 msgid "A day of aesthetic beauty and emotional comfort."
 msgstr "Un día de belleza estética y bienestar emocional."
 
-#: src/draw-chart.c:6598
+#: src/draw-chart.c:6596
 msgid "A turbulent day; emotions may fuel physical conflicts."
 msgstr "Un día turbulento; las emociones pueden avivar los conflictos físicos."
 
-#: src/draw-chart.c:6599
+#: src/draw-chart.c:6597
 msgid "An expansive time for emotional growth and travel."
 msgstr "Un momento de expansión para el crecimiento emocional y los viajes."
 
-#: src/draw-chart.c:6600
+#: src/draw-chart.c:6598
 msgid "A day of emotional boundaries and serious reflection."
 msgstr "Un día de límites emocionales y reflexión profunda."
 
-#: src/draw-chart.c:6605
+#: src/draw-chart.c:6603
 msgid "A sharp, communicative start to a powerful day."
 msgstr "Un comienzo enérgico y comunicativo para un día intenso."
 
-#: src/draw-chart.c:6606
+#: src/draw-chart.c:6604
 msgid "Fluid communication influenced by deep emotions."
 msgstr "Comunicación fluida influida por emociones profundas."
 
-#: src/draw-chart.c:6607
+#: src/draw-chart.c:6605
 msgid "The peak of intellectual and commercial activity."
 msgstr "El apogeo de la actividad intelectual y comercial."
 
-#: src/draw-chart.c:6608
+#: src/draw-chart.c:6606
 msgid "Artistic expression through words and design."
 msgstr "Expresión artística a través de las palabras y el diseño."
 
-#: src/draw-chart.c:6609
+#: src/draw-chart.c:6607
 msgid "A sharp, potentially argumentative energy."
 msgstr "Una energía aguda y potencialmente conflictiva."
 
-#: src/draw-chart.c:6610
+#: src/draw-chart.c:6608
 msgid "A great time for business expansion and ideas."
 msgstr "Un momento excelente para expandir el negocio y desarrollar ideas."
 
-#: src/draw-chart.c:6611
+#: src/draw-chart.c:6609
 msgid "Logical, structured, and disciplined communication."
 msgstr "Comunicación lógica, estructurada y disciplinada."
 
-#: src/draw-chart.c:6616
+#: src/draw-chart.c:6614
 msgid "Radiant beauty meets solar visibility."
 msgstr "La belleza radiante se une a la visibilidad solar."
 
-#: src/draw-chart.c:6617
+#: src/draw-chart.c:6615
 msgid "A soft, romantic, and emotionally harmonious moment."
 msgstr "Un momento delicado, romántico y emocionalmente armonioso."
 
-#: src/draw-chart.c:6618
+#: src/draw-chart.c:6616
 msgid "Charming words and attractive social connections."
 msgstr "Palabras encantadoras y conexiones sociales atractivas."
 
-#: src/draw-chart.c:6619
+#: src/draw-chart.c:6617
 msgid "Maximum pleasure, harmony, and aesthetic joy."
 msgstr "Máximo placer, armonía y gozo estético."
 
-#: src/draw-chart.c:6620
+#: src/draw-chart.c:6618
 msgid "Passionate energy meeting artistic grace."
 msgstr "La energía apasionada se une a la gracia artística."
 
-#: src/draw-chart.c:6621
+#: src/draw-chart.c:6619
 msgid "Luxurious and abundant social encounters."
 msgstr "Encuentros sociales lujosos y numerosos."
 
-#: src/draw-chart.c:6622
+#: src/draw-chart.c:6620
 msgid "Classic, disciplined elegance and refined taste."
 msgstr "Elegancia clásica y disciplinada, y buen gusto."
 
-#: src/draw-chart.c:6627
+#: src/draw-chart.c:6625
 msgid "Heroic action and bold, visible leadership."
 msgstr "Acción heroica y liderazgo audaz y visible."
 
-#: src/draw-chart.c:6628
+#: src/draw-chart.c:6626
 msgid "Sudden, impulsive movements driven by passion."
 msgstr "Movimientos repentinos e impulsivos impulsados por la pasión."
 
-#: src/draw-chart.c:6629
+#: src/draw-chart.c:6627
 msgid "Decisive, sharp, and energetic communication."
 msgstr "Comunicación decidida, clara y enérgica."
 
-#: src/draw-chart.c:6630
+#: src/draw-chart.c:6628
 msgid "Intense passion and physical attraction."
 msgstr "Pasión intensa y atracción física."
 
-#: src/draw-chart.c:6631
+#: src/draw-chart.c:6629
 msgid "Unbridled energy and pure, competitive drive."
 msgstr "Energía desbordante y un espíritu competitivo puro."
 
-#: src/draw-chart.c:6632
+#: src/draw-chart.c:6630
 msgid "Bold, expansive, and courageous new undertakings."
 msgstr "Nuevas iniciativas audaces, ambiciosas y valientes."
 
-#: src/draw-chart.c:6633
+#: src/draw-chart.c:6631
 msgid "Hard-fought victories through endurance and strength."
 msgstr "Victorias muy disputadas gracias a la resistencia y la fuerza."
 
-#: src/draw-chart.c:6639
+#: src/draw-chart.c:6637
 msgid "Great prosperity and public recognition."
 msgstr "Gran prosperidad y reconocimiento público."
 
-#: src/draw-chart.c:6640
+#: src/draw-chart.c:6638
 msgid "Expansive moods and fortunate travels."
 msgstr "Ánimos expansivos y viajes afortunados."
 
-#: src/draw-chart.c:6641
+#: src/draw-chart.c:6639
 msgid "Profitable deals and wise negotiations."
 msgstr "Acuerdos rentables y negociaciones inteligentes."
 
-#: src/draw-chart.c:6642
+#: src/draw-chart.c:6640
 msgid "Joyful abundance in your social life."
 msgstr "Abundancia placentera en tu vida social."
 
-#: src/draw-chart.c:6643
+#: src/draw-chart.c:6641
 msgid "Large-scale, energetic, and prosperous projects."
 msgstr "Proyectos a gran escala, dinámicos y prósperos."
 
-#: src/draw-chart.c:6644
+#: src/draw-chart.c:6642
 msgid "Maximum expansion and unparalleled luck."
 msgstr "Máxima expansión y una suerte sin igual."
 
-#: src/draw-chart.c:6645
+#: src/draw-chart.c:6643
 msgid "Wise, structured growth and long-term gains."
 msgstr "Crecimiento inteligente y estructurado y ganancias a largo plazo."
 
-#: src/draw-chart.c:6650
+#: src/draw-chart.c:6648
 msgid "Serious leadership and heavy responsibility."
 msgstr "Liderazgo serio y gran responsabilidad."
 
-#: src/draw-chart.c:6651
+#: src/draw-chart.c:6649
 msgid "Somber reflection and emotional restraint."
 msgstr "Reflexión seria y contención emocional."
 
-#: src/draw-chart.c:6652
+#: src/draw-chart.c:6650
 msgid "Careful, methodical, and slow communication."
 msgstr "Comunicación cuidadosa, metódica y lenta."
 
-#: src/draw-chart.c:6653
+#: src/draw-chart.c:6651
 msgid "Tasteful restraint and classic, structured beauty."
 msgstr "Sobriedad elegante y belleza clásica y estructurada."
 
-#: src/draw-chart.c:6654
+#: src/draw-chart.c:6652
 msgid "Intense discipline and defensive strength."
 msgstr "Disciplina férrea y fortaleza defensiva."
 
-#: src/draw-chart.c:6655
+#: src/draw-chart.c:6653
 msgid "Expanding through careful, structured planning."
 msgstr "Expandirse mediante una planificación cuidadosa y estructurada."
 
-#: src/draw-chart.c:6656
+#: src/draw-chart.c:6654
 msgid "The peak of discipline, duty, and endurance."
 msgstr "El máximo exponente de la disciplina, el deber y la resistencia."
 
-#: src/draw-chart.c:6670
+#: src/draw-chart.c:6668
 msgid "  4. REGENTS' STRENGTH:  \n"
 msgstr "  4. FUERZA DE LOS REGENTES:  \n"
 
-#: src/draw-chart.c:6685
+#: src/draw-chart.c:6683
 #, c-format
 msgid ""
 " • REGENT OF %s: ( %s )\n"
@@ -4438,15 +4537,15 @@ msgstr ""
 " • REGENTE DE %s: ( %s )\r\n"
 "\r\n"
 
-#: src/draw-chart.c:6685
+#: src/draw-chart.c:6683
 msgid "THE DAY"
 msgstr "EL DIA"
 
-#: src/draw-chart.c:6685
+#: src/draw-chart.c:6683
 msgid "THE NIGHT"
 msgstr "LA NOCHE"
 
-#: src/draw-chart.c:6690
+#: src/draw-chart.c:6688
 #, c-format
 msgid ""
 "The base dignity score of the Regent of %s is: %d.\n"
@@ -4459,15 +4558,15 @@ msgstr ""
 "fuerza neta).\n"
 "\n"
 
-#: src/draw-chart.c:6692 src/draw-chart.c:6737
+#: src/draw-chart.c:6690 src/draw-chart.c:6735
 msgid "the Day"
 msgstr "el día"
 
-#: src/draw-chart.c:6692 src/draw-chart.c:6737
+#: src/draw-chart.c:6690 src/draw-chart.c:6735
 msgid "the Night"
 msgstr "la noche"
 
-#: src/draw-chart.c:6696 src/draw-chart.c:6759 src/solar_return.c:653
+#: src/draw-chart.c:6694 src/draw-chart.c:6757 src/solar_return.c:653
 msgid ""
 "Structural Efficiency Verdict:\n"
 "\n"
@@ -4475,7 +4574,7 @@ msgstr ""
 "Veredicto de la Eficiencia Estructural:\n"
 "\n"
 
-#: src/draw-chart.c:6704 src/draw-chart.c:6767 src/solar_return.c:660
+#: src/draw-chart.c:6702 src/draw-chart.c:6765 src/solar_return.c:660
 msgid ""
 " • HIGH OPERATIONAL CAPACITY (EXCELLENT CHAPTER):\n"
 "\n"
@@ -4483,7 +4582,7 @@ msgstr ""
 " • Alta CAPACIDAD OPERACIONAL (CAPÍTULO EXCELENTE):\n"
 "\n"
 
-#: src/draw-chart.c:6709
+#: src/draw-chart.c:6707
 #, c-format
 msgid ""
 "This planet commands %s with magnificent backing.\n"
@@ -4504,15 +4603,15 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/draw-chart.c:6712
+#: src/draw-chart.c:6710
 msgid "the day"
 msgstr "el día"
 
-#: src/draw-chart.c:6712
+#: src/draw-chart.c:6710
 msgid "the night"
 msgstr "la noche"
 
-#: src/draw-chart.c:6716 src/draw-chart.c:6779 src/solar_return.c:672
+#: src/draw-chart.c:6714 src/draw-chart.c:6777 src/solar_return.c:672
 msgid ""
 " • MODERATE OPERATIONAL CAPACITY (BALANCED CHAPTER):\n"
 "\n"
@@ -4520,7 +4619,7 @@ msgstr ""
 " • CAPACIDAD OPERACIONAL MODERADA (CAPÍTULO EQUILIBRADO):\n"
 "\n"
 
-#: src/draw-chart.c:6721 src/draw-chart.c:6784
+#: src/draw-chart.c:6719 src/draw-chart.c:6782
 #, c-format
 msgid ""
 "This planet holds average, stable ground in your baseline blueprint (%d%%).\n"
@@ -4544,7 +4643,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/draw-chart.c:6728 src/draw-chart.c:6791 src/solar_return.c:684
+#: src/draw-chart.c:6726 src/draw-chart.c:6789 src/solar_return.c:684
 msgid ""
 " • CRITICAL CAPACITY DRAIN (MUTED OR IMPEDED CHAPTER):\n"
 "\n"
@@ -4552,7 +4651,7 @@ msgstr ""
 " • DRENAJE DE CAPACIDAD CRÍTICA (CAPÍTULO SILENCIADO O IMPEDIDO):\n"
 "\n"
 
-#: src/draw-chart.c:6733
+#: src/draw-chart.c:6731
 #, c-format
 msgid ""
 "WARNING: The Lord of %s operates under extreme systemic debility (%d%%).\n"
@@ -4576,7 +4675,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/draw-chart.c:6748
+#: src/draw-chart.c:6746
 #, c-format
 msgid ""
 " • REGENT OF THE HOUR: ( %s )\n"
@@ -4585,7 +4684,7 @@ msgstr ""
 " • REGENTE DE LA HORA: ( %s )\n"
 "\n"
 
-#: src/draw-chart.c:6753
+#: src/draw-chart.c:6751
 #, c-format
 msgid ""
 "The base dignity score of the Regent of the hour is: %d.\n"
@@ -4598,7 +4697,7 @@ msgstr ""
 "fuerza neta).\n"
 "\n"
 
-#: src/draw-chart.c:6772
+#: src/draw-chart.c:6770
 #, c-format
 msgid ""
 "This planet commands the hour with magnificent backing.\n"
@@ -4619,7 +4718,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/draw-chart.c:6796
+#: src/draw-chart.c:6794
 #, c-format
 msgid ""
 "WARNING: The Lord of the hour operates under extreme systemic debility "
@@ -4644,15 +4743,15 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/draw-chart.c:6811
+#: src/draw-chart.c:6809
 msgid "  [NARRATIVE END] - Press 'Q' or ESC to return to the table.\n"
 msgstr "  [FIN DE LA NARRACIÓN] - Pulsa «Q» o ESC para volver a la mesa.\n"
 
-#: src/draw-chart.c:7098
+#: src/draw-chart.c:7096
 msgid " Rising, Setting, Culmination & Anti-Culmination Times "
 msgstr " Horas de Orto, Ocaso, Culminación Y Anticulminación "
 
-#: src/draw-chart.c:7101
+#: src/draw-chart.c:7099
 #, c-format
 msgid ""
 "       Rising                    Setting                   "
@@ -4661,336 +4760,336 @@ msgstr ""
 "      Orto                      Ocaso                    "
 "Culminación          Anticulminación         Zona horaria: %s"
 
-#: src/draw-chart.c:8345
+#: src/draw-chart.c:8343
 #, c-format
 msgid "Fatal Error: Ephemeris not initialized!\n"
 msgstr "Error fatal: ¡Las efemérides no se han inicializado!\n"
 
-#: src/draw-chart.c:8350
+#: src/draw-chart.c:8348
 msgid "Using Moshier fallback (reduced precision, no Fixed Stars)."
 msgstr ""
 "Uso de la alternativa de Moshier (precisión reducida, sin estrellas fijas)."
 
-#: src/draw-chart.c:8351
+#: src/draw-chart.c:8349
 msgid "Warning: Ephemeris files (.se1) not found!"
 msgstr "Advertencia: ¡No se han encontrado los archivos de efemérides (.se1)!"
 
-#: src/draw-chart.c:8355
+#: src/draw-chart.c:8353
 msgid "Fixed Stars and Parans calculations will be unavailable."
 msgstr "Los cálculos de estrellas fijas y parans no estarán disponibles."
 
-#: src/draw-chart.c:8356
+#: src/draw-chart.c:8354
 msgid "Warning: Star catalog (sefstars.txt) not found!"
 msgstr ""
 "Advertencia: ¡No se ha encontrado el catálogo de estrellas (sefstars.txt)!"
 
-#: src/draw-chart.c:9211
+#: src/draw-chart.c:9216
 msgid "Chart under"
 msgstr "Carta bajo"
 
-#: src/draw-chart.c:9211 src/draw-chart.c:9226
+#: src/draw-chart.c:9216 src/draw-chart.c:9231
 msgid "Solar Eclipse"
 msgstr "Eclipse solar"
 
-#: src/draw-chart.c:9211 src/draw-chart.c:9226
+#: src/draw-chart.c:9216 src/draw-chart.c:9231
 msgid "Lunar Eclipse"
 msgstr "Eclipse lunar"
 
-#: src/draw-chart.c:9226
+#: src/draw-chart.c:9231
 msgid "Pre-natal Syzygy was"
 msgstr "Prenatal Syzygy fue"
 
-#: src/draw-chart.c:9703
+#: src/draw-chart.c:9708
 msgid "Dom "
 msgstr "Dom "
 
-#: src/draw-chart.c:9719
+#: src/draw-chart.c:9724
 msgid "Exalt "
 msgstr "Exalt "
 
-#: src/draw-chart.c:9735
+#: src/draw-chart.c:9740
 msgid "Tri "
 msgstr "Tri "
 
-#: src/draw-chart.c:9749
+#: src/draw-chart.c:9754
 msgid "Dec "
 msgstr "Dec "
 
-#: src/draw-chart.c:9763
+#: src/draw-chart.c:9768
 msgid "Term "
 msgstr "Term "
 
-#: src/draw-chart.c:9779
+#: src/draw-chart.c:9784
 msgid "Exile "
 msgstr "Exilio "
 
-#: src/draw-chart.c:9791
+#: src/draw-chart.c:9796
 msgid "Fall "
 msgstr "Caída "
 
-#: src/draw-chart.c:9811
+#: src/draw-chart.c:9816
 msgid "pilgrim "
 msgstr "peregrino "
 
-#: src/draw-chart.c:10116
+#: src/draw-chart.c:10121
 msgid "Occid"
 msgstr "Occid"
 
-#: src/draw-chart.c:10168
+#: src/draw-chart.c:10173
 msgid "Spring"
 msgstr "Primavera"
 
-#: src/draw-chart.c:10168 src/draw-chart.c:10187
+#: src/draw-chart.c:10173 src/draw-chart.c:10192
 msgid "Sanguine"
 msgstr "Sanguíneo"
 
-#: src/draw-chart.c:10171
+#: src/draw-chart.c:10176
 msgid "Summer"
 msgstr "Verano"
 
-#: src/draw-chart.c:10171 src/draw-chart.c:10191
+#: src/draw-chart.c:10176 src/draw-chart.c:10196
 msgid "Choleric"
 msgstr "Colérico"
 
-#: src/draw-chart.c:10174
+#: src/draw-chart.c:10179
 msgid "Autumn"
 msgstr "Otoño"
 
-#: src/draw-chart.c:10174 src/draw-chart.c:10195
+#: src/draw-chart.c:10179 src/draw-chart.c:10200
 msgid "Melancholic"
 msgstr "Melancólico"
 
-#: src/draw-chart.c:10177
+#: src/draw-chart.c:10182
 msgid "Winter"
 msgstr "Invierno"
 
-#: src/draw-chart.c:10177 src/draw-chart.c:10199
+#: src/draw-chart.c:10182 src/draw-chart.c:10204
 msgid "Phlegmatic"
 msgstr "Flemático"
 
-#: src/draw-chart.c:10531
+#: src/draw-chart.c:10536
 msgid "Mundane Part of Fortune"
 msgstr "Parte de la Fortuna Mundana"
 
-#: src/draw-chart.c:10623
+#: src/draw-chart.c:10628
 #, c-format
 msgid "Cusp %d"
 msgstr "Cúspide %d"
 
-#: src/draw-chart.c:11361 src/draw-chart.c:11428 src/draw-chart.c:11824
-#: src/draw-chart.c:11855 src/draw-chart.c:12830 src/draw-chart.c:12845
-#: src/draw-chart.c:12879 src/fixed_stars.c:241 src/fixed_stars.c:430
+#: src/draw-chart.c:11366 src/draw-chart.c:11433 src/draw-chart.c:11829
+#: src/draw-chart.c:11860 src/draw-chart.c:12835 src/draw-chart.c:12850
+#: src/draw-chart.c:12884 src/fixed_stars.c:241 src/fixed_stars.c:430
 msgid "Check if 'sefstars.txt' is inside your ephe folder."
 msgstr "Comprueba si «sefstars.txt» está dentro de tu carpeta «ephe»."
 
-#: src/draw-chart.c:11362 src/draw-chart.c:11429 src/draw-chart.c:11825
-#: src/draw-chart.c:11856 src/draw-chart.c:12831 src/draw-chart.c:12846
-#: src/draw-chart.c:12880 src/fixed_stars.c:242 src/fixed_stars.c:431
+#: src/draw-chart.c:11367 src/draw-chart.c:11434 src/draw-chart.c:11830
+#: src/draw-chart.c:11861 src/draw-chart.c:12836 src/draw-chart.c:12851
+#: src/draw-chart.c:12885 src/fixed_stars.c:242 src/fixed_stars.c:431
 msgid "Fixed Stars catalog not loaded!"
 msgstr "¡No se ha cargado el catálogo de estrellas fijas!"
 
-#: src/draw-chart.c:11550 src/draw-chart.c:13029
+#: src/draw-chart.c:11555 src/draw-chart.c:13034
 msgid "Pre solar return syzygy"
 msgstr "Syzigia pre retorno solar"
 
-#: src/draw-chart.c:11550 src/draw-chart.c:13174
+#: src/draw-chart.c:11555 src/draw-chart.c:13179
 msgid "Pre-Natal Syzygy"
 msgstr "Prenatal Syzigia"
 
-#: src/draw-chart.c:12105 src/draw-chart.c:12145
+#: src/draw-chart.c:12110 src/draw-chart.c:12150
 msgid "01. Chart Data Panel"
 msgstr "01. Panel de datos del gráfico"
 
-#: src/draw-chart.c:12106 src/draw-chart.c:12146
+#: src/draw-chart.c:12111 src/draw-chart.c:12151
 msgid "02. Speculum"
 msgstr "02. Espéculo"
 
-#: src/draw-chart.c:12107 src/draw-chart.c:12147
+#: src/draw-chart.c:12112 src/draw-chart.c:12152
 msgid "03. Dignities & Rulerships"
 msgstr "03. Dignidades y regencias"
 
-#: src/draw-chart.c:12108 src/draw-chart.c:12148
+#: src/draw-chart.c:12113 src/draw-chart.c:12153
 msgid "04. Accidental Dignities"
 msgstr "04. Dignidades accidentales"
 
-#: src/draw-chart.c:12109 src/draw-chart.c:12149
+#: src/draw-chart.c:12114 src/draw-chart.c:12154
 msgid "05. Strength of the Planets"
 msgstr "05. Fuerza de los planetas"
 
-#: src/draw-chart.c:12110 src/draw-chart.c:12150
+#: src/draw-chart.c:12115 src/draw-chart.c:12155
 msgid "06. Planetary Energy Profile"
 msgstr "06. Perfil energético planetario"
 
-#: src/draw-chart.c:12111 src/draw-chart.c:12151
+#: src/draw-chart.c:12116 src/draw-chart.c:12156
 msgid "07. Houses"
 msgstr "07. Casas"
 
-#: src/draw-chart.c:12112 src/draw-chart.c:12152
+#: src/draw-chart.c:12117 src/draw-chart.c:12157
 msgid "08. Aspects"
 msgstr "08. Aspectos"
 
-#: src/draw-chart.c:12113 src/draw-chart.c:12153
+#: src/draw-chart.c:12118 src/draw-chart.c:12158
 msgid "09. Declination Aspects"
 msgstr "09. Aspectos de declinación"
 
-#: src/draw-chart.c:12114 src/draw-chart.c:12154
+#: src/draw-chart.c:12119 src/draw-chart.c:12159
 msgid "10. Aspects by Sign"
 msgstr "10. Aspectos por signo"
 
-#: src/draw-chart.c:12115 src/draw-chart.c:12155
+#: src/draw-chart.c:12120 src/draw-chart.c:12160
 msgid "11. Aspects to Antiscia"
 msgstr "11. Aspectos a los antiscia"
 
-#: src/draw-chart.c:12116 src/draw-chart.c:12156
+#: src/draw-chart.c:12121 src/draw-chart.c:12161
 msgid "12. Aspects to Contrantiscia"
 msgstr "12. Aspectos a Contrantiscia"
 
-#: src/draw-chart.c:12117 src/draw-chart.c:12157
+#: src/draw-chart.c:12122 src/draw-chart.c:12162
 msgid "13. Conjunctions with Fixed Stars"
 msgstr "13. Conjunciones con estrellas fijas"
 
-#: src/draw-chart.c:12118 src/draw-chart.c:12158
+#: src/draw-chart.c:12123 src/draw-chart.c:12163
 msgid "14. Declination Aspects with Fixed Stars"
 msgstr "14. Aspectos de declinación con estrellas fijas"
 
-#: src/draw-chart.c:12119 src/draw-chart.c:12159
+#: src/draw-chart.c:12124 src/draw-chart.c:12164
 msgid "15. Rising, Setting & Culmination Times"
 msgstr "15. Tiempos de Orto, Ocaso y Culminación"
 
-#: src/draw-chart.c:12120 src/draw-chart.c:12160
+#: src/draw-chart.c:12125 src/draw-chart.c:12165
 msgid "16. Hylegiacal & Figuris Almuten"
 msgstr "16. Hylegiacal y Figuris Almuten"
 
-#: src/draw-chart.c:12121
+#: src/draw-chart.c:12126
 msgid "17. Temperament Analysis"
 msgstr "17. Análisis del temperamento"
 
-#: src/draw-chart.c:12122
+#: src/draw-chart.c:12127
 msgid "18. Mind Analysis"
 msgstr "18. Análisis de la mente"
 
-#: src/draw-chart.c:12123
+#: src/draw-chart.c:12128
 msgid "19. Primary Motivation"
 msgstr "19. Motivación principal"
 
-#: src/draw-chart.c:12124
+#: src/draw-chart.c:12129
 msgid "20. Planetary Hours"
 msgstr "20. Horas planetarias"
 
-#: src/draw-chart.c:12125
+#: src/draw-chart.c:12130
 msgid "21. Arabic Parts"
 msgstr "21. Partes árabes"
 
-#: src/draw-chart.c:12126
+#: src/draw-chart.c:12131
 msgid "22. Annual Profections"
 msgstr "22. Profecciones anuales"
 
-#: src/draw-chart.c:12127
+#: src/draw-chart.c:12132
 msgid "23. Firdaria"
 msgstr "23. Firdaria"
 
-#: src/draw-chart.c:12128
+#: src/draw-chart.c:12133
 msgid "24. Vital Chronocrators: Life Givers"
 msgstr "24. Cronocratores vitales: dadores de vida"
 
-#: src/draw-chart.c:12129
+#: src/draw-chart.c:12134
 msgid "25. Vital Threats: The Anareta"
 msgstr "25. Amenazas vitales: la anareta"
 
-#: src/draw-chart.c:12130
+#: src/draw-chart.c:12135
 msgid "26. Primary Directions"
 msgstr "26. Direcciones primarias"
 
-#: src/draw-chart.c:12131
+#: src/draw-chart.c:12136
 msgid "27. Prymary Directions to Arabic Parts"
 msgstr "27. Direcciones primarias a las partes árabes"
 
-#: src/draw-chart.c:12132
+#: src/draw-chart.c:12137
 msgid "28. Solar Revolution"
 msgstr "28. Revolución solar"
 
-#: src/draw-chart.c:12133
+#: src/draw-chart.c:12138
 msgid "29. Fixed Stars Parans"
 msgstr "29. Parans de estrellas fijas"
 
-#: src/draw-chart.c:12134
+#: src/draw-chart.c:12139
 msgid "30. Heliacal Phases & Stars Visibility"
 msgstr "30. Fases helíacas y visibilidad de las estrellas"
 
-#: src/draw-chart.c:12135
+#: src/draw-chart.c:12140
 msgid "31. Activated Fixed Stars & Delineation"
 msgstr "31. Estrellas fijas activadas y delineación"
 
-#: src/draw-chart.c:12136
+#: src/draw-chart.c:12141
 msgid "32. Aspects to House Cusps"
 msgstr "32. Aspectos a las cúspides de las casas"
 
-#: src/draw-chart.c:12137
+#: src/draw-chart.c:12142
 msgid "33. Lunar Mansion"
 msgstr "33. Mansión lunar"
 
-#: src/draw-chart.c:12138
+#: src/draw-chart.c:12143
 msgid "34. Eclipses"
 msgstr "34. Eclipses"
 
-#: src/draw-chart.c:12139
+#: src/draw-chart.c:12144
 msgid "35. Pre-Natal Syzygy Chart"
 msgstr "35. Carta de la Syzigia Prenatal"
 
-#: src/draw-chart.c:12161
+#: src/draw-chart.c:12166
 msgid "17. Planetary Hours"
 msgstr "17. Horas planetarias"
 
-#: src/draw-chart.c:12162
+#: src/draw-chart.c:12167
 msgid "18. Arabic Parts"
 msgstr "18. Partes árabes"
 
-#: src/draw-chart.c:12163
+#: src/draw-chart.c:12168
 msgid "19. Arabic Parts Solar Return Radix Confrontation"
 msgstr "19. Confrontación de partes árabes: natal/revolución solar"
 
-#: src/draw-chart.c:12164
+#: src/draw-chart.c:12169
 msgid "20. Radix Confrontation: Solar Return Integration"
 msgstr "20. Confrontación con la carta natal / revolución solar"
 
-#: src/draw-chart.c:12165
+#: src/draw-chart.c:12170
 msgid "21. Annual Transits & Radical Projections"
 msgstr "21. Tránsitos anuales y proyecciones radicales"
 
-#: src/draw-chart.c:12166
+#: src/draw-chart.c:12171
 msgid "22. Fixed Stars Parans"
 msgstr "22. Parans de estrellas fijas"
 
-#: src/draw-chart.c:12167
+#: src/draw-chart.c:12172
 msgid "23. Heliacal Phases & Stars Visibility"
 msgstr "23. Fases helíacas y visibilidad de las estrellas"
 
-#: src/draw-chart.c:12168
+#: src/draw-chart.c:12173
 msgid "24. Activated Stars On Solar Revolution"
 msgstr "24. Estrellas activadas en la Revolución Solar"
 
-#: src/draw-chart.c:12169
+#: src/draw-chart.c:12174
 msgid "25. Activated Fixed Stars in SR & Delineation"
 msgstr "25. Estrellas fijas activadas en la RS y delineación"
 
-#: src/draw-chart.c:12170
+#: src/draw-chart.c:12175
 msgid "26. Aspects to House Cusps"
 msgstr "26. Aspectos a las cúspides de las casas"
 
-#: src/draw-chart.c:12171
+#: src/draw-chart.c:12176
 msgid "27. Lunar Mansion"
 msgstr "27. Mansión lunar"
 
-#: src/draw-chart.c:12172
+#: src/draw-chart.c:12177
 msgid "28. Eclipses"
 msgstr "28. Eclipses"
 
-#: src/draw-chart.c:12173
+#: src/draw-chart.c:12178
 msgid "29. Pre-Solar Return Syzygy Chart"
 msgstr "29. Carta de Syzigia pre retorno solar"
 
-#: src/draw-chart.c:12253 src/draw-chart.c:12387 src/draw-chart.c:12461
-#: src/draw-chart.c:12597
+#: src/draw-chart.c:12258 src/draw-chart.c:12392 src/draw-chart.c:12466
+#: src/draw-chart.c:12602
 msgid " Select a Module or Action "
 msgstr " Seleccionar un módulo o una acción "
 

@@ -1474,9 +1474,9 @@ After these criteria, if the tie prevails, both (or more) elected planets are di
 • Almuten Interpretation - Press [i] in the Almuten Panel
 ───────────────────────────────────────────────────────────────────
 
-A report showing the meaning and interpretation of the Almuten Figuris.
+A report showing the meaning and interpretation of the Almuten Figuris and of the hylegiacal points.
 
-The interpretation of the Almuten Figuris depends on the type of the chart: Radix or Solar Return.
+The interpretation of the Almutens depends on the type of the chart: Radix or Solar Return.
 
 
 

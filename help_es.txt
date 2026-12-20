@@ -1437,11 +1437,11 @@ El planeta que posee más dignidades en los puntos hilegíacos es el Almutén Fi
 
 El Almutén de un punto es el planeta que posee más dignidades esenciales en esa posición; además, se suman puntos adicionales en función de la casa en la que se encuentre dicho planeta.
 
-La Figura del Almutén es el planeta que posee más dignidades en los cinco puntos hilegíacos, teniendo también en cuenta los puntos correspondientes a cada casa, así como los relacionados con los regentes del día o de la noche y de la hora.
+El Almutén Figuris es el planeta que posee más dignidades en los cinco puntos hilegíacos, teniendo también en cuenta los puntos correspondientes a cada casa, así como los relacionados con los regentes del día o de la noche y de la hora.
 
 Si dos o más planetas obtienen la misma puntuación, los criterios para elegir al ganador son los siguientes:
 
-1) aquella que posee más dignidades en los puntos hilegíacos.
+1) Aquel que posee más dignidades en los puntos hilegíacos.
 2) Aquel que rige a más planetas y puntos en el mapa astral, y…
 3) Aquel que, en general, cuenta con más aspectos.
 
@@ -1453,9 +1453,9 @@ Después de aplicar estos criterios, si persiste el empate, ambos (o más) plane
 • Interpretación del Almutén: Presione [i] en el panel del Almutén.
 ───────────────────────────────────────────────────────────────────
 
-Un informe que muestra el significado e interpretación de las Figuras del Almutén.
+Un informe que muestra el significado e interpretación del Almutén Figuris y de los puntos hylegíacos.
 
-La interpretación de los Almutén Figuris depende del tipo de carta astral: Radix o Retorno Solar.
+La interpretación de los Almuténes depende del tipo de carta: Radix o Retorno Solar.
 
 
 

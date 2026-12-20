@@ -1478,9 +1478,9 @@ Se dois ou mais planetas tiverem a mesma pontuação, o critério para eleger o 
   Almuten
 ───────────────────────────────────────────────────────────────────
 
-Um relatório mostrando o significado e a interpretação do Almuten Figuris.
+Um relatório mostrando o significado e a interpretação do Almuten Figuris e dos pontos hylegíacos.
 
-A interpretação do Almuten Figuris depende do tipo do mapa: Radical ou Revolução Solar.
+A interpretação dos Almutens depende do tipo do mapa: Radical ou Revolução Solar.
 
 
 

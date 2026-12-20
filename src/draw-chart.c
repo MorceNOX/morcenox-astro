@@ -2800,7 +2800,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
 
     // Draw the outer circle filled
     attron(COLOR_PAIR(19) | FLAGS);
-    draw_circle_filled(display_center_y, display_center_x, 8, aspect_ratio, current_scale, L" ");
+    draw_circle_filled(display_center_y, display_center_x, 7, aspect_ratio, current_scale, L" ");
     attroff(COLOR_PAIR(19) | FLAGS);
        
     
@@ -2872,25 +2872,11 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     wnoutrefresh(stdscr);
 
     if (house_div) {
-        draw_cusps_div(12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);
-        
+        draw_cusps_div(12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);        
     }
 
     
-    
-    if (dark_mode) attron(COLOR_PAIR(52) | FLAGS); else attron(COLOR_PAIR(1));
-    draw_circle_points(display_center_y, display_center_x, 6, aspect_ratio, current_scale, L"▒");
-    if (dark_mode) attroff(COLOR_PAIR(52) | FLAGS);
-    wnoutrefresh(stdscr);
-
-
-    
-    
-    // Draw house numbers
-    draw_cusps(6, 12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);
-    draw_cusps(20, 12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);
-    
-    
+                     
 
     // Draw zodiac signs
     draw_zodiac_signs(display_center_y, display_center_x, current_scale, aspect_ratio, n, (int)cusps[1]);
@@ -2911,8 +2897,20 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
 
     
     attron(COLOR_PAIR(53));
+    draw_circle_filled(display_center_y, display_center_x, 6, aspect_ratio, current_scale, L" ");
+    //draw_circle_points(display_center_y, display_center_x, 6, aspect_ratio, current_scale, L" ");
     draw_day_hour_regents(week_day - 1, planetary_hour - 1, display_center_y, display_center_x, current_scale, aspect_ratio);
     attroff(COLOR_PAIR(53));
+
+    if (dark_mode) attron(COLOR_PAIR(52) | FLAGS); else attron(COLOR_PAIR(1));
+    draw_circle_points(display_center_y, display_center_x, 6, aspect_ratio, current_scale, L"▒");
+    if (dark_mode) attroff(COLOR_PAIR(52) | FLAGS);
+    wnoutrefresh(stdscr);
+
+    // Draw house numbers
+    draw_cusps(6, 12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);
+    draw_cusps(20, 12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);
+    
     
     // Draw all objects at different radii
     draw_objects_at_radius(14, NUM_OBJECTS - object_diff, plots, n, display_center_y, display_center_x, current_scale, aspect_ratio, asc, cusps);
@@ -8940,9 +8938,17 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             }
         } 
         else {
-            if (hour >= current_rise && hour < current_set) {
+            
+
+            if (hour >= current_rise && hour < current_set && MAPA_DIURNO_CIVIL) {
                 planetary_hour = (int)((hour - current_rise) / daytime_hour);
                 if (planetary_hour > 11) planetary_hour = 11; 
+            }
+            else if (hour >= current_rise && hour < current_set && !MAPA_DIURNO_CIVIL) {
+                planetary_hour = (int)((hour + 24) / nighttime_hour);
+                week_day -= 1;
+                if (week_day < 0) week_day = 6;
+                if (planetary_hour > 23) planetary_hour = 23; 
             } 
             else {
                 planetary_hour = 12 + (int)((hour - current_set) / nighttime_hour);
