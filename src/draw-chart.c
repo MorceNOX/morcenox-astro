@@ -1136,7 +1136,9 @@ void draw_circle_filled(int center_y, int center_x, float radius,
                 int x = center_x + x_offset;
                 if (y >= 0 && y < LINES && x >= 0 && x < COLS - X_GAP) {
                 //if (x >= 0 && x < COLS) {
-                    mvaddwstr(y, x, character);
+                    if (y >= center_y - radius * current_scale && y <= center_y + radius * current_scale) {
+                        mvaddwstr(y, x, character);
+                    }
                 }
             }
         }
@@ -2799,9 +2801,11 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
 
 
     // Draw the outer circle filled
-    attron(COLOR_PAIR(19) | FLAGS);
-    draw_circle_filled(display_center_y, display_center_x, 7, aspect_ratio, current_scale, L" ");
-    attroff(COLOR_PAIR(19) | FLAGS);
+    //attron(COLOR_PAIR(19) | FLAGS);
+    //draw_circle_filled(display_center_y, display_center_x, 6, aspect_ratio, current_scale, L" ");
+    //draw_circle_points(display_center_y, display_center_x, 7, aspect_ratio, current_scale, L" ");
+    //draw_circle_points(display_center_y, display_center_x, 6, aspect_ratio, current_scale, L" ");
+    //attroff(COLOR_PAIR(19) | FLAGS);
        
     
     if (dark_mode) attron(COLOR_PAIR(52) | FLAGS); else attron(COLOR_PAIR(1));
