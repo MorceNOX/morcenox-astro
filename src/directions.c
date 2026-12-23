@@ -4185,7 +4185,7 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
         } else {
             mvwprintw(table_win, table_height - 4, 4, _("Use [←/→] Change Target │ [C] Conv [D] Dir [A] All │ [Z] Zod [M] Mund [B] Both"));
         }
-        mvwprintw(table_win, table_height - 3, 4, _("Mundane Aspects: [1] (☌ ⚹ □ △ ☍ ∥ ∦ R∥ R∦)    │ [2] (☌ △ ☍ ∥ ∦ R∥ R∦)    │ [3] (☌ □ △ ☍ ∥ ∦ R∥ R∦) │ [4] (☌ ⚹ □ △ ☍ )"));
+        mvwprintw(table_win, table_height - 3, 4, _("Mundane Aspects: [1] (☌ ⚹ □ △ ☍ ∥ R∥) │ [2] (☌ △ ☍ ∥ R∥) │ [3] (☌ □ △ ☍ ∥ R∥) │ [4] (☌ ⚹ □ △ ☍ ∥) │ [5] (☌ ⚹ □ △ ☍)"));
 
         mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart ─ [P] Print to File"));
 
@@ -4272,6 +4272,16 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
                 recalculate = true;
                 break;
             case '4':
+                for (int i = 0; i < 12; i++) {
+                    if (i > 9) {
+                        mundane_aspects[i] = 0; 
+                    } else {
+                        mundane_aspects[i] = 1;
+                    }
+                }
+                recalculate = true;
+                break;
+            case '5':
                 for (int i = 0; i < 12; i++) {
                     if (i > 7) {
                         mundane_aspects[i] = 0; 
@@ -5271,7 +5281,7 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
         } else {
             mvwprintw(table_win, table_height - 4, 4, _("Use [←/→] Change Target │ [C] Conv [D] Dir [A] All │ [Z] Zod [M] Mund [B] Both"));
         }
-        mvwprintw(table_win, table_height - 3, 4, _("Mundane Aspects: [1] (☌ ⚹ □ △ ☍ ∥ ∦ R∥ R∦)    │ [2] (☌ △ ☍ ∥ ∦ R∥ R∦)    │ [3] (☌ □ △ ☍ ∥ ∦ R∥ R∦) │ [4] (☌ ⚹ □ △ ☍ )"));
+        mvwprintw(table_win, table_height - 3, 4, _("Mundane Aspects: [1] (☌ ⚹ □ △ ☍ ∥ R∥) │ [2] (☌ △ ☍ ∥ R∥) │ [3] (☌ □ △ ☍ ∥ R∥) │ [4] (☌ ⚹ □ △ ☍ ∥) │ [5] (☌ ⚹ □ △ ☍)"));
 
         mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart ─ [P] Print to File"));
 
@@ -5358,6 +5368,16 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
                 recalculate = true;
                 break;
             case '4':
+                for (int i = 0; i < 12; i++) {
+                    if (i > 9) {
+                        mundane_aspects[i] = 0; 
+                    } else {
+                        mundane_aspects[i] = 1;
+                    }
+                }
+                recalculate = true;
+                break;
+            case '5':
                 for (int i = 0; i < 12; i++) {
                     if (i > 7) {
                         mundane_aspects[i] = 0; 
