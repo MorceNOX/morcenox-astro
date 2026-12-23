@@ -1946,7 +1946,7 @@ void draw_cusps_div(int object_count,
     int asc = (int)cusps[1];
     (void)n;
     
-    for (float radius = 6.5 * current_scale; radius < 20 * current_scale; radius++) {   
+    for (float radius = 6.5 * current_scale; radius <= 20.0 * current_scale; radius++) {   
         
         int imin;
         int imax;
@@ -2049,7 +2049,7 @@ void draw_cusps_div_shade(int object_count,
     int asc = (int)cusps[1];
     (void)n;
     
-    for (double radius = 6.5 * current_scale; radius < 20 * current_scale; radius += 0.25) {   
+    for (double radius = 6.5 * current_scale; radius <= 20 * current_scale; radius += 0.25) {   
         
         double imin;
         double imax;
@@ -2271,7 +2271,7 @@ void draw_cusps_div_axis(int object_count,
     attron(A_BOLD);
 
     // O loop agora inicia em 7.0 para cobrir toda a faixa interna solicitada
-    for (float radius = 6.0f * current_scale; radius < 20.0f * current_scale; radius++) {    
+    for (float radius = 6.0f * current_scale; radius <= 20.0f * current_scale; radius++) {    
         
         int imin;
         int imax;
@@ -2908,7 +2908,8 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
         }
         attroff(A_BOLD);
     }
-
+    wnoutrefresh(stdscr);
+    
     if (zoom_factor <= 1.5) {
         attron(A_BOLD);
         for (int j = 1; j <= 12; j++) {
@@ -2954,13 +2955,13 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     // shadow
     if (mapa_retorno) attron(COLOR_PAIR(56));
     else attron(COLOR_PAIR(55));
-    draw_circle_filled(display_center_y + 1, display_center_x + 2 * current_scale, 20, aspect_ratio, current_scale, L"▒▒");
+    draw_circle_filled(display_center_y + 2, display_center_x + 2 * current_scale, 20, aspect_ratio, current_scale, L"▒▒");
     draw_circle_points(display_center_y + 3, display_center_x + 2 * current_scale, 18, aspect_ratio, current_scale, L"▒▒▒▒▒");
-    //draw_circle_points(display_center_y + 2, display_center_x + 2 * current_scale, 19, aspect_ratio, current_scale, L"▒▒▒▒");
-    //draw_circle_points(display_center_y + 1, display_center_x + 1 * current_scale, 20, aspect_ratio, current_scale, L"▒▒▒▒");
+    draw_circle_points(display_center_y + 2, display_center_x + 2 * current_scale, 19, aspect_ratio, current_scale, L"▒▒▒▒");
+    draw_circle_points(display_center_y + 1, display_center_x + 1 * current_scale, 20, aspect_ratio, current_scale, L"▒▒▒▒");
     if (mapa_retorno) attroff(COLOR_PAIR(56));
     else attroff(COLOR_PAIR(55));
-
+    wnoutrefresh(stdscr);
 
     // Draw the outer circle filled
     //attron(COLOR_PAIR(19) | FLAGS);
@@ -3026,7 +3027,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     }
 
     attroff(COLOR_PAIR(par_tom_A) | COLOR_PAIR(par_tom_B) | FLAGS);
-
+    wnoutrefresh(stdscr);
     //draw_houses_shaded(6.0, 15, cusps, 12, display_center_y, display_center_x, current_scale, aspect_ratio, 16, 47);
     draw_cusps_space(12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);
 
@@ -8081,11 +8082,11 @@ void populate_plots(PlotObject *plots, bool show_modern_planets, double *longitu
 #define COLOR_BACK_1 219 // 218 //218 //153 //218 //219 //218 //218 //147 //219 //219 //193 //224 //182 //181 //225 //195 //230 // 194 //159
 #define COLOR_BACK_2 183 // 182 //183 //218 //182 //183 //182 //217 //141 //217 //218 //194 //225 //181 //217 //224 //194 //229 // 193 //123
 
-#define COLOR_BACK_DARK_1_SIGN 237
+#define COLOR_BACK_DARK_1_SIGN 236
 #define COLOR_BACK_DARK_2_SIGN 238
 
-#define COLOR_BACK_DARK_1 234
-#define COLOR_BACK_DARK_2 235
+#define COLOR_BACK_DARK_1 233
+#define COLOR_BACK_DARK_2 234
 
 #define TABLE_BKGD 187 //223
 #define TABLE_BKGD_DARK 235
@@ -8136,17 +8137,17 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(66, COLOR_MAGENTA, COLOR_BACK_DARK_2_SIGN);
 
         
-        init_pair(6, COLOR_WHITE, TABLE_BKGD_DARK);
+        init_pair(6, 250, TABLE_BKGD_DARK);
         init_pair(7, 200, TABLE_BKGD_DARK);
         init_pair(8, 45, TABLE_BKGD_DARK); // blue
         init_pair(9, 232, 232);
 
-        init_pair(10, 147, TABLE_BKGD_DARK); // table line
+        init_pair(10, 242, TABLE_BKGD_DARK); // table line
         init_pair(50, TABLE_BKGD_DARK, COLOR_BACK_DARK_2);
 
-        init_pair(11, COLOR_RED, TABLE_BKGD_DARK);
-        init_pair(12, 82, TABLE_BKGD_DARK); // green
-        init_pair(13, COLOR_WHITE, TABLE_BKGD_DARK);
+        init_pair(11, 196, TABLE_BKGD_DARK); // red
+        init_pair(12, 46, TABLE_BKGD_DARK); // green
+        init_pair(13, 250, TABLE_BKGD_DARK); // white
 
         init_pair(14, COLOR_BLUE, COLOR_BLACK);
         init_pair(15, COLOR_YELLOW, 18); // yellow, blue
@@ -8195,7 +8196,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
 
         init_pair(21, COLOR_BLUE, COLOR_YELLOW);
         init_pair(22, 230, COLOR_BLACK);
-        init_pair(23, COLOR_RED, TABLE_BKGD_DARK);
+        init_pair(23, 124, TABLE_BKGD_DARK); // red
         init_pair(24, 232, 232);
         init_pair(25, 226, COLOR_BLACK); //yellow
         init_pair(26, 242, COLOR_BLACK); 
@@ -8209,11 +8210,11 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(33, COLOR_BLUE, COLOR_BLACK);
         init_pair(34, COLOR_BLUE, COLOR_BLACK);
         init_pair(35, COLOR_WHITE, COLOR_BLACK);
-        init_pair(36, COLOR_RED, COLOR_WHITE);
+        init_pair(36, 88, COLOR_WHITE); // red
         init_pair(37, COLOR_MAGENTA, COLOR_WHITE);
-        init_pair(38, 28, COLOR_WHITE); // green
+        init_pair(38, 22, COLOR_WHITE); // green
         init_pair(39, COLOR_GREEN, COLOR_BLACK);
-        init_pair(40, COLOR_YELLOW, TABLE_BKGD_DARK);
+        init_pair(40, 141, TABLE_BKGD_DARK);
         init_pair(41, COLOR_BACK_DARK_2, COLOR_BACK_DARK_2); // branco
 
         init_pair(51, 242, COLOR_BACK_DARK_1);
@@ -8239,11 +8240,11 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(88, COLOR_RED, 18);
         init_pair(89, 7, COLOR_RED);
 
-        init_pair(90, 200, 248); // magenta
-        init_pair(91, 45, 248); // azul
-        init_pair(92, COLOR_RED, 248); // red
-        init_pair(93, 82, 248); // green
-        init_pair(94, COLOR_YELLOW, 248);
+        init_pair(90, 200, 240); // magenta
+        init_pair(91, 45, 240); // azul
+        init_pair(92, COLOR_RED, 240); // red
+        init_pair(93, 82, 240); // green
+        init_pair(94, COLOR_YELLOW, 240);
 
         init_pair(95, 248, 237); // amarelo / cinza
         init_pair(96, 242, 237); // cinza

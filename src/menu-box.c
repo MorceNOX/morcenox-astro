@@ -3791,7 +3791,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
             }
         }
 
-        mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
+        //mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
         
         // Draw scrollbar if needed
         //if (line_count > max_lines) {
@@ -3979,7 +3979,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                     mvwprintw(help_win, 0, col_fechar + 1, "✖");
                                     wattroff(help_win, A_BOLD);
 
-                                    mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
+                                    //mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
                                     
                                     // Atualiza a tela para o usuário ver o texto subindo em tempo real
                                     werase(txt_win);
@@ -4041,7 +4041,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                 mvwprintw(help_win, 0, col_fechar + 1, "✖");
                                 wattroff(help_win, A_BOLD);
 
-                                mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
+                                //mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
                                     
                                 
                                 // Atualiza a tela para o usuário ver o texto subindo em tempo real
@@ -4095,7 +4095,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                     mvwprintw(help_win, 0, col_fechar + 1, "✖");
                                     wattroff(help_win, A_BOLD);
 
-                                    mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
+                                    //mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
                                     
 
                                     werase(txt_win);
@@ -4157,7 +4157,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                 mvwprintw(help_win, 0, col_fechar + 1, "✖");
                                 wattroff(help_win, A_BOLD);
 
-                                mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
+                                //mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
                                 
 
 
@@ -4295,7 +4295,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                     mvwprintw(help_win, 0, col_fechar + 1, "✖");
                                     wattroff(help_win, A_BOLD);
 
-                                    mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
+                                    //mvwprintw(help_win, win_h - 1, 2, _(" Q or ESC: return to the main menu "));
                                     
 
 
@@ -4389,8 +4389,11 @@ void show_help_screen() {
         return;
     }
     else if (line > 0) {
+
+        char *help_message = _("Showing help file. Press Q or ESC to return.");
+
         wattron(bar_win, A_BOLD);
-        mvwprintw(bar_win, 1, msg_start_x, "%s%*s", _("Showing help file."), espaco_remanescente - 1 - get_visual_width(_("Showing help file.")), "");
+        mvwprintw(bar_win, 1, msg_start_x, "%s%*s", help_message, espaco_remanescente - 1 - get_visual_width(help_message), "");
         wattroff(bar_win, A_BOLD);
         touchwin(shadow_bar);
         wnoutrefresh(shadow_bar);
@@ -4419,9 +4422,11 @@ void show_topics() {
         return;
     }
     else if (line > 0) {
-        //snprintf(MESSAGE, sizeof(MESSAGE), "%s", _("Showing topics file."));
+        char *help_message = _("Showing topics file. Press Q or ESC to return.");
+
         wattron(bar_win, A_BOLD);
-        mvwprintw(bar_win, 1, msg_start_x, "%s%*s", _("Showing topics file."), espaco_remanescente - 1 - get_visual_width(_("Showing topics file.")), "");
+        mvwprintw(bar_win, 1, msg_start_x, "%s%*s", help_message, espaco_remanescente - 1 - get_visual_width(help_message), "");
+
         wattroff(bar_win, A_BOLD);
         touchwin(shadow_bar);
         wnoutrefresh(shadow_bar);
@@ -4572,7 +4577,7 @@ int main() {
         //init_pair(13, COLOR_GREEN, COLOR_BLUE);
         init_pair(14, COLOR_RED, COLOR_BLUE);
         init_pair(15, COLOR_BLUE, 208); // orange
-        init_pair(16, COLOR_BLUE, 95);
+        init_pair(16, COLOR_BLUE, 137);
         init_pair(17, COLOR_BLUE, 29);
             
         if (DARK_MODE) {

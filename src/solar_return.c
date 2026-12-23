@@ -575,6 +575,8 @@ void abrir_janela_confronto_natal_revolucao(
     keypad(pad, TRUE);
     idlok(pad, TRUE); 
     scrollok(pad, TRUE);
+
+    int cor_check = DARK_MODE ? 21 : 32;
     
     char str_text[512];
 
@@ -629,9 +631,9 @@ void abrir_janela_confronto_natal_revolucao(
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
         wattroff(pad, COLOR_PAIR(10));
 
-        wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattron(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, _("  [CHECK I] RADIX DIGNITY & STRUCTURAL EFFICIENCY FILTER\n\n"));
-        wattroff(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattroff(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         
         line_count += 3;
 
@@ -706,9 +708,9 @@ void abrir_janela_confronto_natal_revolucao(
 
         line_count++;
 
-        wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattron(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, _("  [CHECK II] RADIX HOUSE TRANSIT\n\n"));
-        wattroff(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattroff(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, _("The Solar Return Almuten is currently transiting through your NATAL HOUSE %d.\n\n"), casa_natal_transitada[i]);
         
         line_count += 3;
@@ -788,12 +790,12 @@ void abrir_janela_confronto_natal_revolucao(
 
         line_count++;
 
-        wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattron(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, _("  [CHECK III] THE TIMELORD CO-ALIGNMENT\n\n"));
 
         line_count += 3;
 
-        wattroff(pad, COLOR_PAIR(32) | A_REVERSE);
+        wattroff(pad, COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, _(" ✦ The current Profection Lord of the Year is: %s.\n"
                     " ✦ The current Solar Return Almuten is: %s.\n\n"), 
                 nomes_planetas[id_senhor_profeccao], nomes_planetas[id_almuten_rev[i]]);
@@ -838,12 +840,12 @@ void abrir_janela_confronto_natal_revolucao(
 
         wattroff(pad, COLOR_PAIR(10));
 
-        wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattron(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, _("  [CHECK IV] THE FIRDARIA CHRONOCRATOR ALIGNMENT\n\n"));
         
         line_count++;
 
-        wattroff(pad, COLOR_PAIR(32) | A_REVERSE);
+        wattroff(pad, COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, _(" ✦ Current Firdaria Master Ruler: %s\n"
                     " ✦ Current Firdaria Sub-Ruler: %s\n"
                     " ✦ Solar Return Almuten (Lord of Year): %s\n\n"), 
@@ -906,9 +908,9 @@ void abrir_janela_confronto_natal_revolucao(
 
     line_count++;
 
-    wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+    wattron(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
     wprintw(pad, _("  [CHECK V] SOLAR RETURN ASCENDANT PROJECTION\n\n"));
-    wattroff(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+    wattroff(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
     
     line_count++;
 
@@ -949,9 +951,9 @@ void abrir_janela_confronto_natal_revolucao(
 
     line_count++;
 
-    wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+    wattron(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
     wprintw(pad, _("  [CHECK VI] NATAL ASCENDANT PROJECTION IN SOLAR RETURN\n\n"));
-    wattroff(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+    wattroff(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
     
     line_count += 2;
 
@@ -1044,9 +1046,9 @@ void abrir_janela_confronto_natal_revolucao(
 
     line_count += 2;
 
-    wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+    wattron(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
     wprintw(pad, _("  [CHECK VII] SYNTHESIS: THE CROSS PROJECTION\n\n"));
-    wattroff(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+    wattroff(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
 
     line_count += 3;
 
@@ -1691,6 +1693,8 @@ void abrir_janela_transitos_revolucao(
     
     line_count++;
 
+    int cor_check = DARK_MODE ? 21 : 32;
+
     for (int p = 0; p < 12; p++) {
 
         if (!show_modern_planets && p > 6 && p < 10) {
@@ -1698,11 +1702,11 @@ void abrir_janela_transitos_revolucao(
         }
 
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
-        wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE | A_BOLD);
+        wattron(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE | A_BOLD);
         char str_aux[100];
         snprintf(str_aux, 100, _("    %s  %s (Solar Return)"), glifos[p], nomes[p]);
         wprintw(pad, "%s%*.s\n", str_aux, pad_cols - get_visual_width(str_aux) - 1, " ");
-        wattroff(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE | A_BOLD);
+        wattroff(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE | A_BOLD);
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
 
         line_count += 4;

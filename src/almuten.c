@@ -1017,6 +1017,8 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores,
 
     int line_count = 1;
 
+    int cor_check = DARK_MODE ? 21 : 32;
+
     // --- PREÂMBULO ESPIRITUAL ---
     wattron(pad, A_BOLD | COLOR_PAIR(15));
     wprintw(pad, _(" THE LORD OF THE CHART (ALMUTEN FIGURIS) \n"));
@@ -1057,7 +1059,7 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores,
         
         line_count++;
 
-        wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattron(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, " %s  %s ", glifo, _("ARCHETYPAL RULER"));
         
         // Define o título nominal baseado no ID astronômico da Swiss Ephemeris
@@ -1068,7 +1070,7 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores,
         else if (id_planeta == 5) wprintw(pad, _("(MARS - ♂ )\n"));
         else if (id_planeta == 6) wprintw(pad, _("(JUPITER - ♃ )\n"));
         else if (id_planeta == 7) wprintw(pad, _("(SATURN - ♄ )\n"));
-        wattroff(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattroff(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n\n");
 
         line_count += 3;
@@ -1109,14 +1111,14 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores,
     line_count += 5;
 
     for (int h = 1; h <= 5; h++) {
-        wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattron(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         if (h == 1) wprintw(pad, _("(THE SUN - ☉ )\n"));
         else if (h == 2) wprintw(pad, _("(THE MOON - ☾ )\n"));
         else if (h == 3) wprintw(pad, _("(THE ASCENDANT - AC )\n"));
         else if (h == 4) wprintw(pad, _("(THE PART OF FORTUNE - 🝴 )\n"));
         else if (h == 5) wprintw(pad, _("(THE PRENATAL SYZYGY - SAN )\n"));
         
-        wattroff(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattroff(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n\n");
 
         line_count += 3;
@@ -1677,6 +1679,8 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
                      "simultaneously to navigate the year's challenges effectively.\n\n"), MAX_LINE_WIDTH);
     }
 
+    int cor_check = DARK_MODE ? 21 : 32;
+
     // 5. LOOP DE RENDERIZAÇÃO DOS PLANETAS VENCEDORES DO ANO
     for (int p = 0; p < qtd_vencedores; p++) {
         int id_planeta = res_almuten[p];
@@ -1685,7 +1689,7 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n");
         line_count++;
 
-        wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattron(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, " %s  %s ", glifo, _(" ANNUAL OPERATIONAL RULER "));
         
         if (id_planeta == 1) wprintw(pad, _("(THE SUN - ☉ ) \n"));
@@ -1697,7 +1701,7 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
         else if (id_planeta == 7) wprintw(pad, _("(SATURN - ♄ ) \n"));
         line_count++;
 
-        wattroff(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattroff(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n\n");
         line_count += 2;
 
@@ -1734,14 +1738,14 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
     line_count += 5;
 
     for (int h = 1; h <= 5; h++) {
-        wattron(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattron(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         if (h == 1) wprintw(pad, _("(THE SUN - ☉ )\n"));
         else if (h == 2) wprintw(pad, _("(THE MOON - ☾ )\n"));
         else if (h == 3) wprintw(pad, _("(THE ASCENDANT - AC )\n"));
         else if (h == 4) wprintw(pad, _("(THE PART OF FORTUNE - 🝴 )\n"));
         else if (h == 5) wprintw(pad, _("(THE PRENATAL SYZYGY - SAN )\n"));
         
-        wattroff(pad, A_BOLD | COLOR_PAIR(32) | A_REVERSE);
+        wattroff(pad, A_BOLD | COLOR_PAIR(cor_check) | A_REVERSE);
         wprintw(pad, "───────────────────────────────────────────────────────────────────────────────────────────────\n\n");
 
         line_count += 3;
