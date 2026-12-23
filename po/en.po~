@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 10:01-0300\n"
+"POT-Creation-Date: 2026-12-23 11:46-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -36,14 +36,14 @@ msgid "Luna"
 msgstr ""
 
 #: src/almuten.c:561 src/draw-chart.c:1651 src/draw-chart.c:7903
-#: src/draw-chart.c:11054 src/draw-chart.c:11129
+#: src/draw-chart.c:11058 src/draw-chart.c:11133
 msgid "Ascendant"
 msgstr ""
 
 #: src/almuten.c:561 src/directions.c:3511 src/directions.c:4599
 #: src/draw-chart.c:456 src/draw-chart.c:1655 src/draw-chart.c:7857
-#: src/draw-chart.c:10785 src/draw-chart.c:10803 src/draw-chart.c:10839
-#: src/draw-chart.c:10911 src/draw-chart.c:11029 src/draw-chart.c:11112
+#: src/draw-chart.c:10789 src/draw-chart.c:10807 src/draw-chart.c:10843
+#: src/draw-chart.c:10915 src/draw-chart.c:11033 src/draw-chart.c:11116
 msgid "Part of Fortune"
 msgstr ""
 
@@ -61,8 +61,8 @@ msgid "Planetary"
 msgstr ""
 
 #: src/almuten.c:645 src/directions.c:3980 src/directions.c:5083
-#: src/draw-chart.c:2817 src/draw-chart.c:6397 src/selections.c:5413
-#: src/selections.c:5742
+#: src/draw-chart.c:2817 src/draw-chart.c:6397 src/selections.c:5576
+#: src/selections.c:5905
 msgid "Day"
 msgstr "Day"
 
@@ -72,7 +72,7 @@ msgid "Night"
 msgstr ""
 
 #: src/almuten.c:645 src/draw-chart.c:2817 src/draw-chart.c:6397
-#: src/draw-chart.c:6425 src/selections.c:6058
+#: src/draw-chart.c:6425 src/selections.c:6221
 msgid "Hour"
 msgstr "Hour"
 
@@ -1205,22 +1205,22 @@ msgstr "Display Chart"
 msgid "Nocturnal Formulae"
 msgstr ""
 
-#: src/arabic_parts.c:517 src/arabic_parts.c:1161 src/selections.c:4521
+#: src/arabic_parts.c:517 src/arabic_parts.c:1161 src/selections.c:4684
 msgid "Gender"
 msgstr "Gender"
 
 #: src/arabic_parts.c:517 src/arabic_parts.c:1161 src/arabic_parts.c:1976
-#: src/draw-chart.c:2752 src/selections.c:4522
+#: src/draw-chart.c:2752 src/selections.c:4685
 msgid "Masculine"
 msgstr "Masculine"
 
 #: src/arabic_parts.c:517 src/arabic_parts.c:1161 src/arabic_parts.c:1976
-#: src/draw-chart.c:2752 src/selections.c:4522
+#: src/draw-chart.c:2752 src/selections.c:4685
 msgid "Feminine"
 msgstr "Feminine"
 
 #: src/arabic_parts.c:517 src/arabic_parts.c:1161 src/draw-chart.c:2752
-#: src/selections.c:2009 src/selections.c:4522
+#: src/selections.c:2043 src/selections.c:4685
 msgid "Neuter"
 msgstr "Neuter"
 
@@ -1389,11 +1389,11 @@ msgstr "    YES    "
 #: src/arabic_parts.c:3192 src/arabic_parts.c:3281 src/arabic_parts.c:3290
 #: src/selections.c:732 src/selections.c:784 src/selections.c:793
 #: src/selections.c:813 src/selections.c:822 src/selections.c:925
-#: src/selections.c:934 src/selections.c:3510 src/selections.c:3608
-#: src/selections.c:3619 src/selections.c:3642 src/selections.c:3653
-#: src/selections.c:3728 src/selections.c:3739 src/selections.c:3829
-#: src/selections.c:3914 src/selections.c:3925 src/selections.c:3949
-#: src/selections.c:3960 src/selections.c:4034 src/selections.c:4045
+#: src/selections.c:934 src/selections.c:3673 src/selections.c:3771
+#: src/selections.c:3782 src/selections.c:3805 src/selections.c:3816
+#: src/selections.c:3891 src/selections.c:3902 src/selections.c:3992
+#: src/selections.c:4077 src/selections.c:4088 src/selections.c:4112
+#: src/selections.c:4123 src/selections.c:4197 src/selections.c:4208
 msgid "  CANCEL  "
 msgstr "  CANCEL  "
 
@@ -2405,14 +2405,14 @@ msgstr ""
 msgid "Sol"
 msgstr ""
 
-#: src/directions.c:1845 src/draw-chart.c:420 src/draw-chart.c:8430
+#: src/directions.c:1845 src/draw-chart.c:420 src/draw-chart.c:8434
 #: src/firdaria.c:97 src/hyleg.c:337 src/profections.c:705
 #: src/solar_return.c:1370 src/solar_return.c:1539
 #, fuzzy
 msgid "Sun"
 msgstr "Saturn orb"
 
-#: src/directions.c:1848 src/draw-chart.c:423 src/draw-chart.c:8433
+#: src/directions.c:1848 src/draw-chart.c:423 src/draw-chart.c:8437
 #: src/firdaria.c:98 src/hyleg.c:338 src/profections.c:704
 #: src/solar_return.c:1370 src/solar_return.c:1539
 #, fuzzy
@@ -2421,7 +2421,7 @@ msgstr "Moon orb"
 
 #: src/directions.c:1851 src/draw-chart.c:426 src/draw-chart.c:648
 #: src/draw-chart.c:665 src/draw-chart.c:1774 src/draw-chart.c:7812
-#: src/draw-chart.c:8432 src/firdaria.c:99 src/hyleg.c:339
+#: src/draw-chart.c:8436 src/firdaria.c:99 src/hyleg.c:339
 #: src/profections.c:703 src/solar_return.c:1370 src/solar_return.c:1539
 #, fuzzy
 msgid "Mercury"
@@ -2429,7 +2429,7 @@ msgstr "Mercury orb"
 
 #: src/directions.c:1854 src/directions.c:4042 src/directions.c:5140
 #: src/draw-chart.c:429 src/draw-chart.c:649 src/draw-chart.c:666
-#: src/draw-chart.c:1726 src/draw-chart.c:7813 src/draw-chart.c:8431
+#: src/draw-chart.c:1726 src/draw-chart.c:7813 src/draw-chart.c:8435
 #: src/firdaria.c:100 src/hyleg.c:340 src/hyleg.c:486 src/profections.c:702
 #: src/solar_return.c:1370 src/solar_return.c:1539 src/solar_return.c:1601
 #: src/solar_return.c:1761
@@ -2439,7 +2439,7 @@ msgstr "Venus orb"
 
 #: src/directions.c:1857 src/directions.c:4032 src/directions.c:5130
 #: src/draw-chart.c:432 src/draw-chart.c:650 src/draw-chart.c:667
-#: src/draw-chart.c:1750 src/draw-chart.c:7813 src/draw-chart.c:8436
+#: src/draw-chart.c:1750 src/draw-chart.c:7813 src/draw-chart.c:8440
 #: src/firdaria.c:101 src/hyleg.c:341 src/hyleg.c:489 src/profections.c:701
 #: src/solar_return.c:1370 src/solar_return.c:1539 src/solar_return.c:1598
 #: src/solar_return.c:1758
@@ -2449,7 +2449,7 @@ msgstr "Mars orb"
 
 #: src/directions.c:1860 src/directions.c:4041 src/directions.c:5139
 #: src/draw-chart.c:435 src/draw-chart.c:651 src/draw-chart.c:668
-#: src/draw-chart.c:1758 src/draw-chart.c:7813 src/draw-chart.c:8435
+#: src/draw-chart.c:1758 src/draw-chart.c:7813 src/draw-chart.c:8439
 #: src/firdaria.c:102 src/hyleg.c:342 src/hyleg.c:486 src/profections.c:706
 #: src/solar_return.c:1370 src/solar_return.c:1539 src/solar_return.c:1601
 #: src/solar_return.c:1761
@@ -2459,7 +2459,7 @@ msgstr "Jupiter orb"
 
 #: src/directions.c:1863 src/directions.c:4033 src/directions.c:5131
 #: src/draw-chart.c:438 src/draw-chart.c:652 src/draw-chart.c:669
-#: src/draw-chart.c:1766 src/draw-chart.c:7814 src/draw-chart.c:8434
+#: src/draw-chart.c:1766 src/draw-chart.c:7814 src/draw-chart.c:8438
 #: src/firdaria.c:103 src/hyleg.c:343 src/hyleg.c:489 src/profections.c:707
 #: src/solar_return.c:1370 src/solar_return.c:1539 src/solar_return.c:1598
 #: src/solar_return.c:1758
@@ -2611,12 +2611,12 @@ msgid "[←/→] Signif."
 msgstr ""
 
 #: src/directions.c:3977 src/directions.c:5080 src/profections.c:307
-#: src/selections.c:3525 src/selections.c:3843
+#: src/selections.c:3688 src/selections.c:4006
 msgid "Age"
 msgstr "Age"
 
 #: src/directions.c:3978 src/directions.c:5081 src/profections.c:308
-#: src/selections.c:5411 src/selections.c:5740
+#: src/selections.c:5574 src/selections.c:5903
 msgid "Year"
 msgstr "Year"
 
@@ -2752,8 +2752,8 @@ msgstr ""
 
 #: src/directions.c:4188 src/directions.c:5284
 msgid ""
-"Mundane Aspects: [1] (☌ ⚹ □ △ ☍ ∥ ∦ R∥ R∦)    │ [2] (☌ △ ☍ ∥ ∦ R∥ R∦)    │ "
-"[3] (☌ □ △ ☍ ∥ ∦ R∥ R∦) │ [4] (☌ ⚹ □ △ ☍ ∥ ∦) │ [5] (☌ ⚹ □ △ ☍)"
+"Mundane Aspects: [1] (☌ ⚹ □ △ ☍ ∥ R∥) │ [2] (☌ △ ☍ ∥ R∥) │ [3] (☌ □ △ ☍ ∥ "
+"R∥) │ [4] (☌ ⚹ □ △ ☍ ∥) │ [5] (☌ ⚹ □ △ ☍)"
 msgstr ""
 
 #: src/directions.c:4190 src/directions.c:5286
@@ -2900,23 +2900,23 @@ msgstr ""
 msgid "🌒 Waning Crescent"
 msgstr ""
 
-#: src/draw-chart.c:1652 src/draw-chart.c:7926 src/draw-chart.c:11055
-#: src/draw-chart.c:11130
+#: src/draw-chart.c:1652 src/draw-chart.c:7926 src/draw-chart.c:11059
+#: src/draw-chart.c:11134
 msgid "Midheaven"
 msgstr ""
 
-#: src/draw-chart.c:1653 src/draw-chart.c:7972 src/draw-chart.c:11055
-#: src/draw-chart.c:11130
+#: src/draw-chart.c:1653 src/draw-chart.c:7972 src/draw-chart.c:11059
+#: src/draw-chart.c:11134
 msgid "Nadir"
 msgstr ""
 
-#: src/draw-chart.c:1654 src/draw-chart.c:7949 src/draw-chart.c:11054
-#: src/draw-chart.c:11129
+#: src/draw-chart.c:1654 src/draw-chart.c:7949 src/draw-chart.c:11058
+#: src/draw-chart.c:11133
 msgid "Descendant"
 msgstr ""
 
-#: src/draw-chart.c:1656 src/draw-chart.c:7880 src/draw-chart.c:10989
-#: src/draw-chart.c:11072
+#: src/draw-chart.c:1656 src/draw-chart.c:7880 src/draw-chart.c:10993
+#: src/draw-chart.c:11076
 msgid "SAN"
 msgstr ""
 
@@ -3010,7 +3010,7 @@ msgstr ""
 msgid "Aspect: / *| Speed: ]/[ | Quit: Q "
 msgstr ""
 
-#: src/draw-chart.c:2833 src/draw-chart.c:12183 src/draw-chart.c:12194
+#: src/draw-chart.c:2833 src/draw-chart.c:12187 src/draw-chart.c:12198
 #, fuzzy
 msgid "[    MENU    ]"
 msgstr "    NO    "
@@ -3031,18 +3031,18 @@ msgstr ""
 msgid "▶️  Running"
 msgstr ""
 
-#: src/draw-chart.c:2868 src/draw-chart.c:11475 src/draw-chart.c:11514
-#: src/draw-chart.c:11535 src/draw-chart.c:11548 src/draw-chart.c:11561
-#: src/draw-chart.c:11575 src/draw-chart.c:11588 src/draw-chart.c:11628
-#: src/draw-chart.c:11641 src/draw-chart.c:11655 src/draw-chart.c:11736
-#: src/draw-chart.c:11753 src/draw-chart.c:11813 src/draw-chart.c:11826
-#: src/draw-chart.c:11837 src/draw-chart.c:11848 src/draw-chart.c:11859
-#: src/draw-chart.c:11870 src/draw-chart.c:11882 src/draw-chart.c:11895
-#: src/draw-chart.c:11908 src/draw-chart.c:11922 src/draw-chart.c:11936
-#: src/draw-chart.c:11950 src/draw-chart.c:11964 src/draw-chart.c:11977
-#: src/draw-chart.c:11990 src/draw-chart.c:12012 src/draw-chart.c:12039
-#: src/draw-chart.c:12051 src/draw-chart.c:12082 src/draw-chart.c:12104
-#: src/draw-chart.c:12177
+#: src/draw-chart.c:2868 src/draw-chart.c:11479 src/draw-chart.c:11518
+#: src/draw-chart.c:11539 src/draw-chart.c:11552 src/draw-chart.c:11565
+#: src/draw-chart.c:11579 src/draw-chart.c:11592 src/draw-chart.c:11632
+#: src/draw-chart.c:11645 src/draw-chart.c:11659 src/draw-chart.c:11740
+#: src/draw-chart.c:11757 src/draw-chart.c:11817 src/draw-chart.c:11830
+#: src/draw-chart.c:11841 src/draw-chart.c:11852 src/draw-chart.c:11863
+#: src/draw-chart.c:11874 src/draw-chart.c:11886 src/draw-chart.c:11899
+#: src/draw-chart.c:11912 src/draw-chart.c:11926 src/draw-chart.c:11940
+#: src/draw-chart.c:11954 src/draw-chart.c:11968 src/draw-chart.c:11981
+#: src/draw-chart.c:11994 src/draw-chart.c:12016 src/draw-chart.c:12043
+#: src/draw-chart.c:12055 src/draw-chart.c:12086 src/draw-chart.c:12108
+#: src/draw-chart.c:12181
 msgid "⏸️  Stopped"
 msgstr ""
 
@@ -3422,7 +3422,7 @@ msgstr ""
 msgid "Gen/Sect/Quad"
 msgstr ""
 
-#: src/draw-chart.c:5032 src/draw-chart.c:10345
+#: src/draw-chart.c:5032 src/draw-chart.c:10349
 msgid "Orient"
 msgstr ""
 
@@ -4161,348 +4161,348 @@ msgid ""
 msgstr ""
 "City                                          State/County/Region/Province"
 
-#: src/draw-chart.c:8570
+#: src/draw-chart.c:8574
 #, c-format
 msgid "Fatal Error: Ephemeris not initialized!\n"
 msgstr ""
 
-#: src/draw-chart.c:8575
+#: src/draw-chart.c:8579
 msgid "Using Moshier fallback (reduced precision, no Fixed Stars)."
 msgstr ""
 
-#: src/draw-chart.c:8576
+#: src/draw-chart.c:8580
 msgid "Warning: Ephemeris files (.se1) not found!"
 msgstr ""
 
-#: src/draw-chart.c:8580
+#: src/draw-chart.c:8584
 msgid "Fixed Stars and Parans calculations will be unavailable."
 msgstr ""
 
-#: src/draw-chart.c:8581
+#: src/draw-chart.c:8585
 msgid "Warning: Star catalog (sefstars.txt) not found!"
 msgstr ""
 
-#: src/draw-chart.c:9444
+#: src/draw-chart.c:9448
 #, fuzzy
 msgid "Chart under"
 msgstr "Chart not found!"
 
-#: src/draw-chart.c:9444 src/draw-chart.c:9459
+#: src/draw-chart.c:9448 src/draw-chart.c:9463
 msgid "Solar Eclipse"
 msgstr ""
 
-#: src/draw-chart.c:9444 src/draw-chart.c:9459
+#: src/draw-chart.c:9448 src/draw-chart.c:9463
 msgid "Lunar Eclipse"
 msgstr ""
 
-#: src/draw-chart.c:9459
+#: src/draw-chart.c:9463
 msgid "Pre-natal Syzygy was"
 msgstr ""
 
-#: src/draw-chart.c:9936
+#: src/draw-chart.c:9940
 msgid "Dom "
 msgstr ""
 
-#: src/draw-chart.c:9952
+#: src/draw-chart.c:9956
 msgid "Exalt "
 msgstr ""
 
-#: src/draw-chart.c:9968
+#: src/draw-chart.c:9972
 msgid "Tri "
 msgstr ""
 
-#: src/draw-chart.c:9982
+#: src/draw-chart.c:9986
 msgid "Dec "
 msgstr ""
 
-#: src/draw-chart.c:9996
+#: src/draw-chart.c:10000
 msgid "Term "
 msgstr ""
 
-#: src/draw-chart.c:10012
+#: src/draw-chart.c:10016
 msgid "Exile "
 msgstr ""
 
-#: src/draw-chart.c:10024
+#: src/draw-chart.c:10028
 msgid "Fall "
 msgstr ""
 
-#: src/draw-chart.c:10044
+#: src/draw-chart.c:10048
 msgid "pilgrim "
 msgstr ""
 
-#: src/draw-chart.c:10349
+#: src/draw-chart.c:10353
 msgid "Occid"
 msgstr ""
 
-#: src/draw-chart.c:10401
+#: src/draw-chart.c:10405
 msgid "Spring"
 msgstr ""
 
-#: src/draw-chart.c:10401 src/draw-chart.c:10420
+#: src/draw-chart.c:10405 src/draw-chart.c:10424
 msgid "Sanguine"
 msgstr ""
 
-#: src/draw-chart.c:10404
+#: src/draw-chart.c:10408
 msgid "Summer"
 msgstr ""
 
-#: src/draw-chart.c:10404 src/draw-chart.c:10424
+#: src/draw-chart.c:10408 src/draw-chart.c:10428
 msgid "Choleric"
 msgstr ""
 
-#: src/draw-chart.c:10407
+#: src/draw-chart.c:10411
 msgid "Autumn"
 msgstr ""
 
-#: src/draw-chart.c:10407 src/draw-chart.c:10428
+#: src/draw-chart.c:10411 src/draw-chart.c:10432
 msgid "Melancholic"
 msgstr ""
 
-#: src/draw-chart.c:10410
+#: src/draw-chart.c:10414
 msgid "Winter"
 msgstr ""
 
-#: src/draw-chart.c:10410 src/draw-chart.c:10432
+#: src/draw-chart.c:10414 src/draw-chart.c:10436
 msgid "Phlegmatic"
 msgstr ""
 
-#: src/draw-chart.c:10764
+#: src/draw-chart.c:10768
 msgid "Mundane Part of Fortune"
 msgstr ""
 
-#: src/draw-chart.c:10856
+#: src/draw-chart.c:10860
 #, c-format
 msgid "Cusp %d"
 msgstr ""
 
-#: src/draw-chart.c:11594 src/draw-chart.c:11661 src/draw-chart.c:12057
-#: src/draw-chart.c:12088 src/draw-chart.c:13063 src/draw-chart.c:13078
-#: src/draw-chart.c:13112 src/fixed_stars.c:241 src/fixed_stars.c:430
+#: src/draw-chart.c:11598 src/draw-chart.c:11665 src/draw-chart.c:12061
+#: src/draw-chart.c:12092 src/draw-chart.c:13067 src/draw-chart.c:13082
+#: src/draw-chart.c:13116 src/fixed_stars.c:241 src/fixed_stars.c:430
 msgid "Check if 'sefstars.txt' is inside your ephe folder."
 msgstr ""
 
-#: src/draw-chart.c:11595 src/draw-chart.c:11662 src/draw-chart.c:12058
-#: src/draw-chart.c:12089 src/draw-chart.c:13064 src/draw-chart.c:13079
-#: src/draw-chart.c:13113 src/fixed_stars.c:242 src/fixed_stars.c:431
+#: src/draw-chart.c:11599 src/draw-chart.c:11666 src/draw-chart.c:12062
+#: src/draw-chart.c:12093 src/draw-chart.c:13068 src/draw-chart.c:13083
+#: src/draw-chart.c:13117 src/fixed_stars.c:242 src/fixed_stars.c:431
 msgid "Fixed Stars catalog not loaded!"
 msgstr ""
 
-#: src/draw-chart.c:11783 src/draw-chart.c:13262
+#: src/draw-chart.c:11787 src/draw-chart.c:13266
 msgid "Pre solar return syzygy"
 msgstr ""
 
-#: src/draw-chart.c:11783 src/draw-chart.c:13407
+#: src/draw-chart.c:11787 src/draw-chart.c:13411
 msgid "Pre-Natal Syzygy"
 msgstr ""
 
-#: src/draw-chart.c:12338 src/draw-chart.c:12378
+#: src/draw-chart.c:12342 src/draw-chart.c:12382
 #, fuzzy
 msgid "01. Chart Data Panel"
 msgstr "Chart saved!"
 
-#: src/draw-chart.c:12339 src/draw-chart.c:12379
+#: src/draw-chart.c:12343 src/draw-chart.c:12383
 msgid "02. Speculum"
 msgstr ""
 
-#: src/draw-chart.c:12340 src/draw-chart.c:12380
+#: src/draw-chart.c:12344 src/draw-chart.c:12384
 msgid "03. Dignities & Rulerships"
 msgstr ""
 
-#: src/draw-chart.c:12341 src/draw-chart.c:12381
+#: src/draw-chart.c:12345 src/draw-chart.c:12385
 msgid "04. Accidental Dignities"
 msgstr ""
 
-#: src/draw-chart.c:12342 src/draw-chart.c:12382
+#: src/draw-chart.c:12346 src/draw-chart.c:12386
 msgid "05. Strength of the Planets"
 msgstr ""
 
-#: src/draw-chart.c:12343 src/draw-chart.c:12383
+#: src/draw-chart.c:12347 src/draw-chart.c:12387
 msgid "06. Planetary Energy Profile"
 msgstr ""
 
-#: src/draw-chart.c:12344 src/draw-chart.c:12384
+#: src/draw-chart.c:12348 src/draw-chart.c:12388
 #, fuzzy
 msgid "07. Houses"
 msgstr "House System"
 
-#: src/draw-chart.c:12345 src/draw-chart.c:12385
-msgid "08. Aspects"
-msgstr ""
-
-#: src/draw-chart.c:12346 src/draw-chart.c:12386
-#, fuzzy
-msgid "09. Declination Aspects"
-msgstr "Location: "
-
-#: src/draw-chart.c:12347 src/draw-chart.c:12387
-msgid "10. Aspects by Sign"
-msgstr ""
-
-#: src/draw-chart.c:12348 src/draw-chart.c:12388
-msgid "11. Aspects to Antiscia"
-msgstr ""
-
 #: src/draw-chart.c:12349 src/draw-chart.c:12389
-msgid "12. Aspects to Contrantiscia"
+msgid "08. Aspects"
 msgstr ""
 
 #: src/draw-chart.c:12350 src/draw-chart.c:12390
 #, fuzzy
-msgid "13. Conjunctions with Fixed Stars"
+msgid "09. Declination Aspects"
 msgstr "Location: "
 
 #: src/draw-chart.c:12351 src/draw-chart.c:12391
+msgid "10. Aspects by Sign"
+msgstr ""
+
+#: src/draw-chart.c:12352 src/draw-chart.c:12392
+msgid "11. Aspects to Antiscia"
+msgstr ""
+
+#: src/draw-chart.c:12353 src/draw-chart.c:12393
+msgid "12. Aspects to Contrantiscia"
+msgstr ""
+
+#: src/draw-chart.c:12354 src/draw-chart.c:12394
+#, fuzzy
+msgid "13. Conjunctions with Fixed Stars"
+msgstr "Location: "
+
+#: src/draw-chart.c:12355 src/draw-chart.c:12395
 #, fuzzy
 msgid "14. Declination Aspects with Fixed Stars"
 msgstr "Location: "
 
-#: src/draw-chart.c:12352 src/draw-chart.c:12392
+#: src/draw-chart.c:12356 src/draw-chart.c:12396
 msgid "15. Rising, Setting & Culmination Times"
 msgstr ""
 
-#: src/draw-chart.c:12353 src/draw-chart.c:12393
+#: src/draw-chart.c:12357 src/draw-chart.c:12397
 msgid "16. Hylegiacal & Figuris Almuten"
 msgstr ""
 
-#: src/draw-chart.c:12354
+#: src/draw-chart.c:12358
 msgid "17. Temperament Analysis"
 msgstr ""
 
-#: src/draw-chart.c:12355
+#: src/draw-chart.c:12359
 msgid "18. Mind Analysis"
 msgstr ""
 
-#: src/draw-chart.c:12356
+#: src/draw-chart.c:12360
 #, fuzzy
 msgid "19. Primary Motivation"
 msgstr "Location: "
 
-#: src/draw-chart.c:12357
+#: src/draw-chart.c:12361
 msgid "20. Planetary Hours"
 msgstr ""
 
-#: src/draw-chart.c:12358
-msgid "21. Arabic Parts"
-msgstr ""
-
-#: src/draw-chart.c:12359
-#, fuzzy
-msgid "22. Annual Profections"
-msgstr "Location: "
-
-#: src/draw-chart.c:12360
-msgid "23. Firdaria"
-msgstr ""
-
-#: src/draw-chart.c:12361
-msgid "24. Vital Chronocrators: Life Givers"
-msgstr ""
-
 #: src/draw-chart.c:12362
-msgid "25. Vital Threats: The Anareta"
+msgid "21. Arabic Parts"
 msgstr ""
 
 #: src/draw-chart.c:12363
 #, fuzzy
-msgid "26. Primary Directions"
+msgid "22. Annual Profections"
 msgstr "Location: "
 
 #: src/draw-chart.c:12364
+msgid "23. Firdaria"
+msgstr ""
+
+#: src/draw-chart.c:12365
+msgid "24. Vital Chronocrators: Life Givers"
+msgstr ""
+
+#: src/draw-chart.c:12366
+msgid "25. Vital Threats: The Anareta"
+msgstr ""
+
+#: src/draw-chart.c:12367
+#, fuzzy
+msgid "26. Primary Directions"
+msgstr "Location: "
+
+#: src/draw-chart.c:12368
 #, fuzzy
 msgid "27. Prymary Directions to Arabic Parts"
 msgstr "Location: "
 
-#: src/draw-chart.c:12365
+#: src/draw-chart.c:12369
 #, fuzzy
 msgid "28. Solar Revolution"
 msgstr "Error deleting chart."
 
-#: src/draw-chart.c:12366
+#: src/draw-chart.c:12370
 msgid "29. Fixed Stars Parans"
 msgstr ""
 
-#: src/draw-chart.c:12367
+#: src/draw-chart.c:12371
 msgid "30. Heliacal Phases & Stars Visibility"
 msgstr ""
 
-#: src/draw-chart.c:12368
+#: src/draw-chart.c:12372
 #, fuzzy
 msgid "31. Activated Fixed Stars & Delineation"
 msgstr "Error deleting chart."
 
-#: src/draw-chart.c:12369
+#: src/draw-chart.c:12373
 msgid "32. Aspects to House Cusps"
 msgstr ""
 
-#: src/draw-chart.c:12370
+#: src/draw-chart.c:12374
 msgid "33. Lunar Mansion"
 msgstr ""
 
-#: src/draw-chart.c:12371
+#: src/draw-chart.c:12375
 msgid "34. Eclipses"
 msgstr ""
 
-#: src/draw-chart.c:12372
+#: src/draw-chart.c:12376
 msgid "35. Pre-Natal Syzygy Chart"
 msgstr ""
 
-#: src/draw-chart.c:12394
+#: src/draw-chart.c:12398
 msgid "17. Planetary Hours"
 msgstr ""
 
-#: src/draw-chart.c:12395
+#: src/draw-chart.c:12399
 msgid "18. Arabic Parts"
 msgstr ""
 
-#: src/draw-chart.c:12396
+#: src/draw-chart.c:12400
 msgid "19. Arabic Parts Solar Return Radix Confrontation"
 msgstr ""
 
-#: src/draw-chart.c:12397
+#: src/draw-chart.c:12401
 msgid "20. Radix Confrontation: Solar Return Integration"
 msgstr ""
 
-#: src/draw-chart.c:12398
+#: src/draw-chart.c:12402
 msgid "21. Annual Transits & Radical Projections"
 msgstr ""
 
-#: src/draw-chart.c:12399
+#: src/draw-chart.c:12403
 msgid "22. Fixed Stars Parans"
 msgstr ""
 
-#: src/draw-chart.c:12400
+#: src/draw-chart.c:12404
 msgid "23. Heliacal Phases & Stars Visibility"
 msgstr ""
 
-#: src/draw-chart.c:12401
+#: src/draw-chart.c:12405
 #, fuzzy
 msgid "24. Activated Stars On Solar Revolution"
 msgstr "Error deleting chart."
 
-#: src/draw-chart.c:12402
+#: src/draw-chart.c:12406
 #, fuzzy
 msgid "25. Activated Fixed Stars in SR & Delineation"
 msgstr "Error deleting chart."
 
-#: src/draw-chart.c:12403
+#: src/draw-chart.c:12407
 msgid "26. Aspects to House Cusps"
 msgstr ""
 
-#: src/draw-chart.c:12404
+#: src/draw-chart.c:12408
 msgid "27. Lunar Mansion"
 msgstr ""
 
-#: src/draw-chart.c:12405
+#: src/draw-chart.c:12409
 msgid "28. Eclipses"
 msgstr ""
 
-#: src/draw-chart.c:12406
+#: src/draw-chart.c:12410
 msgid "29. Pre-Solar Return Syzygy Chart"
 msgstr ""
 
-#: src/draw-chart.c:12486 src/draw-chart.c:12620 src/draw-chart.c:12694
-#: src/draw-chart.c:12830
+#: src/draw-chart.c:12490 src/draw-chart.c:12624 src/draw-chart.c:12698
+#: src/draw-chart.c:12834
 #, fuzzy
 msgid " Select a Module or Action "
 msgstr " Select a Topic "
@@ -6705,15 +6705,15 @@ msgstr "┃ Date/Time: "
 msgid "┃ Dst: "
 msgstr "┃ Dst: "
 
-#: src/menu-box.c:3262 src/selections.c:9016 src/selections.c:9166
+#: src/menu-box.c:3262 src/selections.c:9179 src/selections.c:9329
 msgid "Yes "
 msgstr "Yes "
 
-#: src/menu-box.c:3262 src/selections.c:9015 src/selections.c:9169
+#: src/menu-box.c:3262 src/selections.c:9178 src/selections.c:9332
 msgid "No  "
 msgstr "No  "
 
-#: src/menu-box.c:3262 src/selections.c:4802 src/selections.c:9014
+#: src/menu-box.c:3262 src/selections.c:4965 src/selections.c:9177
 msgid "Auto"
 msgstr "Auto"
 
@@ -6726,121 +6726,121 @@ msgstr "┃ Gen: "
 msgid "Here And Now"
 msgstr ""
 
-#: src/menu-box.c:3900
+#: src/menu-box.c:3921
 #, fuzzy
 msgid "Are you sure you want to OPEN this link?"
 msgstr "Are you sure you want to SAVE the chart"
 
-#: src/menu-box.c:4388
+#: src/menu-box.c:4409
 msgid "Help file could not be loaded!"
 msgstr "Help file could not be loaded."
 
-#: src/menu-box.c:4393
+#: src/menu-box.c:4414
 msgid "Showing help file. Press Q or ESC to return."
 msgstr ""
 
-#: src/menu-box.c:4404 src/menu-box.c:4632
+#: src/menu-box.c:4425 src/menu-box.c:4680
 msgid "Help"
 msgstr "Help"
 
-#: src/menu-box.c:4421
+#: src/menu-box.c:4442
 msgid "Topics file could not be loaded!"
 msgstr "Topics file could not be loaded."
 
-#: src/menu-box.c:4425
+#: src/menu-box.c:4446
 msgid "Showing topics file. Press Q or ESC to return."
 msgstr ""
 
-#: src/menu-box.c:4437 src/menu-box.c:4633
+#: src/menu-box.c:4458 src/menu-box.c:4681
 msgid "Technical Topics"
 msgstr "Technical Topics"
 
-#: src/menu-box.c:4446
+#: src/menu-box.c:4467
 msgid "Settings unchanged!"
 msgstr "Settings unchanged!"
 
-#: src/menu-box.c:4482
+#: src/menu-box.c:4530
 msgid "Settings updated!"
 msgstr "Settings updated!"
 
-#: src/menu-box.c:4624
+#: src/menu-box.c:4672
 msgid "Quick Chart"
 msgstr "Quick Chart"
 
-#: src/menu-box.c:4624
+#: src/menu-box.c:4672
 msgid "View the chart for the current moment in the default city."
 msgstr "View the chart for the current moment in the default city."
 
-#: src/menu-box.c:4625
+#: src/menu-box.c:4673
 msgid "New Chart"
 msgstr "New Chart"
 
-#: src/menu-box.c:4625
+#: src/menu-box.c:4673
 msgid "Set the data to load a new chart."
 msgstr "Set the data to load a new chart."
 
-#: src/menu-box.c:4626
+#: src/menu-box.c:4674
 msgid "Load Chart"
 msgstr "Load Chart"
 
-#: src/menu-box.c:4626
+#: src/menu-box.c:4674
 msgid "Load a previously saved chart."
 msgstr "Load a previously saved chart."
 
-#: src/menu-box.c:4627
+#: src/menu-box.c:4675
 msgid "Save the Chart"
 msgstr "Save the Chart"
 
-#: src/menu-box.c:4627
+#: src/menu-box.c:4675
 msgid "Save the current chart."
 msgstr "Save the current chart."
 
-#: src/menu-box.c:4628
+#: src/menu-box.c:4676
 msgid "Delete Chart"
 msgstr "Delete Chart"
 
-#: src/menu-box.c:4628
+#: src/menu-box.c:4676
 msgid "Delete a previously saved chart."
 msgstr "Delete a previously saved chart."
 
-#: src/menu-box.c:4629
+#: src/menu-box.c:4677
 msgid "Display Chart"
 msgstr "Display Chart"
 
-#: src/menu-box.c:4629
+#: src/menu-box.c:4677
 msgid "Display the current chart."
 msgstr "Display the current chart."
 
-#: src/menu-box.c:4630
+#: src/menu-box.c:4678
 msgid "Change the Default Location"
 msgstr "Change the Default Location"
 
-#: src/menu-box.c:4630
+#: src/menu-box.c:4678
 msgid "Select a new city as default for the Quick Chart."
 msgstr "Select a new city as default for the Quick Chart."
 
-#: src/menu-box.c:4631
+#: src/menu-box.c:4679
 msgid "Settings"
 msgstr "Settings"
 
-#: src/menu-box.c:4631
+#: src/menu-box.c:4679
 msgid "Modify the default settings."
 msgstr "Modify the default settings."
 
-#: src/menu-box.c:4632
+#: src/menu-box.c:4680
 msgid "See the help window for this application."
 msgstr "See the help window for this application."
 
-#: src/menu-box.c:4633
+#: src/menu-box.c:4681
 #, fuzzy
 msgid "Some technical topics used in this program."
 msgstr "Technical topics used in this program."
 
-#: src/menu-box.c:4634
+#: src/menu-box.c:4682
 msgid "Exit"
 msgstr "Exit"
 
-#: src/menu-box.c:4634
+#: src/menu-box.c:4682
 msgid "Exit the program."
 msgstr "Exit the program."
 
@@ -7655,10 +7655,10 @@ msgstr "    NO    "
 
 #: src/selections.c:721 src/selections.c:758 src/selections.c:767
 #: src/selections.c:842 src/selections.c:851 src/selections.c:892
-#: src/selections.c:901 src/selections.c:3499 src/selections.c:3581
-#: src/selections.c:3590 src/selections.c:3696 src/selections.c:3705
-#: src/selections.c:3818 src/selections.c:3886 src/selections.c:3895
-#: src/selections.c:4003 src/selections.c:4012
+#: src/selections.c:901 src/selections.c:3662 src/selections.c:3744
+#: src/selections.c:3753 src/selections.c:3859 src/selections.c:3868
+#: src/selections.c:3981 src/selections.c:4049 src/selections.c:4058
+#: src/selections.c:4166 src/selections.c:4175
 msgid "  CONFIRM  "
 msgstr "  CONFIRM  "
 
@@ -7671,567 +7671,571 @@ msgstr " ALERT "
 msgid "    OK    "
 msgstr "    OK    "
 
-#: src/selections.c:1686 src/selections.c:1723
+#: src/selections.c:1720 src/selections.c:1757
 msgid " Settings "
 msgstr " Settings "
 
-#: src/selections.c:1702 src/selections.c:1758
+#: src/selections.c:1736 src/selections.c:1792
 #, fuzzy
 msgid "[↓↑] Select. [← →] Adjust. [Enter] Confirm. [ESC] Cancel."
 msgstr "Use [←↓↑→] to ajust. [Enter] confirm. [ESC] Cancel."
 
-#: src/selections.c:1738 src/selections.c:2466 src/selections.c:2474
-#: src/selections.c:3086 src/selections.c:3094
+#: src/selections.c:1772 src/selections.c:2555 src/selections.c:2563
+#: src/selections.c:3222 src/selections.c:3230
 #, fuzzy
 msgid "[ CONFIRM  ]"
 msgstr "  CONFIRM  "
 
-#: src/selections.c:1749 src/selections.c:3126 src/selections.c:3137
-#: src/selections.c:3249 src/selections.c:3260 src/selections.c:4136
-#: src/selections.c:4257 src/selections.c:4266 src/selections.c:4290
-#: src/selections.c:4299 src/selections.c:4377 src/selections.c:4387
-#: src/selections.c:4505 src/selections.c:4577 src/selections.c:4586
-#: src/selections.c:4608 src/selections.c:4617 src/selections.c:4690
-#: src/selections.c:4700 src/selections.c:4785 src/selections.c:4856
-#: src/selections.c:4865 src/selections.c:4887 src/selections.c:4896
-#: src/selections.c:4969 src/selections.c:4979 src/selections.c:5105
-#: src/selections.c:5177 src/selections.c:5186 src/selections.c:5208
-#: src/selections.c:5217 src/selections.c:5290 src/selections.c:5300
-#: src/selections.c:5435 src/selections.c:5502 src/selections.c:5511
-#: src/selections.c:5535 src/selections.c:5544 src/selections.c:5620
-#: src/selections.c:5630 src/selections.c:5764 src/selections.c:5831
-#: src/selections.c:5840 src/selections.c:5864 src/selections.c:5873
-#: src/selections.c:5949 src/selections.c:5959 src/selections.c:6084
-#: src/selections.c:6162 src/selections.c:6171 src/selections.c:6196
-#: src/selections.c:6205 src/selections.c:6281 src/selections.c:6291
-#: src/selections.c:6410 src/selections.c:6495 src/selections.c:6504
-#: src/selections.c:6528 src/selections.c:6537 src/selections.c:6613
-#: src/selections.c:6623 src/selections.c:6739 src/selections.c:6824
-#: src/selections.c:6833 src/selections.c:6857 src/selections.c:6866
-#: src/selections.c:6942 src/selections.c:6952 src/selections.c:7054
-#: src/selections.c:7197 src/selections.c:7207 src/selections.c:7267
-#: src/selections.c:7276 src/selections.c:7300 src/selections.c:7309
-#: src/selections.c:7440 src/selections.c:7583 src/selections.c:7593
-#: src/selections.c:7660 src/selections.c:7669 src/selections.c:7700
-#: src/selections.c:7709 src/selections.c:7846 src/selections.c:7989
-#: src/selections.c:7999 src/selections.c:8065 src/selections.c:8074
-#: src/selections.c:8104 src/selections.c:8113 src/selections.c:8249
-#: src/selections.c:8392 src/selections.c:8402 src/selections.c:8468
-#: src/selections.c:8477 src/selections.c:8507 src/selections.c:8516
-#: src/selections.c:9252 src/selections.c:9395 src/selections.c:9405
-#: src/selections.c:9465 src/selections.c:9474 src/selections.c:9498
-#: src/selections.c:9507 src/selections.c:9639 src/selections.c:9782
-#: src/selections.c:9792 src/selections.c:9857 src/selections.c:9866
-#: src/selections.c:9895 src/selections.c:9904
+#: src/selections.c:1783 src/selections.c:3262 src/selections.c:3273
+#: src/selections.c:3394 src/selections.c:3405 src/selections.c:4299
+#: src/selections.c:4420 src/selections.c:4429 src/selections.c:4453
+#: src/selections.c:4462 src/selections.c:4540 src/selections.c:4550
+#: src/selections.c:4668 src/selections.c:4740 src/selections.c:4749
+#: src/selections.c:4771 src/selections.c:4780 src/selections.c:4853
+#: src/selections.c:4863 src/selections.c:4948 src/selections.c:5019
+#: src/selections.c:5028 src/selections.c:5050 src/selections.c:5059
+#: src/selections.c:5132 src/selections.c:5142 src/selections.c:5268
+#: src/selections.c:5340 src/selections.c:5349 src/selections.c:5371
+#: src/selections.c:5380 src/selections.c:5453 src/selections.c:5463
+#: src/selections.c:5598 src/selections.c:5665 src/selections.c:5674
+#: src/selections.c:5698 src/selections.c:5707 src/selections.c:5783
+#: src/selections.c:5793 src/selections.c:5927 src/selections.c:5994
+#: src/selections.c:6003 src/selections.c:6027 src/selections.c:6036
+#: src/selections.c:6112 src/selections.c:6122 src/selections.c:6247
+#: src/selections.c:6325 src/selections.c:6334 src/selections.c:6359
+#: src/selections.c:6368 src/selections.c:6444 src/selections.c:6454
+#: src/selections.c:6573 src/selections.c:6658 src/selections.c:6667
+#: src/selections.c:6691 src/selections.c:6700 src/selections.c:6776
+#: src/selections.c:6786 src/selections.c:6902 src/selections.c:6987
+#: src/selections.c:6996 src/selections.c:7020 src/selections.c:7029
+#: src/selections.c:7105 src/selections.c:7115 src/selections.c:7217
+#: src/selections.c:7360 src/selections.c:7370 src/selections.c:7430
+#: src/selections.c:7439 src/selections.c:7463 src/selections.c:7472
+#: src/selections.c:7603 src/selections.c:7746 src/selections.c:7756
+#: src/selections.c:7823 src/selections.c:7832 src/selections.c:7863
+#: src/selections.c:7872 src/selections.c:8009 src/selections.c:8152
+#: src/selections.c:8162 src/selections.c:8228 src/selections.c:8237
+#: src/selections.c:8267 src/selections.c:8276 src/selections.c:8412
+#: src/selections.c:8555 src/selections.c:8565 src/selections.c:8631
+#: src/selections.c:8640 src/selections.c:8670 src/selections.c:8679
+#: src/selections.c:9415 src/selections.c:9558 src/selections.c:9568
+#: src/selections.c:9628 src/selections.c:9637 src/selections.c:9661
+#: src/selections.c:9670 src/selections.c:9802 src/selections.c:9945
+#: src/selections.c:9955 src/selections.c:10020 src/selections.c:10029
+#: src/selections.c:10058 src/selections.c:10067
 #, fuzzy
 msgid "[  CANCEL  ]"
 msgstr "  CANCEL  "
 
-#: src/selections.c:1769 src/selections.c:1786 src/selections.c:1804
-#: src/selections.c:1821 src/selections.c:1914 src/selections.c:1971
-#: src/selections.c:1987
+#: src/selections.c:1803 src/selections.c:1820 src/selections.c:1838
+#: src/selections.c:1855 src/selections.c:1948 src/selections.c:2005
+#: src/selections.c:2021 src/selections.c:2051
 msgid "Unknown"
 msgstr "Unknown"
 
-#: src/selections.c:1780
+#: src/selections.c:1814
 msgid "House System"
 msgstr "House System"
 
-#: src/selections.c:1797
+#: src/selections.c:1831
 msgid "Triplicity System"
 msgstr "Triplicity System"
 
-#: src/selections.c:1816
+#: src/selections.c:1850
 msgid "Terms (bounds) System"
 msgstr "Terms (bounds) System"
 
-#: src/selections.c:1832
+#: src/selections.c:1866
 #, fuzzy
 msgid "Calculated Stars Classes"
 msgstr "Chart saved!"
 
-#: src/selections.c:1838
+#: src/selections.c:1872
 msgid "Sun orb"
 msgstr "Sun orb"
 
-#: src/selections.c:1842
+#: src/selections.c:1876
 msgid "Moon orb"
 msgstr "Moon orb"
 
-#: src/selections.c:1846
+#: src/selections.c:1880
 msgid "Mercury orb"
 msgstr "Mercury orb"
 
-#: src/selections.c:1850
+#: src/selections.c:1884
 msgid "Venus orb"
 msgstr "Venus orb"
 
-#: src/selections.c:1854
+#: src/selections.c:1888
 msgid "Mars orb"
 msgstr "Mars orb"
 
-#: src/selections.c:1858
+#: src/selections.c:1892
 msgid "Jupiter orb"
 msgstr "Jupiter orb"
 
-#: src/selections.c:1862
+#: src/selections.c:1896
 msgid "Saturn orb"
 msgstr "Saturn orb"
 
-#: src/selections.c:1866
+#: src/selections.c:1900
 msgid "Uranus orb"
 msgstr "Uranus orb"
 
-#: src/selections.c:1870
+#: src/selections.c:1904
 msgid "Neptune orb"
 msgstr "Neptune orb"
 
-#: src/selections.c:1874
+#: src/selections.c:1908
 msgid "Pluto orb"
 msgstr "Pluto orb"
 
-#: src/selections.c:1878
+#: src/selections.c:1912
 msgid "Lunar Nodes orb"
 msgstr "Lunar Nodes orb"
 
-#: src/selections.c:1883
+#: src/selections.c:1917
 msgid "Parallel / Contra-parallel orb"
 msgstr "Parallel / Contra-parallel orb"
 
-#: src/selections.c:1888
+#: src/selections.c:1922
 msgid "Antiscia / Contrantiscia orb"
 msgstr ""
 
-#: src/selections.c:1893
+#: src/selections.c:1927
 msgid "Paran orb (time in minutes)"
 msgstr ""
 
-#: src/selections.c:1899 src/selections.c:1906 src/selections.c:1940
-#: src/selections.c:1947 src/selections.c:2003
+#: src/selections.c:1933 src/selections.c:1940 src/selections.c:1974
+#: src/selections.c:1981 src/selections.c:2037
 msgid "yes"
 msgstr "yes"
 
-#: src/selections.c:1899 src/selections.c:1906 src/selections.c:1940
-#: src/selections.c:1947 src/selections.c:2003
+#: src/selections.c:1933 src/selections.c:1940 src/selections.c:1974
+#: src/selections.c:1981 src/selections.c:2037
 msgid "no"
 msgstr "no"
 
-#: src/selections.c:1900
+#: src/selections.c:1934
 msgid "Consider Modern Planets Rulling by Exaltation?"
 msgstr "Consider Modern Planets Rulling by Exaltation?"
 
-#: src/selections.c:1907
+#: src/selections.c:1941
 msgid "Use Modern Planets?"
 msgstr "Use Modern Planets?"
 
-#: src/selections.c:1927
+#: src/selections.c:1961
 msgid "Dynamic"
 msgstr ""
 
-#: src/selections.c:1935
+#: src/selections.c:1969
 #, fuzzy
 msgid "Time Key (Prim. Directions)"
 msgstr "Location: "
 
-#: src/selections.c:1942
+#: src/selections.c:1976
 msgid "Antiscia/Contrantiscia as Promissors in Primary Directions?"
 msgstr ""
 
-#: src/selections.c:1949
+#: src/selections.c:1983
 msgid "Fixed Stars as Promissors in Primary Directions?"
 msgstr ""
 
-#: src/selections.c:1981
+#: src/selections.c:2015
 msgid "Prim Dir Arc Calculation Method"
 msgstr ""
 
-#: src/selections.c:1997
+#: src/selections.c:2031
 msgid "Interface Language"
 msgstr "Interface Language"
 
-#: src/selections.c:2005
+#: src/selections.c:2039
 msgid "Dark Mode"
 msgstr "Dark Mode"
 
-#: src/selections.c:2009
+#: src/selections.c:2043
 msgid "Male"
 msgstr "Male"
 
-#: src/selections.c:2009
+#: src/selections.c:2043
 msgid "Female"
 msgstr "Female"
 
-#: src/selections.c:2010
+#: src/selections.c:2044
 msgid "Default Gender"
 msgstr "Default Gender"
 
-#: src/selections.c:3492 src/selections.c:3811
+#: src/selections.c:2061
+msgid "Theme"
+msgstr ""
+
+#: src/selections.c:3655 src/selections.c:3974
 msgid " Target Age Selection "
 msgstr " Target Age Selection "
 
-#: src/selections.c:3518
+#: src/selections.c:3681
 #, fuzzy
 msgid "Use [↑/↓] [PgUp/PgDn] to adjust."
 msgstr "Use [↑/↓] to adjust. [Enter] to confirm."
 
-#: src/selections.c:3519
+#: src/selections.c:3682
 #, fuzzy
 msgid "[Enter] confirm | [ESC] cancel."
 msgstr "Use [←↓↑→] to ajust. [Enter] confirm. [ESC] Cancel."
 
-#: src/selections.c:3526 src/selections.c:3844
+#: src/selections.c:3689 src/selections.c:4007
 msgid "years"
 msgstr "years"
 
-#: src/selections.c:3837 src/selections.c:4514 src/selections.c:4794
-#: src/selections.c:5114
+#: src/selections.c:4000 src/selections.c:4677 src/selections.c:4957
+#: src/selections.c:5277
 msgid "Use [↑/↓] to adjust. [Enter] to confirm."
 msgstr "Use [↑/↓] to adjust. [Enter] to confirm."
 
-#: src/selections.c:3838 src/selections.c:4145 src/selections.c:4515
-#: src/selections.c:4795 src/selections.c:5115 src/selections.c:7063
-#: src/selections.c:7449 src/selections.c:7855 src/selections.c:8258
-#: src/selections.c:9261 src/selections.c:9648
+#: src/selections.c:4001 src/selections.c:4308 src/selections.c:4678
+#: src/selections.c:4958 src/selections.c:5278 src/selections.c:7226
+#: src/selections.c:7612 src/selections.c:8018 src/selections.c:8421
+#: src/selections.c:9424 src/selections.c:9811
 msgid "[ESC] to cancel."
 msgstr "[ESC] to cancel."
 
-#: src/selections.c:4119 src/selections.c:8639
+#: src/selections.c:4282 src/selections.c:8802
 msgid " Elevation "
 msgstr ""
 
-#: src/selections.c:4125 src/selections.c:4227 src/selections.c:4236
-#: src/selections.c:4341 src/selections.c:4350 src/selections.c:4494
-#: src/selections.c:4550 src/selections.c:4559 src/selections.c:4657
-#: src/selections.c:4666 src/selections.c:4774 src/selections.c:4829
-#: src/selections.c:4838 src/selections.c:4936 src/selections.c:4945
-#: src/selections.c:5094 src/selections.c:5150 src/selections.c:5159
-#: src/selections.c:5257 src/selections.c:5266 src/selections.c:5424
-#: src/selections.c:5472 src/selections.c:5481 src/selections.c:5586
-#: src/selections.c:5595 src/selections.c:5753 src/selections.c:5801
-#: src/selections.c:5810 src/selections.c:5915 src/selections.c:5924
-#: src/selections.c:6073 src/selections.c:6132 src/selections.c:6141
-#: src/selections.c:6247 src/selections.c:6256 src/selections.c:6399
-#: src/selections.c:6465 src/selections.c:6474 src/selections.c:6579
-#: src/selections.c:6588 src/selections.c:6728 src/selections.c:6794
-#: src/selections.c:6803 src/selections.c:6908 src/selections.c:6917
-#: src/selections.c:7043 src/selections.c:7165 src/selections.c:7174
-#: src/selections.c:7239 src/selections.c:7248 src/selections.c:7429
-#: src/selections.c:7551 src/selections.c:7560 src/selections.c:7632
-#: src/selections.c:7641 src/selections.c:7835 src/selections.c:7957
-#: src/selections.c:7966 src/selections.c:8037 src/selections.c:8046
-#: src/selections.c:8238 src/selections.c:8360 src/selections.c:8369
-#: src/selections.c:8440 src/selections.c:8449 src/selections.c:9241
-#: src/selections.c:9363 src/selections.c:9372 src/selections.c:9437
-#: src/selections.c:9446 src/selections.c:9628 src/selections.c:9750
-#: src/selections.c:9759 src/selections.c:9829 src/selections.c:9838
+#: src/selections.c:4288 src/selections.c:4390 src/selections.c:4399
+#: src/selections.c:4504 src/selections.c:4513 src/selections.c:4657
+#: src/selections.c:4713 src/selections.c:4722 src/selections.c:4820
+#: src/selections.c:4829 src/selections.c:4937 src/selections.c:4992
+#: src/selections.c:5001 src/selections.c:5099 src/selections.c:5108
+#: src/selections.c:5257 src/selections.c:5313 src/selections.c:5322
+#: src/selections.c:5420 src/selections.c:5429 src/selections.c:5587
+#: src/selections.c:5635 src/selections.c:5644 src/selections.c:5749
+#: src/selections.c:5758 src/selections.c:5916 src/selections.c:5964
+#: src/selections.c:5973 src/selections.c:6078 src/selections.c:6087
+#: src/selections.c:6236 src/selections.c:6295 src/selections.c:6304
+#: src/selections.c:6410 src/selections.c:6419 src/selections.c:6562
+#: src/selections.c:6628 src/selections.c:6637 src/selections.c:6742
+#: src/selections.c:6751 src/selections.c:6891 src/selections.c:6957
+#: src/selections.c:6966 src/selections.c:7071 src/selections.c:7080
+#: src/selections.c:7206 src/selections.c:7328 src/selections.c:7337
+#: src/selections.c:7402 src/selections.c:7411 src/selections.c:7592
+#: src/selections.c:7714 src/selections.c:7723 src/selections.c:7795
+#: src/selections.c:7804 src/selections.c:7998 src/selections.c:8120
+#: src/selections.c:8129 src/selections.c:8200 src/selections.c:8209
+#: src/selections.c:8401 src/selections.c:8523 src/selections.c:8532
+#: src/selections.c:8603 src/selections.c:8612 src/selections.c:9404
+#: src/selections.c:9526 src/selections.c:9535 src/selections.c:9600
+#: src/selections.c:9609 src/selections.c:9791 src/selections.c:9913
+#: src/selections.c:9922 src/selections.c:9992 src/selections.c:10001
 #, fuzzy
 msgid "[  CONFIRM  ]"
 msgstr "  CONFIRM  "
 
-#: src/selections.c:4147
+#: src/selections.c:4310
 #, fuzzy
 msgid "Enter the Elevation Value"
 msgstr "Enter a name for your chart (max"
 
-#: src/selections.c:4488
+#: src/selections.c:4651
 msgid " Gender Selection "
 msgstr " Gender Selection "
 
-#: src/selections.c:4768
+#: src/selections.c:4931
 #, fuzzy
 msgid " Calendar Selection "
 msgstr " Gender Selection "
 
-#: src/selections.c:4801
+#: src/selections.c:4964
 #, fuzzy
 msgid "Calendar"
 msgstr "Dark Mode"
 
-#: src/selections.c:4802
+#: src/selections.c:4965
 msgid "Gregorian"
 msgstr ""
 
-#: src/selections.c:4802
+#: src/selections.c:4965
 msgid "Julian"
 msgstr ""
 
-#: src/selections.c:5031
+#: src/selections.c:5194
 msgid "abandoned"
 msgstr ""
 
-#: src/selections.c:5032
+#: src/selections.c:5195
 msgid "adm"
 msgstr ""
 
-#: src/selections.c:5033
+#: src/selections.c:5196
 msgid "city"
 msgstr ""
 
-#: src/selections.c:5034
+#: src/selections.c:5197
 #, fuzzy
 msgid "county"
 msgstr "Country"
 
-#: src/selections.c:5035
+#: src/selections.c:5198
 msgid "destroyed"
 msgstr ""
 
-#: src/selections.c:5036
+#: src/selections.c:5199
 msgid "district"
 msgstr ""
 
-#: src/selections.c:5037
+#: src/selections.c:5200
 msgid "locality"
 msgstr ""
 
-#: src/selections.c:5038
+#: src/selections.c:5201
 msgid "oblast"
 msgstr ""
 
-#: src/selections.c:5039
+#: src/selections.c:5202
 msgid "parish"
 msgstr ""
 
-#: src/selections.c:5040
+#: src/selections.c:5203
 msgid "province"
 msgstr ""
 
-#: src/selections.c:5041
+#: src/selections.c:5204
 msgid "regency"
 msgstr ""
 
-#: src/selections.c:5042
+#: src/selections.c:5205
 #, fuzzy
 msgid "section"
 msgstr "Location: "
 
-#: src/selections.c:5043
+#: src/selections.c:5206
 msgid "setlement"
 msgstr ""
 
-#: src/selections.c:5044
+#: src/selections.c:5207
 msgid "subdistrict"
 msgstr ""
 
-#: src/selections.c:5045
+#: src/selections.c:5208
 msgid "town"
 msgstr ""
 
-#: src/selections.c:5046
+#: src/selections.c:5209
 msgid "village"
 msgstr ""
 
-#: src/selections.c:5047
+#: src/selections.c:5210
 msgid "small village"
 msgstr ""
 
-#: src/selections.c:5088
+#: src/selections.c:5251
 #, fuzzy
 msgid " Location Type Selection "
 msgstr " Target Age Selection "
 
-#: src/selections.c:5121
+#: src/selections.c:5284
 #, fuzzy
 msgid "Location Type"
 msgstr "Location: "
 
-#: src/selections.c:5382 src/selections.c:5711
+#: src/selections.c:5545 src/selections.c:5874
 msgid " Date "
 msgstr " Date "
 
-#: src/selections.c:5386 src/selections.c:5715 src/selections.c:6046
-#: src/selections.c:6372 src/selections.c:6701
+#: src/selections.c:5549 src/selections.c:5878 src/selections.c:6209
+#: src/selections.c:6535 src/selections.c:6864
 msgid "Use [←↓↑→] to ajust. [Enter] confirm."
 msgstr "Use [←↓↑→] to ajust. [Enter] confirm."
 
-#: src/selections.c:5387 src/selections.c:5716 src/selections.c:6047
-#: src/selections.c:6373 src/selections.c:6702
+#: src/selections.c:5550 src/selections.c:5879 src/selections.c:6210
+#: src/selections.c:6536 src/selections.c:6865
 msgid "[ESC] Cancel."
 msgstr "[ESC] Cancel."
 
-#: src/selections.c:5412 src/selections.c:5741
+#: src/selections.c:5575 src/selections.c:5904
 msgid "Month"
 msgstr "Month"
 
-#: src/selections.c:6042
+#: src/selections.c:6205
 msgid " Time "
 msgstr " Time "
 
-#: src/selections.c:6059 src/selections.c:6385 src/selections.c:6714
+#: src/selections.c:6222 src/selections.c:6548 src/selections.c:6877
 msgid "Min"
 msgstr "Min"
 
-#: src/selections.c:6060 src/selections.c:6386 src/selections.c:6715
+#: src/selections.c:6223 src/selections.c:6549 src/selections.c:6878
 msgid "Sec"
 msgstr "Sec"
 
-#: src/selections.c:6368
+#: src/selections.c:6531
 msgid " Longitude "
 msgstr ""
 
-#: src/selections.c:6384 src/selections.c:6713
+#: src/selections.c:6547 src/selections.c:6876
 msgid "Degree"
 msgstr ""
 
-#: src/selections.c:6697
+#: src/selections.c:6860
 msgid " Latitude "
 msgstr ""
 
-#: src/selections.c:7036
+#: src/selections.c:7199
 #, fuzzy
 msgid "Search For City in"
 msgstr "Select City in"
 
-#: src/selections.c:7066
+#: src/selections.c:7229
 msgid "Enter location's name or a fragment to search for:"
 msgstr ""
 
-#: src/selections.c:7423
+#: src/selections.c:7586
 #, fuzzy
 msgid " Location Name "
 msgstr " Chart's Name "
 
-#: src/selections.c:7452
+#: src/selections.c:7615
 #, fuzzy
 msgid "Enter the Name of the Location"
 msgstr "Enter a name for your chart (max"
 
-#: src/selections.c:7767
+#: src/selections.c:7930
 msgid "Somewhere"
 msgstr ""
 
-#: src/selections.c:7829
+#: src/selections.c:7992
 #, fuzzy
 msgid " State Name "
 msgstr " Chart's Name "
 
-#: src/selections.c:7858
+#: src/selections.c:8021
 #, fuzzy
 msgid "Enter the Name of the State"
 msgstr "Enter a name for your chart (max"
 
-#: src/selections.c:8170
+#: src/selections.c:8333
 msgid "Some State"
 msgstr ""
 
-#: src/selections.c:8232
+#: src/selections.c:8395
 #, fuzzy
 msgid " Country Name "
 msgstr "Country"
 
-#: src/selections.c:8261
+#: src/selections.c:8424
 #, fuzzy
 msgid "Enter the Name of the Country"
 msgstr "Enter a name for your chart (max"
 
-#: src/selections.c:8574
+#: src/selections.c:8737
 #, fuzzy
 msgid "Some Country"
 msgstr "Select Country"
 
-#: src/selections.c:8650 src/selections.c:8864 src/selections.c:8866
+#: src/selections.c:8813 src/selections.c:9027 src/selections.c:9029
 msgid "Press [Enter] to save"
 msgstr "Press [Enter] to save"
 
-#: src/selections.c:8652 src/selections.c:8869
+#: src/selections.c:8815 src/selections.c:9032
 msgid "Press [ESC] to cancel"
 msgstr "Press [ESC] to cancel"
 
-#: src/selections.c:8653 src/selections.c:8870
+#: src/selections.c:8816 src/selections.c:9033
 msgid "Value: "
 msgstr "Value: "
 
-#: src/selections.c:8848
+#: src/selections.c:9011
 msgid " Enter TZ Offset "
 msgstr " Enter TZ Offset "
 
-#: src/selections.c:8862
+#: src/selections.c:9025
 msgid "Error: Max -12 to +14"
 msgstr "Error: Max -12 to +14"
 
-#: src/selections.c:9067
+#: src/selections.c:9230
 msgid " Select DST "
 msgstr " Select DST "
 
-#: src/selections.c:9235
+#: src/selections.c:9398
 msgid " Exporting To .csv File "
 msgstr ""
 
-#: src/selections.c:9264
+#: src/selections.c:9427
 #, fuzzy
 msgid "Enter the File Name"
 msgstr "Enter a name for your chart (max"
 
-#: src/selections.c:9558
+#: src/selections.c:9721
 #, fuzzy
 msgid "primary_directions"
 msgstr "Location: "
 
-#: src/selections.c:9622
+#: src/selections.c:9785
 msgid " Chart's Name "
 msgstr " Chart's Name "
 
-#: src/selections.c:9651
+#: src/selections.c:9814
 #, fuzzy
 msgid "Enter the Name for your Chart"
 msgstr "Enter a name for your chart (max"
 
-#: src/selections.c:9962
+#: src/selections.c:10125
 msgid "Unnamed Chart"
 msgstr "Unnamed Chart"
 
-#: src/selections.c:10201 src/selections.c:10348 src/selections.c:10420
-#: src/selections.c:10553
+#: src/selections.c:10364 src/selections.c:10511 src/selections.c:10583
+#: src/selections.c:10716
 msgid " Select a Topic "
 msgstr " Select a Topic "
 
-#: src/selections.c:10822 src/selections.c:11154 src/selections.c:11328
-#: src/selections.c:11413 src/selections.c:11559
+#: src/selections.c:10985 src/selections.c:11317 src/selections.c:11491
+#: src/selections.c:11576 src/selections.c:11722
 #, fuzzy
 msgid " Select Country "
 msgstr "Select Country"
 
-#: src/selections.c:10824 src/selections.c:11156 src/selections.c:11330
-#: src/selections.c:11415 src/selections.c:11561
+#: src/selections.c:10987 src/selections.c:11319 src/selections.c:11493
+#: src/selections.c:11578 src/selections.c:11724
 msgid "Country"
 msgstr "Country"
 
-#: src/selections.c:11697
+#: src/selections.c:11860
 msgid "No city found for this search criterion:"
 msgstr ""
 
-#: src/selections.c:11761 src/selections.c:11961 src/selections.c:12072
-#: src/selections.c:12240
+#: src/selections.c:11924 src/selections.c:12124 src/selections.c:12235
+#: src/selections.c:12403
 msgid "Select City in"
 msgstr "Select City in"
 
-#: src/selections.c:11763 src/selections.c:11963 src/selections.c:12074
-#: src/selections.c:12242
+#: src/selections.c:11926 src/selections.c:12126 src/selections.c:12237
+#: src/selections.c:12405
 msgid "City"
 msgstr ""
 
-#: src/selections.c:11763 src/selections.c:11963 src/selections.c:12074
-#: src/selections.c:12242
+#: src/selections.c:11926 src/selections.c:12126 src/selections.c:12237
+#: src/selections.c:12405
 msgid "County / State/Region/Province"
 msgstr ""
 
-#: src/selections.c:12402
+#: src/selections.c:12565
 msgid "Failed to prepare statement:"
 msgstr "Failed to prepare statement:"
 
-#: src/selections.c:12457
+#: src/selections.c:12620
 msgid "Warning: City not found in database."
 msgstr "Warning: City not found in database."
 
-#: src/selections.c:12509
+#: src/selections.c:12672
 msgid "Default city has not changed"
 msgstr "Default city has not changed"
 
-#: src/selections.c:12600
+#: src/selections.c:12763
 msgid "Default city has changed"
 msgstr "Default city has changed"
 
-#: src/selections.c:12603
+#: src/selections.c:12766
 #, fuzzy
 msgid "City not found! Default city has not changed."
 msgstr "Default city has not changed"
@@ -9823,39 +9827,39 @@ msgstr ""
 msgid "  [NARRATIVE END] - Press 'Q' or ESC to return to the graphs.\n"
 msgstr ""
 
-#: src/var.c:198
+#: src/var.c:213
 msgid "Brunei"
 msgstr ""
 
-#: src/var.c:199
+#: src/var.c:214
 msgid "Congo DR"
 msgstr ""
 
-#: src/var.c:200
+#: src/var.c:215
 msgid "Iran"
 msgstr ""
 
-#: src/var.c:201
+#: src/var.c:216
 msgid "Kosovo"
 msgstr ""
 
-#: src/var.c:202
+#: src/var.c:217
 msgid "Laos"
 msgstr ""
 
-#: src/var.c:203
+#: src/var.c:218
 msgid "Micronesia"
 msgstr ""
 
-#: src/var.c:204
+#: src/var.c:219
 msgid "Palestine"
 msgstr ""
 
-#: src/var.c:205
+#: src/var.c:220
 msgid "Russia"
 msgstr ""
 
-#: src/var.c:206
+#: src/var.c:221
 msgid "Syria"
 msgstr ""
 

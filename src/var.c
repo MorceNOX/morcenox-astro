@@ -112,6 +112,21 @@ int prom_id = 0;
 
 int NUM_OBJECTS = 19;
 
+int THEME = 1;
+
+// ColorTheme THEMES[3] = {
+//     {224, 225},
+//     {218, 182},
+//     {219, 183},    
+//     {194, 195}.
+//     {251, 249}
+// };
+
+int COLOR_BACK_1 = 224; //THEMES.color_1;
+int COLOR_BACK_2 = 225; //THEMES.color_2;
+
+
+
 
 // void update_interface_language() {
 //     setenv("LANGUAGE", LANGUAGE, 1);

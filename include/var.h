@@ -31,7 +31,7 @@
 
 
 
-#define CURRENT_DB_SCHEMA_VERSION 5
+#define CURRENT_DB_SCHEMA_VERSION 6
 
 
 
@@ -72,6 +72,12 @@ typedef enum {
     SIG = 3,
     NONE = 4
 } DirZodLatitude;
+
+
+// typedef struct {
+//     int color_1;
+//     int color_2;
+// } ColorTheme;
 
 
 // Esta é a variável global que sua tela de opções vai alterar
@@ -163,6 +169,14 @@ extern const double ORB_PARAN_EXACT;
 
 extern WINDOW *shadow_bar;
 extern WINDOW *bar_win;
+
+extern int THEME;
+
+//extern ColorTheme THEMES[3];
+
+extern int COLOR_BACK_1; 
+extern int COLOR_BACK_2; 
+
 
 void update_interface_language();
 const char *translate_country(const char *country_en);

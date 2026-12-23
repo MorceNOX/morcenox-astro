@@ -3539,7 +3539,7 @@ void load_default_values() {
         return;
     }
 
-    const char *sql_select_city = "SELECT c.city, c.country, c.state, c.timezone, p.dst, p.dark_mode, p.house_system, p.triplicity_system, p.gender, p.show_modern_planets, p.language, p.time_key, p.antiscia_as_promissor, p.pd_arc_calc, p.zod_pd_with_lat, p.stars_as_promissor FROM profiles p INNER JOIN cities c ON p.city_id = c.id WHERE p.profile = ?;";
+    const char *sql_select_city = "SELECT c.city, c.country, c.state, c.timezone, p.dst, p.dark_mode, p.house_system, p.triplicity_system, p.gender, p.show_modern_planets, p.language, p.time_key, p.antiscia_as_promissor, p.pd_arc_calc, p.zod_pd_with_lat, p.stars_as_promissor, p.theme FROM profiles p INNER JOIN cities c ON p.city_id = c.id WHERE p.profile = ?;";
     rc = sqlite3_prepare_v2(db, sql_select_city, -1, &stmt, NULL);
     if (rc != SQLITE_OK) {
         fprintf(stderr, "Failed to prepare statement (main): %s\n", sqlite3_errmsg(db));
@@ -3566,6 +3566,7 @@ void load_default_values() {
         int pd_arc_calc = sqlite3_column_int(stmt, 13);
         int zod_pd_with_lat = sqlite3_column_int(stmt, 14);
         int star_prom = sqlite3_column_int(stmt, 15);
+        int theme_id = sqlite3_column_int(stmt, 16);
     
         if (city) snprintf(DEFAULT_CITY, sizeof(DEFAULT_CITY), "%s", city);
         if (country) snprintf(DEFAULT_COUNTRY, sizeof(DEFAULT_COUNTRY), "%s", country);
@@ -3587,7 +3588,9 @@ void load_default_values() {
         STAR_PROM = star_prom;
         METODO_CALCULO_ATIVO = pd_arc_calc;
         ZOD_PD_WITH_LAT = zod_pd_with_lat;
-
+        
+        THEME = theme_id;
+        
         if (db_house_system) {
             char *house_system = strdup(db_house_system);
             HOUSE_SYSTEM = house_system[0];
@@ -3616,6 +3619,24 @@ void load_default_values() {
     //     get_iana_timezone(CITY, STATE, COUNTRY, &TZ_IANA);
     
     sqlite3_finalize(stmt);
+    
+    sqlite3_stmt *stmt_theme;
+    const char *sql_select_themes = "SELECT color1, color2 FROM themes WHERE id = ? ORDER BY id;";
+    rc = sqlite3_prepare_v2(db, sql_select_themes, -1, &stmt_theme, NULL);
+    if (rc == SQLITE_OK) {
+        
+        sqlite3_bind_int(stmt_theme, 1, THEME);
+
+        while (sqlite3_step(stmt) == SQLITE_ROW) {
+            int color1 = sqlite3_column_int(stmt_theme, 0);
+            int color2 = sqlite3_column_int(stmt_theme, 1);
+
+            COLOR_BACK_1 = color1;
+            COLOR_BACK_2 = color2;
+        }            
+        sqlite3_finalize(stmt_theme);
+    }
+
     close_database(db);
 }
 
@@ -4452,7 +4473,34 @@ void set_options() {
     STAR_PROM = ed.options.star_prom;
     ZOD_PD_WITH_LAT = ed.options.zod_pd_with_lat;
     METODO_CALCULO_ATIVO = ed.options.pd_arc_calc;
+    
+    THEME = ed.options.theme;
 
+    sqlite3 *db;
+    sqlite3_stmt *stmt;
+    int rc;
+    
+    db = open_database();
+    if (db) {
+        const char *sql_select_themes = "SELECT color1, color2 FROM themes WHERE id = ? ORDER BY id;";
+        rc = sqlite3_prepare_v2(db, sql_select_themes, -1, &stmt, NULL);
+        if (rc == SQLITE_OK) {
+            
+            sqlite3_bind_int(stmt, 1, THEME);
+
+            while (sqlite3_step(stmt) == SQLITE_ROW) {
+                int color1 = sqlite3_column_int(stmt, 0);
+                int color2 = sqlite3_column_int(stmt, 1);
+
+                COLOR_BACK_1 = color1;
+                COLOR_BACK_2 = color2;
+            }            
+            sqlite3_finalize(stmt);
+        }
+        close_database(db);
+    }
+
+    
     if (DARK_MODE) {
         FLAGS |= 0; //A_DIM | A_REVERSE;
     }

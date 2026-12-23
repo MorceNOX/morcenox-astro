@@ -8079,8 +8079,8 @@ void populate_plots(PlotObject *plots, bool show_modern_planets, double *longitu
 #define COLOR_BACK_1_SIGN  147 //217 //140 //140 //217
 #define COLOR_BACK_2_SIGN  104 //181 //217 //146 //181
 
-#define COLOR_BACK_1 219 // 218 //218 //153 //218 //219 //218 //218 //147 //219 //219 //193 //224 //182 //181 //225 //195 //230 // 194 //159
-#define COLOR_BACK_2 183 // 182 //183 //218 //182 //183 //182 //217 //141 //217 //218 //194 //225 //181 //217 //224 //194 //229 // 193 //123
+//#define COLOR_BACK_1 224 //219 // 218 //218 //153 //218 //219 //218 //218 //147 //219 //219 //193 //224 //182 //181 //225 //195 //230 // 194 //159
+//#define COLOR_BACK_2 225 //183 // 182 //183 //218 //182 //183 //182 //217 //141 //217 //218 //194 //225 //181 //217 //224 //194 //229 // 193 //123
 
 #define COLOR_BACK_DARK_1_SIGN 236
 #define COLOR_BACK_DARK_2_SIGN 238
@@ -8091,33 +8091,10 @@ void populate_plots(PlotObject *plots, bool show_modern_planets, double *longitu
 #define TABLE_BKGD 187 //223
 #define TABLE_BKGD_DARK 235
 
-int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double lon, double elev, double tz_offset, char *tz_iana, char *city, char *country, bool animated, int anim_interval, char *chart_name, char house_system, int gender_id, int darkmode, int mapa_retorno, TipoChart tipo_chart, int senhor_da_profeccao, int id_senhor_firdaria, int id_senhor_subfirdaria, double armc_natal, double lat_natal, PlanetDignities *dig_natal, char *nome_anareta_natal, char *nome_s8_natal, int tipo_h_natal, int idx_hyleg_natal, double *longitudes_natal, double jd_natal, int *strength_natal, double asc_natal, double *cusps_natal, ChartObject *obj_natal, int total_obj_natal, double idade, bool *natal_star_active, CalculatedStar *natal_stars, double lon_natal, double elev_natal) {
-    int n = 1;
-
-   
-    static clock_t ultimo_clique_tempo = 0;
-    static int ultimo_clique_x = 0;
-    static int ultimo_clique_y = 0;
-    
-    bool dark_mode = (darkmode)?true:false;
-
-    keypad(stdscr, TRUE);
-
-    
-
-    int is_dragging = 0;
-    MEVENT mouse_event;
-    
-    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
-    mouseinterval(50);
-    ativar_arrasto_mouse();
-    flushinp();
-
-    float aspect_ratio = get_exact_aspect_ratio_ncurses(stdscr, 0);
-
+void activate_colors() {
     use_default_colors();
 
-    if (dark_mode) {
+    if (DARK_MODE) {
         init_pair(1, COLOR_WHITE, COLOR_BACK_DARK_1_SIGN);
         init_pair(46, COLOR_WHITE, COLOR_BACK_DARK_2_SIGN);
 
@@ -8394,6 +8371,33 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         init_pair(100, 139, COLOR_BACK_2_SIGN);
 
     }
+}
+
+int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double lon, double elev, double tz_offset, char *tz_iana, char *city, char *country, bool animated, int anim_interval, char *chart_name, char house_system, int gender_id, int darkmode, int mapa_retorno, TipoChart tipo_chart, int senhor_da_profeccao, int id_senhor_firdaria, int id_senhor_subfirdaria, double armc_natal, double lat_natal, PlanetDignities *dig_natal, char *nome_anareta_natal, char *nome_s8_natal, int tipo_h_natal, int idx_hyleg_natal, double *longitudes_natal, double jd_natal, int *strength_natal, double asc_natal, double *cusps_natal, ChartObject *obj_natal, int total_obj_natal, double idade, bool *natal_star_active, CalculatedStar *natal_stars, double lon_natal, double elev_natal) {
+    int n = 1;
+
+   
+    static clock_t ultimo_clique_tempo = 0;
+    static int ultimo_clique_x = 0;
+    static int ultimo_clique_y = 0;
+    
+    bool dark_mode = (darkmode)?true:false;
+
+    keypad(stdscr, TRUE);
+
+    
+
+    int is_dragging = 0;
+    MEVENT mouse_event;
+    
+    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_DOUBLE_CLICKED | REPORT_MOUSE_POSITION, NULL);
+    mouseinterval(50);
+    ativar_arrasto_mouse();
+    flushinp();
+
+    float aspect_ratio = get_exact_aspect_ratio_ncurses(stdscr, 0);
+
+    activate_colors();
     
     FLAGS = 0;
     if (dark_mode) {

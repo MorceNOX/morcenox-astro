@@ -68,6 +68,7 @@ typedef struct {
     DirZodLatitude zod_pd_with_lat;
     MetodoDirecaoGlobal pd_arc_calc;
     unsigned int star_classes;
+    int theme;
 } ChartOptions;
 
 typedef struct {

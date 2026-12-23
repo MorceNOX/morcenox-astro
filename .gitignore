@@ -17,3 +17,4 @@ build_rpm_tmp/
 *.inc
 *.tmp
 update-countries-tr.sh
+astro.db-journal

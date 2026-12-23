@@ -263,6 +263,7 @@ CREATE TABLE IF NOT EXISTS "profiles" (
 	"stars_as_promissor"	INTEGER DEFAULT 0,
 	"paran_orb"	REAL,
 	"star_classes_selection"	INTEGER DEFAULT 1,
+	"theme"	INTEGER NOT NULL DEFAULT 1,
 	PRIMARY KEY("id"),
 	FOREIGN KEY("city_id") REFERENCES "cities"("id"),
 	FOREIGN KEY("gender") REFERENCES "gender"("id"),
@@ -271,6 +272,7 @@ CREATE TABLE IF NOT EXISTS "profiles" (
 	FOREIGN KEY("pd_arc_calc") REFERENCES "pd_arc_calc"("id"),
 	FOREIGN KEY("star_classes_selection") REFERENCES "star_classes_selection"("opt"),
 	FOREIGN KEY("terms_system") REFERENCES "terms_systems"("id"),
+	FOREIGN KEY("theme") REFERENCES "themes"("id"),
 	FOREIGN KEY("time_key") REFERENCES "time_keys"("id"),
 	FOREIGN KEY("triplicity_system") REFERENCES "triplicity_systems"("id"),
 	FOREIGN KEY("zod_pd_with_lat") REFERENCES "pd_zod_latitude"("id")
@@ -349,6 +351,13 @@ CREATE TABLE IF NOT EXISTS "terms_systems" (
 	"id"	INTEGER,
 	"name"	TEXT,
 	PRIMARY KEY("id")
+);
+CREATE TABLE IF NOT EXISTS "themes" (
+	"id"	INTEGER NOT NULL,
+	"theme"	TEXT,
+	"color1"	INTEGER,
+	"color2"	INTEGER,
+	PRIMARY KEY("id" AUTOINCREMENT)
 );
 CREATE TABLE IF NOT EXISTS "time_keys" (
 	"id"	INTEGER NOT NULL UNIQUE,
@@ -368379,7 +368388,7 @@ INSERT INTO "planets" ("id","name","symbol","orbis","speed","gender","sect","dom
 INSERT INTO "position" ("id","name") VALUES (1,'Angular'),
  (2,'Succedent'),
  (3,'Cadent');
-INSERT INTO "profiles" ("id","profile","dst","dark_mode","house_system","triplicity_system","terms_system","parallel_orbis","antissia_orb","modern_planets_rulling","city_id","show_modern_planets","gender","language","time_key","antiscia_as_promissor","zod_pd_with_lat","pd_arc_calc","stars_as_promissor","paran_orb","star_classes_selection") VALUES (1,'default',-1,0,'T',2,1,2.0,2.0,0,12070,0,1,'pt',7,0,1,2,0,6.0,1);
+INSERT INTO "profiles" ("id","profile","dst","dark_mode","house_system","triplicity_system","terms_system","parallel_orbis","antissia_orb","modern_planets_rulling","city_id","show_modern_planets","gender","language","time_key","antiscia_as_promissor","zod_pd_with_lat","pd_arc_calc","stars_as_promissor","paran_orb","star_classes_selection","theme") VALUES (1,'default',-1,0,'T',2,1,2.0,2.0,0,12070,0,1,'pt',7,0,1,2,0,6.0,1,1);
 INSERT INTO "quadrant" ("id","name","gender","temperament") VALUES (1,'Eastern or Vernal',1,1),
  (2,'Southern or Summery',2,2),
  (3,'Western or Autumnal',1,3),
@@ -368434,6 +368443,13 @@ INSERT INTO "temperature" ("id","name") VALUES (-3,'Extremely Cold'),
  (3,'Extremely Hot');
 INSERT INTO "terms_systems" ("id","name") VALUES (1,'Egyptian'),
  (2,'Ptolemy');
+INSERT INTO "themes" ("id","theme","color1","color2") VALUES (1,'Creamy',224,225),
+ (2,'Sunset',218,182),
+ (3,'Cold Light',219,183),
+ (4,'Greeny',194,195),
+ (5,'Light Grey',251,249),
+ (6,'Sunshine',224,189),
+ (7,'Skin Diver',116,117);
 INSERT INTO "time_keys" ("id","name","type","value") VALUES (1,'Naibod',1,0.985647358005769),
  (2,'Cardano',1,0.986666679822222),
  (3,'Ptolemy',1,1.0),
@@ -368469,5 +368485,5 @@ CREATE INDEX idx_country ON cities (country);
 CREATE INDEX idx_country_state ON cities (country, state COLLATE GLOBAL_SEM_ACENTO);
 CREATE INDEX idx_planet_by_symbol ON planets (symbol);
 CREATE INDEX idx_sign_by_symbol ON signs (symbol);
-PRAGMA user_version = 5;
+PRAGMA user_version = 6;
 COMMIT;

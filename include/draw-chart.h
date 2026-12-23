@@ -242,6 +242,7 @@ typedef struct {
 
 } ContextoMenu;
 
+void activate_colors();
 void open_menu_tables(ContextoMenu *ctx);
 void normalizar_struct_tm(struct tm *t, int gregflag);
 const char **get_planet_ascii(int planet_id);

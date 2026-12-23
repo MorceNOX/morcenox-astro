@@ -1151,6 +1151,7 @@ ChartOptions load_default_options() {
     options.zod_pd_with_lat = ZOD_PD_WITH_LAT;
     options.pd_arc_calc = METODO_CALCULO_ATIVO;
     options.star_classes = 1;
+    options.theme = 1;
 
 
     sqlite3 *db;
@@ -1163,7 +1164,7 @@ ChartOptions load_default_options() {
         return options;
     }
 
-    const char *sql_select = "SELECT dark_mode, house_system, triplicity_system, terms_system, modern_planets_rulling, show_modern_planets, gender, language, time_key, antiscia_as_promissor, pd_arc_calc, zod_pd_with_lat, stars_as_promissor, star_classes_selection FROM profiles WHERE profile = ?;";
+    const char *sql_select = "SELECT dark_mode, house_system, triplicity_system, terms_system, modern_planets_rulling, show_modern_planets, gender, language, time_key, antiscia_as_promissor, pd_arc_calc, zod_pd_with_lat, stars_as_promissor, star_classes_selection, theme FROM profiles WHERE profile = ?;";
     rc = sqlite3_prepare_v2(db, sql_select, -1, &stmt, NULL);
     if (rc != SQLITE_OK) {
         fprintf(stderr, "Failed to prepare statement (load_default_options): %s\n", sqlite3_errmsg(db));
@@ -1188,6 +1189,7 @@ ChartOptions load_default_options() {
         int zod_pd_with_lat = sqlite3_column_int(stmt, 11);
         int star_prom = sqlite3_column_int(stmt, 12);
         int star_classes = sqlite3_column_int(stmt, 13);
+        int theme_id = sqlite3_column_int(stmt, 14);
 
         options.dark_mode = dark_mode;
         options.house_system = house_system[0];
@@ -1203,6 +1205,7 @@ ChartOptions load_default_options() {
         options.zod_pd_with_lat = zod_pd_with_lat;
         options.star_prom = star_prom;
         options.star_classes = star_classes;
+        options.theme = theme_id;
 
         found = 1;
     }
@@ -1328,7 +1331,7 @@ OptionsEdition select_options() {
     unsigned short term_w = 80, term_h = 24;
     getmaxyx(stdscr, term_h, term_w); // Captura o tamanho do terminal atual
     
-    int w_width = 95, w_height = 36;
+    int w_width = 95, w_height = 37;
     WINDOW *win = newwin(w_height, w_width, (term_h - w_height)/2, (term_w - w_width)/2);
     WINDOW *shadow = newwin(w_height, w_width, (term_h - w_height)/2 + 1, (term_w - w_width)/2 + 1);
     keypad(win, TRUE);
@@ -1671,6 +1674,37 @@ OptionsEdition select_options() {
     }
 
 
+    // Load themes from database
+    int *themes_ids = NULL;
+    char **themes_names = NULL;
+    int themes_count = 0;
+
+    db = open_database();
+    if (db) {
+        const char *sql_select_themes = "SELECT id, theme FROM themes ORDER BY id;";
+        rc = sqlite3_prepare_v2(db, sql_select_themes, -1, &stmt, NULL);
+        if (rc == SQLITE_OK) {
+            while (sqlite3_step(stmt) == SQLITE_ROW) {
+                int id = sqlite3_column_int(stmt, 0);
+                const char *name = (const char*)sqlite3_column_text(stmt, 1);
+                
+                // Resize arrays
+                themes_ids = realloc(themes_ids, (themes_count + 1) * sizeof(int));
+                themes_names = realloc(themes_names, (themes_count + 1) * sizeof(char*));
+                
+                themes_ids[themes_count] = id;
+                
+                themes_names[themes_count] = malloc(strlen(name) + 1);
+                strcpy(themes_names[themes_count], name);
+                
+                themes_count++;
+            }
+            sqlite3_finalize(stmt);
+        }
+        close_database(db);
+    }
+
+
     werase(shadow);
     wattron(shadow, COLOR_PAIR(24));
     box(shadow, 0, 0);
@@ -1707,10 +1741,10 @@ OptionsEdition select_options() {
     mousemask(BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
     mouseinterval(100);
 
-    int total_options = 27;
+    int total_options = 28;
 
-    // option:         0  1  2  3  4  5  6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25  26
-    int opt_lines[] = {2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 25, 26, 27, 28, 30, 31, 32};
+    // option:         0  1  2  3  4  5  6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25  26  27
+    int opt_lines[] = {2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 25, 26, 27, 28, 30, 31, 32, 33};
 
     int botao_focado = 0; // 0 = Confirmar, 1 = Cancelar
 
@@ -2011,6 +2045,23 @@ OptionsEdition select_options() {
 
                 mvwprintw(win, 32, 2, " ◀◦▶ %s: %s ", gen_text, gender_str);
             }
+            else if (i == 27) {
+                // Show the name of the the themes instead of just the number
+                char theme_name[128];
+                snprintf(theme_name, 128, "%s", _("Unknown"));
+                if (themes_count > 0) {
+                    for (int j = 0; j < themes_count; j++) {
+                        if (themes_ids[j] == options.theme) {
+                            snprintf(theme_name, sizeof(theme_name), "%d (%s)", 
+                                    options.theme, themes_names[j]);
+                            break;
+                        }
+                    }
+                }
+                const char *theme_text = _("Chart Wheel Color Theme");
+
+                mvwprintw(win, 33, 2, " ◀◦▶ %s: %s ", theme_text, theme_name);
+            }
             
             if (i == campo_atual) wattroff(win, COLOR_PAIR(23) | A_BOLD | A_REVERSE);
             else wattroff(win, COLOR_PAIR(22));
@@ -2024,10 +2075,10 @@ OptionsEdition select_options() {
 
         switch (key) {
             case KEY_UP:
-                campo_atual = (campo_atual - 1 + 27) % 27; // Now 27 fields
+                campo_atual = (campo_atual - 1 + total_options) % total_options;
                 break;
             case KEY_DOWN:
-                campo_atual = (campo_atual + 1) % 27;
+                campo_atual = (campo_atual + 1) % total_options;
                 break;
             case KEY_RIGHT:
                 
@@ -2238,9 +2289,27 @@ OptionsEdition select_options() {
                     // Toggle dark mode
                     options.dark_mode = !options.dark_mode;
                 }
-                else if (campo_atual == 25) {
+                else if (campo_atual == 26) {
                     if (options.gender < 4) options.gender++;
                     if (options.gender == 4) options.gender = 1;            
+                }
+                else if (campo_atual == 27) {
+                    if (themes_count > 0) {
+                        int current_pos = -1;
+                        for (int j = 0; j < themes_count; j++) {
+                            if (themes_ids[j] == options.theme) {
+                                current_pos = j;
+                                break;
+                            }
+                        }
+                        
+                        if (current_pos >= 0) {
+                            int next_pos = (current_pos + 1) % themes_count;
+                            options.theme = themes_ids[next_pos];
+                        } else {
+                            options.theme = themes_ids[0];
+                        }
+                    }            
                 }
                 break;
 
@@ -2457,6 +2526,26 @@ OptionsEdition select_options() {
                 else if (campo_atual == 26) {
                     if (options.gender > 0) options.gender--;
                     if (options.gender == 0) options.gender = 3;
+                }
+                else if (campo_atual == 27) {
+                    if (themes_count > 0) {
+                        // Find current position
+                        int current_pos = -1;
+                        for (int j = 0; j < themes_count; j++) {
+                            if (themes_ids[j] == options.theme) {
+                                current_pos = j;
+                                break;
+                            }
+                        }
+                        
+                        if (current_pos >= 0) {
+                            int prev_pos = (current_pos - 1 + themes_count) % themes_count;
+                            options.theme = themes_ids[prev_pos];
+                        } else {
+                            // If not found, start with first
+                            options.theme = themes_ids[0];
+                        }
+                    }
                 }
                 break;
             case 10: // Enter
@@ -2754,6 +2843,26 @@ OptionsEdition select_options() {
                                         if (options.gender > 0) options.gender--;
                                         if (options.gender == 0) options.gender = 3;
                                     }
+                                    else if (campo_atual == 27) {
+                                        if (themes_count > 0) {
+                                            // Find current position
+                                            int current_pos = -1;
+                                            for (int j = 0; j < themes_count; j++) {
+                                                if (themes_ids[j] == options.theme) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            if (current_pos >= 0) {
+                                                int prev_pos = (current_pos - 1 + themes_count) % themes_count;
+                                                options.theme = themes_ids[prev_pos];
+                                            } else {
+                                                // If not found, start with first
+                                                options.theme = themes_ids[0];
+                                            }
+                                        }
+                                    }
 
                                 } else if (col_clique_janela == col_next) {
 
@@ -2964,9 +3073,27 @@ OptionsEdition select_options() {
                                         // Toggle dark mode
                                         options.dark_mode = !options.dark_mode;
                                     }
-                                    else if (campo_atual == 25) {
+                                    else if (campo_atual == 26) {
                                         if (options.gender < 4) options.gender++;
                                         if (options.gender == 4) options.gender = 1;            
+                                    }
+                                    else if (campo_atual == 27) {
+                                        if (themes_count > 0) {
+                                            int current_pos = -1;
+                                            for (int j = 0; j < themes_count; j++) {
+                                                if (themes_ids[j] == options.theme) {
+                                                    current_pos = j;
+                                                    break;
+                                                }
+                                            }
+                                            
+                                            if (current_pos >= 0) {
+                                                int next_pos = (current_pos + 1) % themes_count;
+                                                options.theme = themes_ids[next_pos];
+                                            } else {
+                                                options.theme = themes_ids[0];
+                                            }
+                                        }            
                                     }
 
                                 }
@@ -3066,6 +3193,15 @@ OptionsEdition select_options() {
                                     free(pd_arc_calc_names[i]);
                                 }
                                 free(pd_arc_calc_names);
+                            }
+                            if (themes_ids) {
+                                free(themes_ids);
+                            }
+                            if (themes_names) {
+                                for (int i = 0; i < themes_count; i++) {
+                                    free(themes_names[i]);
+                                }
+                                free(themes_names);
                             }
                             delwin(win);
                             ed.changed = 0;
@@ -3229,6 +3365,15 @@ OptionsEdition select_options() {
                                     }
                                     free(pd_arc_calc_names);
                                 }
+                                if (themes_ids) {
+                                    free(themes_ids);
+                                }
+                                if (themes_names) {
+                                    for (int i = 0; i < themes_count; i++) {
+                                        free(themes_names[i]);
+                                    }
+                                    free(themes_names);
+                                }
                                 delwin(win);
                                 ed.changed = 0;
                                 return ed;                            
@@ -3352,6 +3497,15 @@ OptionsEdition select_options() {
                     }
                     free(pd_arc_calc_names);
                 }
+                if (themes_ids) {
+                    free(themes_ids);
+                }
+                if (themes_names) {
+                    for (int i = 0; i < themes_count; i++) {
+                        free(themes_names[i]);
+                    }
+                    free(themes_names);
+                }
                 delwin(win);
                 ed.changed = 0;
                 return ed;
@@ -3440,6 +3594,15 @@ OptionsEdition select_options() {
             free(pd_arc_calc_names[i]);
         }
         free(pd_arc_calc_names);
+    }
+    if (themes_ids) {
+        free(themes_ids);
+    }
+    if (themes_names) {
+        for (int i = 0; i < themes_count; i++) {
+            free(themes_names[i]);
+        }
+        free(themes_names);
     }
     
     delwin(win);
