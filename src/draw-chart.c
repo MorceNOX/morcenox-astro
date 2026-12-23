@@ -1375,6 +1375,7 @@ void resolver_sobreposicao_planetas(PlotObject *plots, int object_count, int *lo
         signs[i] = (int)floor(plots[i].longitude / 30);
     }
     if (object_count == 1) {
+        free(signs);
         free(casas);
         return;
     }
@@ -1391,6 +1392,16 @@ void resolver_sobreposicao_planetas(PlotObject *plots, int object_count, int *lo
         {
             fila[i].type = Z_ANGLE;
         }
+        else if (strcmp(plots[i].object_name, "II") == 0 || strcmp(plots[i].object_name, "III") == 0 ||
+                 strcmp(plots[i].object_name, "V") == 0 || strcmp(plots[i].object_name, "VI") == 0 ||
+                 strcmp(plots[i].object_name, "VIII") == 0 || strcmp(plots[i].object_name, "IX") == 0 ||
+                 strcmp(plots[i].object_name, "XI") == 0 || strcmp(plots[i].object_name, "XII") == 0)
+        {
+            fila[i].type = Z_HOUSE_CUSP;
+        }
+        else if (atoi(plots[i].object_name) >= 1 && atoi(plots[i].object_name) <= 12) {
+            fila[i].type = Z_SIGN_LIMIT;
+        } 
         else {
             fila[i].type = Z_PLANET;
         }
@@ -1403,35 +1414,53 @@ void resolver_sobreposicao_planetas(PlotObject *plots, int object_count, int *lo
 
     qsort(fila, object_count, sizeof(AuxOrdenacao), comparar_distantes);
 
-    const int DISTANCIA_MINIMA = 7;
-    const int MAX_TENTATIVAS = 200;
+    int DISTANCIA_MINIMA = 7;
+    const int MAX_TENTATIVAS = 256;
     int houve_modificacao;
 
     // 3. Laço de Relaxamento Circular Ponderado
     for (int tentativa = 0; tentativa < MAX_TENTATIVAS; tentativa++) {
+        if ((double)tentativa / (double)MAX_TENTATIVAS > 0.5) {
+            DISTANCIA_MINIMA = (int)round((double)DISTANCIA_MINIMA / 4.0) * 2.0;
+        }
+        //DISTANCIA_MINIMA = DISTANCIA_MINIMA - (tentativa / 100);
         houve_modificacao = 0;
 
         for (int i = 0; i < object_count; i++) {
+            int ant_i = (i == 0) ? object_count - 1 : i - 1;
             int proximo_i = (i == object_count - 1) ? 0 : i + 1;
+            int proximo_ii = (proximo_i == object_count - 1) ? 0 : proximo_i + 1;
            
+            int idx_ant = fila[ant_i].index_original;
             int idx_atual = fila[i].index_original;
             int idx_prox  = fila[proximo_i].index_original;
+            int idx_prox_prox  = fila[proximo_ii].index_original;
             
             double diff = diferenca_angular_minima(longitude_saida[idx_atual], longitude_saida[idx_prox]);
+            double diff_ant = diferenca_angular_minima(longitude_saida[idx_ant], longitude_saida[idx_atual]);
+            double diff_prox = diferenca_angular_minima(longitude_saida[idx_prox], longitude_saida[idx_prox_prox]);
             
             // Caso 1: Ordem normal na roda, mas estão espremidos
-            if (diff >= 0.0 && diff < DISTANCIA_MINIMA) {
-                
+            if (diff >= 0.0 && diff < (DISTANCIA_MINIMA)) {
+                                               
                 // Regra do objeto ATUAL ir para TRÁS (diminuir longitude):
                 // Se for ÂNGULO, ele pode ir livremente. Se for PLANETA, só vai se continuar na mesma casa.
-                int pode_mover_atual = (fila[idx_atual].type == Z_ANGLE) || 
-                    (casas[idx_atual] == get_house(normalizar_grau_int(longitude_saida[idx_atual] - 1), cusps));
+                int pode_mover_atual = (fila[idx_atual].type == Z_ANGLE)  || 
+                    ((casas[idx_atual] == get_house(normalizar_grau_int(longitude_saida[idx_atual] - 1), cusps)) &&
+                     (diff_ant >= ((double)DISTANCIA_MINIMA / 4.0) * 2.0 || (fila[idx_ant].type == Z_ANGLE || fila[idx_ant].type == Z_HOUSE_CUSP || fila[idx_ant].type == Z_SIGN_LIMIT)) &&
+                     (signs[idx_atual] == (int)((longitude_saida[idx_atual] - 1) / 30)));
 
-                // Regra do objeto PRÓXIMO ir para FRENTE (aumentar longitude):
+                //int pode_mover_prox_prox = (fila[idx_prox_prox].type == Z_ANGLE) || 
+                //    (casas[idx_prox_prox] == get_house(normalizar_grau_int(longitude_saida[idx_prox_prox] + 1), cusps) && fila[idx_prox_prox].type != Z_HOUSE_CUSP);
+                
+                    // Regra do objeto PRÓXIMO ir para FRENTE (aumentar longitude):
                 // Se for ÂNGULO, pode ir livremente. Se for PLANETA, só se continuar na mesma casa.
                 int pode_mover_prox = (fila[idx_prox].type == Z_ANGLE) || 
-                    (casas[idx_prox] == get_house(normalizar_grau_int(longitude_saida[idx_prox] + 1), cusps));
+                    ((casas[idx_prox] == get_house(normalizar_grau_int(longitude_saida[idx_prox] + 1), cusps)) &&
+                     (diff_prox >= ((double)DISTANCIA_MINIMA / 4.0) * 2.0 || (fila[idx_prox_prox].type == Z_ANGLE || fila[idx_prox_prox].type == Z_HOUSE_CUSP || fila[idx_prox_prox].type == Z_SIGN_LIMIT)) &&
+                     ((double)signs[idx_prox] <= (double)((longitude_saida[idx_prox] + 1.0) / 30.0)));
 
+                
                 if (pode_mover_atual && pode_mover_prox) {
                     // Cenário Ideal: Ambos se afastam 1 grau
                     longitude_saida[idx_atual] = normalizar_grau_int(longitude_saida[idx_atual] - 1);
@@ -1441,24 +1470,8 @@ void resolver_sobreposicao_planetas(PlotObject *plots, int object_count, int *lo
                 else if (pode_mover_atual && !pode_mover_prox) {
                     // O próximo (planeta) travou na cúspide. O atual absorve o impacto duplo sozinho!
 
-                    if (signs[idx_atual] == (int)(normalizar_grau_int(longitude_saida[idx_atual] - 8) / 30)) {
-                        longitude_saida[idx_atual] = normalizar_grau_int(longitude_saida[idx_atual] - 8);
-                        houve_modificacao = 1;
-                    }
-                    else if (signs[idx_atual] == (int)(normalizar_grau_int(longitude_saida[idx_atual] - 7) / 30)) {
-                        longitude_saida[idx_atual] = normalizar_grau_int(longitude_saida[idx_atual] - 7);
-                        houve_modificacao = 1;
-                    }
-                    else  if (signs[idx_atual] == (int)(normalizar_grau_int(longitude_saida[idx_atual] - 6) / 30)) {
-                        longitude_saida[idx_atual] = normalizar_grau_int(longitude_saida[idx_atual] - 6);
-                        houve_modificacao = 1;
-                    }
-                    else  if (signs[idx_atual] == (int)(normalizar_grau_int(longitude_saida[idx_atual] - 5) / 30)) {
-                        longitude_saida[idx_atual] = normalizar_grau_int(longitude_saida[idx_atual] - 5);
-                        houve_modificacao = 1;
-                    }
-                    else  if (signs[idx_atual] == (int)(normalizar_grau_int(longitude_saida[idx_atual] - 4) / 30)) {
-                        longitude_saida[idx_atual] = normalizar_grau_int(longitude_saida[idx_atual] - 4);
+                    if (signs[idx_atual] == (int)(normalizar_grau_int(longitude_saida[idx_atual] - 2) / 30)) {
+                        longitude_saida[idx_atual] = normalizar_grau_int(longitude_saida[idx_atual] - 2);
                         houve_modificacao = 1;
                     }
                     else if (signs[idx_atual] == (int)(normalizar_grau_int(longitude_saida[idx_atual] - 1) / 30)) {
@@ -1480,13 +1493,24 @@ void resolver_sobreposicao_planetas(PlotObject *plots, int object_count, int *lo
                 }                
             }
             // Caso 2: Atropelo (Inversão geométrica de ordem na roda)
-            else if (diff < 0.0 && diff > -DISTANCIA_MINIMA) {
+            else if (diff < 0.0 && diff > (-DISTANCIA_MINIMA)) {
                 
-                int pode_mover_atual = (fila[idx_atual].type == Z_ANGLE) || 
-                    (casas[idx_atual] == get_house(normalizar_grau_int(longitude_saida[idx_atual] - 2), cusps));
+                //int pode_mover_ant = (fila[idx_ant].type == Z_ANGLE)  || 
+                //    (casas[idx_ant] == get_house(normalizar_grau_int(longitude_saida[idx_ant] - 2), cusps) && fila[idx_ant].type != Z_HOUSE_CUSP);
+                
+                int pode_mover_atual =  (fila[idx_atual].type == Z_ANGLE) || 
+                    ((casas[idx_atual] == get_house(normalizar_grau_int(longitude_saida[idx_atual] - 2), cusps)) && 
+                     (diff_ant > ((double)(-DISTANCIA_MINIMA) / 4.0) * 2.0 || (fila[idx_ant].type == Z_ANGLE || fila[idx_ant].type == Z_HOUSE_CUSP || fila[idx_ant].type == Z_SIGN_LIMIT)) &&
+                     (signs[idx_atual] == (int)((longitude_saida[idx_atual] - 2) / 30)));
+
+                //int pode_mover_prox_prox = (fila[idx_prox_prox].type == Z_ANGLE) || 
+                //    (casas[idx_prox_prox] == get_house(normalizar_grau_int(longitude_saida[idx_prox_prox] + 2), cusps) && fila[idx_prox_prox].type != Z_HOUSE_CUSP);
+                
 
                 int pode_mover_prox = (fila[idx_prox].type == Z_ANGLE) || 
-                    (casas[idx_prox] == get_house(normalizar_grau_int(longitude_saida[idx_prox] + 2), cusps));
+                    ((casas[idx_prox] == get_house(normalizar_grau_int(longitude_saida[idx_prox] + 2), cusps)) &&
+                     (diff_prox > ((double)(-DISTANCIA_MINIMA) / 4.0) * 2.0 || (fila[idx_prox_prox].type == Z_ANGLE || fila[idx_prox_prox].type == Z_HOUSE_CUSP || fila[idx_prox_prox].type == Z_SIGN_LIMIT)) &&
+                     (signs[idx_atual] == (int)((longitude_saida[idx_atual] + 2) / 30)));
 
                 if (pode_mover_atual && pode_mover_prox) {
                     if (signs[idx_atual] == (int)(normalizar_grau_int(longitude_saida[idx_atual] - 2) / 30)) {
@@ -1505,8 +1529,8 @@ void resolver_sobreposicao_planetas(PlotObject *plots, int object_count, int *lo
                     houve_modificacao = 1;
                 }
                 else if (pode_mover_atual && !pode_mover_prox) {
-                    if (signs[idx_atual] == (int)(normalizar_grau_int(longitude_saida[idx_atual] - 4) / 30)) {
-                        longitude_saida[idx_atual] = normalizar_grau_int(longitude_saida[idx_atual] - 4);
+                    if (signs[idx_atual] == (int)(normalizar_grau_int(longitude_saida[idx_atual] - 2) / 30)) {
+                        longitude_saida[idx_atual] = normalizar_grau_int(longitude_saida[idx_atual] - 2);
                     }
                     else {
                         longitude_saida[idx_atual] = normalizar_grau_int(longitude_saida[idx_atual] - 1);
@@ -1514,8 +1538,8 @@ void resolver_sobreposicao_planetas(PlotObject *plots, int object_count, int *lo
                     houve_modificacao = 1;
                 }
                 else if (!pode_mover_atual && pode_mover_prox) {
-                    if (signs[idx_prox] == (int)(normalizar_grau_int(longitude_saida[idx_prox] + 4) / 30)) {
-                        longitude_saida[idx_prox]  = normalizar_grau_int(longitude_saida[idx_prox] + 4);
+                    if (signs[idx_prox] == (int)(normalizar_grau_int(longitude_saida[idx_prox] + 2) / 30)) {
+                        longitude_saida[idx_prox]  = normalizar_grau_int(longitude_saida[idx_prox] + 2);
                     }
                     else {
                         longitude_saida[idx_prox]  = normalizar_grau_int(longitude_saida[idx_prox] + 1);
@@ -1533,6 +1557,7 @@ void resolver_sobreposicao_planetas(PlotObject *plots, int object_count, int *lo
 
     free(fila);
     free(casas);
+    free(signs);
 }
 
 
@@ -1598,6 +1623,8 @@ void draw_objects_at_radius(int radius_multiplier, int object_count,
     // This block is to separate objects hidden by proximity. Unhide and display hidden objects.
     int longitude[object_count];
 
+
+
     qsort(plots, object_count, sizeof(PlotObject), comparar_plots_por_longitude);
      
     for (int z = 0; z < object_count; z++) {
@@ -1619,13 +1646,14 @@ void draw_objects_at_radius(int radius_multiplier, int object_count,
                     i == (180 - (longitude[j] - asc) % 360) - 360) {
                     
                     // Set color based on object type
+                    if (strcmp(plots[j].object, " ") == 0) continue;
+
                     if (strcmp(plots[j].object_name, _("Ascendant")) == 0 ||
                         strcmp(plots[j].object_name, _("Midheaven")) == 0 ||
                         strcmp(plots[j].object_name, _("Nadir")) == 0 ||
                         strcmp(plots[j].object_name, _("Descendant")) == 0 ||
                         strcmp(plots[j].object_name, _("Part of Fortune")) == 0 ||
-                        strcmp(plots[j].object_name, _("SAN")) == 0 ||
-                        strcmp(plots[j].object_name, _("Vertex")) == 0)
+                        strcmp(plots[j].object_name, _("SAN")) == 0 )
                     {
 
                         if (get_house(plots[j].longitude, cusps) % 2 == 0) {
@@ -1672,6 +1700,21 @@ void draw_objects_at_radius(int radius_multiplier, int object_count,
                             }
                             else {
                                 attron(COLOR_PAIR(83) | A_BOLD);
+                            }
+                        }
+                        else {
+                            //attron(COLOR_PAIR(10) | A_BOLD);
+                            continue;
+                        }
+                        
+                    }
+                    else if (strcmp(plots[j].object_name, _("Vertex")) == 0) {
+                        if (show_modern_planets) {
+                            if (get_house(plots[j].longitude, cusps) % 2 == 0) {
+                                attron(COLOR_PAIR(16) | A_BOLD);
+                            }
+                            else {
+                                attron(COLOR_PAIR(47) | A_BOLD);
                             }
                         }
                         else {
@@ -1961,7 +2004,7 @@ void draw_cusps_div(int object_count,
                             if (angle <= -1.79) {
                                 safe_mvprintw_clip(y, x, "▚");  // casa 11
                             } else if (angle <= -1.35 || (angle >= 4.5 && angle < 4.93)) {
-                                safe_mvprintw_clip(y, x, "▍"); // casa 10
+                                safe_mvprintw_clip(y, x, " ▐"); // casa 10
                             } else if (angle <= -0.8 || angle >= 4.93) {
                                 safe_mvprintw_clip(y, x, "▞");  // casa 9 
                             } else if (angle <= -0.2) {
@@ -1974,7 +2017,7 @@ void draw_cusps_div(int object_count,
                             } else if (angle < 1.35) {
                                 safe_mvprintw_clip(y, x, "▚"); // casa 5
                             } else if (angle < 1.79) {
-                                safe_mvprintw_clip(y, x, "▐");  // casa 4
+                                safe_mvprintw_clip(y, x, "▍");  // casa 4
                             } else if (angle < 2.30) {
                                 safe_mvprintw_clip(y, x, "▞");  // casa 3
                             } else if (angle < 2.99) {
@@ -1986,6 +2029,109 @@ void draw_cusps_div(int object_count,
                                 safe_mvprintw_clip(y, x, "▀▄");  // casa 12
                             } else {
                                 safe_mvprintw_clip(y, x, "▚"); // casa 11
+                            }
+                        }
+                        attroff(COLOR_PAIR(51) | COLOR_PAIR(52));
+
+                    //mvprintw(y, x, "%.2f ", angle);
+                    }
+                }
+            }
+        }
+    }
+}
+
+void draw_cusps_div_shade(int object_count, 
+                double *cusps, int n, 
+                int display_center_y, int display_center_x, 
+                float current_scale, float aspect_ratio) {
+    
+    int asc = (int)cusps[1];
+    (void)n;
+    
+    for (double radius = 6.5 * current_scale; radius < 20 * current_scale; radius += 0.25) {   
+        
+        double imin;
+        double imax;
+        //if (fmod(cusps[1], 30) < 15 ) {
+            imin = -75;
+            imax = 285;
+        //}
+        //else {
+        //    imin = -105;
+        //    imax = 255; 
+        //}
+
+        int regiao_interna = (radius >= 6.0f * current_scale && radius <= 15.25f * current_scale) ? 1 : 0;
+        
+        for (double i = imin; i < imax; i += 0.125) {
+            float angle = i * PI / 180.0;
+            int y = (int)(display_center_y + radius * sin(angle));
+            int x = (int)(display_center_x + aspect_ratio * radius * cos(angle));
+            
+            if (y >= 0 && y < LINES && x >= 0 && x < COLS) {    
+                for (int j = 1; j <= object_count; j++) {
+                    if (i == (180 - ((int)(cusps[j]) - asc) % 360) || 
+                        i == (180 - ((int)(cusps[j]) - asc) % 360) + 360 ||
+                        i == (180 - ((int)(cusps[j]) - asc) % 360) - 360) {
+                                                   
+                        if (regiao_interna) {
+                            attroff(A_DIM);
+                            if (j % 2 == 0) {
+                                attron(COLOR_PAIR(51));                            
+                            }
+                            else {
+                                attron(COLOR_PAIR(52));                            
+                            }
+                        } else {
+                            int sign = (int)(cusps[j] / 30);
+                            int degree = (int)fmod(cusps[j], 30);
+                            if (sign % 2 == 1 && degree > 0) {
+                                attron(COLOR_PAIR(99));                            
+                            }
+                            else if (sign % 2 == 1 && degree == 0) {
+                                attron(COLOR_PAIR(99));                            
+                            }
+                            else if (sign % 2 == 0 && degree > 0) {
+                                attron(COLOR_PAIR(100));                            
+                            }
+                            else {
+                                attron(COLOR_PAIR(100));
+                            }
+                        }
+                        // Draw the appropriate text
+                        if (j != 1 && j != 4 && j != 7 && j != 10) {
+                            //char str[10] = "";
+                            //snprintf(str, 10, "%s", "▮▮");
+
+                            if (angle <= -1.79) {
+                                safe_mvprintw_clip(y, x, " ");  // casa 11
+                            } else if (angle <= -1.35 || (angle >= 4.5 && angle < 4.93)) {
+                                safe_mvprintw_clip(y, x, " "); // casa 10
+                            } else if (angle <= -0.8 || angle >= 4.93) {
+                                safe_mvprintw_clip(y, x, " ");  // casa 9 
+                            } else if (angle <= -0.2) {
+                                safe_mvprintw_clip(y, x, " ");  // casa 8
+                            } else if (angle <= 0.2) {
+                                safe_mvprintw_clip(y-1, x, " ");
+                                safe_mvprintw_clip(y,   x, " ");  // casa 7
+                            } else if (angle <= 0.95) {
+                                safe_mvprintw_clip(y, x, " ");  // casa 6
+                            } else if (angle < 1.35) {
+                                safe_mvprintw_clip(y, x, " "); // casa 5
+                            } else if (angle < 1.79) {
+                                safe_mvprintw_clip(y, x, " ");  // casa 4
+                            } else if (angle < 2.30) {
+                                safe_mvprintw_clip(y, x, " ");  // casa 3
+                            } else if (angle < 2.99) {
+                                safe_mvprintw_clip(y, x, " ");  // casa 2
+                            } else if (angle <= 3.25) {
+                                safe_mvprintw_clip(y,   x, " "); // casa 1
+                                safe_mvprintw_clip(y+1, x, " ");
+                            } else if (angle <= 4.1) {
+                                safe_mvprintw_clip(y, x, " ");  // casa 12
+                            } else {
+                                safe_mvprintw_clip(y, x, " "); // casa 11
                             }
                         }
                         attroff(COLOR_PAIR(51) | COLOR_PAIR(52));
@@ -2064,12 +2210,12 @@ void draw_cusps_space(int object_count,
     double asc = cusps[1];
     (void)n;
 
-    double imin = (fmod(cusps[1], 30.0) < 15.0) ? -75.0 : -105.0;
+    double imin = 0.0; //(fmod(cusps[1], 30.0) < 15.0) ? -75.0 : -105.0;
     double imax = imin + 360.0;
 
-    for (double radius = 5.5 * current_scale; radius < 15.5 * current_scale; radius += 0.25) {   
-        for (double i = imin; i < imax; i += 0.25) {
-            double angle = i * PI / 180.0;
+    for (double radius = 5.5 * current_scale; radius < 15.0 * current_scale; radius += 0.25) {   
+        for (double i = imin; i < imax; i += 0.125) {
+            double angle = (180.0 - i + asc) * PI / 180.0;
             int y = (int)(display_center_y + radius * sin(angle));
             int x = (int)(display_center_x + aspect_ratio * radius * cos(angle));
             
@@ -2078,21 +2224,21 @@ void draw_cusps_space(int object_count,
             }
 
             // Converte o ângulo de desenho 'i' de volta para a longitude zodiacal [0, 360)
-            double lon = fmod(180.0 - i + asc, 360.0);
+            double lon = fmod(i, 360.0);
             if (lon < 0.0) lon += 360.0;
 
             for (int j = 1; j <= object_count; j++) {
                 int next_j = (j == object_count) ? 1 : j + 1;
-                double c_start = fmod(cusps[j], 360.0);
-                double c_end   = fmod(cusps[next_j], 360.0);
-                if (c_start < 0.0) c_start += 360.0;
-                if (c_end < 0.0)   c_end += 360.0;
+                int c_start = (int)round(fmod(cusps[j], 360.0));
+                int c_end   = (int)round(fmod(cusps[next_j], 360.0)) - 1;
+                if (c_start < 0) c_start += 360;
+                if (c_end < 0)   c_end += 360;
 
                 // Verifica se 'lon' está dentro do setor [c_start, c_end),
                 // tratando também a virada de 360° -> 0° de Áries
                 bool dentro_casa = (c_start <= c_end)
-                    ? (lon >= c_start && lon < c_end)
-                    : (lon >= c_start || lon < c_end);
+                    ? (lon >= c_start && lon <= c_end)
+                    : (lon >= c_start || lon <= c_end);
 
                 if (dentro_casa) {
                     attroff(A_DIM);
@@ -2380,19 +2526,19 @@ void draw_zodiac_signs(int display_center_y, int display_center_x,
                       float current_scale, float aspect_ratio, int n, int asc) {
     
     
-    float radius = 17 * current_scale;
+    double radius = 17.0 * current_scale;
     int offset = 0 * n;    
     
     for (int i = 75 + 270 + asc, k = 0; i < 435 + 270 + asc; i += 30, k++) {
-        float angle = i * PI / 180.0;
+        double angle = i * PI / 180.0;
         int y = (int)(display_center_y + radius * sin(angle));
         int x = (int)(display_center_x + aspect_ratio * radius * cos(angle));
         
-        for (int j = 0; j < 5; j++) {
+        for (int j = 1; j < 5; j++) {
             if (y >= 0 && y < LINES && x >= 0 && x < COLS) {
                 if ( (k + offset) % 12 == 0 ) {
                     
-                    if (j == 0) continue;
+                    //if (j == 0) continue;
 
                     attroff(A_DIM);
                     attron(COLOR_PAIR(44) | A_NORMAL);
@@ -2401,7 +2547,7 @@ void draw_zodiac_signs(int display_center_y, int display_center_x,
                 }
                 else if ( (k + offset) % 12 == 1 ) {
 
-                    if (j == 0) continue;
+                    //if (j == 0) continue;
 
                     attron(COLOR_PAIR(3));
                     safe_mvprintw_clip(y - 2 + j, x - 2, virgo[j]);
@@ -2414,7 +2560,7 @@ void draw_zodiac_signs(int display_center_y, int display_center_x,
                 }
                 else if ( (k + offset) % 12 == 3 ) {
 
-                    if (j == 0) continue;
+                    //if (j == 0) continue;
 
                     attron(COLOR_PAIR(5) | A_NORMAL);
                     safe_mvprintw_clip(y - 2 + j, x - 2, cancer[j]);
@@ -2423,17 +2569,17 @@ void draw_zodiac_signs(int display_center_y, int display_center_x,
                 else if ( (k + offset) % 12 == 4 ) {
                     attroff(A_DIM);
                     attron(COLOR_PAIR(44) | A_NORMAL);
-                    safe_mvprintw_clip(y - 2 + j, x - 2, gemini[j]);
+                    safe_mvprintw_clip(y - 3 + j, x - 2, gemini[j]);
                     attroff(COLOR_PAIR(44) | A_NORMAL);
                 }
                 else if ( (k + offset) % 12 == 5 ) {
                     attron(COLOR_PAIR(3));
-                    safe_mvprintw_clip(y - 2 + j, x - 2, taurus[j]);
+                    safe_mvprintw_clip(y - 3 + j, x - 2, taurus[j]);
                     attroff(COLOR_PAIR(3));
                 }
                 else if ( (k + offset) % 12 == 6 ) {
 
-                    if (j == 0) continue;
+                    //if (j == 0) continue;
 
                     attron(COLOR_PAIR(42) | A_BOLD);
                     safe_mvprintw_clip(y - 2 + j, x - 2, aries[j]);
@@ -2446,7 +2592,7 @@ void draw_zodiac_signs(int display_center_y, int display_center_x,
                 }
                 else if ( (k + offset) % 12 == 8 ) {
 
-                    if (j == 0) continue;
+                    //if (j == 0) continue;
 
                     attroff(A_DIM);
                     attron(COLOR_PAIR(44) | A_NORMAL);
@@ -2455,7 +2601,7 @@ void draw_zodiac_signs(int display_center_y, int display_center_x,
                 }
                 else if ( (k + offset) % 12 == 9 ) {
 
-                    if (j == 0) continue;
+                    //if (j == 0) continue;
 
                     attron(COLOR_PAIR(3));
                     safe_mvprintw_clip(y - 2 + j, x - 2, capricorn[j]);
@@ -2463,12 +2609,12 @@ void draw_zodiac_signs(int display_center_y, int display_center_x,
                 }
                 else if ( (k + offset) % 12 == 10 ) {
                     attron(COLOR_PAIR(42) | A_BOLD);
-                    safe_mvprintw_clip(y - 2 + j, x - 2, sagittarius[j]);
+                    safe_mvprintw_clip(y - 3 + j, x - 2, sagittarius[j]);
                     attroff(COLOR_PAIR(42) | A_BOLD);
                 }
                 else if ( (k + offset) % 12 == 11 ) {
 
-                    if (j == 0) continue;
+                    //if (j == 0) continue;
 
                     attron(COLOR_PAIR(5) | A_NORMAL);
                     safe_mvprintw_clip(y - 2 + j, x - 2, scorpio[j]);
@@ -2808,10 +2954,10 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
     // shadow
     if (mapa_retorno) attron(COLOR_PAIR(56));
     else attron(COLOR_PAIR(55));
-    //draw_circle_filled(display_center_y + 1, display_center_x + 2 * current_scale, 20, aspect_ratio, current_scale, L"▒▒");
+    draw_circle_filled(display_center_y + 1, display_center_x + 2 * current_scale, 20, aspect_ratio, current_scale, L"▒▒");
     draw_circle_points(display_center_y + 3, display_center_x + 2 * current_scale, 18, aspect_ratio, current_scale, L"▒▒▒▒▒");
-    draw_circle_points(display_center_y + 2, display_center_x + 2 * current_scale, 19, aspect_ratio, current_scale, L"▒▒▒▒");
-    draw_circle_points(display_center_y + 1, display_center_x + 1 * current_scale, 20, aspect_ratio, current_scale, L"▒▒▒▒");
+    //draw_circle_points(display_center_y + 2, display_center_x + 2 * current_scale, 19, aspect_ratio, current_scale, L"▒▒▒▒");
+    //draw_circle_points(display_center_y + 1, display_center_x + 1 * current_scale, 20, aspect_ratio, current_scale, L"▒▒▒▒");
     if (mapa_retorno) attroff(COLOR_PAIR(56));
     else attroff(COLOR_PAIR(55));
 
@@ -2852,9 +2998,9 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
 
     // Camada de Fundo: Desenha as fatias primeiro
     
-    for (double i = 0.0 - asc; i < 360.0 - asc; i += 0.5) {
-        for (double r = 14.0 * current_scale; r <= 19.95 * current_scale; r += 0.125) {        
-            int indice_relativo = i + (asc);
+    for (double i = 0.0; i < 360.0; i += 0.25) {
+        for (double r = 15.0 * current_scale; r <= 19.95 * current_scale; r += 0.25) {        
+            int indice_relativo = (int)floor(i);
             int numero_da_fatia = indice_relativo / 30; 
 
             if (numero_da_fatia % 2 == 1) {
@@ -2865,7 +3011,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
                 attron(COLOR_PAIR(par_tom_B));
             }
 
-            double angle = normalize360(180.0 - i) * PI / 180.0;
+            double angle = normalize360(180.0 - i + asc) * PI / 180.0;
             int y = (int)(display_center_y + r * sin(angle));
             int x = (int)(display_center_x + aspect_ratio * r * cos(angle));
             
@@ -2887,8 +3033,9 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
 
 
     draw_cusps_div_axis(12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio, 16, 47);
+    draw_cusps_div_shade(12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);
     wnoutrefresh(stdscr);
-
+    
     if (house_div) {
         draw_cusps_div(12, cusps, n, display_center_y, display_center_x, current_scale, aspect_ratio);        
     }
@@ -7862,6 +8009,66 @@ void populate_plots(PlotObject *plots, bool show_modern_planets, double *longitu
     plots[idx].ra = ra[18];
     plots[idx].house_pos = houses[18];
 
+    // idx++;
+
+    // // include cusps
+    // for (int i = 2; i <= 12; i++) {
+    //     if (i == 4 || i == 7 || i == 10) continue;
+
+    //     plots[idx].id = idx;
+    //     plots[idx].longitude = cusps[i];
+    //     plots[idx].object = " ";
+    //     plots[idx].object_name = (char *)get_house_roman(cusps[i], cusps);
+
+    //     plots[idx].sign = get_sign((int)floor(cusps[i] / 30));
+
+    //     plots[idx].degree = format_deg(cusps[i], "%d°");
+    //     plots[idx].min = format_min(cusps[i]);
+    //     plots[idx].retrograde = "";
+    //     plots[idx].house = (char *)get_house_roman(cusps[i], cusps);
+    //     plots[idx].speed = 0.0;
+    //     plots[idx].rising_time = 0.0;
+    //     plots[idx].setting_time = 0.0;
+    //     plots[idx].mid_time = 0.0;
+    //     plots[idx].inf_time = 0.0;
+    //     plots[idx].declination = 0.0;
+    //     plots[idx].latitude = 0.0;
+    //     plots[idx].ra = 0.0;
+    //     plots[idx].house_pos = 0.0;
+
+    //     idx++;
+    // }
+
+    // // include sign borders
+    // for (int i = 0; i < 12; i++) {
+
+    //     plots[idx].id = idx;
+    //     plots[idx].longitude = (double)i * 30.0;
+    //     plots[idx].object = " ";
+        
+    //     char sign_str[3];
+    //     snprintf(sign_str, 3, "%02d", i + 1);
+    //     plots[idx].object_name = sign_str;
+
+    //     plots[idx].sign = get_sign(i);
+
+    //     plots[idx].degree = format_deg((double)i * 30.0, "%d°");
+    //     plots[idx].min = format_min((double)i * 30.0);
+    //     plots[idx].retrograde = "";
+    //     plots[idx].house = (char *)get_house_roman((double)i * 30.0, cusps);
+    //     plots[idx].speed = 0.0;
+    //     plots[idx].rising_time = 0.0;
+    //     plots[idx].setting_time = 0.0;
+    //     plots[idx].mid_time = 0.0;
+    //     plots[idx].inf_time = 0.0;
+    //     plots[idx].declination = 0.0;
+    //     plots[idx].latitude = 0.0;
+    //     plots[idx].ra = 0.0;
+    //     plots[idx].house_pos = 0.0;
+
+    //     idx++;
+    // }
+
 
 }
 
@@ -10686,7 +10893,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         Promissor prom[200] = {0};
         prom_id = 0;
 
-        for (int i = 0; i < NUM_OBJECTS - object_diff - 5; i++) {
+        for (int i = 0; i < NUM_OBJECTS - object_diff - 4 - (show_modern_planets ? 1 : 0); i++) {
             snprintf(prom[i].object, 10, "%s", plots[i].object);
             snprintf(prom[i].object_name, 30, "%s", plots[i].object_name);
             prom[i].id = plots[i].id;
