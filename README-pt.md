@@ -18,6 +18,8 @@
 [![GitHub Release](https://img.shields.io/github/v/release/MorceNOX/morcenox-astro?logo=github&label=Release)](https://github.com/MorceNOX/morcenox-astro/releases)
 [![Build & Publish Universal Linux Packages](https://github.com/MorceNOX/morcenox-astro/actions/workflows/release.yml/badge.svg)](https://github.com/MorceNOX/morcenox-astro/actions/workflows/release.yml)
 [![Copr build status](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/package/MorceNOX-Astro/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/package/MorceNOX-Astro/)
+[![OBS build result](https://build.opensuse.org/projects/home:MorceNOX/packages/MorceNOX-Astro/badge.svg?type=default)](https://build.opensuse.org/package/show/home:MorceNOX/MorceNOX-Astro)
+
 
 Um aplicativo de Astrologia Tradicional rodando no seu terminal! Calcule seu mapa natal ou visualize rapidamente o mapa para o momento atual. Verifique a tabela de horas planetárias para escolher o melhor momento para uma atividade, explore sua análise de temperamento e mente, navegue por eventos passados e futuros em uma tabela de Direções Primárias, e muito mais!
 
@@ -78,12 +80,43 @@ Existem três maneiras de instalar e rodar o **MorceNOX™ ASTRO** no Linux.
 ### 🐧 Opção 1: Pacotes Nativos Linux (Recomendado)
 
 #### Fedora / RHEL / CentOS — Via Fedora COPR (Atualizações Automáticas)
-Para usuários Fedora, recomendamos habilitar nosso repositório oficial [Fedora COpr](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/) (`x86_64` e `aarch64`) e instalar o programa diretamente via `dnf` para receber atualizações automáticas:
+Para usuários **Fedora**, recomendamos habilitar nosso repositório oficial [Fedora COpr](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/) (`x86_64` e `aarch64`) e instalar o programa diretamente via `dnf` para receber atualizações automáticas:
 
 ```bash
 sudo dnf copr enable morcenox/morcenox-astro
 sudo dnf install MorceNOX-Astro
 ```
+
+#### openSUSE (Tumbleweed, Slowroll, Leap 16) — Via openSUSE Build Service (Automatic Updates)
+Para usuários de **openSUSE**, recomendamos adicionar o nosso repositório oficial **openSUSE Build Service (OBS)** (`x86_64` e `aarch64`) para receber atualizações automáticas via `zypper`:
+
+* **openSUSE Tumbleweed:**
+  ```bash
+  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/openSUSE_Tumbleweed/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Slowroll:**
+  ```bash
+  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/openSUSE_Slowroll/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Leap 16.0:**
+  ```bash
+  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/16.0/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Leap 16.1:**
+  ```bash
+  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/16.1/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
 
 ---
 
@@ -95,11 +128,20 @@ Alternativamente, pacotes pré-compilados estão disponíveis para as principais
 
 ##### Fedora / RHEL / CentOS (`.rpm`)
 ```bash
-sudo dnf install ./MorceNOX-Astro-X.Y.Z-1.*.x86_64.rpm
+sudo dnf install ./MorceNOX-Astro-X.Y.Z-1.fc*.x86_64.rpm
 ```
 ou
 ```bash
-sudo dnf install ./MorceNOX-Astro-X.Y.Z-1.*.aarch64.rpm
+sudo dnf install ./MorceNOX-Astro-X.Y.Z-1.fc*.aarch64.rpm
+```
+
+##### openSUSE (`.rpm`)
+```bash
+sudo zypper install --allow-unsigned-rpm ./MorceNOX-Astro-X.Y.Z-1.suse.x86_64.rpm
+```
+ou
+```bash
+sudo zypper install --allow-unsigned-rpm ./MorceNOX-Astro-X.Y.Z-1.suse.aarch64.rpm
 ```
 
 ##### Debian / Ubuntu / Linux Mint / Pop!_OS (`.deb`)
@@ -157,6 +199,10 @@ Use esta opção se desejar customizar o código ou compilar para uma configura�
 * **Fedora / RHEL:**
   ```bash
   sudo dnf install gcc make gettext ncurses-devel libicu-devel
+  ```
+* **openSUSE:**
+  ```bash
+  sudo zypper install gcc make gettext-tools ncurses-devel libicu-devel pkgconf-pkg-config
   ```
 * **Ubuntu / Debian:**
   ```bash

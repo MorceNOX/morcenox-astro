@@ -18,6 +18,8 @@
 [![GitHub Release](https://img.shields.io/github/v/release/MorceNOX/morcenox-astro?logo=github&label=Release)](https://github.com/MorceNOX/morcenox-astro/releases)
 [![Build & Publish Universal Linux Packages](https://github.com/MorceNOX/morcenox-astro/actions/workflows/release.yml/badge.svg)](https://github.com/MorceNOX/morcenox-astro/actions/workflows/release.yml)
 [![Copr build status](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/package/MorceNOX-Astro/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/package/MorceNOX-Astro/)
+[![OBS build result](https://build.opensuse.org/projects/home:MorceNOX/packages/MorceNOX-Astro/badge.svg?type=default)](https://build.opensuse.org/package/show/home:MorceNOX/MorceNOX-Astro)
+
 
 A Traditional Astrology application running in your terminal! Calculate your birth chart or quickly visualize the chart for the current moment. Check the planetary hours table to choose the best time for an activity, explore your mental and temperament analysis, navigate past and future events in a Primary Directions table, and much more!
 
@@ -78,12 +80,43 @@ There are three ways to install and run **MorceNOX™ ASTRO** on Linux.
 ### 🐧 Option 1: Native Linux Packages (Recommended)
 
 #### Fedora / RHEL / CentOS — Via Fedora COPR (Automatic Updates)
-For Fedora users, we recommend enabling our official [Fedora COPR repository](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/) (`x86_64` and `aarch64`) and installing the program directly via `dnf` to receive automatic updates:
+For **Fedora** users, we recommend enabling our official [Fedora COPR repository](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/) (`x86_64` and `aarch64`) and installing the program directly via `dnf` to receive automatic updates:
 
 ```bash
 sudo dnf copr enable morcenox/morcenox-astro
 sudo dnf install MorceNOX-Astro
 ```
+
+#### openSUSE (Tumbleweed, Slowroll, Leap 16) — Via openSUSE Build Service (Automatic Updates)
+For **openSUSE** users, we recommend adding our official **openSUSE Build Service (OBS) repository** (`x86_64` and `aarch64`) to receive automatic updates via `zypper`:
+
+* **openSUSE Tumbleweed:**
+  ```bash
+  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/openSUSE_Tumbleweed/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Slowroll:**
+  ```bash
+  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/openSUSE_Slowroll/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Leap 16.0:**
+  ```bash
+  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/16.0/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Leap 16.1:**
+  ```bash
+  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/16.1/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
 
 ---
 
@@ -95,11 +128,20 @@ Alternatively, pre-built packages are available for the major Linux distribution
 
 ##### Fedora / RHEL / CentOS (`.rpm`)
 ```bash
-sudo dnf install ./MorceNOX-Astro-X.Y.Z-1.*.x86_64.rpm
+sudo dnf install ./MorceNOX-Astro-X.Y.Z-1.fc*.x86_64.rpm
 ```
 or
 ```bash
-sudo dnf install ./MorceNOX-Astro-X.Y.Z-1.*.aarch64.rpm
+sudo dnf install ./MorceNOX-Astro-X.Y.Z-1.fc*.aarch64.rpm
+```
+
+##### openSUSE (`.rpm`)
+```bash
+sudo zypper install --allow-unsigned-rpm ./MorceNOX-Astro-X.Y.Z-1.suse.x86_64.rpm
+```
+or
+```bash
+sudo zypper install --allow-unsigned-rpm ./MorceNOX-Astro-X.Y.Z-1.suse.aarch64.rpm
 ```
 
 ##### Debian / Ubuntu / Linux Mint / Pop!_OS (`.deb`)
@@ -157,6 +199,10 @@ Use this if you want to customize the code or build for a custom Linux setup.
   ```bash
   sudo dnf install gcc make gettext ncurses-devel libicu-devel
   ```
+* **openSUSE:**
+  ```bash
+  sudo zypper install gcc make gettext-tools ncurses-devel libicu-devel pkgconf-pkg-config
+  ```
 * **Ubuntu / Debian:**
   ```bash
   sudo apt-get install build-essential gettext libncurses-dev libicu-dev
@@ -173,7 +219,7 @@ git clone https://github.com/MorceNOX/morcenox-astro.git
 cd morcenox-astro
 
 # Compile the engine and translations
-make -j $(nproc)
+make -j \$(nproc)
 
 # Install to the system (default prefix: /usr/local)
 sudo make install
