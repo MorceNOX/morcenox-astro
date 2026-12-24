@@ -3830,7 +3830,7 @@ double selecionar_idade_visual_fracionada(double idade_inicial) {
                 delwin(shadow);
                 return -1.0; /* Retorna flag de cancelado em double */
                 break;
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -3919,7 +3919,8 @@ double selecionar_idade_visual_fracionada(double idade_inicial) {
                         }
                     }
                 }
-                break;
+            }
+            break;
         }
     }
 
@@ -4137,7 +4138,7 @@ int selecionar_idade_visual(int idade_inicial) {
                 delwin(shadow);
                 return -1; // Retorna flag de cancelado
                 
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -4225,7 +4226,8 @@ int selecionar_idade_visual(int idade_inicial) {
                         }
                     }
                 }
-                break;
+            }
+            break;
         }
     }
 
@@ -4476,7 +4478,7 @@ int set_elevation() {
                 curs_set(0);
 
                 return 0;
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -4568,7 +4570,8 @@ int set_elevation() {
                         }
                     }
                 }
-                break;
+            }
+            break;
             default:
             {
                 int is_valid_char = 0;
@@ -4792,7 +4795,7 @@ int select_gender() {
                 delwin(win);
                 delwin(shadow);
                 return 0;
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -4879,7 +4882,8 @@ int select_gender() {
                         }
                     }
                 }
-                break;
+            }
+            break;
         }
     }
 
@@ -5071,7 +5075,7 @@ int select_calendar_mode() {
                 delwin(win);
                 delwin(shadow);
                 return -1;
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -5158,7 +5162,8 @@ int select_calendar_mode() {
                         }
                     }
                 }
-                break;
+            }
+            break;
         }
     }
 
@@ -5392,7 +5397,7 @@ int select_location_type(char *type) {
                 delwin(win);
                 delwin(shadow);
                 return 0;
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -5479,7 +5484,8 @@ int select_location_type(char *type) {
                         }
                     }
                 }
-                break;
+            }
+            break;
         }
     }
 
@@ -5721,7 +5727,7 @@ DateEdition selecionar_data() {
                 ed.changed = 0;
                 ed.date = dt_prev;
                 return ed;
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -5811,7 +5817,8 @@ DateEdition selecionar_data() {
                         }
                     }
                 }
-                break;
+            }
+            break;
         }
     }
 
@@ -6050,7 +6057,7 @@ DateEdition select_chart_date(int calendar_mode) {
                 ed.changed = -1;
                 ed.date = dt_prev;
                 return ed;
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -6140,7 +6147,8 @@ DateEdition select_chart_date(int calendar_mode) {
                         }
                     }
                 }
-                break;
+            }
+            break;
         }
     }
 
@@ -6382,7 +6390,7 @@ HoraEdition selecionar_hora() {
                 ed.hora = hr_prev;
                 ed.changed = 0;
                 return ed;
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -6473,7 +6481,8 @@ HoraEdition selecionar_hora() {
                         }
                     }
                 }
-                break;
+            }
+            break;
         
         }
     }
@@ -6714,7 +6723,7 @@ GrausEdition set_lon() {
                 ed.changed = 0;
                 return ed;
 
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -6804,7 +6813,8 @@ GrausEdition set_lon() {
                         }
                     }
                 }
-                break;
+            }
+            break;
         
         }
     }
@@ -7043,7 +7053,7 @@ GrausEdition set_lat() {
                 ed.changed = 0;
                 return ed;
 
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -7134,7 +7144,8 @@ GrausEdition set_lat() {
                         }
                     }
                 }
-                break;
+            }
+            break;
         
         }
     }
@@ -7300,7 +7311,7 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
                         w_len--;
                     }
                     break;
-                case KEY_MOUSE:
+                case KEY_MOUSE: {
                     MEVENT event;
                     if (getmouse(&event) == OK) {
                         // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -7387,7 +7398,8 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
                             }
                         }
                     }
-                    break;
+                }
+                break;
                 
             }
         }
@@ -7686,7 +7698,7 @@ int set_location_name(char *name, size_t max_length) {
                         w_len--;
                     }
                     break;
-                case KEY_MOUSE:
+                case KEY_MOUSE: {
                     MEVENT event;
                     if (getmouse(&event) == OK) {
                         // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -7780,7 +7792,8 @@ int set_location_name(char *name, size_t max_length) {
                             }
                         }
                     }
-                    break;
+                }
+                break;
                 
             }
         }
@@ -8092,7 +8105,7 @@ int set_state(char *name, size_t max_length) {
                         w_len--;
                     }
                     break;
-                case KEY_MOUSE:
+                case KEY_MOUSE: {
                     MEVENT event;
                     if (getmouse(&event) == OK) {
                         // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -8185,7 +8198,8 @@ int set_state(char *name, size_t max_length) {
                             }
                         }
                     }
-                    break;
+                }
+                break;
                 
             }
         }
@@ -8495,7 +8509,7 @@ int set_country(char *name, size_t max_length) {
                         w_len--;
                     }
                     break;
-                case KEY_MOUSE:
+                case KEY_MOUSE: {
                     MEVENT event;
                     if (getmouse(&event) == OK) {
                         // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -8588,7 +8602,8 @@ int set_country(char *name, size_t max_length) {
                             }
                         }
                     }
-                    break;
+                }
+                break;
                 
             }
         }
@@ -8876,7 +8891,7 @@ int set_elev() {
                     input_str_len--;
                 }
                 break;
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // Coordenadas do clique convertidas para o plano local da janela
@@ -8901,7 +8916,8 @@ int set_elev() {
                         }
                     }
                 }
-                break;
+            }
+            break;
             default:
                 {
                     int is_valid_char = 0;
@@ -9099,7 +9115,7 @@ int set_tz() {
                     show_error = 0;
                 }
                 break;
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // Coordenadas do clique convertidas para o plano local da janela
@@ -9124,7 +9140,8 @@ int set_tz() {
                         }
                     }
                 }
-                break;
+            }
+            break;
             default:
                 {
                     int is_valid_char = 0;
@@ -9297,7 +9314,7 @@ int set_dst() {
                 delwin(dst_shadow);
                 return 0;
 
-            case KEY_MOUSE:
+            case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // Coordenadas do clique convertidas para o plano local da janela
@@ -9319,7 +9336,8 @@ int set_dst() {
                         }
                     }
                 }
-                break;
+            }
+            break;
         }
     }
     
@@ -9498,7 +9516,7 @@ int set_file_name(char *name, size_t max_length) {
                         w_len--;
                     }
                     break;
-                case KEY_MOUSE:
+                case KEY_MOUSE: {
                     MEVENT event;
                     if (getmouse(&event) == OK) {
                         // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -9585,7 +9603,8 @@ int set_file_name(char *name, size_t max_length) {
                             }
                         }
                     }
-                    break;
+                }
+                break;
                 
             }
         }
@@ -9885,7 +9904,7 @@ int set_chart_name(char *name, size_t max_length) {
                         w_len--;
                     }
                     break;
-                case KEY_MOUSE:
+                case KEY_MOUSE: {
                     MEVENT event;
                     if (getmouse(&event) == OK) {
                         // 1. Descobre a linha e a coluna onde o mouse clicou EM RELAÇÃO À JANELA win
@@ -9977,7 +9996,8 @@ int set_chart_name(char *name, size_t max_length) {
                             }
                         }
                     }
-                    break;
+                }
+                break;
                 
             }
         }
@@ -10854,8 +10874,9 @@ int select_topic(char *file, int max_width) {
 
                     }
                 }
-                break;
+                
             }
+            break;
             case 27: // ESC
                 // Cleanup and return
                 if (topic_count > 0) {
@@ -11194,9 +11215,9 @@ int select_country(char *country_chart) {
                         }
                     }
                 }
-                break;
+                
             }
-        
+            break;
     
             case 10: // Enter
                 country_selected = 1;
@@ -11813,9 +11834,9 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                         }
                     }
                 }
-                break;
+                
             }
-        
+            break;
     
             case 10: // Enter
                 country_selected = 1;
@@ -12516,9 +12537,9 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                         }
                     }
                 }
-                break;
+                
             }
-    
+            break;
 
             case 10: // Enter
                 city_selected = 1;
