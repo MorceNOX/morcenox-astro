@@ -90,7 +90,7 @@ int get_dig_hyleg_points(int id_planeta, PontosHylegiacos pontos) {
 
 
 int get_governed_points_count(int id_planeta, PlotObject *plots) {
-    int total_governança = 0;
+    int total_governanca = 0;
     int object_diff = show_modern_planets ? 0 : 3;
 
     for (int i = 0; i < NUM_OBJECTS - object_diff; i++) {
@@ -100,12 +100,12 @@ int get_governed_points_count(int id_planeta, PlotObject *plots) {
         
         get_rulers_by_sign_id(sign, &n_ruler, &n_exalted, &n_exile, &n_fall, &r1, &r2, &r3);
 
-        // Se o planeta que estamos testando governar este ponto por Domicílio ou Exaltação, pontua!
-        if (id_planeta == n_ruler) total_governança++;
-        if (id_planeta == n_exalted) total_governança++;
+        // Se o planeta que estamos testando governar este ponto por Domicílio ou Exaltacão, pontua!
+        if (id_planeta == n_ruler) total_governanca++;
+        if (id_planeta == n_exalted) total_governanca++;
     }
 
-    return total_governança;
+    return total_governanca;
 }
 
 
@@ -173,7 +173,7 @@ int get_almuten(double longitude, int *resultados, AspectMatrix *aspecto_matriz,
         // 1º Critério: Dignidades nos pontos Hylegíacos
         int dig_hyleg = get_dig_hyleg_points(id_planeta, pontos);
         
-        // 2º Critério: Quantidade de pontos governados por Domicílio/Exaltação
+        // 2º Critério: Quantidade de pontos governados por Domicílio/Exaltacão
         int gov_points = get_governed_points_count(id_planeta, plots);
 
         // 3º Critério: Quantidade total de aspectos em que se envolve
@@ -195,7 +195,7 @@ int get_almuten(double longitude, int *resultados, AspectMatrix *aspecto_matriz,
             if (dig_hyleg > max_dig_hyleg) substituir = true;
             else if (dig_hyleg == max_dig_hyleg) {
                 
-                // 2º Filtro: NOVO - Pontos Governados (Domicílio + Exaltação)
+                // 2º Filtro: NOVO - Pontos Governados (Domicílio + Exaltacão)
                 if (gov_points > max_gov_points) substituir = true;
                 else if (gov_points == max_gov_points) {
                     
@@ -211,7 +211,7 @@ int get_almuten(double longitude, int *resultados, AspectMatrix *aspecto_matriz,
 
         if (substituir) {
             max_dig_hyleg = dig_hyleg;
-            max_gov_points = gov_points; // Salva o novo recorde de governança
+            max_gov_points = gov_points; // Salva o novo recorde de governanca
             max_num_aspects = num_aspects_atual;
             
             resultados[0] = id_planeta;
@@ -254,7 +254,7 @@ void acumular_dignidades_figuris(double longitude, int *tabela_figuris) {
 
 
 int get_almuten_multiplo(double *longitudes, int qtd_longitudes, int *resultados, AspectMatrix *aspecto_matriz, PontosHylegiacos pontos, PlotObject *plots) {
-    // Vetor mestre para acumular as pontuações de todas as longitudes enviadas
+    // Vetor mestre para acumular as pontuacões de todas as longitudes enviadas
     int table_global[13] = {0};
 
     // 1. Varre todas as longitudes e acumula as dignidades essenciais na mesma tabela
@@ -262,7 +262,7 @@ int get_almuten_multiplo(double *longitudes, int qtd_longitudes, int *resultados
         acumular_dignidades_figuris(longitudes[i], table_global);
     }
 
-    // 2. Encontra a maior pontuação essencial atingida no total combinado
+    // 2. Encontra a maior pontuacão essencial atingida no total combinado
     int max_value = -999;
     for (int i = 1; i <= 12; i++) {
         if (table_global[i] > max_value) max_value = table_global[i];
@@ -341,7 +341,7 @@ int get_almuten_multiplo(double *longitudes, int qtd_longitudes, int *resultados
 }
 
 
-// Função auxiliar para retornar a pontuação clássica de força baseada na Casa Astrológica (1 a 12)
+// Funcão auxiliar para retornar a pontuacão clássica de forca baseada na Casa Astrológica (1 a 12)
 int obter_pontos_por_casa(int casa) {
     switch (casa) {
         case 1:  case 10: return 12; // Ângulos primordiais
@@ -372,7 +372,7 @@ int calcular_almuten_figuris(PontosHylegiacos pontos, PlotObject *plots, AspectM
     tabela_figuris[regente_dia] += 7;
     tabela_figuris[regente_hora] += 6;
 
-    // 3. NOVO: Adiciona a pontuação clássica pela posição física nas Casas Astrológicas
+    // 3. NOVO: Adiciona a pontuacão clássica pela posicão física nas Casas Astrológicas
     int object_diff = show_modern_planets ? 0 : 3;
     for (int i = 0; i < NUM_OBJECTS - object_diff; i++) {
         // Ignora os planetas modernos ou secundários se a flag mandar pular
@@ -398,7 +398,7 @@ int calcular_almuten_figuris(PontosHylegiacos pontos, PlotObject *plots, AspectM
         }
     }
 
-    // 4. Encontra a maior pontuação absoluta na tabela compendiada do Figuris
+    // 4. Encontra a maior pontuacão absoluta na tabela compendiada do Figuris
     int max_pontos = -999;
     for (int i = 1; i <= 12; i++) {
         if (tabela_figuris[i] > max_pontos) {
@@ -442,7 +442,7 @@ int calcular_almuten_figuris(PontosHylegiacos pontos, PlotObject *plots, AspectM
         // 1º Critério: Dignidades nos pontos Hylegíacos
         int dig_hyleg = get_dig_hyleg_points(id_planeta, pontos);
         
-        // 2º Critério: Quantidade de pontos governados por Domicílio/Exaltação
+        // 2º Critério: Quantidade de pontos governados por Domicílio/Exaltacão
         int gov_points = get_governed_points_count(id_planeta, plots);
 
         // 3º Critério: Quantidade total de aspectos em que se envolve
@@ -464,7 +464,7 @@ int calcular_almuten_figuris(PontosHylegiacos pontos, PlotObject *plots, AspectM
             if (dig_hyleg > max_dig_hyleg) substituir = true;
             else if (dig_hyleg == max_dig_hyleg) {
                 
-                // 2º Filtro: NOVO - Pontos Governados (Domicílio + Exaltação)
+                // 2º Filtro: NOVO - Pontos Governados (Domicílio + Exaltacão)
                 if (gov_points > max_gov_points) substituir = true;
                 else if (gov_points == max_gov_points) {
                     
@@ -480,7 +480,7 @@ int calcular_almuten_figuris(PontosHylegiacos pontos, PlotObject *plots, AspectM
 
         if (substituir) {
             max_dig_hyleg = dig_hyleg;
-            max_gov_points = gov_points; // Salva o novo recorde de governança
+            max_gov_points = gov_points; // Salva o novo recorde de governanca
             max_num_aspects = num_aspects_atual;
             
             
@@ -530,7 +530,7 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
 
 
     // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(table_win) - 4; // Abre espaco para 3 caracteres: '[', 'X', ']'
 
     wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
     mvwprintw(table_win, 0, col_fechar, "[");
@@ -548,7 +548,7 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
 
     drag_and_drop_on();
 
-    // Cabeçalho da tabela
+    // Cabecalho da tabela
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 2, 2, _("   Hylegiacal Point       Longitude       Calculated Almuten"));
     wattroff(table_win, A_BOLD);
@@ -557,7 +557,7 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
     int qtd;
     int row = 3;
 
-    // Definição e processamento estático dos 5 pontos hylegíacos
+    // Definicão e processamento estático dos 5 pontos hylegíacos
     const char *nomes_pontos[5] = {_("Sol "), _("Luna"), _("Ascendant"), _("Part of Fortune"), _("Previous Syzygy")};
     double lons_pontos[5] = {pontos.sol_lon, pontos.lua_lon, pontos.asc_lon, pontos.fortuna_lon, pontos.sizigia_lon};
 
@@ -650,7 +650,7 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
     wattroff(table_win, COLOR_PAIR(8) | A_BOLD);
 
     // ────────────────────────────────────────────────────────────────────────────────
-    // SEÇÃO INFERIOR: Exibição Destacada do Almuten Figuris
+    // SEÇÃO INFERIOR: Exibicão Destacada do Almuten Figuris
     // ────────────────────────────────────────────────────────────────────────────────
     wattron(table_win, COLOR_PAIR(6));
     wmove(table_win, row + 4, 2);
@@ -711,7 +711,7 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
     mvwprintw(table_win, table_height - 4, 5, _("Score:  %d"), res_figuris_scores[0]);
     wattroff(table_win, A_BOLD);
 
-    // Instruções de encerramento da janela
+    // Instrucões de encerramento da janela
     mvwprintw(table_win, table_height - 2, table_width - 55, _("        Press [i] to Open Interpretation Window"));
     mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart - [i] to open interpretation window"));
     
@@ -771,7 +771,7 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
 
     } while (ch != 27 && ch != 'q' && ch != 'Q');
     
-    // Liberação e descarte da janela (restaurando o conteúdo de fundo)
+    // Liberacão e descarte da janela (restaurando o conteúdo de fundo)
     delwin(shadow_win);
     delwin(table_win);
     touchwin(stdscr); 
@@ -891,7 +891,7 @@ const char *hyleg_almuten_natal[6][8] = {
     },
 
     // =========================================================================
-    // 2. ALMUTEN DA LUA (Corpo Físico, Emoções, Hábitos e Vida Doméstica)
+    // 2. ALMUTEN DA LUA (Corpo Físico, Emocões, Hábitos e Vida Doméstica)
     // =========================================================================
     {
         "",
@@ -980,7 +980,7 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores,
     wattroff(border_win, A_BOLD);
     
     // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(border_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(border_win) - 4; // Abre espaco para 3 caracteres: '[', 'X', ']'
 
     wattron(border_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
     mvwprintw(border_win, 0, col_fechar, "[");
@@ -1003,7 +1003,7 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores,
     doupdate();
 
     // 4. CRIAÇÃO DA PAD INTERNA PARA SCROLL
-    int pad_lines = 300; // Espaço vertical estendido para casos de múltiplos planetas
+    int pad_lines = 300; // Espaco vertical estendido para casos de múltiplos planetas
     int pad_cols = i_width - 6; 
     WINDOW *pad = newpad(pad_lines, pad_cols);
     wbkgd(pad, COLOR_PAIR(13) | FLAGS);
@@ -1188,7 +1188,7 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores,
     // Altura visível real onde o texto do pad aparece na tela
     int visible_height = (i_start_y + i_height - 4) - (i_start_y + 1) + 1;
     
-    // A altura física da scrollbar deve bater com o espaço vertical interno da border_win
+    // A altura física da scrollbar deve bater com o espaco vertical interno da border_win
     //int scrollbar_height = i_height - 2; 
 
     // Habilita as setas do teclado na janela de borda para o wgetch capturar corretamente
@@ -1205,7 +1205,7 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores,
         mvwaddstr(border_win, 1, i_width - 2, "▲");
         mvwaddstr(border_win, 2 + visible_height, i_width - 2, "▼");
 
-        // --- 2. ENVIAR JANELAS PARA O BUFFER (Ordem correta de renderização) ---
+        // --- 2. ENVIAR JANELAS PARA O BUFFER (Ordem correta de renderizacão) ---
         wnoutrefresh(border_win); 
         // prefresh envia os dados do pad diretamente para a tela virtual
         prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
@@ -1253,7 +1253,7 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores,
                     // 2. Verifica se o clique do mouse ocorreu exatamente na coluna da barra de rolagem
                     if (event.x == col_scrollbar_absoluta) {
                         
-                        // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
+                        // Definicão das posicões verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
                         int linha_seta_cima = 1;
                         int offset_inicio_barra = 2; 
                         int linha_seta_baixo = offset_inicio_barra + visible_height; // Linha logo após o canal
@@ -1335,7 +1335,7 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores,
                         else if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
                             nodelay(border_win, TRUE);
 
-                            // Calcula de forma reversa a posição visual exata do indicador do trilho
+                            // Calcula de forma reversa a posicão visual exata do indicador do trilho
                             int linha_trilho_atual = 0;
                             if (max_scroll_y > 0 && (visible_height - 1) > 0) {
                                 linha_trilho_atual = (pad_line_pos * (visible_height - 1)) / max_scroll_y;
@@ -1352,7 +1352,7 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores,
                                 int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
 
                                 if (modo_arrasto_trilho) {
-                                    // Arrasto relativo baseado na movimentação da mão
+                                    // Arrasto relativo baseado na movimentacão da mão
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if ((visible_height - 1) > 0 && max_scroll_y > 0) {
                                         int delta_scroll = (delta_mouse * max_scroll_y) / (visible_height - 1);
@@ -1508,7 +1508,7 @@ const char *hyleg_almuten_meaning_solar_return[6] = {
     N_("Underlying Tone and Foundational Conditions of the Solar Year.")
 };
 
-// Índices dos Pontos Hilegíacos Anuais (Revolução Solar):
+// Índices dos Pontos Hilegíacos Anuais (Revolucão Solar):
 // 1 = Sol | 2 = Lua | 3 = Ascendente Anual | 4 = Parte da Fortuna Anual | 5 = Sizígia Pré-Retorno (SAN)
 //
 // Índices dos Planetas (mesma ordem do Almuten Figuris):
@@ -1532,7 +1532,7 @@ const char *hyleg_almuten_solar_return[6][8] = {
     },
 
     // =========================================================================
-    // 2. ALMUTEN DA LUA ANUAL (Rotina, Saúde Física, Emoções e Lar no Ano)
+    // 2. ALMUTEN DA LUA ANUAL (Rotina, Saúde Física, Emocões e Lar no Ano)
     // =========================================================================
     {
         "",
@@ -1560,7 +1560,7 @@ const char *hyleg_almuten_solar_return[6][8] = {
     },
 
     // =========================================================================
-    // 4. ALMUTEN DA PARTE DA FORTUNA ANUAL (Finanças e Circunstâncias Externas)
+    // 4. ALMUTEN DA PARTE DA FORTUNA ANUAL (Financas e Circunstâncias Externas)
     // =========================================================================
     {
         "",
@@ -1574,7 +1574,7 @@ const char *hyleg_almuten_solar_return[6][8] = {
     },
 
     // =========================================================================
-    // 5. ALMUTEN DA SIZÍGIA PRÉ-RETORNO (Clima de Fundo e Condições de Base do Ano)
+    // 5. ALMUTEN DA SIZÍGIA PRÉ-RETORNO (Clima de Fundo e Condicões de Base do Ano)
     // =========================================================================
     {
         "",
@@ -1623,7 +1623,7 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
     wattroff(border_win, A_BOLD);
 
     // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(border_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(border_win) - 4; // Abre espaco para 3 caracteres: '[', 'X', ']'
 
     wattron(border_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
     mvwprintw(border_win, 0, col_fechar, "[");
@@ -1813,7 +1813,7 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
     // Altura visível real onde o texto do pad aparece na tela
     int visible_height = (i_start_y + i_height - 4) - (i_start_y + 1) + 1;
     
-    // A altura física da scrollbar deve bater com o espaço vertical interno da border_win
+    // A altura física da scrollbar deve bater com o espaco vertical interno da border_win
     //int scrollbar_height = i_height - 2; 
 
     // Habilita as setas do teclado na janela de borda para o wgetch capturar corretamente
@@ -1831,7 +1831,7 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
         mvwaddstr(border_win, 1, i_width - 2, "▲");
         mvwaddstr(border_win, 2 + visible_height, i_width - 2, "▼");
 
-        // --- 2. ENVIAR JANELAS PARA O BUFFER (Ordem correta de renderização) ---
+        // --- 2. ENVIAR JANELAS PARA O BUFFER (Ordem correta de renderizacão) ---
         wnoutrefresh(border_win); 
         // prefresh envia os dados do pad diretamente para a tela virtual
         prefresh(pad, pad_line_pos, 0, i_start_y + 1, i_start_x + 3, i_start_y + i_height - 3, i_start_x + i_width - 4);
@@ -1879,7 +1879,7 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
                     // 2. Verifica se o clique do mouse ocorreu exatamente na coluna da barra de rolagem
                     if (event.x == col_scrollbar_absoluta) {
                         
-                        // Definição das posições verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
+                        // Definicão das posicões verticais (Seta de Cima é linha 1, Canal inicia na linha 2)
                         int linha_seta_cima = 1;
                         int offset_inicio_barra = 2; 
                         int linha_seta_baixo = offset_inicio_barra + visible_height; // Linha logo após o canal
@@ -1961,7 +1961,7 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
                         else if (event.bstate & (BUTTON1_PRESSED | BUTTON1_CLICKED | REPORT_MOUSE_POSITION)) {
                             nodelay(border_win, TRUE);
 
-                            // Calcula de forma reversa a posição visual exata do indicador do trilho
+                            // Calcula de forma reversa a posicão visual exata do indicador do trilho
                             int linha_trilho_atual = 0;
                             if (max_scroll_y > 0 && (visible_height - 1) > 0) {
                                 linha_trilho_atual = (pad_line_pos * (visible_height - 1)) / max_scroll_y;
@@ -1978,7 +1978,7 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
                                 int linha_clique_barra = linha_clique_janela - offset_inicio_barra;
 
                                 if (modo_arrasto_trilho) {
-                                    // Arrasto relativo baseado na movimentação da mão
+                                    // Arrasto relativo baseado na movimentacão da mão
                                     int delta_mouse = linha_clique_janela - linha_inicial_mouse;
                                     if ((visible_height - 1) > 0 && max_scroll_y > 0) {
                                         int delta_scroll = (delta_mouse * max_scroll_y) / (visible_height - 1);
