@@ -16,7 +16,7 @@
  * along with this program.  If not, see <https://gnu.org>.
  */
 
-#define _XOPEN_SOURCE
+//#define _XOPEN_SOURCE
 #define NCURSES_WIDECHAR 1
 #include "swephexp.h"
 #include <ncurses.h>

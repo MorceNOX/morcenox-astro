@@ -8862,8 +8862,8 @@ msgid "Default Gender"
 msgstr "Género predeterminado"
 
 #: src/selections.c:2061
-msgid "Theme"
-msgstr "Tema"
+msgid "Chart Wheel Color Theme"
+msgstr "Esquema de Colores de la Rueda Astrológica"
 
 #: src/selections.c:3655 src/selections.c:3974
 msgid " Target Age Selection "
@@ -11511,6 +11511,9 @@ msgstr "Rusia"
 #: src/var.c:221
 msgid "Syria"
 msgstr "Siria"
+
+#~ msgid "Theme"
+#~ msgstr "Tema"
 
 #~ msgid " Q or ESC: return to the main menu "
 #~ msgstr " Q o ESC: volver al menú principal "

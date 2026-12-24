@@ -81,7 +81,20 @@ jobs:
           cp rpm_tmp/RPMS/${{ matrix.rpm_arch }}/*.rpm release_dist/
           sudo rm -rf rpm_tmp
 
-      - name: 4. Build Arch Linux Package (.pkg.tar.zst) via Container
+      - name: 4. Build openSUSE Package (.rpm) via Container
+        run: |
+          mkdir -p suse_tmp/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+          tar --transform "s,^\.,MorceNOX-Astro-${{ steps.meta.outputs.VERSION }}," \
+              -czf suse_tmp/SOURCES/MorceNOX-Astro-${{ steps.meta.outputs.VERSION }}.tar.gz \
+              --exclude=.git --exclude=release_dist --exclude=suse_tmp --exclude='*.o' --exclude='vendor/*/*.o' --exclude=astro .
+          cp packaging/MorceNOX-Astro-opensuse.spec suse_tmp/SPECS/MorceNOX-Astro.spec
+          docker run --rm -v $(pwd)/suse_tmp:/rpmbuild registry.opensuse.org/opensuse/tumbleweed bash -c \
+            "zypper -n -q install rpm-build gcc make gettext-tools ncurses-devel libicu-devel pkgconf-pkg-config hicolor-icon-theme update-desktop-files && \
+             rpmbuild --define '_topdir /rpmbuild' --define '_version ${{ steps.meta.outputs.VERSION }}' --define 'dist .suse' -ba /rpmbuild/SPECS/MorceNOX-Astro.spec"
+          cp suse_tmp/RPMS/${{ matrix.rpm_arch }}/*.rpm release_dist/
+          sudo rm -rf suse_tmp
+
+      - name: 5. Build Arch Linux Package (.pkg.tar.zst) via Container
         run: |
           mkdir -p arch_tmp
           tar --transform "s,^\.,MorceNOX-Astro-${{ steps.meta.outputs.VERSION }}," \

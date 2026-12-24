@@ -7866,7 +7866,7 @@ msgid "Default Gender"
 msgstr "Default Gender"
 
 #: src/selections.c:2061
-msgid "Theme"
+msgid "Chart Wheel Color Theme"
 msgstr ""
 
 #: src/selections.c:3655 src/selections.c:3974

@@ -16,7 +16,7 @@
 # along with this program.  If not, see <https://gnu.org>.
 #
 #
-VERSION = 1.64.1
+VERSION = 1.64.2
 
 # Variáveis de compilação (Precisão estrita e depuração ativadas)
 CC       = gcc
@@ -38,7 +38,12 @@ SQLITE_OBJ := vendor/sqlite/sqlite3.o
 SWE_SRCS := $(wildcard vendor/swisseph/*.c)
 SWE_OBJS := $(SWE_SRCS:.c=.o)
 
-override CFLAGS += -Iinclude -Ivendor/sqlite -Ivendor/swisseph
+#override CFLAGS += -Iinclude -Ivendor/sqlite -Ivendor/swisseph
+
+NCURSES_CFLAGS := $(shell pkg-config --cflags ncursesw 2>/dev/null || echo "-I/usr/include/ncursesw -I/usr/include/ncurses")
+
+override CFLAGS += -Iinclude -Ivendor/sqlite -Ivendor/swisseph $(NCURSES_CFLAGS)
+
 
 LIBS     = -lm -lncursesw -lmenuw -licui18n -licuuc -licudata -lpthread -ldl
 
@@ -89,9 +94,15 @@ PKG_DIR      = release_dist
 # Regra principal (padrão - apenas compila o binário localmente)
 all: $(TARGET) translate
 
-# 1. Regra específica do SQLite (sem warnings)
+# # 1. Regra específica do SQLite (sem warnings)
+# vendor/sqlite/%.o: vendor/sqlite/%.c
+# 	$(CC) -O2 -w -DSQLITE_ENABLE_ICU -Ivendor/sqlite -c $< -o $@
+
+ICU_CFLAGS := $(shell pkg-config --cflags icu-uc icu-i18n 2>/dev/null)
+
+# 1. Regra específica do SQLite (sem warnings e compatível com ICU/GCC recente)
 vendor/sqlite/%.o: vendor/sqlite/%.c
-	$(CC) -O2 -w -DSQLITE_ENABLE_ICU -Ivendor/sqlite -c $< -o $@
+	$(CC) -O2 -w -std=gnu11 -DSQLITE_ENABLE_ICU -DTRUE=1 -DFALSE=0 $(ICU_CFLAGS) -Ivendor/sqlite -c $< -o $@
 
 # 2. Regra específica da Swiss Ephemeris (sem warnings e compatível com GCC 14+)
 vendor/swisseph/%.o: vendor/swisseph/%.c
@@ -285,29 +296,102 @@ package: all translate
 	@echo "======================================================================="
 
 
-RPM_TMP_DIR  := build_rpm_tmp
-SPEC_FILE    := packaging/$(APP_NAME).spec
+# RPM_TMP_DIR  := build_rpm_tmp
+# SPEC_FILE    := packaging/$(APP_NAME).spec
 
-.PHONY: rpm
+# .PHONY: rpm
 
+# rpm:
+# 	@echo "======================================================================="
+# 	@echo " Gerando pacote RPM isolado para $(APP_NAME) v$(VERSION)..."
+# 	@echo "======================================================================="
+# 	@rm -rf $(RPM_TMP_DIR)
+# 	@mkdir -p $(RPM_TMP_DIR)/{BUILD,RPMS,SOURCES,SPECS,SRPMS} $(PKG_DIR)
+# 	@tar --transform 's,^\.,$(APP_NAME)-$(VERSION),' \
+# 	     -czf $(RPM_TMP_DIR)/SOURCES/$(APP_NAME)-$(VERSION).tar.gz \
+# 	     --exclude=.git --exclude=$(PKG_DIR) --exclude=$(RPM_TMP_DIR) \
+# 	     --exclude='*.o' --exclude=$(TARGET) .
+# 	@rpmbuild --define "_topdir $(abspath $(RPM_TMP_DIR))" \
+# 	          --define "_version $(VERSION)" \
+# 	          -ba $(SPEC_FILE)
+# 	@cp -f $(RPM_TMP_DIR)/RPMS/x86_64/$(APP_NAME)-$(VERSION)-*.rpm $(PKG_DIR)/
+# 	@rm -rf $(RPM_TMP_DIR)
+# 	@echo "======================================================================="
+# 	@echo " RPM gerado com sucesso em: $(PKG_DIR)/"
+# 	@ls -lh $(PKG_DIR)/$(APP_NAME)-$(VERSION)-*.rpm
+# 	@echo "======================================================================="
+
+RPM_TMP_DIR   := build_rpm_tmp
+SPEC_FEDORA   := packaging/$(APP_NAME).spec
+SPEC_OPENSUSE := packaging/$(APP_NAME)-opensuse.spec
+
+.PHONY: rpm rpm-arm64 rpm-opensuse rpm-opensuse-arm64 _rpm_prep _rpm_clean
+
+# -----------------------------------------------------------------------
+# 1. Alvos Públicos
+# -----------------------------------------------------------------------
+
+# Fedora Nativo (x86_64)
 rpm:
+	@$(MAKE) _rpm_prep SPEC_TARGET=$(SPEC_FEDORA) LABEL="Fedora (x86_64)"
+	@rpmbuild --define "_topdir $(abspath $(RPM_TMP_DIR))" \
+	          --define "_version $(VERSION)" \
+	          -ba $(RPM_TMP_DIR)/SPECS/$(APP_NAME).spec
+	@cp -f $(RPM_TMP_DIR)/RPMS/x86_64/$(APP_NAME)-$(VERSION)-*.rpm $(PKG_DIR)/
+	@$(MAKE) _rpm_clean PATTERN="*.fc*.x86_64.rpm"
+
+# Fedora via Podman (aarch64)
+rpm-arm64:
+	@$(MAKE) _rpm_prep SPEC_TARGET=$(SPEC_FEDORA) LABEL="Fedora (aarch64)"
+	@podman run --rm --platform linux/arm64 -v $(abspath $(RPM_TMP_DIR)):/rpmbuild:Z \
+		registry.fedoraproject.org/fedora:latest bash -c "\
+		dnf install -y -q rpm-build gcc make gettext ncurses-devel libicu-devel && \
+		rpmbuild --define '_topdir /rpmbuild' --define '_version $(VERSION)' -ba /rpmbuild/SPECS/$(APP_NAME).spec"
+	@cp -f $(RPM_TMP_DIR)/RPMS/aarch64/$(APP_NAME)-$(VERSION)-*.aarch64.rpm $(PKG_DIR)/
+	@$(MAKE) _rpm_clean PATTERN="*.fc*.aarch64.rpm"
+
+# openSUSE Tumbleweed via Podman (x86_64)
+rpm-opensuse:
+	@$(MAKE) _rpm_prep SPEC_TARGET=$(SPEC_OPENSUSE) LABEL="openSUSE (x86_64)"
+	@podman run --rm --platform linux/amd64 -v $(abspath $(RPM_TMP_DIR)):/rpmbuild:Z \
+		registry.opensuse.org/opensuse/tumbleweed bash -c "\
+		zypper -n -q install rpm-build gcc make gettext-tools ncurses-devel libicu-devel pkgconf-pkg-config hicolor-icon-theme update-desktop-files && \
+		rpmbuild --define '_topdir /rpmbuild' --define '_version $(VERSION)' --define 'dist .suse' -ba /rpmbuild/SPECS/$(APP_NAME).spec"
+	@cp -f $(RPM_TMP_DIR)/RPMS/x86_64/$(APP_NAME)-$(VERSION)-*.suse.x86_64.rpm $(PKG_DIR)/
+	@$(MAKE) _rpm_clean PATTERN="*.suse.x86_64.rpm"
+
+# openSUSE Tumbleweed via Podman (aarch64)
+rpm-opensuse-arm64:
+	@$(MAKE) _rpm_prep SPEC_TARGET=$(SPEC_OPENSUSE) LABEL="openSUSE (aarch64)"
+	@podman run --rm --platform linux/arm64 -v $(abspath $(RPM_TMP_DIR)):/rpmbuild:Z \
+		registry.opensuse.org/opensuse/tumbleweed bash -c "\
+		zypper -n -q install rpm-build gcc make gettext-tools ncurses-devel libicu-devel pkgconf-pkg-config hicolor-icon-theme update-desktop-files && \
+		rpmbuild --define '_topdir /rpmbuild' --define '_version $(VERSION)' --define 'dist .suse' -ba /rpmbuild/SPECS/$(APP_NAME).spec"
+	@cp -f $(RPM_TMP_DIR)/RPMS/aarch64/$(APP_NAME)-$(VERSION)-*.suse.aarch64.rpm $(PKG_DIR)/
+	@$(MAKE) _rpm_clean PATTERN="*.suse.aarch64.rpm"
+
+# -----------------------------------------------------------------------
+# 2. Rotinas Internas Compartilhadas
+# -----------------------------------------------------------------------
+
+_rpm_prep:
 	@echo "======================================================================="
-	@echo " Gerando pacote RPM isolado para $(APP_NAME) v$(VERSION)..."
+	@echo " Gerando pacote RPM [$(LABEL)] para $(APP_NAME) v$(VERSION)..."
 	@echo "======================================================================="
 	@rm -rf $(RPM_TMP_DIR)
 	@mkdir -p $(RPM_TMP_DIR)/{BUILD,RPMS,SOURCES,SPECS,SRPMS} $(PKG_DIR)
 	@tar --transform 's,^\.,$(APP_NAME)-$(VERSION),' \
 	     -czf $(RPM_TMP_DIR)/SOURCES/$(APP_NAME)-$(VERSION).tar.gz \
 	     --exclude=.git --exclude=$(PKG_DIR) --exclude=$(RPM_TMP_DIR) \
-	     --exclude='*.o' --exclude=$(TARGET) .
-	@rpmbuild --define "_topdir $(abspath $(RPM_TMP_DIR))" \
-	          --define "_version $(VERSION)" \
-	          -ba $(SPEC_FILE)
-	@cp -f $(RPM_TMP_DIR)/RPMS/x86_64/$(APP_NAME)-$(VERSION)-*.rpm $(PKG_DIR)/
+	     --exclude=$(DEB_TMP_DIR) --exclude=$(ARCH_TMP_DIR) \
+	     --exclude='*.o' --exclude='vendor/*/*.o' --exclude=$(TARGET) .
+	@cp -f $(SPEC_TARGET) $(RPM_TMP_DIR)/SPECS/$(APP_NAME).spec
+
+_rpm_clean:
 	@rm -rf $(RPM_TMP_DIR)
 	@echo "======================================================================="
 	@echo " RPM gerado com sucesso em: $(PKG_DIR)/"
-	@ls -lh $(PKG_DIR)/$(APP_NAME)-$(VERSION)-*.rpm
+	@ls -lh $(PKG_DIR)/$(APP_NAME)-$(VERSION)-$(PATTERN)
 	@echo "======================================================================="
 
 DEB_TMP_DIR  := build_deb_tmp
@@ -385,7 +469,7 @@ release-all:
 	@ls -lh $(PKG_DIR)/*
 	@echo "======================================================================="
 
-.PHONY: package-arm64 rpm-arm64 deb-arm64 arch-arm64 release-arm64
+.PHONY: package-arm64 deb-arm64 arch-arm64 release-arm64
 
 # ==============================================================================
 # 1. PACOTE PORTÁTIL .TAR.GZ (AARCH64) VIA PODMAN + QEMU
@@ -411,24 +495,24 @@ package-arm64:
 # ==============================================================================
 # 2. PACOTE .RPM (AARCH64) VIA PODMAN + QEMU
 # ==============================================================================
-rpm-arm64:
-	@echo "======================================================================="
-	@echo " Gerando pacote RPM (aarch64) para $(APP_NAME) v$(VERSION)..."
-	@echo "======================================================================="
-	@rm -rf $(RPM_TMP_DIR)
-	@mkdir -p $(RPM_TMP_DIR)/{BUILD,RPMS,SOURCES,SPECS,SRPMS} $(PKG_DIR)
-	@tar --transform 's,^\.,$(APP_NAME)-$(VERSION),' \
-	     -czf $(RPM_TMP_DIR)/SOURCES/$(APP_NAME)-$(VERSION).tar.gz \
-	     --exclude=.git --exclude=$(PKG_DIR) --exclude=$(RPM_TMP_DIR) \
-	     --exclude=$(DEB_TMP_DIR) --exclude=$(ARCH_TMP_DIR) \
-	     --exclude='*.o' --exclude='vendor/*/*.o' --exclude=$(TARGET) .
-	@cp -f $(SPEC_FILE) $(RPM_TMP_DIR)/SPECS/
-	@podman run --rm --platform linux/arm64 -v $(abspath $(RPM_TMP_DIR)):/rpmbuild:Z registry.fedoraproject.org/fedora:latest bash -c "\
-		dnf install -y -q rpm-build gcc make gettext ncurses-devel libicu-devel && \
-		rpmbuild --define '_topdir /rpmbuild' --define '_version $(VERSION)' -ba /rpmbuild/SPECS/$(APP_NAME).spec"
-	@cp -f $(RPM_TMP_DIR)/RPMS/aarch64/$(APP_NAME)-$(VERSION)-*.aarch64.rpm $(PKG_DIR)/
-	@rm -rf $(RPM_TMP_DIR)
-	@ls -lh $(PKG_DIR)/$(APP_NAME)-$(VERSION)-*.aarch64.rpm
+# rpm-arm64:
+# 	@echo "======================================================================="
+# 	@echo " Gerando pacote RPM (aarch64) para $(APP_NAME) v$(VERSION)..."
+# 	@echo "======================================================================="
+# 	@rm -rf $(RPM_TMP_DIR)
+# 	@mkdir -p $(RPM_TMP_DIR)/{BUILD,RPMS,SOURCES,SPECS,SRPMS} $(PKG_DIR)
+# 	@tar --transform 's,^\.,$(APP_NAME)-$(VERSION),' \
+# 	     -czf $(RPM_TMP_DIR)/SOURCES/$(APP_NAME)-$(VERSION).tar.gz \
+# 	     --exclude=.git --exclude=$(PKG_DIR) --exclude=$(RPM_TMP_DIR) \
+# 	     --exclude=$(DEB_TMP_DIR) --exclude=$(ARCH_TMP_DIR) \
+# 	     --exclude='*.o' --exclude='vendor/*/*.o' --exclude=$(TARGET) .
+# 	@cp -f $(SPEC_FILE) $(RPM_TMP_DIR)/SPECS/
+# 	@podman run --rm --platform linux/arm64 -v $(abspath $(RPM_TMP_DIR)):/rpmbuild:Z registry.fedoraproject.org/fedora:latest bash -c "\
+# 		dnf install -y -q rpm-build gcc make gettext ncurses-devel libicu-devel && \
+# 		rpmbuild --define '_topdir /rpmbuild' --define '_version $(VERSION)' -ba /rpmbuild/SPECS/$(APP_NAME).spec"
+# 	@cp -f $(RPM_TMP_DIR)/RPMS/aarch64/$(APP_NAME)-$(VERSION)-*.aarch64.rpm $(PKG_DIR)/
+# 	@rm -rf $(RPM_TMP_DIR)
+# 	@ls -lh $(PKG_DIR)/$(APP_NAME)-$(VERSION)-*.aarch64.rpm
 
 # ==============================================================================
 # 3. PACOTE .DEB (ARM64) VIA PODMAN + QEMU
@@ -487,7 +571,7 @@ arch-arm64:
 	@ls -lh $(PKG_DIR)/morcenox-astro-$(VERSION)-*-aarch64.pkg.tar.*
 
 # Gera todos os pacotes ARM64 de uma só vez
-release-arm64: package-arm64 rpm-arm64 deb-arm64 arch-arm64
+release-arm64: package-arm64 rpm-arm64 rpm-opensuse-arm64 deb-arm64 arch-arm64
 	@echo "======================================================================="
 	@echo " PACOTES ARM64 (AARCH64) DA VERSAO $(VERSION) PRONTOS EM $(PKG_DIR)/:"
 	@ls -lh $(PKG_DIR)/*aarch64* $(PKG_DIR)/*arm64*

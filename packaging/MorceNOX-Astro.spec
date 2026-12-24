@@ -8,7 +8,7 @@ Release:        1%{?dist}
 Summary:        Traditional Astrology calculation engine and TUI powered by Swiss Ephemeris
 
 License:        GPL-3.0-or-later
-URL:            https://github.com
+URL:            https://github.com/MorceNOX/morcenox-astro
 Source0:        %{name}-%{version}.tar.gz
 
 BuildRequires:  gcc
