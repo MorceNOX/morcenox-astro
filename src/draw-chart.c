@@ -7348,11 +7348,14 @@ void display_rising_times(PlotObject *plots, double tz_offset, int tipo_time) {
         int inf_m = h_inf.min;
         int inf_s = h_inf.sec;
 
+        wattron(table_win, COLOR_PAIR(84) | A_BOLD);
 
         mvwprintw(table_win, row, 4, "%s      %02d:%02d:%02d %s", plots[i].object, rise_h, rise_m, rise_s, rise_obs);
         mvwprintw(table_win, row, 37, "%02d:%02d:%02d %s", set_h, set_m, set_s, set_obs);
         mvwprintw(table_win, row, 63, "%02d:%02d:%02d %s", mid_h, mid_m, mid_s, mid_obs);
         mvwprintw(table_win, row, 87, "%02d:%02d:%02d %s", inf_h, inf_m, inf_s, inf_obs);
+
+        wattroff(table_win, COLOR_PAIR(84) | A_BOLD);
 
         wattron(table_win, COLOR_PAIR(10));
         mvwprintw(table_win, row + 1, 3, "────────────────────────────────────────────────────────────────────────────────────────────────────"); 
