@@ -88,6 +88,7 @@ int comparar_directions_por_idade(const void *a, const void *b);
 int comparar_directions_por_idade_aspecto(const void *a, const void *b);
 int comparar_directions_por_idade_promissor_aspecto(const void *a, const void *b);
 int comparar_directions_por_idade_sentido_promissor_aspecto(const void *a, const void *b);
+int comparar_directions_por_idade_tipo_sentido_aspecto(const void *a, const void *b);
 int comparar_directions_por_idade_tipo_sentido_promissor_aspecto(const void *a, const void *b);
 int comparar_directions_por_idade_tipo_termo(const void *a, const void *b);
 int comparar_directions_por_idade_termo_temp(const void *a, const void *b);

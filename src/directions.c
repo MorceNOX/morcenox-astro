@@ -1405,7 +1405,7 @@ int calc_mundane_directions(Promissor *sig, LinhaDirecao *lista_resultado, doubl
         }
     }  
 fim_calculo:
-    qsort(lista_resultado, qtd_direcoes, sizeof(LinhaDirecao), comparar_directions_por_idade);
+    qsort(lista_resultado, qtd_direcoes, sizeof(LinhaDirecao), comparar_directions_por_idade_tipo_sentido_aspecto);
 
     if (qtd_direcoes > 1) {
         int i_valido = 0;
@@ -2488,7 +2488,7 @@ int calcular_direcoes_zodiacais_topocentrico(Promissor *sig, int idx_alvo, Linha
     }
 
 fim_calculo:
-    qsort(lista_resultado, *qtd_direcoes, sizeof(LinhaDirecao), comparar_directions_por_idade);
+    qsort(lista_resultado, *qtd_direcoes, sizeof(LinhaDirecao), comparar_directions_por_idade_tipo_sentido_aspecto);
 
     if (*qtd_direcoes > 1) {
         int i_valido = 0;
@@ -2827,7 +2827,7 @@ int calcular_direcoes_zodiacais_regiomontanus(Promissor *sig, int idx_alvo, Linh
     }
 
 fim_calculo:
-    qsort(lista_resultado, *qtd_direcoes, sizeof(LinhaDirecao), comparar_directions_por_idade);
+    qsort(lista_resultado, *qtd_direcoes, sizeof(LinhaDirecao), comparar_directions_por_idade_tipo_sentido_aspecto);
 
     if (*qtd_direcoes > 1) {
         int i_valido = 0;
@@ -3148,7 +3148,7 @@ int calcular_direcoes_zodiacais_geral(Promissor *sig, int idx_alvo, LinhaDirecao
     }
 
 fim_calculo:
-    qsort(lista_resultado, qtd_direcoes, sizeof(LinhaDirecao), comparar_directions_por_idade);
+    qsort(lista_resultado, qtd_direcoes, sizeof(LinhaDirecao), comparar_directions_por_idade_tipo_sentido_aspecto);
 
     if (qtd_direcoes > 1) {
         int i_valido = 0;
@@ -3780,7 +3780,7 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
         free(cronograma_a);
 
         
-
+        qsort(cronograma, index, sizeof(LinhaDirecao), comparar_directions_por_idade_tipo_sentido_aspecto);
 
 
 
@@ -4954,7 +4954,7 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
         free(cronograma_a);
 
 
-
+        qsort(cronograma, index, sizeof(LinhaDirecao), comparar_directions_por_idade_tipo_sentido_aspecto);
 
         // if (qtd_direcoes != qtd_direcoes_real) {
         //     show_alert_popup("Qtde de direções não bate!", "");
