@@ -8,14 +8,15 @@ Summary:        Traditional Astrology calculation engine and TUI powered by Swis
 License:        GPL-3.0-or-later
 Group:          Productivity/Scientific/Astronomy
 URL:            https://github.com/MorceNOX/morcenox-astro
-Source0:        %{name}-%{version}.tar.gz
+Source0:        morcenox-astro-%{version}.tar.gz
 
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  gettext-tools
 BuildRequires:  ncurses-devel
 BuildRequires:  libicu-devel
-BuildRequires:  pkgconf-pkg-config
+BuildRequires:  pkgconfig(ncursesw)
+BuildRequires:  pkgconfig(icu-uc)
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  update-desktop-files
 
@@ -38,7 +39,7 @@ Core capabilities include:
 - Offline timezone resolution via ZoneDetect and embedded SQLite database
 
 %prep
-%autosetup
+%autosetup -n morcenox-astro-%{version}
 
 %build
 %make_build PREFIX=/usr VERSION=%{version}
