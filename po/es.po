@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 04:01-0300\n"
+"POT-Creation-Date: 2026-12-24 07:29-0300\n"
 "PO-Revision-Date: 2026-12-14 20:45-0300\n"
 "Last-Translator:  <>\n"
 "Language-Team: Spanish\n"
@@ -3172,7 +3172,7 @@ msgstr ""
 #: src/directions.c:4176 src/directions.c:4386 src/directions.c:4431
 #: src/directions.c:4513 src/directions.c:5272 src/directions.c:5482
 #: src/directions.c:5527 src/directions.c:5609 src/eclipse.c:602
-#: src/lunar.c:1225 src/profections.c:384 src/profections.c:503
+#: src/lunar.c:1226 src/profections.c:384 src/profections.c:503
 #: src/profections.c:547 src/profections.c:626
 msgid "Showing"
 msgstr "Mostrando"
@@ -3180,7 +3180,7 @@ msgstr "Mostrando"
 #: src/directions.c:4179 src/directions.c:4389 src/directions.c:4434
 #: src/directions.c:4516 src/directions.c:5275 src/directions.c:5485
 #: src/directions.c:5530 src/directions.c:5612 src/eclipse.c:605
-#: src/lunar.c:1228 src/profections.c:387 src/profections.c:506
+#: src/lunar.c:1229 src/profections.c:387 src/profections.c:506
 #: src/profections.c:550 src/profections.c:629
 msgid "of"
 msgstr "de"
@@ -4877,22 +4877,22 @@ msgid "Cusp %d"
 msgstr "Cúspide %d"
 
 #: src/draw-chart.c:11601 src/draw-chart.c:11668 src/draw-chart.c:12064
-#: src/draw-chart.c:12095 src/draw-chart.c:13070 src/draw-chart.c:13085
-#: src/draw-chart.c:13119 src/fixed_stars.c:241 src/fixed_stars.c:430
+#: src/draw-chart.c:12095 src/draw-chart.c:13073 src/draw-chart.c:13088
+#: src/draw-chart.c:13122 src/fixed_stars.c:241 src/fixed_stars.c:430
 msgid "Check if 'sefstars.txt' is inside your ephe folder."
 msgstr "Comprueba si «sefstars.txt» está dentro de tu carpeta «ephe»."
 
 #: src/draw-chart.c:11602 src/draw-chart.c:11669 src/draw-chart.c:12065
-#: src/draw-chart.c:12096 src/draw-chart.c:13071 src/draw-chart.c:13086
-#: src/draw-chart.c:13120 src/fixed_stars.c:242 src/fixed_stars.c:431
+#: src/draw-chart.c:12096 src/draw-chart.c:13074 src/draw-chart.c:13089
+#: src/draw-chart.c:13123 src/fixed_stars.c:242 src/fixed_stars.c:431
 msgid "Fixed Stars catalog not loaded!"
 msgstr "¡No se ha cargado el catálogo de estrellas fijas!"
 
-#: src/draw-chart.c:11790 src/draw-chart.c:13269
+#: src/draw-chart.c:11790 src/draw-chart.c:13272
 msgid "Pre solar return syzygy"
 msgstr "Syzigia pre retorno solar"
 
-#: src/draw-chart.c:11790 src/draw-chart.c:13414
+#: src/draw-chart.c:11790 src/draw-chart.c:13417
 msgid "Pre-Natal Syzygy"
 msgstr "Prenatal Syzigia"
 
@@ -5946,7 +5946,7 @@ msgid "Fixed Star"
 msgstr "Estrella fija"
 
 #: src/fixed_stars.c:599 src/fixed_stars.c:684 src/fixed_stars.c:1467
-#: src/lunar.c:1139 src/solar_return.c:2181
+#: src/lunar.c:1140 src/solar_return.c:2181
 msgid "Nature"
 msgstr "Naturaleza"
 
@@ -7313,15 +7313,15 @@ msgstr "Regencia planetaria de la mansión:"
 msgid "Mansion's Nature:"
 msgstr "Naturaleza de la mansión:"
 
-#: src/lunar.c:567 src/lunar.c:726 src/lunar.c:1185
+#: src/lunar.c:567 src/lunar.c:726 src/lunar.c:1186
 msgid "Fortunate"
 msgstr "Afortunada"
 
-#: src/lunar.c:567 src/lunar.c:727 src/lunar.c:1185
+#: src/lunar.c:567 src/lunar.c:727 src/lunar.c:1186
 msgid "Unfortunate"
 msgstr "Desafortunada"
 
-#: src/lunar.c:567 src/lunar.c:728 src/lunar.c:1185
+#: src/lunar.c:567 src/lunar.c:728 src/lunar.c:1186
 msgid "Mixed"
 msgstr "Mezclada"
 
@@ -7391,35 +7391,35 @@ msgid " Press ESC to return to chart | [↓↑] Scroll | F2 Mansions Table "
 msgstr ""
 " Pulse ESC para volver al gráfico | [↓↑] Desplazar | F2 Tabla de mansiones "
 
-#: src/lunar.c:1109
+#: src/lunar.c:1110
 msgid " Lunar Mansions Ingresses "
 msgstr " Ingresos en las Mansiones Lunares "
 
-#: src/lunar.c:1135
+#: src/lunar.c:1136
 msgid "No."
 msgstr "N.º"
 
-#: src/lunar.c:1136
+#: src/lunar.c:1137
 msgid "Mansion"
 msgstr "Mansión"
 
-#: src/lunar.c:1137
+#: src/lunar.c:1138
 msgid "Name"
 msgstr "Nombre"
 
-#: src/lunar.c:1138
+#: src/lunar.c:1139
 msgid "Date/Time Ingress"
 msgstr "Fecha/hora ingreso"
 
-#: src/lunar.c:1140
+#: src/lunar.c:1141
 msgid "Zodiacal Lon."
 msgstr "Long. Zodiacal"
 
-#: src/lunar.c:1158
+#: src/lunar.c:1159
 msgid "No Mansions found."
 msgstr "No se encontraron Mansiones."
 
-#: src/lunar.c:1235
+#: src/lunar.c:1236
 msgid " Press ESC to return | ENTER show details "
 msgstr " Pulsa ESC para volver  | ENTER mostrar detalles "
 

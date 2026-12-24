@@ -12966,19 +12966,22 @@ void open_menu_tables(ContextoMenu *ctx) {
         case 8:
             display_declination_aspects(ctx->plots, &ctx->matrix_decl);
             break;
-        case 9:
+        case 9: {
             AspectMatrix matrix_sign = {0};
             matrix_sign = calculate_aspects_by_sign(ctx->plots);
             display_aspects_by_sign(ctx->plots, &matrix_sign);
-            break;
-        case 10:
+        }
+        break;
+        case 10: {
             matrix_ants = calculate_aspects_antiscium(ctx->plots, &ctx->ants[0], ctx->num_ants / 2, get_antissia_orbis(), ANTISSIUM);
             display_aspects_antissium(ctx->plots, &ctx->ants[0], ctx->num_ants / 2, &matrix_ants, ANTISSIUM);
-            break;
-        case 11:
+        }
+        break;
+        case 11: {
             matrix_ants = calculate_aspects_antiscium(ctx->plots, &ctx->ants[ctx->num_ants / 2], ctx->num_ants / 2, get_antissia_orbis(), CONTRANTISSIUM);
             display_aspects_antissium(ctx->plots, &ctx->ants[ctx->num_ants / 2], ctx->num_ants / 2, &matrix_ants, CONTRANTISSIUM);
-            break;
+        }
+        break;
         case 12:    
             display_aspects_stars(ctx->plots, ctx->stars, &ctx->matrix_stars, ctx->total_stars);
             break;
