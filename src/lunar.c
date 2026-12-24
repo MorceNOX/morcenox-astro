@@ -828,7 +828,7 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
                 // Não permite rolar além da última página de texto visível
                 if (pad_line_pos < (row_pad - visible_height)) pad_line_pos++; 
                 break;
-            case KEY_F(2):
+            case KEY_F(2): {
                 
                 LinhaMansao lista[28];
                 memset(lista, 0, sizeof(lista));
@@ -845,7 +845,8 @@ void display_mansion(double moon_lon, double jd, char *tz_iana, double lon, bool
                 doupdate();
 
                 drag_and_drop_on();
-                break;
+            }
+            break;
             case KEY_MOUSE: {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
