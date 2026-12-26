@@ -4020,7 +4020,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                 }
                                 
                                 // Pausa curta (em microssegundos) para controlar a velocidade da rolagem
-                                napms(40); 
+                                napms(80); 
 
                                 // Verifica se há um novo evento de mouse indicando o RELEASE
                                 int ch_check = wgetch(help_win);
@@ -4137,7 +4137,7 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                     break; // Chegou ao fim do arquivo
                                 }
                                 
-                                napms(40); // Velocidade da rolagem (80 milissegundos)
+                                napms(80); // Velocidade da rolagem (80 milissegundos)
 
                                 int ch_check = wgetch(help_win);
                                 if (ch_check == KEY_MOUSE) {
