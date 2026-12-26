@@ -148,10 +148,10 @@ extern "C" {
 */
 #define SQLITE_VERSION        "3.56.0"
 #define SQLITE_VERSION_NUMBER 3056000
-#define SQLITE_SOURCE_ID      "2026-12-16 11:43:00 dec8b9897bec4a25dff9356ed7d99de516de5dd55382aed47efd6cbb3460092b"
+#define SQLITE_SOURCE_ID      "2026-12-26 18:55:52 000fa4f5f951fda5d1feee10280dcb0a51d9dd6b6218bdf88dcdcbbb2b89df39"
 #define SQLITE_SCM_BRANCH     "trunk"
 #define SQLITE_SCM_TAGS       ""
-#define SQLITE_SCM_DATETIME   "2026-12-16T11:43:00.554Z"
+#define SQLITE_SCM_DATETIME   "2026-12-26T18:55:52.471Z"
 
 /*
 ** CAPI3REF: Run-Time Library Version Numbers
@@ -4489,6 +4489,9 @@ SQLITE_API int sqlite3_limit(sqlite3*, int id, int newVal);
 ** nested joins of CTEs.  The limit is an absolute upper bound, and
 ** SQLite may refuse to compile a statement if the number of CTEs simply
 ** approaches this limit.  Set this limit to 0 to disable the restriction.
+** The default value for this limit is set by the [SQLITE_DEFAULT_CTES]
+** compile-time option, and the limit can be raised up to the value of
+** the SQLITE_MAX_CTES compile-time option.
 ** </dd>)^
 **
 ** [[SQLITE_LIMIT_RECURSION]] ^(<dt>SQLITE_LIMIT_RECURSION</dt>
@@ -4561,7 +4564,10 @@ SQLITE_API int sqlite3_limit(sqlite3*, int id, int newVal);
 ** [[SQLITE_PREPARE_NO_VTAB]] <dt>SQLITE_PREPARE_NO_VTAB</dt>
 ** <dd>The SQLITE_PREPARE_NO_VTAB flag causes the SQL compiler
 ** to return an error (error code SQLITE_ERROR) if the statement uses
-** any virtual tables.
+** any virtual tables.  Also, while a statement prepared with this flag
+** is running, any other statement that the running statement causes to
+** run, such as from within an application-defined function, fails with
+** SQLITE_ERROR if it tries to use a virtual table.
 **
 ** [[SQLITE_PREPARE_DONT_LOG]] <dt>SQLITE_PREPARE_DONT_LOG</dt>
 ** <dd>The SQLITE_PREPARE_DONT_LOG flag prevents SQL compiler
@@ -8899,7 +8905,8 @@ SQLITE_API int sqlite3_test_control(int op, ...);
 #define SQLITE_TESTCTRL_ATOF                    34
 #define SQLITE_TESTCTRL_EXPIRE_STMTS            35
 #define SQLITE_TESTCTRL_FP_DIGITS               36
-#define SQLITE_TESTCTRL_LAST                    36  /* Largest TESTCTRL */
+#define SQLITE_TESTCTRL_MXHASH                  37
+#define SQLITE_TESTCTRL_LAST                    37  /* Largest TESTCTRL */
 
 /*
 ** CAPI3REF: SQL Keyword Checking
