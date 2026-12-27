@@ -30,7 +30,7 @@ Features a rich ASCII-art interface, real-motion celestial animation, and offlin
 
 <hr>
 
-![01-chart-pres-en](https://github.com/user-attachments/assets/fcbac2b7-0b7c-4779-accd-0f630276a932)
+![01-chart-pres-en](https://github.com/user-attachments/assets/c5766794-c726-4281-8035-91985ed37eb)
 
 <hr>
 
