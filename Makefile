@@ -33,11 +33,12 @@ LDFLAGS  ?=
 ifeq ($(UNAME_S),Darwin)
     PLATFORM := macos
     TARGET   := astro
-    # Caminhos do Homebrew (Apple Silicon /opt/homebrew e Intel /usr/local)
     BREW_PREFIX := $(shell brew --prefix 2>/dev/null || echo "/opt/homebrew")
     export PKG_CONFIG_PATH := $(BREW_PREFIX)/opt/ncurses/lib/pkgconfig:$(BREW_PREFIX)/opt/icu4c/lib/pkgconfig:$(PKG_CONFIG_PATH)
 
-    # Apple Clang não suporta -ffloat-store nem -fexcess-precision=standard
+    # Cria link simbólico local para resolver #include <ncursesw/curses.h> no macOS
+    $(shell mkdir -p build_inc && ln -sfn $(BREW_PREFIX)/opt/ncurses/include build_inc/ncursesw)
+
     IS_CLANG := $(shell $(CC) --version 2>/dev/null | grep -i clang)
     ifneq ($(IS_CLANG),)
         STRICT_MATH_FLAGS = -O0 -frounding-math -fno-associative-math -fno-fast-math
@@ -45,8 +46,8 @@ ifeq ($(UNAME_S),Darwin)
         STRICT_MATH_FLAGS = -O0 -frounding-math -fexcess-precision=standard -ffloat-store -fno-associative-math -fno-fast-math
     endif
 
-    NCURSES_CFLAGS := $(shell pkg-config --cflags ncursesw 2>/dev/null)
-    NCURSES_LIBS   := $(shell pkg-config --libs ncursesw menuw 2>/dev/null || echo "-lncurses -lmenu")
+    NCURSES_CFLAGS := -Ibuild_inc -I$(BREW_PREFIX)/opt/ncurses/include $(shell pkg-config --cflags ncursesw 2>/dev/null)
+    NCURSES_LIBS   := -L$(BREW_PREFIX)/opt/ncurses/lib -lncursesw -lmenuw
     ICU_CFLAGS     := $(shell pkg-config --cflags icu-uc icu-i18n 2>/dev/null)
     ICU_LIBS       := $(shell pkg-config --libs icu-uc icu-i18n 2>/dev/null)
     INTL_CFLAGS    := -I$(BREW_PREFIX)/opt/gettext/include
@@ -257,6 +258,7 @@ uninstall:
 
 clean:
 	rm -f src/*.o $(TARGET)
+	rm -rf build_inc
 
 distclean: clean
 	rm -f $(SQLITE_OBJ) $(SWE_OBJS)
@@ -571,7 +573,7 @@ package-macos: all translate
 	fi
 
 	@tar -czf $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-macos-$(UNAME_M).tar.gz -C $(PKG_DIR)/mac_tmp .
-	@rm -rf $(PKG_DIR)/mac_tmp
+	@rm -rf $(PKG_DIR)/mac_tmp build_inc
 	@echo "======================================================================="
 	@echo " Pacote macOS gerado com sucesso em: $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-macos-$(UNAME_M).tar.gz"
 	@ls -lh $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-macos-$(UNAME_M).tar.gz
