@@ -16,7 +16,7 @@
 # along with this program.  If not, see <https://gnu.org>.
 #
 #
-VERSION = 1.65.3
+VERSION = 1.65.4
 
 APP_NAME = MorceNOX-Astro
 DB_SQL   = astro.db.sql
@@ -594,8 +594,7 @@ package-win: all translate
 
 	@cp $(TARGET) $(PKG_DIR)/win_tmp/
 	@# Copia automaticamente todas as DLLs necessárias do runtime UCRT64 para a mesma pasta do .exe
-	@ldd $(TARGET) | grep -i '/ucrt64/bin/' | awk '{print $$3}' | xargs -r -I{} cp -f "{}" $(PKG_DIR)/win_tmp/
-
+	@ldd $(TARGET) | grep -i 'ucrt64/bin/' | awk '{print $$3}' | xargs -r -I{} cp -f "{}" $(PKG_DIR)/win_tmp/
 	@cp -r locale/* $(PKG_DIR)/win_tmp/locale/ 2>/dev/null || true
 	@if [ -f ".env" ]; then cp .env $(PKG_DIR)/win_tmp/ ; fi
 	@if [ -f "$(DB_SQL)" ]; then cp $(DB_SQL) $(PKG_DIR)/win_tmp/ ; fi
