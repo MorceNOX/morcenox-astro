@@ -88,33 +88,47 @@ sudo dnf copr enable morcenox/morcenox-astro
 sudo dnf install MorceNOX-Astro
 ```
 
-#### openSUSE (Tumbleweed, Slowroll, Leap 16) — Via openSUSE Build Service (Automatic Updates)
+#### openSUSE (Tumbleweed, Slowroll, Factory ARM, Leap 16.1, Leap 16.0, Leap 15.6) — Via openSUSE Build Service (Automatic Updates)
 For **openSUSE** users, we recommend adding our official **openSUSE Build Service (OBS) repository** (`x86_64` and `aarch64`) to receive automatic updates via `zypper`:
 
 * **openSUSE Tumbleweed:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/openSUSE_Tumbleweed/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/openSUSE_Tumbleweed/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
 
 * **openSUSE Slowroll:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/openSUSE_Slowroll/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/openSUSE_Slowroll/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Factory ARM:**
+  ```bash
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/openSUSE_Factory_ARM/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
 
 * **openSUSE Leap 16.0:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/16.0/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/16.0/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
 
 * **openSUSE Leap 16.1:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/16.1/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/16.1/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Leap 15.6:**
+  ```bash
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/15.6/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
