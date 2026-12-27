@@ -16,7 +16,13 @@
  * along with this program.  If not, see <https://gnu.org>.
  */
 
+#ifndef _WIN32
 #define _POSIX_C_SOURCE 200112L
+#include <unistd.h>
+#else
+#include <direct.h>
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,12 +30,31 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <errno.h>
-#include <unistd.h>
 #include "environment.h"
 
 #ifndef APP_CONFIG_DIR
 #define APP_CONFIG_DIR "/tmp/fallback_path" // Fallback for local testing
 #endif
+
+// Wrapper portável para definir variável de ambiente
+static int set_env_var(const char *key, const char *value) {
+#ifdef _WIN32
+    return _putenv_s(key, value);
+#else
+    return setenv(key, value, 1);
+#endif
+}
+
+// Wrapper portável para ler variável de ambiente (com fallback de HOME no Windows)
+static const char* get_env_var_compat(const char *var_name) {
+    const char *val = getenv(var_name);
+#ifdef _WIN32
+    if (!val && strcmp(var_name, "HOME") == 0) {
+        val = getenv("USERPROFILE");
+    }
+#endif
+    return val;
+}
 
 /**
 * Checks if a directory exists. 
@@ -44,55 +69,19 @@ int directory_exists(const char *path) {
     return S_ISDIR(info.st_mode);
 }
 
-
-// /**
-// * The core initialization logic.
-// * This should be called at the very beginning of main().
-// */
-// void initialize_application_environment() {
-//     printf("[INFO] Checking configuration directory: %s\n", APP_CONFIG_DIR);
-
-//     // 1. Check if the config directory exists
-//     int exists = directory_exists(APP_CONFIG_DIR);
-
-//     if (exists == -1) {
-//         fprintf(stderr, "[ERROR] Critical error accessing path: %s\n", APP_CONFIG_DIR);
-//         exit(EXIT_FAILURE);
-//     }
-
-//     if (exists == 0) {
-//         printf("[INFO] Configuration directory not found. Creating it...\n");
-        
-//         // 2. Create the directory
-//         // 0700 permissions: Read/Write/Execute only for the owner (Standard for XDG)
-//         if (mkdir(APP_CONFIG_DIR, 0700) != 0) {
-//             fprintf(stderr, "[ERROR] Failed to create directory %s: %s\n", 
-//                     APP_CONFIG_DIR, strerror(errno));
-//             exit(EXIT_FAILURE);
-//         }
-//         printf("[INFO] Directory created successfully.\n");
-
-//     } else {
-//         printf("[INFO] Configuration directory is already present.\n");
-//     }
-// }
-
-
-
-
 // Function to expand environment variables in a string
 char* expand_env_vars(const char* input) {
     if (!input) return NULL;
     
-    // Allocate buffer for expanded string (larger than input to handle expansion)
-    char* expanded = malloc(strlen(input) * 2 + 1); // Double size as a safe estimate
+    // Buffer generoso (evita estouro se $HOME for muito longo em caminhos curtos como "$HOME/.env")
+    size_t cap = strlen(input) * 4 + 1024;
+    char* expanded = malloc(cap);
     if (!expanded) return NULL;
     
     char* result = expanded;
     const char* src = input;
     
     while (*src) {
-        // If we encounter a dollar sign, check for variable
         if (*src == '$') {
             src++; // Skip the dollar sign
             
@@ -105,27 +94,23 @@ char* expand_env_vars(const char* input) {
             
             // Find the end of variable name (alphanumeric + underscore)
             const char* var_start = src;
-            while (*src && (isalnum(*src) || *src == '_')) {
+            while (*src && (isalnum((unsigned char)*src) || *src == '_')) {
                 src++;
             }
             
-            // If we found a variable name
             if (src > var_start) {
-                // Create temporary variable name
-                int var_len = src - var_start;
+                size_t var_len = (size_t)(src - var_start);
                 char* var_name = malloc(var_len + 1);
                 if (var_name) {
-                    strncpy(var_name, var_start, var_len);
+                    memcpy(var_name, var_start, var_len);
                     var_name[var_len] = '\0';
                     
-                    // Get the environment variable value
-                    const char* var_value = getenv(var_name);
+                    const char* var_value = get_env_var_compat(var_name);
                     if (var_value) {
-                        // Copy the value
-                        strcpy(result, var_value);
-                        result += strlen(var_value);
+                        size_t val_len = strlen(var_value);
+                        memcpy(result, var_value, val_len);
+                        result += val_len;
                     } else {
-                        // If not found, copy the variable name as is
                         memcpy(result, var_start, var_len);
                         result += var_len;
                     }
@@ -133,11 +118,9 @@ char* expand_env_vars(const char* input) {
                     free(var_name);
                 }
             } else {
-                // Single $, treat as literal
                 *result++ = '$';
             }
         } else {
-            // Regular character
             *result++ = *src++;
         }
     }
@@ -156,22 +139,18 @@ int load_env_file(char *env_path) {
     
     char line[1024];
     while (fgets(line, sizeof(line), file)) {
-        // Remove newline characters
         line[strcspn(line, "\r\n")] = 0;
         
-        // Skip empty lines and comments
         if (line[0] == '#' || line[0] == '\0') {
             continue;
         }
         
-        // Parse key=value format
         char *eq = strchr(line, '=');
         if (eq) {
             *eq = '\0';
             char *key = line;
             char *value = eq + 1;
             
-            // Remove quotes if present
             if (*value == '"' || *value == '\'') {
                 char quote = *value;
                 value++;
@@ -179,15 +158,12 @@ int load_env_file(char *env_path) {
                 if (end) *end = '\0';
             }
             
-            // Expand environment variables in value
             char *expanded_value = expand_env_vars(value);
             if (expanded_value) {
-                // Set environment variable
-                setenv(key, expanded_value, 1);
+                set_env_var(key, expanded_value);
                 free(expanded_value);
             } else {
-                // If expansion failed, set original value
-                setenv(key, value, 1);
+                set_env_var(key, value);
             }
         }
     }
@@ -199,7 +175,7 @@ int load_env_file(char *env_path) {
 float get_env_float(const char *key, float default_value) {
     const char *value = getenv(key);
     if (value) {
-        return atof(value);
+        return (float)atof(value);
     }
     return default_value;
 }

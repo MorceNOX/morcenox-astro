@@ -31,7 +31,7 @@
 #include <menu.h>
 #include <ctype.h>
 #include <sqlite3.h>
-#include <regex.h>
+//#include <regex.h>
 #include <stdio.h>
 #include <libintl.h>
 #include <wctype.h>
@@ -10153,6 +10153,12 @@ int set_chart_name(char *name, size_t max_length) {
 
 #define MAX_LINHA_TAM 4096
 
+static inline bool is_topic_index_line(const char *s) {
+    return (strncmp(s, "Index ", 6) == 0 &&
+            isdigit((unsigned char)s[6]) &&
+            isdigit((unsigned char)s[7]) &&
+            s[8] == ':');
+}
 
 int *get_topics_grep(char ***lines, int *line_count, char *file) {
     if (file == NULL || strlen(file) == 0) {
@@ -10168,13 +10174,13 @@ int *get_topics_grep(char ***lines, int *line_count, char *file) {
         return NULL;
     }
 
-    regex_t regex;
-    int re_status = regcomp(&regex, "^Index [0-9][0-9]:", REG_EXTENDED);
-    if (re_status != 0) {
-        fclose(fp);
-        *line_count = 0;
-        return NULL;
-    }
+    // regex_t regex;
+    // int re_status = regcomp(&regex, "^Index [0-9][0-9]:", REG_EXTENDED);
+    // if (re_status != 0) {
+    //     fclose(fp);
+    //     *line_count = 0;
+    //     return NULL;
+    // }
 
     char buffer[MAX_LINHA_TAM];
     int *indices = NULL;
@@ -10186,7 +10192,8 @@ int *get_topics_grep(char ***lines, int *line_count, char *file) {
         numero_linha_atual++; // Controla o número da linha nativamente
         
         // Executa a busca da regex na linha atual
-        if (regexec(&regex, buffer, 0, NULL, 0) == 0) {
+        //if (regexec(&regex, buffer, 0, NULL, 0) == 0) {
+        if (is_topic_index_line(buffer)) {
             // Remove o '\n' do fim da linha
             buffer[strcspn(buffer, "\n")] = '\0';
 
@@ -10211,7 +10218,7 @@ int *get_topics_grep(char ***lines, int *line_count, char *file) {
     }
 
     // Libera a memória da regex e fecha o arquivo
-    regfree(&regex);
+    //regfree(&regex);
     fclose(fp);
 
     *line_count = contador;
@@ -10233,13 +10240,13 @@ int *get_topics_grep_split(char ***lines, int *line_count, char *file, int max_w
         return NULL;
     }
 
-    regex_t regex;
-    int re_status = regcomp(&regex, "^Index [0-9][0-9]:", REG_EXTENDED);
-    if (re_status != 0) {
-        fclose(fp);
-        *line_count = 0;
-        return NULL;
-    }
+    // regex_t regex;
+    // int re_status = regcomp(&regex, "^Index [0-9][0-9]:", REG_EXTENDED);
+    // if (re_status != 0) {
+    //     fclose(fp);
+    //     *line_count = 0;
+    //     return NULL;
+    // }
 
     char raw_buffer[MAX_LINHA_TAM];
     int *indices = NULL;
@@ -10264,7 +10271,8 @@ int *get_topics_grep_split(char ***lines, int *line_count, char *file, int max_w
             char *buffer = line_split[j];
 
             // Executa a busca da regex na linha atual
-            if (regexec(&regex, buffer, 0, NULL, 0) == 0) {
+            //if (regexec(&regex, buffer, 0, NULL, 0) == 0) {
+            if (is_topic_index_line(buffer)) {
                 // Remove o '\n' do fim da linha
                 buffer[strcspn(buffer, "\n")] = '\0';
 
@@ -10302,7 +10310,7 @@ int *get_topics_grep_split(char ***lines, int *line_count, char *file, int max_w
     }
 
     // Libera a memória da regex e fecha o arquivo
-    regfree(&regex);
+    //regfree(&regex);
     fclose(fp);
 
     *line_count = contador;

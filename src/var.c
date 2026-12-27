@@ -24,7 +24,18 @@
 #include <string.h>
 #include <ctype.h>
 #include <libintl.h>
-#include <unistd.h>  // Para access() e F_OK
+
+#ifdef _WIN32
+#include <windows.h>
+#include <io.h>
+#define access _access
+#ifndef F_OK
+#define F_OK 0
+#endif
+#else
+#include <unistd.h> // Para access() e F_OK
+#include <limits.h>
+#endif
 
 #include "zonedetect.h"
 #include "fuso-horario.h"
@@ -126,45 +137,22 @@ int COLOR_BACK_1 = 224; //THEMES.color_1;
 int COLOR_BACK_2 = 225; //THEMES.color_2;
 
 
-
-
 // void update_interface_language() {
-//     setenv("LANGUAGE", LANGUAGE, 1);
-//     setenv("LC_ALL", LANGUAGE, 1);
+//     // 1. Configura a variável LANGUAGE com fallback para o sistema
+//     // Se LANGUAGE no seu .env for "pt", passamos "pt_BR:pt" para o libintl achar
+//     // tanto o seu "./locale/pt" quanto o "/usr/share/locale/pt_BR/LC_MESSAGES/iso_3166-1.mo"
+//     if (strcmp(LANGUAGE, "pt") == 0) {
+//         setenv("LANGUAGE", "pt_BR:pt", 1);
+//         setenv("LC_ALL", "pt_BR.UTF-8", 1);
+//     } else if (strcmp(LANGUAGE, "es") == 0) {
+//         setenv("LANGUAGE", "es_ES:es", 1);
+//         setenv("LC_ALL", "es_ES.UTF-8", 1);
+//     } else {
+//         setenv("LANGUAGE", LANGUAGE, 1);
+//         setenv("LC_ALL", LANGUAGE, 1);
+//     }
 
 //     setlocale(LC_ALL, "");
-
-//     bindtextdomain("astro", NULL); 
-    
-//     bindtextdomain("astro", LOCALEDIR); 
-//     bind_textdomain_codeset("astro", "UTF-8");
-    
-//     textdomain("astro");
-// }
-
-// void update_interface_language() {
-//     // 1. Atualiza as variáveis de ambiente para o sistema operacional
-//     setenv("LANGUAGE", LANGUAGE, 1);
-//     setenv("LC_ALL", LANGUAGE, 1);
-//     setlocale(LC_ALL, "");
-
-//     // 2. Limpa o cache do gettext desvinculando o domínio antigo antes de registrar o novo
-//     bindtextdomain(LANGUAGE, NULL); 
-    
-//     // 3. Vincula o domínio (pt ou en) à pasta de traduções oficial
-//     bindtextdomain(LANGUAGE, LOCALEDIR); 
-//     bind_textdomain_codeset(LANGUAGE, "UTF-8");
-    
-//     // 4. Define o domínio ativo (faz o gettext buscar por pt.mo ou en.mo)
-//     textdomain(LANGUAGE);
-// }
-
-// void update_interface_language() {
-//     setenv("LANGUAGE", LANGUAGE, 1);
-//     setenv("LC_ALL", LANGUAGE, 1);
-//     setlocale(LC_ALL, "");
-
-//     bindtextdomain(LANGUAGE, NULL);
 
 //     // Se estiver rodando da pasta de desenvolvimento (onde ./locale existe), usa ela.
 //     // Caso contrário (instalado via .rpm/.deb/make install), usa o LOCALEDIR do sistema.
@@ -173,36 +161,73 @@ int COLOR_BACK_2 = 225; //THEMES.color_2;
 //     bindtextdomain(LANGUAGE, active_locale_dir);
 //     bind_textdomain_codeset(LANGUAGE, "UTF-8");
 //     textdomain(LANGUAGE);
+
+//     // 3. Configura o domínio ISO-3166-1 apontando sempre para o diretório do sistema
+//     //bindtextdomain("iso_3166-1", "/usr/share/locale");
+//     //bind_textdomain_codeset("iso_3166-1", "UTF-8");
 // }
 
+
+static void set_env_compat(const char *key, const char *val) {
+#ifdef _WIN32
+    _putenv_s(key, val);
+#else
+    setenv(key, val, 1);
+#endif
+}
+    
 void update_interface_language() {
-    // 1. Configura a variável LANGUAGE com fallback para o sistema
-    // Se LANGUAGE no seu .env for "pt", passamos "pt_BR:pt" para o libintl achar
-    // tanto o seu "./locale/pt" quanto o "/usr/share/locale/pt_BR/LC_MESSAGES/iso_3166-1.mo"
     if (strcmp(LANGUAGE, "pt") == 0) {
-        setenv("LANGUAGE", "pt_BR:pt", 1);
-        setenv("LC_ALL", "pt_BR.UTF-8", 1);
+        set_env_compat("LANGUAGE", "pt_BR:pt");
+        set_env_compat("LC_ALL", "pt_BR.UTF-8");
     } else if (strcmp(LANGUAGE, "es") == 0) {
-        setenv("LANGUAGE", "es_ES:es", 1);
-        setenv("LC_ALL", "es_ES.UTF-8", 1);
+        set_env_compat("LANGUAGE", "es_ES:es");
+        set_env_compat("LC_ALL", "es_ES.UTF-8");
     } else {
-        setenv("LANGUAGE", LANGUAGE, 1);
-        setenv("LC_ALL", LANGUAGE, 1);
+        set_env_compat("LANGUAGE", LANGUAGE);
+        set_env_compat("LC_ALL", LANGUAGE);
     }
 
+#ifdef _WIN32
+    setlocale(LC_ALL, ".UTF-8");
+#else
     setlocale(LC_ALL, "");
+#endif
 
-    // Se estiver rodando da pasta de desenvolvimento (onde ./locale existe), usa ela.
-    // Caso contrário (instalado via .rpm/.deb/make install), usa o LOCALEDIR do sistema.
-    const char *active_locale_dir = (access("./locale", F_OK) == 0) ? "./locale" : LOCALEDIR;
+    // Resolve o diretório de traduções:
+    // 1. ./locale (desenvolvimento / pacote portátil na pasta atual)
+    // 2. <pasta_do_exe>/locale (Windows instalado / executado de outra pasta)
+    // 3. LOCALEDIR (/usr/share/locale no Linux/macOS)
+#ifdef _WIN32
+    static char resolved_locale_dir[512];
+#endif
+
+    const char *active_locale_dir = LOCALEDIR;
+
+    if (access("./locale", F_OK) == 0) {
+        active_locale_dir = "./locale";
+    }
+#ifdef _WIN32
+    else {
+        char exe_dir[MAX_PATH];
+        DWORD len = GetModuleFileNameA(NULL, exe_dir, sizeof(exe_dir));
+        if (len > 0 && len < sizeof(exe_dir)) {
+            char *sep = strrchr(exe_dir, '\\');
+            if (!sep) sep = strrchr(exe_dir, '/');
+            if (sep) {
+                *sep = '\0';
+                snprintf(resolved_locale_dir, sizeof(resolved_locale_dir), "%s/locale", exe_dir);
+                if (access(resolved_locale_dir, F_OK) == 0) {
+                    active_locale_dir = resolved_locale_dir;
+                }
+            }
+        }
+    }
+#endif
 
     bindtextdomain(LANGUAGE, active_locale_dir);
     bind_textdomain_codeset(LANGUAGE, "UTF-8");
     textdomain(LANGUAGE);
-
-    // 3. Configura o domínio ISO-3166-1 apontando sempre para o diretório do sistema
-    //bindtextdomain("iso_3166-1", "/usr/share/locale");
-    //bind_textdomain_codeset("iso_3166-1", "UTF-8");
 }
 
 

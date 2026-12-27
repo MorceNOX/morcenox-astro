@@ -43,6 +43,14 @@
 #include "fixed_stars.h"
 #include "db-utils.h"
 
+#ifdef _WIN32
+#define EPHE_PATH_SEP ";"
+#define DIR_CHECK_MODE 0 /* F_OK */
+#else
+#define EPHE_PATH_SEP ":"
+#define DIR_CHECK_MODE (R_OK | X_OK)
+#endif
+
 
 
 bool path_exists(const char *caminho) {
@@ -56,7 +64,7 @@ void abrir_no_navegador(const char *url) {
         // No Windows, o 'start' precisa do cmd. Usamos spawn ou mantemos um comando em thread.
         // Como o prompt foca em ambiente UNIX pelo erro 'sh:', mantemos o system com '&' para Win:
         char comando[1024];
-        snprintf(comando, sizeof(comando), "start %s", url);
+        snprintf(comando, sizeof(comando), "start \"\" \"%s\"", url);
         system(comando);
     #else
         // Linux / macOS / BSD
@@ -946,6 +954,15 @@ int comparar_zodiac_por_longitude(const void *a, const void *b) {
 
 
 
+static void append_ephe_dir(char *lista, size_t max_len, const char *dir) {
+    if (access(dir, DIR_CHECK_MODE) == 0) {
+        if (lista[0] != '\0') {
+            strncat(lista, EPHE_PATH_SEP, max_len - strlen(lista) - 1);
+        }
+        strncat(lista, dir, max_len - strlen(lista) - 1);
+    }
+}
+
 
 /**
  * Função auxiliar para testar se o caminho de efemérides atual contém arquivos válidos.
@@ -1017,23 +1034,29 @@ EpheInitStatus inicializar_swiss_ephemeris(void) {
 
     // 2. CONFIG_PATH/ephe
     snprintf(candidato, sizeof(candidato), "%s/ephe", CONFIG_PATH);
-    if (access(candidato, R_OK | X_OK) == 0) {
-        if (lista_caminhos[0] != '\0') strncat(lista_caminhos, ":", sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
-        strncat(lista_caminhos, candidato, sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
-    }
+    append_ephe_dir(lista_caminhos, sizeof(lista_caminhos), candidato);
 
     // 3. DATADIR/ephe (/usr/share/MorceNOX-Astro/ephe)
     snprintf(candidato, sizeof(candidato), "%s/ephe", DATADIR);
-    if (access(candidato, R_OK | X_OK) == 0) {
-        if (lista_caminhos[0] != '\0') strncat(lista_caminhos, ":", sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
-        strncat(lista_caminhos, candidato, sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
-    }
+    append_ephe_dir(lista_caminhos, sizeof(lista_caminhos), candidato);
 
-    // 4. ./ephe
-    if (access("./ephe", R_OK | X_OK) == 0) {
-        if (lista_caminhos[0] != '\0') strncat(lista_caminhos, ":", sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
-        strncat(lista_caminhos, "./ephe", sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
+#ifdef _WIN32
+    // 4. <pasta_do_astro.exe>/ephe (Pacote portátil Windows)
+    char exe_dir[MAX_PATH];
+    DWORD len = GetModuleFileNameA(NULL, exe_dir, sizeof(exe_dir));
+    if (len > 0 && len < sizeof(exe_dir)) {
+        char *sep = strrchr(exe_dir, '\\');
+        if (!sep) sep = strrchr(exe_dir, '/');
+        if (sep) {
+            *sep = '\0';
+            snprintf(candidato, sizeof(candidato), "%s/ephe", exe_dir);
+            append_ephe_dir(lista_caminhos, sizeof(lista_caminhos), candidato);
+        }
     }
+#endif
+
+    // 5. ./ephe
+    append_ephe_dir(lista_caminhos, sizeof(lista_caminhos), "./ephe");
 
     // Testa os caminhos encontrados
     if (lista_caminhos[0] != '\0') {
@@ -1053,6 +1076,58 @@ EpheInitStatus inicializar_swiss_ephemeris(void) {
     status_ephe_atual = EPHE_INIT_MOSHIER;
     return status_ephe_atual;
 }
+
+
+
+
+// EpheInitStatus inicializar_swiss_ephemeris(void) {
+//     char lista_caminhos[2048] = "";
+//     char candidato[1024];
+//     const char *env_path = getenv("SE_EPHE_PATH");
+
+//     // 1. Variável de ambiente SE_EPHE_PATH
+//     if (env_path != NULL && env_path[0] != '\0') {
+//         strncat(lista_caminhos, env_path, sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
+//     }
+
+//     // 2. CONFIG_PATH/ephe
+//     snprintf(candidato, sizeof(candidato), "%s/ephe", CONFIG_PATH);
+//     if (access(candidato, R_OK | X_OK) == 0) {
+//         if (lista_caminhos[0] != '\0') strncat(lista_caminhos, ":", sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
+//         strncat(lista_caminhos, candidato, sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
+//     }
+
+//     // 3. DATADIR/ephe (/usr/share/MorceNOX-Astro/ephe)
+//     snprintf(candidato, sizeof(candidato), "%s/ephe", DATADIR);
+//     if (access(candidato, R_OK | X_OK) == 0) {
+//         if (lista_caminhos[0] != '\0') strncat(lista_caminhos, ":", sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
+//         strncat(lista_caminhos, candidato, sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
+//     }
+
+//     // 4. ./ephe
+//     if (access("./ephe", R_OK | X_OK) == 0) {
+//         if (lista_caminhos[0] != '\0') strncat(lista_caminhos, ":", sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
+//         strncat(lista_caminhos, "./ephe", sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
+//     }
+
+//     // Testa os caminhos encontrados
+//     if (lista_caminhos[0] != '\0') {
+//         swe_set_ephe_path(lista_caminhos);
+//         if (verificar_arquivos_efemerides()) {
+//             strncpy(caminho_efemerides_ativo, lista_caminhos, sizeof(caminho_efemerides_ativo) - 1);
+//             caminho_efemerides_ativo[sizeof(caminho_efemerides_ativo) - 1] = '\0';
+
+//             status_ephe_atual = verificar_estrelas_fixas() ? EPHE_INIT_OK : EPHE_INIT_NO_STARS;
+//             return status_ephe_atual;
+//         }
+//     }
+
+//     // Fallback Moshier:
+//     swe_set_ephe_path("");
+//     strcpy(caminho_efemerides_ativo, "Moshier (Built-in)");
+//     status_ephe_atual = EPHE_INIT_MOSHIER;
+//     return status_ephe_atual;
+// }
 
     
 

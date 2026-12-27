@@ -1,0 +1,68 @@
+name: Portability Test (macOS & Windows)
+
+on:
+  workflow_dispatch: # Habilita o botão "Run workflow" na aba Actions do GitHub
+    inputs:
+      version:
+        description: 'Version number for test build (e.g., 1.65.0-test)'
+        required: true
+        default: '1.65.0-test'
+
+jobs:
+  build-macos:
+    name: Build macOS (Apple Silicon)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Homebrew dependencies
+        run: |
+          brew install ncurses icu4c gettext pkg-config
+
+      - name: Compile and Package for macOS
+        run: |
+          mkdir -p release_dist
+          make VERSION=${{ github.event.inputs.version }} package-macos -j$(sysctl -n hw.ncpu)
+
+      - name: Upload macOS test artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MorceNOX-Astro-macos
+          path: release_dist/*.tar.gz
+
+  build-windows:
+    name: Build Windows (MSYS2 UCRT64)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSYS2 UCRT64 environment
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-make
+            mingw-w64-ucrt-x86_64-ncurses
+            mingw-w64-ucrt-x86_64-icu
+            mingw-w64-ucrt-x86_64-gettext
+            mingw-w64-ucrt-x86_64-pkgconf
+            zip
+
+      - name: Compile and Package for Windows
+        run: |
+          mkdir -p release_dist
+          make VERSION=${{ github.event.inputs.version }} package-win -j$(nproc)
+
+      - name: Upload Windows test artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MorceNOX-Astro-windows
+          path: release_dist/*.zip
+

@@ -16,42 +16,90 @@
 # along with this program.  If not, see <https://gnu.org>.
 #
 #
-VERSION = 1.64.8
+VERSION = 1.65.0-test
 
-# Variáveis de compilação (Precisão estrita e depuração ativadas)
-CC       = gcc
-CFLAGS   = -Iinclude
-LDFLAGS  = 
+APP_NAME = MorceNOX-Astro
+DB_SQL   = astro.db.sql
 
+# ==============================================================================
+# DETECÇÃO DE PLATAFORMA (Linux, macOS, Windows MSYS2)
+# ==============================================================================
+UNAME_S := $(shell uname -s)
 UNAME_M := $(shell uname -m)
-ifeq ($(UNAME_M),x86_64)
+
+CC       ?= gcc
+LDFLAGS  ?=
+
+ifeq ($(UNAME_S),Darwin)
+    PLATFORM := macos
+    TARGET   := astro
+    # Caminhos do Homebrew (Apple Silicon /opt/homebrew e Intel /usr/local)
+    BREW_PREFIX := $(shell brew --prefix 2>/dev/null || echo "/opt/homebrew")
+    export PKG_CONFIG_PATH := $(BREW_PREFIX)/opt/ncurses/lib/pkgconfig:$(BREW_PREFIX)/opt/icu4c/lib/pkgconfig:$(PKG_CONFIG_PATH)
+
+    # Apple Clang não suporta -ffloat-store nem -fexcess-precision=standard
+    IS_CLANG := $(shell $(CC) --version 2>/dev/null | grep -i clang)
+    ifneq ($(IS_CLANG),)
+        STRICT_MATH_FLAGS = -O0 -frounding-math -fno-associative-math -fno-fast-math
+    else
+        STRICT_MATH_FLAGS = -O0 -frounding-math -fexcess-precision=standard -ffloat-store -fno-associative-math -fno-fast-math
+    endif
+
+    NCURSES_CFLAGS := $(shell pkg-config --cflags ncursesw 2>/dev/null)
+    NCURSES_LIBS   := $(shell pkg-config --libs ncursesw menuw 2>/dev/null || echo "-lncurses -lmenu")
+    ICU_CFLAGS     := $(shell pkg-config --cflags icu-uc icu-i18n 2>/dev/null)
+    ICU_LIBS       := $(shell pkg-config --libs icu-uc icu-i18n 2>/dev/null)
+    INTL_CFLAGS    := -I$(BREW_PREFIX)/opt/gettext/include
+    INTL_LIBS      := -L$(BREW_PREFIX)/opt/gettext/lib -lintl
+
+    LIBS := -lm $(NCURSES_LIBS) $(ICU_LIBS) $(INTL_LIBS) -lpthread
+
+else ifneq (,$(findstring MINGW,$(UNAME_S))$(findstring MSYS,$(UNAME_S)))
+    PLATFORM := windows
+    TARGET   := astro.exe
     STRICT_MATH_FLAGS = -O0 -frounding-math -fexcess-precision=standard -ffloat-store -fno-associative-math -fno-fast-math
+
+    NCURSES_CFLAGS := $(shell pkg-config --cflags ncursesw 2>/dev/null || echo "-I/ucrt64/include/ncursesw")
+    NCURSES_LIBS   := $(shell pkg-config --libs ncursesw menuw 2>/dev/null || echo "-lncursesw -lmenuw")
+    ICU_CFLAGS     := $(shell pkg-config --cflags icu-uc icu-i18n 2>/dev/null)
+    ICU_LIBS       := $(shell pkg-config --libs icu-uc icu-i18n 2>/dev/null || echo "-licuin -licuuc -licudt")
+    INTL_CFLAGS    :=
+    INTL_LIBS      := -lintl
+
+    LIBS := -lm $(NCURSES_LIBS) $(ICU_LIBS) $(INTL_LIBS) -lpthread
+
 else
-    STRICT_MATH_FLAGS = -O0 -frounding-math -fexcess-precision=standard -fno-associative-math -fno-fast-math
+    PLATFORM := linux
+    TARGET   := astro
+    STRICT_MATH_FLAGS = -O0 -frounding-math -fexcess-precision=standard -ffloat-store -fno-associative-math -fno-fast-math
+
+    NCURSES_CFLAGS := $(shell pkg-config --cflags ncursesw 2>/dev/null || echo "-I/usr/include/ncursesw -I/usr/include/ncurses")
+    ICU_CFLAGS     := $(shell pkg-config --cflags icu-uc icu-i18n 2>/dev/null)
+    INTL_CFLAGS    :=
+
+    LIBS := -lm -lncursesw -lmenuw -licui18n -licuuc -licudata -lpthread -ldl
 endif
 
-override CFLAGS   = -Wall -Wextra $(STRICT_MATH_FLAGS) -Iinclude
+# ==============================================================================
+# CAMINHOS DE INSTALAÇÃO E DEFINIÇÕES DE COMPILAÇÃO
+# ==============================================================================
+PREFIX    ?= /usr
+BINDIR    := $(PREFIX)/bin
+LOCALEDIR := $(PREFIX)/share/locale
+DATADIR   ?= $(PREFIX)/share/$(APP_NAME)
+
+override CFLAGS := -Wall -Wextra $(STRICT_MATH_FLAGS) \
+                   -Iinclude -Ivendor/sqlite -Ivendor/swisseph \
+                   $(NCURSES_CFLAGS) $(ICU_CFLAGS) $(INTL_CFLAGS) \
+                   -D_DEFAULT_SOURCE -Wno-format-security \
+                   -DVERSION=\"$(VERSION)\" -DAPPLICATION_NAME=\"$(APP_NAME)\" \
+                   -DDATADIR=\"$(DATADIR)\" -DLOCALEDIR=\"$(LOCALEDIR)\"
 
 SQLITE_SRC := vendor/sqlite/sqlite3.c
 SQLITE_OBJ := vendor/sqlite/sqlite3.o
 
 SWE_SRCS := $(wildcard vendor/swisseph/*.c)
 SWE_OBJS := $(SWE_SRCS:.c=.o)
-
-#override CFLAGS += -Iinclude -Ivendor/sqlite -Ivendor/swisseph
-
-NCURSES_CFLAGS := $(shell pkg-config --cflags ncursesw 2>/dev/null || echo "-I/usr/include/ncursesw -I/usr/include/ncurses")
-
-override CFLAGS += -Iinclude -Ivendor/sqlite -Ivendor/swisseph $(NCURSES_CFLAGS)
-
-
-LIBS     = -lm -lncursesw -lmenuw -licui18n -licuuc -licudata -lpthread -ldl
-
-APP_NAME = MorceNOX-Astro
-
-# Nome do executável final e do script SQL
-TARGET   = astro
-DB_SQL   = astro.db.sql
 
 # ==============================================================================
 # CONFIGURAÇÕES DO GETTEXT
@@ -60,27 +108,11 @@ DOMAIN     = astro
 PO_DIR     = po
 LOCALES    = pt es en
 POT_FILE   = $(PO_DIR)/$(DOMAIN).pot
-# ==============================================================================
-
-# Caminhos de Instalação do Sistema
-PREFIX   ?= /usr
-BINDIR   := $(PREFIX)/bin
-LOCALEDIR := $(PREFIX)/share/locale
-
-DATADIR ?= $(PREFIX)/share/$(APP_NAME)
-CFLAGS  += -DDATADIR=\"$(DATADIR)\" -DLOCALEDIR=\"$(LOCALEDIR)\"
-
-override CFLAGS += -Iinclude -D_DEFAULT_SOURCE -Wno-format-security \
-                   -DVERSION=\"$(VERSION)\" -DAPPLICATION_NAME=\"$(APP_NAME)\" \
-                   -DDATADIR=\"$(DATADIR)\" -DLOCALEDIR=\"$(LOCALEDIR)\"
 
 # Caminhos do Usuário (Configuração e Banco de Dados no XDG)
-CONFIG_HOME := $(HOME)/.config
-APP_CONFIG_DIR  := $(CONFIG_HOME)/$(APP_NAME)
-DB_FILE         := $(APP_CONFIG_DIR)/astro.db
-
-CFLAGS +=  -DVERSION=\"$(VERSION)\"
-CFLAGS +=  -DAPPLICATION_NAME=\"$(APP_NAME)\"
+CONFIG_HOME    := $(HOME)/.config
+APP_CONFIG_DIR := $(CONFIG_HOME)/$(APP_NAME)
+DB_FILE        := $(APP_CONFIG_DIR)/astro.db
 
 # Encontra automaticamente todos os arquivos .c na pasta src/
 SRCS     = $(wildcard src/*.c)
@@ -89,16 +121,10 @@ OBJS     = $(SRCS:.c=.o)
 PACKAGE_NAME = $(APP_NAME)-v$(VERSION)-linux.tar.gz
 PKG_DIR      = release_dist
 
-.PHONY: all clean init-db reset-db install uninstall setup-dir translate
+.PHONY: all clean distclean init-db reset-db install uninstall setup-dir translate
 
 # Regra principal (padrão - apenas compila o binário localmente)
 all: $(TARGET) translate
-
-# # 1. Regra específica do SQLite (sem warnings)
-# vendor/sqlite/%.o: vendor/sqlite/%.c
-# 	$(CC) -O2 -w -DSQLITE_ENABLE_ICU -Ivendor/sqlite -c $< -o $@
-
-ICU_CFLAGS := $(shell pkg-config --cflags icu-uc icu-i18n 2>/dev/null)
 
 # 1. Regra específica do SQLite (sem warnings e compatível com ICU/GCC recente)
 vendor/sqlite/%.o: vendor/sqlite/%.c
@@ -111,7 +137,6 @@ vendor/swisseph/%.o: vendor/swisseph/%.c
 # 3. Regra normal para os arquivos do seu projeto (com -Wall -Wextra)
 src/%.o: src/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
-
 
 # Regra para linkar o binário final
 $(TARGET): $(OBJS) $(SQLITE_OBJ) $(SWE_OBJS)
@@ -170,7 +195,6 @@ setup-dir:
 # SEÇÃO AUTOMATIZADA: TRADUÇÕES E INSTALAÇÃO (GETTEXT FIXO)
 # ==============================================================================
 
-# Compila os textos (.po) gerando os binários locais com o nome da língua (ex: pt.mo)
 translate: $(POT_FILE)
 	@mkdir -p locale/pt/LC_MESSAGES
 	@mkdir -p locale/en/LC_MESSAGES
@@ -179,7 +203,6 @@ translate: $(POT_FILE)
 	@if [ -f $(PO_DIR)/en.po ]; then msgfmt $(PO_DIR)/en.po -o locale/en/LC_MESSAGES/en.mo; fi
 	@if [ -f $(PO_DIR)/es.po ]; then msgfmt $(PO_DIR)/es.po -o locale/es/LC_MESSAGES/es.mo; fi
 
-# Atualiza ou cria o modelo (.pot) escaneando os códigos dentro de src/
 $(POT_FILE): $(SRCS)
 	@mkdir -p $(PO_DIR)
 	@echo "Atualizando modelo de tradução (POT)..."
@@ -201,15 +224,9 @@ install: all
 
 	@cp -f help_en.txt help_pt.txt help_es.txt topics_en.txt topics_pt.txt topics_es.txt $(DESTDIR)$(DATADIR)/ 2>/dev/null || true
 
-	@if [ -d "ephe" ]; then \
-		cp -r ephe $(DESTDIR)$(DATADIR)/; \
-	fi
-	@if [ -d "database" ]; then \
-		cp -r database $(DESTDIR)$(DATADIR)/; \
-	fi
-	@if [ -d "migrations" ]; then \
-		cp -r migrations $(DESTDIR)$(DATADIR)/; \
-	fi
+	@if [ -d "ephe" ]; then cp -r ephe $(DESTDIR)$(DATADIR)/; fi
+	@if [ -d "database" ]; then cp -r database $(DESTDIR)$(DATADIR)/; fi
+	@if [ -d "migrations" ]; then cp -r migrations $(DESTDIR)$(DATADIR)/; fi
 
 	@echo "Instalando arquivos de tradução fixa do Gettext..."
 	@for lang in pt en es; do \
@@ -219,13 +236,13 @@ install: all
 		fi; \
 	done
 
+ifeq ($(PLATFORM),linux)
 	@install -d $(DESTDIR)$(PREFIX)/share/applications
 	@install -m 644 packaging/morcenox-astro.desktop $(DESTDIR)$(PREFIX)/share/applications/morcenox-astro.desktop
 	@install -d $(DESTDIR)$(PREFIX)/share/icons/hicolor/256x256/apps
 	@install -m 644 packaging/morcenox-astro.png $(DESTDIR)$(PREFIX)/share/icons/hicolor/256x256/apps/morcenox-astro.png
+endif
 
-
-# Regra de desinstalação limpa
 uninstall:
 	@echo "Removendo o executável de $(DESTDIR)$(BINDIR)..."
 	@rm -f $(DESTDIR)$(BINDIR)/$(TARGET)
@@ -235,19 +252,15 @@ uninstall:
 	@rm -f $(DESTDIR)$(LOCALEDIR)/pt/LC_MESSAGES/pt.mo
 	@rm -f $(DESTDIR)$(LOCALEDIR)/en/LC_MESSAGES/en.mo
 	@rm -f $(DESTDIR)$(LOCALEDIR)/es/LC_MESSAGES/es.mo
-
 	@rm -f $(DESTDIR)$(PREFIX)/share/applications/morcenox-astro.desktop
 	@rm -f $(DESTDIR)$(PREFIX)/share/icons/hicolor/256x256/apps/morcenox-astro.png
 
-
-# Regra para limpar os arquivos temporários de compilação locais
 clean:
 	rm -f src/*.o $(TARGET)
 
 distclean: clean
 	rm -f $(SQLITE_OBJ) $(SWE_OBJS)
 
-# Regra para resetar o banco de dados do usuário ativo
 reset-db: clean
 	@if [ -f "$(DB_FILE)" ]; then \
 		echo "Removendo o banco de dados do usuário em $(DB_FILE)..."; \
@@ -294,32 +307,6 @@ package: all translate
 	@echo "======================================================================="
 	@echo " Package created: $(PKG_DIR)/$(PACKAGE_NAME)"
 	@echo "======================================================================="
-
-
-# RPM_TMP_DIR  := build_rpm_tmp
-# SPEC_FILE    := packaging/$(APP_NAME).spec
-
-# .PHONY: rpm
-
-# rpm:
-# 	@echo "======================================================================="
-# 	@echo " Gerando pacote RPM isolado para $(APP_NAME) v$(VERSION)..."
-# 	@echo "======================================================================="
-# 	@rm -rf $(RPM_TMP_DIR)
-# 	@mkdir -p $(RPM_TMP_DIR)/{BUILD,RPMS,SOURCES,SPECS,SRPMS} $(PKG_DIR)
-# 	@tar --transform 's,^\.,$(APP_NAME)-$(VERSION),' \
-# 	     -czf $(RPM_TMP_DIR)/SOURCES/$(APP_NAME)-$(VERSION).tar.gz \
-# 	     --exclude=.git --exclude=$(PKG_DIR) --exclude=$(RPM_TMP_DIR) \
-# 	     --exclude='*.o' --exclude=$(TARGET) .
-# 	@rpmbuild --define "_topdir $(abspath $(RPM_TMP_DIR))" \
-# 	          --define "_version $(VERSION)" \
-# 	          -ba $(SPEC_FILE)
-# 	@cp -f $(RPM_TMP_DIR)/RPMS/x86_64/$(APP_NAME)-$(VERSION)-*.rpm $(PKG_DIR)/
-# 	@rm -rf $(RPM_TMP_DIR)
-# 	@echo "======================================================================="
-# 	@echo " RPM gerado com sucesso em: $(PKG_DIR)/"
-# 	@ls -lh $(PKG_DIR)/$(APP_NAME)-$(VERSION)-*.rpm
-# 	@echo "======================================================================="
 
 RPM_TMP_DIR   := build_rpm_tmp
 SPEC_FEDORA   := packaging/$(APP_NAME).spec
@@ -493,28 +480,6 @@ package-arm64:
 	@ls -lh $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-linux-aarch64.tar.gz
 
 # ==============================================================================
-# 2. PACOTE .RPM (AARCH64) VIA PODMAN + QEMU
-# ==============================================================================
-# rpm-arm64:
-# 	@echo "======================================================================="
-# 	@echo " Gerando pacote RPM (aarch64) para $(APP_NAME) v$(VERSION)..."
-# 	@echo "======================================================================="
-# 	@rm -rf $(RPM_TMP_DIR)
-# 	@mkdir -p $(RPM_TMP_DIR)/{BUILD,RPMS,SOURCES,SPECS,SRPMS} $(PKG_DIR)
-# 	@tar --transform 's,^\.,$(APP_NAME)-$(VERSION),' \
-# 	     -czf $(RPM_TMP_DIR)/SOURCES/$(APP_NAME)-$(VERSION).tar.gz \
-# 	     --exclude=.git --exclude=$(PKG_DIR) --exclude=$(RPM_TMP_DIR) \
-# 	     --exclude=$(DEB_TMP_DIR) --exclude=$(ARCH_TMP_DIR) \
-# 	     --exclude='*.o' --exclude='vendor/*/*.o' --exclude=$(TARGET) .
-# 	@cp -f $(SPEC_FILE) $(RPM_TMP_DIR)/SPECS/
-# 	@podman run --rm --platform linux/arm64 -v $(abspath $(RPM_TMP_DIR)):/rpmbuild:Z registry.fedoraproject.org/fedora:latest bash -c "\
-# 		dnf install -y -q rpm-build gcc make gettext ncurses-devel libicu-devel && \
-# 		rpmbuild --define '_topdir /rpmbuild' --define '_version $(VERSION)' -ba /rpmbuild/SPECS/$(APP_NAME).spec"
-# 	@cp -f $(RPM_TMP_DIR)/RPMS/aarch64/$(APP_NAME)-$(VERSION)-*.aarch64.rpm $(PKG_DIR)/
-# 	@rm -rf $(RPM_TMP_DIR)
-# 	@ls -lh $(PKG_DIR)/$(APP_NAME)-$(VERSION)-*.aarch64.rpm
-
-# ==============================================================================
 # 3. PACOTE .DEB (ARM64) VIA PODMAN + QEMU
 # ==============================================================================
 deb-arm64:
@@ -575,4 +540,69 @@ release-arm64: package-arm64 rpm-arm64 rpm-opensuse-arm64 deb-arm64 arch-arm64
 	@echo "======================================================================="
 	@echo " PACOTES ARM64 (AARCH64) DA VERSAO $(VERSION) PRONTOS EM $(PKG_DIR)/:"
 	@ls -lh $(PKG_DIR)/*aarch64* $(PKG_DIR)/*arm64*
+	@echo "======================================================================="
+
+.PHONY: package-macos package-win
+
+# ==============================================================================
+# PACOTE PORTÁTIL MACOS (.TAR.GZ) - EXECUTADO NATIVAMENTE NO MACOS / GITHUB ACTIONS
+# ==============================================================================
+package-macos: all translate
+	@echo "======================================================================="
+	@echo " Gerando pacote portátil macOS ($(UNAME_M)) para $(APP_NAME) v$(VERSION)..."
+	@echo "======================================================================="
+	@rm -rf $(PKG_DIR)/mac_tmp
+	@mkdir -p $(PKG_DIR)/mac_tmp/bin $(PKG_DIR)/mac_tmp/locale $(PKG_DIR)/mac_tmp/assets/export
+
+	@cp $(TARGET) $(PKG_DIR)/mac_tmp/bin/
+	@cp -r locale/* $(PKG_DIR)/mac_tmp/locale/ 2>/dev/null || true
+
+	@if [ -f ".env" ]; then cp .env $(PKG_DIR)/mac_tmp/assets/ ; fi
+	@if [ -f "$(DB_SQL)" ]; then cp $(DB_SQL) $(PKG_DIR)/mac_tmp/assets/ ; fi
+	@cp help_en.txt help_pt.txt help_es.txt $(PKG_DIR)/mac_tmp/assets/ 2>/dev/null || true
+	@cp topics_en.txt topics_pt.txt topics_es.txt $(PKG_DIR)/mac_tmp/assets/ 2>/dev/null || true
+	@if [ -d "ephe" ]; then cp -r ephe $(PKG_DIR)/mac_tmp/assets/ ; fi
+	@if [ -d "database" ]; then cp -r database $(PKG_DIR)/mac_tmp/assets/ ; fi
+	@if [ -d "migrations" ]; then cp -r migrations $(PKG_DIR)/mac_tmp/assets/ ; fi
+
+	@if [ -f "astro.sh" ]; then \
+		cp astro.sh $(PKG_DIR)/mac_tmp/; \
+		chmod +x $(PKG_DIR)/mac_tmp/astro.sh; \
+	fi
+
+	@tar -czf $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-macos-$(UNAME_M).tar.gz -C $(PKG_DIR)/mac_tmp .
+	@rm -rf $(PKG_DIR)/mac_tmp
+	@echo "======================================================================="
+	@echo " Pacote macOS gerado com sucesso em: $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-macos-$(UNAME_M).tar.gz"
+	@ls -lh $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-macos-$(UNAME_M).tar.gz
+	@echo "======================================================================="
+
+# ==============================================================================
+# PACOTE PORTÁTIL WINDOWS (.ZIP) - EXECUTADO NO MSYS2 (UCRT64) / GITHUB ACTIONS
+# ==============================================================================
+package-win: all translate
+	@echo "======================================================================="
+	@echo " Gerando pacote portátil Windows (x86_64) para $(APP_NAME) v$(VERSION)..."
+	@echo "======================================================================="
+	@rm -rf $(PKG_DIR)/win_tmp
+	@mkdir -p $(PKG_DIR)/win_tmp/locale $(PKG_DIR)/win_tmp/export
+
+	@cp $(TARGET) $(PKG_DIR)/win_tmp/
+	@# Copia automaticamente todas as DLLs necessárias do runtime UCRT64 para a mesma pasta do .exe
+	@ldd $(TARGET) | grep -i '/ucrt64/bin/' | awk '{print $$3}' | xargs -r -I{} cp -f "{}" $(PKG_DIR)/win_tmp/
+
+	@cp -r locale/* $(PKG_DIR)/win_tmp/locale/ 2>/dev/null || true
+	@if [ -f ".env" ]; then cp .env $(PKG_DIR)/win_tmp/ ; fi
+	@if [ -f "$(DB_SQL)" ]; then cp $(DB_SQL) $(PKG_DIR)/win_tmp/ ; fi
+	@cp help_en.txt help_pt.txt help_es.txt $(PKG_DIR)/win_tmp/ 2>/dev/null || true
+	@cp topics_en.txt topics_pt.txt topics_es.txt $(PKG_DIR)/win_tmp/ 2>/dev/null || true
+	@if [ -d "ephe" ]; then cp -r ephe $(PKG_DIR)/win_tmp/ ; fi
+	@if [ -d "database" ]; then cp -r database $(PKG_DIR)/win_tmp/ ; fi
+	@if [ -d "migrations" ]; then cp -r migrations $(PKG_DIR)/win_tmp/ ; fi
+
+	@cd $(PKG_DIR)/win_tmp && zip -rq ../$(APP_NAME)-v$(VERSION)-windows-x86_64.zip .
+	@rm -rf $(PKG_DIR)/win_tmp
+	@echo "======================================================================="
+	@echo " Pacote Windows gerado com sucesso em: $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-windows-x86_64.zip"
+	@ls -lh $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-windows-x86_64.zip
 	@echo "======================================================================="

@@ -22,7 +22,19 @@
 #include <ncurses.h>
 #include <sys/ioctl.h>
 #include <stdlib.h>
+
+#ifdef _WIN32
+#include <windows.h>
+#include <io.h>
+#define access _access
+#ifndef F_OK
+#define F_OK 0
+#endif
+#else
 #include <unistd.h>
+#include <limits.h>
+#endif
+
 #include <locale.h>
 #include <string.h>
 #include <wchar.h>
@@ -30,9 +42,19 @@
 #include <sqlite3.h>
 #include <menu.h>
 #include <ctype.h>
+
+#ifdef _WIN32
+#include <direct.h>
+#define MAKE_DIR(path) _mkdir(path)
+#define IS_PATH_SEP(c) ((c) == '/' || (c) == '\\')
+#else
 #include <sys/stat.h>
+#include <sys/types.h>
+#define MAKE_DIR(path) mkdir((path), 0755)
+#define IS_PATH_SEP(c) ((c) == '/')
+#endif
+
 #include <libintl.h>
-#include <limits.h>
 #include "draw-chart.h"
 #include "fuso-horario.h"
 #include "db-utils.h"
@@ -45,7 +67,6 @@
 #include <errno.h>
 #include <stdio.h>     // fopen, fread, fwrite, fclose, fseek, ftell, snprintf
 #include <stdbool.h>   // bool, true, false
-#include <sys/types.h> // Tipos de sistema para stat/mkdir
 
 
 #ifndef VERSION
@@ -364,6 +385,29 @@ static bool copy_file_overwrite(const char *src_path, const char *dst_path) {
 }
 
 
+// // Cria diretórios recursivamente (equivalente a mkdir -p)
+// static void mkdir_p(const char *dir) {
+//     char tmp[512];
+//     char *p = NULL;
+//     size_t len;
+
+//     snprintf(tmp, sizeof(tmp), "%s", dir);
+//     len = strlen(tmp);
+//     if (len > 0 && tmp[len - 1] == '/') {
+//         tmp[len - 1] = '\0';
+//     }
+//     for (p = tmp + 1; *p; p++) {
+//         if (*p == '/') {
+//             *p = '\0';
+//             mkdir(tmp, 0755);
+//             *p = '/';
+//         }
+//     }
+//     mkdir(tmp, 0755);
+// }
+
+
+
 // Cria diretórios recursivamente (equivalente a mkdir -p)
 static void mkdir_p(const char *dir) {
     char tmp[512];
@@ -372,18 +416,29 @@ static void mkdir_p(const char *dir) {
 
     snprintf(tmp, sizeof(tmp), "%s", dir);
     len = strlen(tmp);
-    if (len > 0 && tmp[len - 1] == '/') {
+    if (len > 0 && IS_PATH_SEP(tmp[len - 1])) {
         tmp[len - 1] = '\0';
     }
-    for (p = tmp + 1; *p; p++) {
-        if (*p == '/') {
+
+    p = tmp + 1;
+#ifdef _WIN32
+    // Pula a letra da unidade no Windows (ex.: "C:\Users\...") para não tentar criar "C:"
+    if (len >= 3 && isalpha((unsigned char)tmp[0]) && tmp[1] == ':' && IS_PATH_SEP(tmp[2])) {
+        p = tmp + 3;
+    }
+#endif
+
+    for (; *p; p++) {
+        if (IS_PATH_SEP(*p)) {
+            char orig = *p;
             *p = '\0';
-            mkdir(tmp, 0755);
-            *p = '/';
+            MAKE_DIR(tmp);
+            *p = orig;
         }
     }
-    mkdir(tmp, 0755);
+    MAKE_DIR(tmp);
 }
+
 
 // Copia um arquivo binário ou texto se o destino ainda não existir
 static bool copy_file_if_missing(const char *src_path, const char *dst_path) {
@@ -413,8 +468,34 @@ static bool copy_file_if_missing(const char *src_path, const char *dst_path) {
 
 
 // Cria ou atualiza um link simbólico apontando para o arquivo mestre (DATADIR ou local)
+// static void update_symlink_asset(const char *src_path, const char *dst_path) {
+//     char abs_src[1024];
+//     // Converte src_path para caminho absoluto (essencial se estiver rodando ./astro na pasta local)
+//     if (realpath(src_path, abs_src) == NULL) {
+//         return;
+//     }
+
+//     // Remove arquivo físico antigo ou link quebrado caso exista no destino
+//     unlink(dst_path);
+
+//     // Cria o novo link simbólico atualizado
+//     if (symlink(abs_src, dst_path) != 0) {
+//         // Fallback: se o sistema de arquivos não suportar symlinks, copia o arquivo
+//         copy_file_overwrite(abs_src, dst_path);
+//     }
+// }
+
+// Cria ou atualiza um link simbólico (POSIX) ou copia o arquivo atualizado (Windows)
 static void update_symlink_asset(const char *src_path, const char *dst_path) {
-    char abs_src[1024];
+#ifdef _WIN32
+    char abs_src[MAX_PATH];
+    if (_fullpath(abs_src, src_path, sizeof(abs_src)) == NULL) {
+        return;
+    }
+    _unlink(dst_path);
+    copy_file_overwrite(abs_src, dst_path);
+#else
+    char abs_src[PATH_MAX];
     // Converte src_path para caminho absoluto (essencial se estiver rodando ./astro na pasta local)
     if (realpath(src_path, abs_src) == NULL) {
         return;
@@ -428,7 +509,9 @@ static void update_symlink_asset(const char *src_path, const char *dst_path) {
         // Fallback: se o sistema de arquivos não suportar symlinks, copia o arquivo
         copy_file_overwrite(abs_src, dst_path);
     }
+#endif
 }
+
 
 static int get_db_user_version(sqlite3 *db) {
     sqlite3_stmt *stmt = NULL;
@@ -444,9 +527,38 @@ static int get_db_user_version(sqlite3 *db) {
 
 
 // Localiza um arquivo base procurando primeiro em DATADIR (/usr/share) e depois localmente
+// static const char *resolve_asset_path(const char *rel_path, char *out_buf, size_t buf_size) {
+//     snprintf(out_buf, buf_size, "%s/%s", DATADIR, rel_path);
+//     if (access(out_buf, F_OK) == 0) return out_buf;
+
+//     snprintf(out_buf, buf_size, "%s", rel_path);
+//     if (access(out_buf, F_OK) == 0) return out_buf;
+
+//     snprintf(out_buf, buf_size, "assets/%s", rel_path);
+//     if (access(out_buf, F_OK) == 0) return out_buf;
+
+//     return NULL;
+// }
+
+// Localiza um arquivo base procurando em DATADIR, na pasta do executável (Windows) e localmente
 static const char *resolve_asset_path(const char *rel_path, char *out_buf, size_t buf_size) {
     snprintf(out_buf, buf_size, "%s/%s", DATADIR, rel_path);
     if (access(out_buf, F_OK) == 0) return out_buf;
+
+#ifdef _WIN32
+    // Procura relativo ao diretório onde astro.exe está instalado
+    char exe_path[MAX_PATH];
+    DWORD len = GetModuleFileNameA(NULL, exe_path, sizeof(exe_path));
+    if (len > 0 && len < sizeof(exe_path)) {
+        char *last_sep = strrchr(exe_path, '\\');
+        if (!last_sep) last_sep = strrchr(exe_path, '/');
+        if (last_sep) {
+            *last_sep = '\0';
+            snprintf(out_buf, buf_size, "%s/%s", exe_path, rel_path);
+            if (access(out_buf, F_OK) == 0) return out_buf;
+        }
+    }
+#endif
 
     snprintf(out_buf, buf_size, "%s", rel_path);
     if (access(out_buf, F_OK) == 0) return out_buf;
@@ -454,8 +566,11 @@ static const char *resolve_asset_path(const char *rel_path, char *out_buf, size_
     snprintf(out_buf, buf_size, "assets/%s", rel_path);
     if (access(out_buf, F_OK) == 0) return out_buf;
 
+    out_buf[0] = '\0';
     return NULL;
 }
+
+
 
 // Cria e estrutura o banco SQLite executando o arquivo .sql via API C
 static void ensure_database_initialized(const char *db_path) {
@@ -552,21 +667,40 @@ void ensure_user_environment(const char *config_dir) {
     snprintf(sub_dir, sizeof(sub_dir), "%s/out_v1", config_dir);
     mkdir_p(sub_dir);
 
+    // const char *zd_files[] = {"timezone21.bin", "country21.bin"};
+    // for (int i = 0; i < 2; i++) {
+    //     char rel[256];
+    //     // Tenta primeiro database/out_v1/... e depois database/...
+    //     snprintf(rel, sizeof(rel), "database/out_v1/%s", zd_files[i]);
+    //     if (!resolve_asset_path(rel, src_path, sizeof(src_path))) {
+    //         snprintf(rel, sizeof(rel), "database/%s", zd_files[i]);
+    //         resolve_asset_path(rel, src_path, sizeof(src_path));
+    //     }
+
+    //     if (src_path[0] != '\0') {
+    //         snprintf(dst_path, sizeof(dst_path), "%s/out_v1/%s", config_dir, zd_files[i]);
+    //         copy_file_if_missing(src_path, dst_path);
+    //     }
+    // }
+
     const char *zd_files[] = {"timezone21.bin", "country21.bin"};
     for (int i = 0; i < 2; i++) {
         char rel[256];
-        // Tenta primeiro database/out_v1/... e depois database/...
+        const char *found = NULL;
+
         snprintf(rel, sizeof(rel), "database/out_v1/%s", zd_files[i]);
-        if (!resolve_asset_path(rel, src_path, sizeof(src_path))) {
+        found = resolve_asset_path(rel, src_path, sizeof(src_path));
+        if (!found) {
             snprintf(rel, sizeof(rel), "database/%s", zd_files[i]);
-            resolve_asset_path(rel, src_path, sizeof(src_path));
+            found = resolve_asset_path(rel, src_path, sizeof(src_path));
         }
 
-        if (src_path[0] != '\0') {
+        if (found) {
             snprintf(dst_path, sizeof(dst_path), "%s/out_v1/%s", config_dir, zd_files[i]);
-            copy_file_if_missing(src_path, dst_path);
+            copy_file_if_missing(found, dst_path);
         }
     }
+
 
 }
 
@@ -4549,9 +4683,45 @@ void set_options() {
 //     REINDEX_DB = (reindex_var[0] == '1');    
 // }
 
+// void load_env_configuration() {
+//     const char *home_dir = getenv("HOME");
+//     if (!home_dir) home_dir = ".";
+
+//     snprintf(CONFIG_PATH, 256, "%s/%s/%s", home_dir, ".config", APPLICATION_NAME);
+
+//     // 1. Cria ~/.config/MorceNOX-Astro, export/, out_v1/, ephe/ e copia .env e helps de DATADIR
+//     ensure_user_environment(CONFIG_PATH);
+
+//     char env_path[512];
+//     snprintf(env_path, sizeof(env_path), "%s/%s", CONFIG_PATH, ".env");
+
+//     load_env_file(env_path);
+
+//     DB_PATH = getenv("DB_PATH");
+//     ZD_DATABASE_TIMEZONE_PATH = getenv("ZD_DATABASE_TIMEZONE_PATH");
+//     ZD_DATABASE_COUNTRY_PATH = getenv("ZD_DATABASE_COUNTRY_PATH");
+
+//     // 2. Cria e estrutura o astro.db a partir de DATADIR/astro.db.sql se ainda não existir
+//     if (DB_PATH && DB_PATH[0] != '\0') {
+//         ensure_database_initialized(DB_PATH);
+//         run_database_migrations(DB_PATH);
+//     }
+    
+//     const char *reindex_var = getenv("REINDEX_DB");
+//     REINDEX_DB = (reindex_var != NULL && reindex_var[0] == '1');
+// }
+
+// Esta função é chamada no início de main(), logo após setlocale
 void load_env_configuration() {
     const char *home_dir = getenv("HOME");
-    if (!home_dir) home_dir = ".";
+#ifdef _WIN32
+    if (!home_dir || home_dir[0] == '\0') {
+        home_dir = getenv("USERPROFILE");
+    }
+#endif
+    if (!home_dir || home_dir[0] == '\0') {
+        home_dir = ".";
+    }
 
     snprintf(CONFIG_PATH, 256, "%s/%s/%s", home_dir, ".config", APPLICATION_NAME);
 
@@ -4579,8 +4749,13 @@ void load_env_configuration() {
 
 
 
-
 int main() {
+
+#ifdef _WIN32
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+#endif
+
     setlocale(LC_ALL, "");
 
     load_env_configuration();
