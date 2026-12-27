@@ -16,7 +16,7 @@
 # along with this program.  If not, see <https://gnu.org>.
 #
 #
-VERSION = 1.65.8
+VERSION = 1.65.9
 
 APP_NAME = MorceNOX-Astro
 DB_SQL   = astro.db.sql
@@ -59,9 +59,20 @@ ifeq ($(UNAME_S),Darwin)
 else ifneq (,$(findstring MINGW,$(UNAME_S))$(findstring MSYS,$(UNAME_S)))
     PLATFORM := windows
     TARGET   := astro.exe
-    STRICT_MATH_FLAGS = -O0 -frounding-math -fexcess-precision=standard -ffloat-store -fno-associative-math -fno-fast-math -DWIN32_LEAN_AND_MEAN
+    WIN_RES_OBJ := build_win_res.o
 
-    NCURSES_CFLAGS := $(shell pkg-config --cflags ncursesw 2>/dev/null || echo "-I/ucrt64/include/ncursesw")
+    # Detecta se está no ambiente CLANGARM64 (arm64) ou UCRT64 (x86_64)
+    ifeq ($(MSYSTEM),CLANGARM64)
+        WIN_ARCH   := arm64
+        WIN_PREFIX := /clangarm64
+        STRICT_MATH_FLAGS = -O0 -frounding-math -fno-associative-math -fno-fast-math -DWIN32_LEAN_AND_MEAN
+    else
+        WIN_ARCH   := x86_64
+        WIN_PREFIX := /ucrt64
+        STRICT_MATH_FLAGS = -O0 -frounding-math -fexcess-precision=standard -ffloat-store -fno-associative-math -fno-fast-math -DWIN32_LEAN_AND_MEAN
+    endif
+
+    NCURSES_CFLAGS := $(shell pkg-config --cflags ncursesw 2>/dev/null || echo "-I$(WIN_PREFIX)/include/ncursesw")
     NCURSES_LIBS   := $(shell pkg-config --libs ncursesw menuw 2>/dev/null || echo "-lncursesw -lmenuw")
     ICU_CFLAGS     := $(shell pkg-config --cflags icu-uc icu-i18n 2>/dev/null)
     ICU_LIBS       := $(shell pkg-config --libs icu-uc icu-i18n 2>/dev/null || echo "-licuin -licuuc -licudt")
@@ -69,8 +80,6 @@ else ifneq (,$(findstring MINGW,$(UNAME_S))$(findstring MSYS,$(UNAME_S)))
     INTL_LIBS      := -lintl
 
     LIBS := -lm $(NCURSES_LIBS) $(ICU_LIBS) $(INTL_LIBS) -lpthread
-	WIN_RES_OBJ := build_win_res.o
-
 
 else
     PLATFORM := linux
@@ -151,11 +160,10 @@ build_win_res.o: packaging/astro.rc packaging/morcenox-astro.png
 	@if command -v magick >/dev/null 2>&1; then \
 		magick packaging/morcenox-astro.png -define icon:auto-resize=256,64,48,32,16 packaging/morcenox-astro.ico && \
 		windres packaging/astro.rc -o $@; \
-	elif [ -x /ucrt64/bin/magick.exe ]; then \
-		/ucrt64/bin/magick.exe packaging/morcenox-astro.png -define icon:auto-resize=256,64,48,32,16 packaging/morcenox-astro.ico && \
+	elif [ -x $(WIN_PREFIX)/bin/magick.exe ]; then \
+		$(WIN_PREFIX)/bin/magick.exe packaging/morcenox-astro.png -define icon:auto-resize=256,64,48,32,16 packaging/morcenox-astro.ico && \
 		windres packaging/astro.rc -o $@; \
 	else \
-		echo "Aviso: magick nao encontrado, compilando sem icone embutido."; \
 		echo "" | windres -o $@; \
 	fi
 
@@ -627,14 +635,14 @@ package-macos: all translate
 # ==============================================================================
 package-win: all translate
 	@echo "======================================================================="
-	@echo " Gerando pacote portátil Windows (x86_64) para $(APP_NAME) v$(VERSION)..."
+	@echo " Gerando pacote portátil Windows ($(WIN_ARCH)) para $(APP_NAME) v$(VERSION)..."
 	@echo "======================================================================="
 	@rm -rf $(PKG_DIR)/win_tmp
 	@mkdir -p $(PKG_DIR)/win_tmp/locale $(PKG_DIR)/win_tmp/export
 
 	@cp $(TARGET) $(PKG_DIR)/win_tmp/
-	@# Copia automaticamente todas as DLLs necessárias do runtime UCRT64 para a mesma pasta do .exe
-	@ldd $(TARGET) | grep -i 'ucrt64/bin/' | awk '{print $$3}' | xargs -r -I{} cp -f "{}" $(PKG_DIR)/win_tmp/
+	@ldd $(TARGET) | grep -i '$(WIN_PREFIX)/bin/' | awk '{print $$3}' | xargs -r -I{} cp -f "{}" $(PKG_DIR)/win_tmp/
+
 	@cp -r locale/* $(PKG_DIR)/win_tmp/locale/ 2>/dev/null || true
 	@if [ -f ".env" ]; then cp .env $(PKG_DIR)/win_tmp/ ; fi
 	@if [ -f "$(DB_SQL)" ]; then cp $(DB_SQL) $(PKG_DIR)/win_tmp/ ; fi
@@ -644,9 +652,9 @@ package-win: all translate
 	@if [ -d "database" ]; then cp -r database $(PKG_DIR)/win_tmp/ ; fi
 	@if [ -d "migrations" ]; then cp -r migrations $(PKG_DIR)/win_tmp/ ; fi
 
-	@cd $(PKG_DIR)/win_tmp && zip -rq ../$(APP_NAME)-v$(VERSION)-windows-x86_64.zip .
+	@cd $(PKG_DIR)/win_tmp && zip -rq ../$(APP_NAME)-v$(VERSION)-windows-$(WIN_ARCH).zip .
 	@rm -rf $(PKG_DIR)/win_tmp
 	@echo "======================================================================="
-	@echo " Pacote Windows gerado com sucesso em: $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-windows-x86_64.zip"
-	@ls -lh $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-windows-x86_64.zip
+	@echo " Pacote Windows gerado com sucesso em: $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-windows-$(WIN_ARCH).zip"
+	@ls -lh $(PKG_DIR)/$(APP_NAME)-v$(VERSION)-windows-$(WIN_ARCH).zip
 	@echo "======================================================================="

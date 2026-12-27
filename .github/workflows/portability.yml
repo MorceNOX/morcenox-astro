@@ -67,9 +67,19 @@ jobs:
           files: release_dist/*.tar.gz
 
   build-windows:
-    name: Build Windows (MSYS2 UCRT64)
+    name: Build Windows (${{ matrix.arch_name }})
     needs: prepare-release
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch_name: x86_64
+            msystem: UCRT64
+            pkg_prefix: mingw-w64-ucrt-x86_64
+          - arch_name: arm64
+            msystem: CLANGARM64
+            pkg_prefix: mingw-w64-clang-aarch64
     defaults:
       run:
         shell: msys2 {0}
@@ -77,19 +87,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup MSYS2 UCRT64 environment
+      - name: Setup MSYS2 (${{ matrix.msystem }}) environment
         uses: msys2/setup-msys2@v2
         with:
-          msystem: UCRT64
+          msystem: ${{ matrix.msystem }}
           update: true
           install: >-
             make
-            mingw-w64-ucrt-x86_64-gcc
-            mingw-w64-ucrt-x86_64-ncurses
-            mingw-w64-ucrt-x86_64-icu
-            mingw-w64-ucrt-x86_64-gettext
-            mingw-w64-ucrt-x86_64-pkgconf
-            mingw-w64-ucrt-x86_64-imagemagick
+            ${{ matrix.pkg_prefix }}-gcc
+            ${{ matrix.pkg_prefix }}-ncurses
+            ${{ matrix.pkg_prefix }}-icu
+            ${{ matrix.pkg_prefix }}-gettext
+            ${{ matrix.pkg_prefix }}-pkgconf
+            ${{ matrix.pkg_prefix }}-imagemagick
             zip
 
       - name: Compile and Package for Windows
