@@ -30,7 +30,7 @@ Features a rich ASCII-art interface, real-motion celestial animation, and offlin
 
 <hr>
 
-![01-chart-pres-en](https://github.com/user-attachments/assets/fcbac2b7-0b7c-4779-accd-0f630276a932)
+![01-chart-pres-en](https://github.com/user-attachments/assets/c5766794-c726-4281-8035-91985ed37eba)
 
 <hr>
 
@@ -88,33 +88,47 @@ sudo dnf copr enable morcenox/morcenox-astro
 sudo dnf install MorceNOX-Astro
 ```
 
-#### openSUSE (Tumbleweed, Slowroll, Leap 16) — Via openSUSE Build Service (Automatic Updates)
+#### openSUSE (Tumbleweed, Slowroll, Factory ARM, Leap 16.1, Leap 16.0, Leap 15.6) — Via openSUSE Build Service (Automatic Updates)
 For **openSUSE** users, we recommend adding our official **openSUSE Build Service (OBS) repository** (`x86_64` and `aarch64`) to receive automatic updates via `zypper`:
 
 * **openSUSE Tumbleweed:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/openSUSE_Tumbleweed/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/openSUSE_Tumbleweed/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
 
 * **openSUSE Slowroll:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/openSUSE_Slowroll/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/openSUSE_Slowroll/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Factory ARM:**
+  ```bash
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/openSUSE_Factory_ARM/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
 
 * **openSUSE Leap 16.0:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/16.0/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/16.0/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
 
 * **openSUSE Leap 16.1:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/16.1/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/16.1/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Leap 15.6:**
+  ```bash
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/15.6/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
@@ -331,18 +345,18 @@ Here are some screenshots of the application. You can have an idea of what you e
 ### Main Menu
 <hr>
 
-![00-main-menu-en](https://github.com/user-attachments/assets/5aec2f79-b6a9-4e13-8196-1aba264a4ebd)
+![00-main-menu-en](https://github.com/user-attachments/assets/50dd6336-de90-40d4-b5fc-3c05a55a4859)
 
 <hr>
 
 ### The Chart Wheel
 <hr>
 
-![01a-chart-wheel-en](https://github.com/user-attachments/assets/334f4e39-1ca7-466d-9b05-d5f2ebe47aa0)
+![01a-chart-wheel-en](https://github.com/user-attachments/assets/e98995f4-041a-4c95-b287-8bb965caaba7)
 
-![01a-chart-zoom-en](https://github.com/user-attachments/assets/7f962aee-b2fa-4873-af42-61c27763370c)
+![01a-chart-zoom-en](https://github.com/user-attachments/assets/7a382d20-4119-4a31-aac9-591874ef32a3)
 
-![01a-chart-zoom-house-div-en](https://github.com/user-attachments/assets/a0b72c5a-3480-4979-bda4-145524b191ae)
+![01a-chart-zoom-house-div-en](https://github.com/user-attachments/assets/45262766-7535-424a-b85c-758e3b5033e0)
 
 <hr>
 
@@ -392,10 +406,17 @@ Here are some screenshots of the application. You can have an idea of what you e
 
 <hr>
 
+### Prenatal Syzygy Chart
+<hr>
+
+![08-syzygy-chart-en](https://github.com/user-attachments/assets/9832414e-402f-4394-9005-8db4ad7d270e)
+
+<hr>
+
 ### Solar Return Chart
 <hr>
 
-![03a-solar-return-chart-en](https://github.com/user-attachments/assets/d1051e50-2b61-4e19-8c09-7d91534536e6)
+![03a-solar-return-chart-en](https://github.com/user-attachments/assets/b3a10815-631e-49ed-b4c1-139cdcc6ac65)
 
 <hr>
 

@@ -30,7 +30,7 @@ Cuenta con una interfaz gráfica elaborada en formato ASCII-art, animaciones cel
 
 <hr>
 
-![01-chart-pres-es](https://github.com/user-attachments/assets/03a82fe6-da3e-4f13-b913-4e9f24c4e68d)
+![01-chart-pres-es](https://github.com/user-attachments/assets/54168393-2b5c-4793-a6e1-3107aaa146c4)
 
 <hr>
 
@@ -88,33 +88,48 @@ sudo dnf copr enable morcenox/morcenox-astro
 sudo dnf install MorceNOX-Astro
 ```
 
-#### openSUSE (Tumbleweed, Slowroll, Leap 16) — Via openSUSE Build Service (Automatic Updates)
-Para usuarios de **openSUSE**, recomendamos añadir nuestro repositorio oficial en **openSUSE Build Service (OBS)** (`x86_64` y `aarch64`) para recibir actualizaciones automáticas mediante `zypper`:
+#### openSUSE (Tumbleweed, Slowroll, Factory ARM, Leap 16.1, Leap 16.0, Leap 15.6) — A través de openSUSE Build Service (Actualizaciones Automáticas)
+
+Para usuarios de openSUSE, recomendamos añadir nuestro repositorio oficial en openSUSE Build Service (OBS) (`x86_64` y `aarch64`) para recibir actualizaciones automáticas mediante `zypper`:
 
 * **openSUSE Tumbleweed:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/openSUSE_Tumbleweed/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/openSUSE_Tumbleweed/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
 
 * **openSUSE Slowroll:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/openSUSE_Slowroll/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/openSUSE_Slowroll/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Factory ARM:**
+  ```bash
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/openSUSE_Factory_ARM/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
 
 * **openSUSE Leap 16.0:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/16.0/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/16.0/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
 
 * **openSUSE Leap 16.1:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/16.1/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/16.1/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Leap 15.6:**
+  ```bash
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/15.6/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
@@ -336,18 +351,18 @@ Aquí hay algunas capturas de pantalla de la aplicación. Así podrá hacerse un
 ### Menú Principal
 <hr>
 
-![00-menú-principal-es](https://github.com/user-attachments/assets/5aec2f79-b6a9-4e13-8196-1aba264a4ebd)
+![00-main-menu-es](https://github.com/user-attachments/assets/82e67de0-4cfe-4f74-9a2d-e9def2b7f34a)
 
 <hr>
 
 ### La Rueda Astrológica
 <hr>
 
-![Rueda astrológica 01a](https://github.com/user-attachments/assets/334f4e39-1ca7-466d-9b05-d5f2ebe47aa0)
+![Rueda astrológica 01a](https://github.com/user-attachments/assets/a753a1a0-d826-4388-8d79-fded5e9da53d)
 
-![01a-carta-zoomado](https://github.com/user-attachments/assets/7f962aee-b2fa-4873-af42-61c27763370c)
+![01a-carta-zoomado](https://github.com/user-attachments/assets/89207c05-28d6-4252-9778-6a7b14a0aba8)
 
-![01a-carta-zoom-casa-div-en](https://github.com/user-attachments/assets/a0b72c5a-3480-4979-bda4-145524b191ae)
+![01a-carta-zoom-casa-div-en](https://github.com/user-attachments/assets/4bed74c7-2db0-4430-a3ad-a0fd25ad7c28)
 
 <hr>
 
@@ -397,10 +412,17 @@ Aquí hay algunas capturas de pantalla de la aplicación. Así podrá hacerse un
 
 <hr>
 
+### Carta de la Sizigia prenatal
+<hr>
+
+![08-syzygy-chart-es](https://github.com/user-attachments/assets/e46a46e1-144b-4274-bacb-25d8ab5d05cb)
+
+<hr>
+
 ### Carta del Retorno Solar
 <hr>
 
-![03a-carta-de-retorno-del-sole-en](https://github.com/user-attachments/assets/d1051e50-2b61-4e19-8c09-7d91534536e6)
+![07-solar-return-chart-es](https://github.com/user-attachments/assets/a4f984ba-f7ce-4acb-b2b6-ca80cc6c5333)
 
 <hr>
 

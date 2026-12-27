@@ -30,7 +30,7 @@ Possui uma interface rica em arte ASCII, animação celestial em tempo real e ca
 
 <hr>
 
-![01-chart-pres-pt](https://github.com/user-attachments/assets/d0e6417e-c292-46b3-bd33-9da4b438bd9b)
+![01-chart-pres-pt](https://github.com/user-attachments/assets/4c1f68b8-b810-46f7-a3ef-5b8923bd27b9)
 
 <hr>
 
@@ -88,33 +88,48 @@ sudo dnf copr enable morcenox/morcenox-astro
 sudo dnf install MorceNOX-Astro
 ```
 
-#### openSUSE (Tumbleweed, Slowroll, Leap 16) — Via openSUSE Build Service (Automatic Updates)
-Para usuários de **openSUSE**, recomendamos adicionar o nosso repositório oficial **openSUSE Build Service (OBS)** (`x86_64` e `aarch64`) para receber atualizações automáticas via `zypper`:
+#### openSUSE (Tumbleweed, Slowroll, Factory ARM, Leap 16.1, Leap 16.0, Leap 15.6) — Via openSUSE Build Service (Atualizações Automáticas)
+
+Para usuários do openSUSE, recomendamos adicionar nosso repositório oficial no openSUSE Build Service (OBS) (`x86_64` e `aarch64`) para receber atualizações automáticas via `zypper`:
 
 * **openSUSE Tumbleweed:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/openSUSE_Tumbleweed/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/openSUSE_Tumbleweed/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
 
 * **openSUSE Slowroll:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/openSUSE_Slowroll/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/openSUSE_Slowroll/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Factory ARM:**
+  ```bash
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/openSUSE_Factory_ARM/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
 
 * **openSUSE Leap 16.0:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/16.0/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/16.0/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
 
 * **openSUSE Leap 16.1:**
   ```bash
-  sudo zypper addrepo https://opensuse.org/repositories/home:/MorceNOX/16.1/home:MorceNOX.repo
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/16.1/home:MorceNOX.repo
+  sudo zypper refresh
+  sudo zypper install MorceNOX-Astro
+  ```
+
+* **openSUSE Leap 15.6:**
+  ```bash
+  sudo zypper addrepo https://download.opensuse.org/repositories/home:/MorceNOX/15.6/home:MorceNOX.repo
   sudo zypper refresh
   sudo zypper install MorceNOX-Astro
   ```
@@ -331,25 +346,23 @@ O MorceNOX™ Astro foi projetado para velocidade, precisão de cálculo e para 
 
 ## Screenshots
 
-Aqui estão algumas capturas de tela. Você pode ter uma ideia do que esperar deste aplicativo. E há muitos outros módulos para explorar!
+Aqui estão algumas capturas de tela para que você possa ter uma ideia do que esperar deste aplicativo. E há muitos outros módulos para explorar!
 
 ### Menu Principal
 <hr>
 
-![00-main-menu-pt](https://github.com/user-attachments/assets/a32fd8ea-11b0-417b-9a6e-f8dd8922cbf8)
+![00-main-menu-pt](https://github.com/user-attachments/assets/0f8c2825-682a-400d-ab3f-e3afa62eb79f)
 
 <hr>
 
-### A Roda do Mapa (Chart Wheel)
+### A Roda Astrológica (Chart Wheel)
 <hr>
 
-![01a-chart-wheel-pt](https://github.com/user-attachments/assets/1ac484bf-08d1-4121-8bc6-a78e47adfe03)
+![01a-chart-wheel-pt](https://github.com/user-attachments/assets/18a26a15-5549-4025-8ffc-f2cafdd5c062)
 
-![01a-chart-zoom-pt](https://github.com/user-attachments/assets/618e9758-3368-4172-afb5-eae0a1014649)
+![01a-chart-zoom-pt](https://github.com/user-attachments/assets/198d695b-222e-4dc1-b4d2-5da0f320c864)
 
-![01a-chart-zoom-house-div-pt](https://github.com/user-attachments/assets/17a28a6d-8de3-4f23-9220-babae8f263af)
-
-![01-chart-menu-actions-pt](https://github.com/user-attachments/assets/bd80d6a2-12d7-415e-8318-7ca53cdff2de)
+![01-chart-zoom-house-pt](https://github.com/user-attachments/assets/d4bd113b-56d6-44f6-8bbb-755fa2d7bcb7)
 
 <hr>
 
@@ -401,10 +414,17 @@ Aqui estão algumas capturas de tela. Você pode ter uma ideia do que esperar de
 
 <hr>
 
+### Mapa da Sizígia Pré-Natal
+<hr>
+
+![08-syzygy-chart-pt](https://github.com/user-attachments/assets/a8fbfe51-7266-4ea0-bc56-94de099494a1)
+
+<hr>
+
 ### Retorno Solar
 <hr>
 
-![03a-solar-return-chart-pt](https://github.com/user-attachments/assets/a1c30a68-ccbc-4ad2-8323-4146fbc83d70)
+![03a-solar-return-chart-pt](https://github.com/user-attachments/assets/63e64657-74ee-4127-b2bf-b59d53ebede6)
 
 <hr>
 
