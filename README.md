@@ -258,18 +258,16 @@ Use this if you want to customize the code or build for a custom Linux setup.
 
 #### Prerequisites for Building from Source (macOS & Windows)
 
-* **macOS (Homebrew):**
-
+* **macOS (Apple Silicon via Homebrew):**
   ```bash
-  brew install gcc ncurses icu4c gettext pkg-config
+  brew install ncurses icu4c gettext pkg-config
   ```
+  *(Note: For legacy Intel Macs, install the equivalent dependencies via [MacPorts](https://macports.org): `sudo port install ncurses icu gettext pkgconfig`)*
 
 * **Windows (MSYS2 UCRT64):**
-
   ```bash
-  pacman -S make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-ncurses mingw-w64-ucrt-x86_64-icu mingw-w64-ucrt-x86_64-gettext mingw-w64-ucrt-x86_64-pkgconf
+  pacman -S make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-ncurses mingw-w64-ucrt-x86_64-icu mingw-w64-ucrt-x86_64-gettext mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-imagemagick
   ```
-
 
 #### Build & Install Steps:
 
@@ -281,14 +279,19 @@ cd morcenox-astro
 # Compile the engine and translations
 make -j $(nproc)
 
-# Install to the system (default prefix: the directory which the executable will be installed)
-#   Linux: /usr
-#   macOS: /usr/local or /opt/homebrew
-#   Windows: /ucrt64 (C:\msys64\ucrt64)
+# Install to the system:
+# Linux (default PREFIX=/usr):
 sudo make install
+
+# macOS:
+sudo make install PREFIX=/usr/local
+
+# Windows (MSYS2 UCRT64 - no sudo required):
+make install PREFIX=/ucrt64
 ```
 
 Then run the application simply by typing: `astro`
+
 
 ---
 
@@ -300,10 +303,9 @@ Although **MorceNOX™ ASTRO** is a terminal-based (`ncurses`) application, it i
 
 * **Linux Portable Release (`.tar.gz`):** On the first run of `./astro.sh`, the launcher automatically registers a local desktop entry and icon inside `~/.local/share/applications` pointing to your extracted folder—no `root` privileges required.
 
-* **macOS:** Can be launched directly from Terminal or iTerm2 via `./astro.sh` (or added to your Dock/Applications).
+* **macOS:** On the first run of `./astro.sh` (or via `make install`), it automatically creates a native `MorceNOX Astro.app` bundle with a custom `.icns` icon inside `~/Applications` (or `/Applications`), making the app immediately searchable via **Spotlight**, **Finder**, and ready to be pinned to your **Dock**.
 
-* **Windows:** Double-clicking `astro.exe` automatically opens it inside **Windows Terminal** (or Command Prompt) with full UTF-8 and mouse support; you can also right-click `astro.exe` and select **Pin to Start** or **Create shortcut**.
-
+* **Windows:** The `astro.exe` binary comes with a built-in high-resolution icon and, on its first run, automatically registers a **MorceNOX Astro** shortcut in the **Windows Start Menu** (`%APPDATA%\Microsoft\Windows\Start Menu\Programs`), launching inside **Windows Terminal** (or Command Prompt) with full UTF-8 and mouse support.
 
 
 ## ⌨️ Usage & Navigation

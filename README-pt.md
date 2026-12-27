@@ -260,52 +260,56 @@ Use esta opção se desejar customizar o código ou compilar para uma configura�
   sudo pacman -S base-devel gettext ncurses icu
   ```
 
-#### Pré-requisitos para Compilação do Código Fonte (macOS & Windows)
+#### Pré-requisitos para Compilar do Código-Fonte (macOS e Windows)
 
-* **macOS (Homebrew):**
-
+* **macOS (Apple Silicon via Homebrew):**
   ```bash
-  brew install gcc ncurses icu4c gettext pkg-config
+  brew install ncurses icu4c gettext pkg-config
   ```
+  *(Nota: Para Macs Intel antigos, instale as dependências equivalentes via [MacPorts](https://macports.org): `sudo port install ncurses icu gettext pkgconfig`)*
 
 * **Windows (MSYS2 UCRT64):**
-
   ```bash
-  pacman -S make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-ncurses mingw-w64-ucrt-x86_64-icu mingw-w64-ucrt-x86_64-gettext mingw-w64-ucrt-x86_64-pkgconf
+  pacman -S make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-ncurses mingw-w64-ucrt-x86_64-icu mingw-w64-ucrt-x86_64-gettext mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-imagemagick
   ```
 
 #### Passos de Compilação e Instalação:
 
 ```bash
-# Clone o repositório
+# Clonar o repositório
 git clone https://github.com/MorceNOX/morcenox-astro.git
 cd morcenox-astro
 
-# Compile o motor e as traduções
+# Compilar o motor e as traduções
 make -j $(nproc)
 
-# Instale no sistema (prefixo padrão - onde será automaticamente instalado o executável): 
-#   Linux: /usr
-#   macOS: /usr/local ou /opt/homebrew
-#   Windows: /ucrt64 (C:\msys64\ucrt64)
+# Instalar no sistema:
+# Linux (padrão PREFIX=/usr):
 sudo make install
+
+# macOS:
+sudo make install PREFIX=/usr/local
+
+# Windows (MSYS2 UCRT64 - sem sudo):
+make install PREFIX=/ucrt64
 ```
 
-Depois, basta rodar o aplicativo digitando: `astro`
+Em seguida, execute a aplicação simplesmente digitando: `astro`
+
 
 ---
 
-### 🖥️ Integração com Desktop
+### 🖥️ Integração com o Desktop
 
-Embora o **MorceNOX™ ASTRO** seja um aplicativo de terminal (`ncurses`), ele inclui integração completa com Freedesktop (`.desktop`) e ícones de alta resolução:
+Embora o **MorceNOX™ ASTRO** seja uma aplicação baseada em terminal (`ncurses`), ele se integra perfeitamente ao seu ambiente de área de trabalho:
 
-* **Pacotes de sistema Linux (`.rpm`, `.deb`, Arch):** Instalam automaticamente o atalho e o ícone do aplicativo em `/usr/share/applications` e `/usr/share/icons`, permitindo que o **MorceNOX Astro** seja encontrado imediatamente no menu de aplicativos do seu ambiente de desktop (GNOME, KDE, XFCE, etc.).
+* **Pacotes de Sistema Linux (`.rpm`, `.deb`, Arch):** Instala automaticamente o atalho da aplicação e o ícone em `/usr/share/applications` e `/usr/share/icons`, tornando o **MorceNOX Astro** imediatamente pesquisável no menu de aplicativos do seu ambiente gráfico (GNOME, KDE, XFCE, etc.).
 
-* **Versão portátil para Linux (`.tar.gz`):** Na primeira execução do arquivo `./astro.sh`, o inicializador registra automaticamente um atalho (desktop entry) e um ícone em `~/.local/share/applications`, apontando para a pasta onde o programa foi extraído — sem a necessidade de privilégios de `root`.
+* **Versão Portátil Linux (`.tar.gz`):** Na primeira execução do `./astro.sh`, o iniciador registra automaticamente um atalho e ícone locais em `~/.local/share/applications` apontando para a pasta extraída — sem exigir privilégios de `root`.
 
-* **macOS:** Pode ser iniciado diretamente pelo Terminal ou iTerm2, utilizando o comando `./astro.sh` (ou adicionado ao seu Dock/pasta Aplicativos).
+* **macOS:** Na primeira execução do `./astro.sh` (ou via `make install`), cria automaticamente um pacote nativo `MorceNOX Astro.app` com ícone `.icns` personalizado em `~/Applications` (ou `/Applications`), permitindo encontrá-lo pelo **Spotlight**, **Finder** ou fixá-lo no **Dock**.
 
-* **Windows:** Ao clicar duas vezes em `astro.exe`, o programa é aberto automaticamente no **Windows Terminal** (ou no Prompt de Comando), com suporte completo a UTF-8 e ao uso do mouse; você também pode clicar com o botão direito em `astro.exe` e selecionar **Fixar no menu Iniciar** ou **Criar atalho**.
+* **Windows:** O executável `astro.exe` já possui o ícone embutido em alta resolução e, na primeira execução, cria automaticamente um atalho do **MorceNOX Astro** no **Menu Iniciar do Windows** (`%APPDATA%\Microsoft\Windows\Start Menu\Programs`), abrindo no **Windows Terminal** (ou Prompt de Comando) com suporte completo a UTF-8 e mouse.
 
 
 
