@@ -221,7 +221,7 @@ astro
 
 #### Windows (`.zip` — Sin instalación)
 
-1. Descarga `MorceNOX-Astro-vX.Y.Z-windows-x86_64.zip` desde la página de [Lanzamientos](https://github.com/MorceNOX/morcenox-astro/releases).
+1. Descarga `MorceNOX-Astro-vX.Y.Z-windows-x86_64.zip` o `MorceNOX-Astro-vX.Y.Z-windows-arm64.zip` desde la página de [Lanzamientos](https://github.com/MorceNOX/morcenox-astro/releases).
 2. Extrae el archivo a cualquier carpeta (p. ej. `C:\MorceNOX-Astro\`).
 3. Haga doble clic en `astro.exe` o ejecuta el comando dentro de la **Terminal de Windows** (recomendado para una compatibilidad total con símbolos Unicode, colores RGB y el ratón).
 
@@ -288,6 +288,11 @@ astro
   pacman -S make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-ncurses mingw-w64-ucrt-x86_64-icu mingw-w64-ucrt-x86_64-gettext mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-imagemagick
   ```
 
+* **Windows ARM64 (MSYS2 CLANGARM64):**
+  ```bash
+  pacman -S make mingw-w64-clang-aarch64-gcc mingw-w64-clang-aarch64-ncurses mingw-w64-clang-aarch64-icu mingw-w64-clang-aarch64-gettext mingw-w64-clang-aarch64-pkgconf mingw-w64-clang-aarch64-imagemagick
+  ```
+
 #### Pasos de Compilación e Instalación:
 
 ```bash
@@ -307,6 +312,9 @@ sudo make install PREFIX=/usr/local
 
 # Windows (MSYS2 UCRT64 - sin sudo):
 make install PREFIX=/ucrt64
+
+# Windows ARM64 (MSYS2 CLANGARM64 - sin sudo):
+make install PREFIX=/clangarm64
 ```
 
 Luego ejecute la aplicación simplemente escribiendo: `astro`
