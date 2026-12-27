@@ -30,7 +30,7 @@ Possui uma interface rica em arte ASCII, animação celestial em tempo real e ca
 
 <hr>
 
-![01-chart-pres-pt](https://github.com/user-attachments/assets/d0e6417e-c292-46b3-bd33-9da4b438bd9b)
+![01-chart-pres-pt](https://github.com/user-attachments/assets/4c1f68b8-b810-46f7-a3ef-5b8923bd27b9)
 
 <hr>
 
