@@ -34,7 +34,7 @@ ifeq ($(UNAME_S),Darwin)
     PLATFORM := macos
     TARGET   := astro
     BREW_PREFIX := $(shell brew --prefix 2>/dev/null || echo "/opt/homebrew")
-    export PKG_CONFIG_PATH := $(BREW_PREFIX)/opt/ncurses/lib/pkgconfig:$(BREW_PREFIX)/opt/icu4c/lib/pkgconfig:$(PKG_CONFIG_PATH)
+    MAC_PKG_PATH := $(BREW_PREFIX)/opt/ncurses/lib/pkgconfig:$(BREW_PREFIX)/opt/icu4c/lib/pkgconfig
 
     # Cria link simbólico local para resolver #include <ncursesw/curses.h> no macOS
     $(shell mkdir -p build_inc && ln -sfn $(BREW_PREFIX)/opt/ncurses/include build_inc/ncursesw)
@@ -46,10 +46,10 @@ ifeq ($(UNAME_S),Darwin)
         STRICT_MATH_FLAGS = -O0 -frounding-math -fexcess-precision=standard -ffloat-store -fno-associative-math -fno-fast-math
     endif
 
-    NCURSES_CFLAGS := -Ibuild_inc -I$(BREW_PREFIX)/opt/ncurses/include $(shell pkg-config --cflags ncursesw 2>/dev/null)
+    NCURSES_CFLAGS := -Ibuild_inc -I$(BREW_PREFIX)/opt/ncurses/include $(shell PKG_CONFIG_PATH="$(MAC_PKG_PATH)" pkg-config --cflags ncursesw 2>/dev/null)
     NCURSES_LIBS   := -L$(BREW_PREFIX)/opt/ncurses/lib -lncursesw -lmenuw
-    ICU_CFLAGS     := $(shell pkg-config --cflags icu-uc icu-i18n 2>/dev/null)
-    ICU_LIBS       := $(shell pkg-config --libs icu-uc icu-i18n 2>/dev/null)
+    ICU_CFLAGS     := $(shell PKG_CONFIG_PATH="$(MAC_PKG_PATH)" pkg-config --cflags icu-uc icu-i18n 2>/dev/null || echo "-I$(BREW_PREFIX)/opt/icu4c/include")
+    ICU_LIBS       := $(shell PKG_CONFIG_PATH="$(MAC_PKG_PATH)" pkg-config --libs icu-uc icu-i18n 2>/dev/null || echo "-L$(BREW_PREFIX)/opt/icu4c/lib -licui18n -licuuc -licudata")
     INTL_CFLAGS    := -I$(BREW_PREFIX)/opt/gettext/include
     INTL_LIBS      := -L$(BREW_PREFIX)/opt/gettext/lib -lintl
 
