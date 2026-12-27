@@ -2534,6 +2534,10 @@ void draw_zodiac_signs(int display_center_y, int display_center_x,
         int y = (int)(display_center_y + radius * sin(angle));
         int x = (int)(display_center_x + aspect_ratio * radius * cos(angle));
         
+        int ang_nc = normalize360(i);
+        int y_pad = (ang_nc >= 30 && ang_nc <= 150) ? 0 : ((ang_nc >= 205 && ang_nc <= 335) ? 1 : 0);
+        int x_pad = (ang_nc >= 30 && ang_nc <= 150) ? 0 : ((ang_nc >= 285 || (ang_nc >= 0 && ang_nc <= 80)) ? 1 : 0);
+
         for (int j = 1; j < 5; j++) {
             if (y >= 0 && y < LINES && x >= 0 && x < COLS) {
                 if ( (k + offset) % 12 == 0 ) {
@@ -2555,7 +2559,7 @@ void draw_zodiac_signs(int display_center_y, int display_center_x,
                 }
                 else if ( (k + offset) % 12 == 2 ) {
                     attron(COLOR_PAIR(42) | A_BOLD);
-                    safe_mvprintw_clip(y - 2 + j, x - 2, leo[j]);
+                    safe_mvprintw_clip(y - 3 + y_pad + j, x - 2, leo[j]);
                     attroff(COLOR_PAIR(42) | A_BOLD);
                 }
                 else if ( (k + offset) % 12 == 3 ) {
@@ -2569,12 +2573,12 @@ void draw_zodiac_signs(int display_center_y, int display_center_x,
                 else if ( (k + offset) % 12 == 4 ) {
                     attroff(A_DIM);
                     attron(COLOR_PAIR(44) | A_NORMAL);
-                    safe_mvprintw_clip(y - 3 + j, x - 2, gemini[j]);
+                    safe_mvprintw_clip(y - 3 + y_pad + j, x - 2, gemini[j]);
                     attroff(COLOR_PAIR(44) | A_NORMAL);
                 }
                 else if ( (k + offset) % 12 == 5 ) {
                     attron(COLOR_PAIR(3));
-                    safe_mvprintw_clip(y - 3 + j, x - 2, taurus[j]);
+                    safe_mvprintw_clip(y - 3 + y_pad + j, x - 2, taurus[j]);
                     attroff(COLOR_PAIR(3));
                 }
                 else if ( (k + offset) % 12 == 6 ) {
@@ -2587,7 +2591,7 @@ void draw_zodiac_signs(int display_center_y, int display_center_x,
                 }
                 else if ( (k + offset) % 12 == 7 ) {
                     attron(COLOR_PAIR(5) | A_NORMAL);
-                    safe_mvprintw_clip(y - 2 + j, x - 2, pisces[j]);
+                    safe_mvprintw_clip(y - 3 + y_pad + j, x - 2, pisces[j]);
                     attroff(COLOR_PAIR(5) | A_NORMAL);
                 }
                 else if ( (k + offset) % 12 == 8 ) {
@@ -2609,7 +2613,7 @@ void draw_zodiac_signs(int display_center_y, int display_center_x,
                 }
                 else if ( (k + offset) % 12 == 10 ) {
                     attron(COLOR_PAIR(42) | A_BOLD);
-                    safe_mvprintw_clip(y - 3 + j, x - 2, sagittarius[j]);
+                    safe_mvprintw_clip(y - 3 + y_pad + j, x - 2 + x_pad, sagittarius[j]);
                     attroff(COLOR_PAIR(42) | A_BOLD);
                 }
                 else if ( (k + offset) % 12 == 11 ) {
