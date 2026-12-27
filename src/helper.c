@@ -20,10 +20,18 @@
 #define NCURSES_WIDECHAR 1
 #include "swephexp.h"
 #include <ncurses.h>
+
+#ifdef _WIN32
+#include <windows.h>
+#else
 #include <sys/ioctl.h>
+#include <sys/wait.h>
+#include <termios.h>
+#include <unistd.h>
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
 #include <locale.h>
 #include <string.h>
 #include <wchar.h>
@@ -32,10 +40,7 @@
 #include <sys/stat.h>
 #include <menu.h>
 #include <ctype.h>
-#include <sys/ioctl.h>
-#include <termios.h>
 #include <sys/types.h>
-#include <sys/wait.h>
 #include "var.h"
 #include "helper.h"
 #include "planet_table.h"
@@ -478,76 +483,76 @@ double get_exact_aspect_ratio_ncurses(WINDOW *win, int curr_timeout) {
 
 
 
-double get_exact_aspect_ratio() {
-    struct winsize w;
-    int rows = 0, cols = 0;
-    int pixel_width = 0, pixel_height = 0;
+// double get_exact_aspect_ratio() {
+//     struct winsize w;
+//     int rows = 0, cols = 0;
+//     int pixel_width = 0, pixel_height = 0;
 
-    // 1. Pegar a quantidade de linhas e colunas (isso o ioctl sempre sabe)
-    if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &w) != -1) {
-        rows = w.ws_row;
-        cols = w.ws_col;
-    }
+//     // 1. Pegar a quantidade de linhas e colunas (isso o ioctl sempre sabe)
+//     if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &w) != -1) {
+//         rows = w.ws_row;
+//         cols = w.ws_col;
+//     }
     
-    // Se o ncurses já estiver rodando, podemos usar as variáveis globais dele
-    if (rows == 0) rows = LINES;
-    if (cols == 0) cols = COLS;
+//     // Se o ncurses já estiver rodando, podemos usar as variáveis globais dele
+//     if (rows == 0) rows = LINES;
+//     if (cols == 0) cols = COLS;
 
-    // 2. Fallback de segurança caso a janela seja inválida
-    if (rows <= 0 || cols <= 0) return 2.0;
+//     // 2. Fallback de segurança caso a janela seja inválida
+//     if (rows <= 0 || cols <= 0) return 2.0;
 
-    // 3. O TRUQUE: Perguntar a resolução em pixels via sequência ANSI \e[14t
-    // Desativamos temporariamente o eco no terminal para a resposta não "sujar" a tela
-    struct termios oldt, newt;
-    tcgetattr(STDIN_FILENO, &oldt);
-    newt = oldt;
-    newt.c_lflag &= ~(ICANON | ECHO);
-    tcsetattr(STDIN_FILENO, TCSANOW, &newt);
+//     // 3. O TRUQUE: Perguntar a resolução em pixels via sequência ANSI \e[14t
+//     // Desativamos temporariamente o eco no terminal para a resposta não "sujar" a tela
+//     struct termios oldt, newt;
+//     tcgetattr(STDIN_FILENO, &oldt);
+//     newt = oldt;
+//     newt.c_lflag &= ~(ICANON | ECHO);
+//     tcsetattr(STDIN_FILENO, TCSANOW, &newt);
 
-    // Envia o comando pedindo o tamanho em pixels
-    printf("\e[14t");
-    fflush(stdout);
+//     // Envia o comando pedindo o tamanho em pixels
+//     printf("\e[14t");
+//     fflush(stdout);
 
-    // O terminal responde no formato: \e[4;<height>;<width>t
-    // Exemplo de resposta capturada no stdin: ^[[4;1080;1920t
-    if (scanf("\e[4;%d;%d;t", &pixel_height, &pixel_width) != 2) {
-        // Se falhar a leitura (raro), tenta o formato alternativo sem o 't' final
-        scanf("%*[^t]t"); 
-    }
+//     // O terminal responde no formato: \e[4;<height>;<width>t
+//     // Exemplo de resposta capturada no stdin: ^[[4;1080;1920t
+//     if (scanf("\e[4;%d;%d;t", &pixel_height, &pixel_width) != 2) {
+//         // Se falhar a leitura (raro), tenta o formato alternativo sem o 't' final
+//         scanf("%*[^t]t"); 
+//     }
 
-    // Restaura as configurações originais do terminal
-    tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
+//     // Restaura as configurações originais do terminal
+//     tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
 
-    // 4. Se conseguimos os pixels, calculamos a proporção exata da fonte atual
-    if (pixel_width > 0 && pixel_height > 0) {
-        double cell_width = (double)pixel_width / cols;
-        double cell_height = (double)pixel_height / rows;
-        return cell_height / cell_width;
-    }
+//     // 4. Se conseguimos os pixels, calculamos a proporção exata da fonte atual
+//     if (pixel_width > 0 && pixel_height > 0) {
+//         double cell_width = (double)pixel_width / cols;
+//         double cell_height = (double)pixel_height / rows;
+//         return cell_height / cell_width;
+//     }
 
-    // Se tudo falhar (ex: rodando via SSH muito antigo), mantemos o 2.0
-    return 2.0;
-}
+//     // Se tudo falhar (ex: rodando via SSH muito antigo), mantemos o 2.0
+//     return 2.0;
+// }
 
 
-double get_terminal_font_aspect_ratio() {
-    struct winsize w;
+// double get_terminal_font_aspect_ratio() {
+//     struct winsize w;
     
-    // Query the terminal driver for window sizes
-    if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &w) == -1) {
-        return 2.0; // Fail-safe default (most monospace fonts are roughly 2:1)
-    }
+//     // Query the terminal driver for window sizes
+//     if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &w) == -1) {
+//         return 2.0; // Fail-safe default (most monospace fonts are roughly 2:1)
+//     }
 
-    // Some terminals or multiplexers (like tmux/screen) report 0 pixels
-    if (w.ws_xpixel == 0 || w.ws_ypixel == 0 || w.ws_row == 0 || w.ws_col == 0) {
-        return 2.0; // Fallback rule-of-thumb metric
-    }
+//     // Some terminals or multiplexers (like tmux/screen) report 0 pixels
+//     if (w.ws_xpixel == 0 || w.ws_ypixel == 0 || w.ws_row == 0 || w.ws_col == 0) {
+//         return 2.0; // Fallback rule-of-thumb metric
+//     }
 
-    double cell_width = (double)w.ws_xpixel / w.ws_col;
-    double cell_height = (double)w.ws_ypixel / w.ws_row;
+//     double cell_width = (double)w.ws_xpixel / w.ws_col;
+//     double cell_height = (double)w.ws_ypixel / w.ws_row;
 
-    return cell_height / cell_width;
-}
+//     return cell_height / cell_width;
+// }
 
 const char *str_dow(int dow) {
     switch(dow) {
@@ -1148,9 +1153,44 @@ int get_visual_width(const char *str) {
     return width;
 }
 
-unsigned short get_terminal_width(void) {
-    struct winsize ws;
+
+// unsigned short get_terminal_width(void) {
+//     struct winsize ws;
     
+//     if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &ws) == 0) {
+//         return ws.ws_col;
+//     } else if (ioctl(STDIN_FILENO, TIOCGWINSZ, &ws) == 0) {
+//         return ws.ws_col;
+//     } else if (ioctl(STDERR_FILENO, TIOCGWINSZ, &ws) == 0) {
+//         return ws.ws_col;
+//     }
+
+//     return 80;
+// }
+
+// unsigned short get_terminal_height(void) {
+//     struct winsize ws;
+    
+//     if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &ws) == 0) {
+//         return ws.ws_row;
+//     } else if (ioctl(STDIN_FILENO, TIOCGWINSZ, &ws) == 0) {
+//         return ws.ws_row;
+//     } else if (ioctl(STDERR_FILENO, TIOCGWINSZ, &ws) == 0) {
+//         return ws.ws_row;
+//     }
+
+//     return 80;
+// }
+
+unsigned short get_terminal_width(void) {
+#ifdef _WIN32
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    if (GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi)) {
+        return (unsigned short)(csbi.srWindow.Right - csbi.srWindow.Left + 1);
+    }
+    return 80;
+#else
+    struct winsize ws;
     if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &ws) == 0) {
         return ws.ws_col;
     } else if (ioctl(STDIN_FILENO, TIOCGWINSZ, &ws) == 0) {
@@ -1158,13 +1198,19 @@ unsigned short get_terminal_width(void) {
     } else if (ioctl(STDERR_FILENO, TIOCGWINSZ, &ws) == 0) {
         return ws.ws_col;
     }
-
     return 80;
+#endif
 }
 
 unsigned short get_terminal_height(void) {
+#ifdef _WIN32
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    if (GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi)) {
+        return (unsigned short)(csbi.srWindow.Bottom - csbi.srWindow.Top + 1);
+    }
+    return 24;
+#else
     struct winsize ws;
-    
     if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &ws) == 0) {
         return ws.ws_row;
     } else if (ioctl(STDIN_FILENO, TIOCGWINSZ, &ws) == 0) {
@@ -1172,9 +1218,86 @@ unsigned short get_terminal_height(void) {
     } else if (ioctl(STDERR_FILENO, TIOCGWINSZ, &ws) == 0) {
         return ws.ws_row;
     }
-
-    return 80;
+    return 24;
+#endif
 }
+
+double get_exact_aspect_ratio(void) {
+    int rows = get_terminal_height();
+    int cols = get_terminal_width();
+    int pixel_width = 0, pixel_height = 0;
+
+    if (rows == 0) rows = LINES;
+    if (cols == 0) cols = COLS;
+    if (rows <= 0 || cols <= 0) return 2.0;
+
+#ifdef _WIN32
+    HANDLE hStdin = GetStdHandle(STD_INPUT_HANDLE);
+    DWORD old_mode = 0;
+    GetConsoleMode(hStdin, &old_mode);
+    SetConsoleMode(hStdin, old_mode & ~(ENABLE_ECHO_INPUT | ENABLE_LINE_INPUT));
+
+    printf("\x1b[14t");
+    fflush(stdout);
+
+    if (scanf("\x1b[4;%d;%d;t", &pixel_height, &pixel_width) != 2) {
+        scanf("%*[^t]t");
+    }
+
+    SetConsoleMode(hStdin, old_mode);
+#else
+    struct termios oldt, newt;
+    tcgetattr(STDIN_FILENO, &oldt);
+    newt = oldt;
+    newt.c_lflag &= ~(ICANON | ECHO);
+    tcsetattr(STDIN_FILENO, TCSANOW, &newt);
+
+    printf("\e[14t");
+    fflush(stdout);
+
+    if (scanf("\e[4;%d;%d;t", &pixel_height, &pixel_width) != 2) {
+        scanf("%*[^t]t");
+    }
+
+    tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
+#endif
+
+    if (pixel_width > 0 && pixel_height > 0) {
+        double cell_width = (double)pixel_width / cols;
+        double cell_height = (double)pixel_height / rows;
+        return cell_height / cell_width;
+    }
+
+    return 2.0;
+}
+
+double get_terminal_font_aspect_ratio(void) {
+#ifdef _WIN32
+    CONSOLE_FONT_INFOEX cfi;
+    cfi.cbSize = sizeof(cfi);
+    if (GetCurrentConsoleFontEx(GetStdHandle(STD_OUTPUT_HANDLE), FALSE, &cfi)) {
+        if (cfi.dwFontSize.X > 0 && cfi.dwFontSize.Y > 0) {
+            return (double)cfi.dwFontSize.Y / (double)cfi.dwFontSize.X;
+        }
+    }
+    return 2.0;
+#else
+    struct winsize w;
+    if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &w) == -1) {
+        return 2.0;
+    }
+    if (w.ws_xpixel == 0 || w.ws_ypixel == 0 || w.ws_row == 0 || w.ws_col == 0) {
+        return 2.0;
+    }
+
+    double cell_width = (double)w.ws_xpixel / w.ws_col;
+    double cell_height = (double)w.ws_ypixel / w.ws_row;
+    return cell_height / cell_width;
+#endif
+}
+
+
+
 
 
 

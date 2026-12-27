@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 23:42-0300\n"
+"POT-Creation-Date: 2026-12-27 00:21-0300\n"
 "PO-Revision-Date: 2026-12-14 20:45-0300\n"
 "Last-Translator:  <>\n"
 "Language-Team: Spanish\n"
@@ -59,8 +59,8 @@ msgid "Planetary"
 msgstr "Regente"
 
 #: src/almuten.c:645 src/directions.c:3980 src/directions.c:5083
-#: src/draw-chart.c:2817 src/draw-chart.c:6398 src/selections.c:5582
-#: src/selections.c:5912
+#: src/draw-chart.c:2817 src/draw-chart.c:6398 src/selections.c:5588
+#: src/selections.c:5918
 msgid "Day"
 msgstr "Día"
 
@@ -70,7 +70,7 @@ msgid "Night"
 msgstr "Noche"
 
 #: src/almuten.c:645 src/draw-chart.c:2817 src/draw-chart.c:6398
-#: src/draw-chart.c:6426 src/selections.c:6229
+#: src/draw-chart.c:6426 src/selections.c:6235
 msgid "Hour"
 msgstr "Hora"
 
@@ -1664,22 +1664,22 @@ msgstr "Fórmula diurna"
 msgid "Nocturnal Formulae"
 msgstr "Fórmula nocturna"
 
-#: src/arabic_parts.c:517 src/arabic_parts.c:1161 src/selections.c:4687
+#: src/arabic_parts.c:517 src/arabic_parts.c:1161 src/selections.c:4693
 msgid "Gender"
 msgstr "Género"
 
 #: src/arabic_parts.c:517 src/arabic_parts.c:1161 src/arabic_parts.c:1976
-#: src/draw-chart.c:2752 src/selections.c:4688
+#: src/draw-chart.c:2752 src/selections.c:4694
 msgid "Masculine"
 msgstr "Masculino"
 
 #: src/arabic_parts.c:517 src/arabic_parts.c:1161 src/arabic_parts.c:1976
-#: src/draw-chart.c:2752 src/selections.c:4688
+#: src/draw-chart.c:2752 src/selections.c:4694
 msgid "Feminine"
 msgstr "Femenino"
 
 #: src/arabic_parts.c:517 src/arabic_parts.c:1161 src/draw-chart.c:2752
-#: src/selections.c:2043 src/selections.c:4688
+#: src/selections.c:2049 src/selections.c:4694
 msgid "Neuter"
 msgstr "Neutro"
 
@@ -1834,11 +1834,11 @@ msgstr "ESC: Salir - [ ←/→ ] Partes"
 msgid "Scroll Planets"
 msgstr "Desplazar planetas"
 
-#: src/arabic_parts.c:3171 src/selections.c:702
+#: src/arabic_parts.c:3171 src/selections.c:708
 msgid " CONFIRM DELETE "
 msgstr " Confirmar la eliminación "
 
-#: src/arabic_parts.c:3175 src/selections.c:706
+#: src/arabic_parts.c:3175 src/selections.c:712
 msgid "Are you sure you want to permanently delete:"
 msgstr "¿Está seguro que desea eliminar de forma permanente:"
 
@@ -1847,13 +1847,13 @@ msgid "   YES   "
 msgstr "   SÍ    "
 
 #: src/arabic_parts.c:3192 src/arabic_parts.c:3281 src/arabic_parts.c:3290
-#: src/selections.c:732 src/selections.c:784 src/selections.c:793
-#: src/selections.c:813 src/selections.c:822 src/selections.c:925
-#: src/selections.c:934 src/selections.c:3673 src/selections.c:3771
-#: src/selections.c:3782 src/selections.c:3805 src/selections.c:3816
-#: src/selections.c:3891 src/selections.c:3902 src/selections.c:3993
-#: src/selections.c:4078 src/selections.c:4089 src/selections.c:4113
-#: src/selections.c:4124 src/selections.c:4198 src/selections.c:4209
+#: src/selections.c:738 src/selections.c:790 src/selections.c:799
+#: src/selections.c:819 src/selections.c:828 src/selections.c:931
+#: src/selections.c:940 src/selections.c:3679 src/selections.c:3777
+#: src/selections.c:3788 src/selections.c:3811 src/selections.c:3822
+#: src/selections.c:3897 src/selections.c:3908 src/selections.c:3999
+#: src/selections.c:4084 src/selections.c:4095 src/selections.c:4119
+#: src/selections.c:4130 src/selections.c:4204 src/selections.c:4215
 msgid "  CANCEL  "
 msgstr " CANCELAR "
 
@@ -3050,12 +3050,12 @@ msgid "[←/→] Signif."
 msgstr "[←/→] Signif."
 
 #: src/directions.c:3977 src/directions.c:5080 src/profections.c:307
-#: src/selections.c:3688 src/selections.c:4007
+#: src/selections.c:3694 src/selections.c:4013
 msgid "Age"
 msgstr "Edad"
 
 #: src/directions.c:3978 src/directions.c:5081 src/profections.c:308
-#: src/selections.c:5580 src/selections.c:5910
+#: src/selections.c:5586 src/selections.c:5916
 msgid "Year"
 msgstr "Año"
 
@@ -6364,31 +6364,31 @@ msgstr ""
 "  [FIN DE ESTRELLAS FIJAS] - Pulsa «Q» o ESC para volver a la interfaz de la "
 "carta.\n"
 
-#: src/helper.c:554
+#: src/helper.c:559
 msgid "Sunday"
 msgstr "Domingo"
 
-#: src/helper.c:555
+#: src/helper.c:560
 msgid "Monday"
 msgstr "Lunes"
 
-#: src/helper.c:556
+#: src/helper.c:561
 msgid "Tuesday"
 msgstr "Martes"
 
-#: src/helper.c:557
+#: src/helper.c:562
 msgid "Wednesday"
 msgstr "Miércoles"
 
-#: src/helper.c:558
+#: src/helper.c:563
 msgid "Thursday"
 msgstr "Jueves"
 
-#: src/helper.c:559
+#: src/helper.c:564
 msgid "Friday"
 msgstr "Viernes"
 
-#: src/helper.c:560
+#: src/helper.c:565
 msgid "Saturday"
 msgstr "Sábado"
 
@@ -7552,15 +7552,15 @@ msgstr "┃ Fecha/hora: "
 msgid "┃ Dst: "
 msgstr "┃ HdV: "
 
-#: src/menu-box.c:3396 src/selections.c:9196 src/selections.c:9347
+#: src/menu-box.c:3396 src/selections.c:9202 src/selections.c:9353
 msgid "Yes "
 msgstr "Sí  "
 
-#: src/menu-box.c:3396 src/selections.c:9195 src/selections.c:9350
+#: src/menu-box.c:3396 src/selections.c:9201 src/selections.c:9356
 msgid "No  "
 msgstr "No  "
 
-#: src/menu-box.c:3396 src/selections.c:4969 src/selections.c:9194
+#: src/menu-box.c:3396 src/selections.c:4975 src/selections.c:9200
 msgid "Auto"
 msgstr "Auto"
 
@@ -8634,582 +8634,582 @@ msgstr " Prensa [F2] para abrir la tabla de profecciones"
 msgid "Press ESC to return to chart ─ F2 to Profections Table"
 msgstr "Presione ESC para volver a la carta - F2 a tabla de profecciones"
 
-#: src/selections.c:80 src/selections.c:389
+#: src/selections.c:86 src/selections.c:395
 msgid " CONFIRM "
 msgstr " CONFIRMA "
 
-#: src/selections.c:100 src/selections.c:137 src/selections.c:146
-#: src/selections.c:222 src/selections.c:231 src/selections.c:272
-#: src/selections.c:281 src/selections.c:409 src/selections.c:446
-#: src/selections.c:455 src/selections.c:531 src/selections.c:540
-#: src/selections.c:581 src/selections.c:590
+#: src/selections.c:106 src/selections.c:143 src/selections.c:152
+#: src/selections.c:228 src/selections.c:237 src/selections.c:278
+#: src/selections.c:287 src/selections.c:415 src/selections.c:452
+#: src/selections.c:461 src/selections.c:537 src/selections.c:546
+#: src/selections.c:587 src/selections.c:596
 msgid "    YES    "
 msgstr "    SÍ     "
 
-#: src/selections.c:111 src/selections.c:163 src/selections.c:172
-#: src/selections.c:193 src/selections.c:202 src/selections.c:305
-#: src/selections.c:314 src/selections.c:420 src/selections.c:472
-#: src/selections.c:481 src/selections.c:502 src/selections.c:511
-#: src/selections.c:614 src/selections.c:623
+#: src/selections.c:117 src/selections.c:169 src/selections.c:178
+#: src/selections.c:199 src/selections.c:208 src/selections.c:311
+#: src/selections.c:320 src/selections.c:426 src/selections.c:478
+#: src/selections.c:487 src/selections.c:508 src/selections.c:517
+#: src/selections.c:620 src/selections.c:629
 msgid "    NO    "
 msgstr "    NO    "
 
-#: src/selections.c:721 src/selections.c:758 src/selections.c:767
-#: src/selections.c:842 src/selections.c:851 src/selections.c:892
-#: src/selections.c:901 src/selections.c:3662 src/selections.c:3744
-#: src/selections.c:3753 src/selections.c:3859 src/selections.c:3868
-#: src/selections.c:3982 src/selections.c:4050 src/selections.c:4059
-#: src/selections.c:4167 src/selections.c:4176
+#: src/selections.c:727 src/selections.c:764 src/selections.c:773
+#: src/selections.c:848 src/selections.c:857 src/selections.c:898
+#: src/selections.c:907 src/selections.c:3668 src/selections.c:3750
+#: src/selections.c:3759 src/selections.c:3865 src/selections.c:3874
+#: src/selections.c:3988 src/selections.c:4056 src/selections.c:4065
+#: src/selections.c:4173 src/selections.c:4182
 msgid "  CONFIRM  "
 msgstr "  CONFIRMA "
 
-#: src/selections.c:1007
+#: src/selections.c:1013
 msgid " ALERT "
 msgstr "  ALERTA  "
 
-#: src/selections.c:1023 src/selections.c:1041 src/selections.c:1050
-#: src/selections.c:1086 src/selections.c:1095
+#: src/selections.c:1029 src/selections.c:1047 src/selections.c:1056
+#: src/selections.c:1092 src/selections.c:1101
 msgid "    OK    "
 msgstr "    OK    "
 
-#: src/selections.c:1720 src/selections.c:1757
+#: src/selections.c:1726 src/selections.c:1763
 msgid " Settings "
 msgstr " Ajustes "
 
-#: src/selections.c:1736 src/selections.c:1792
+#: src/selections.c:1742 src/selections.c:1798
 msgid "[↓↑] Select. [← →] Adjust. [Enter] Confirm. [ESC] Cancel."
 msgstr "[↓↑] Seleccione. [← →] Ajusta. Confirme. [ESC] Cancelar."
 
-#: src/selections.c:1772 src/selections.c:2555 src/selections.c:2563
-#: src/selections.c:3222 src/selections.c:3230
+#: src/selections.c:1778 src/selections.c:2561 src/selections.c:2569
+#: src/selections.c:3228 src/selections.c:3236
 msgid "[ CONFIRM  ]"
 msgstr "[ CONFIRMA ]"
 
-#: src/selections.c:1783 src/selections.c:3262 src/selections.c:3273
-#: src/selections.c:3394 src/selections.c:3405 src/selections.c:4301
-#: src/selections.c:4422 src/selections.c:4431 src/selections.c:4455
-#: src/selections.c:4464 src/selections.c:4542 src/selections.c:4552
-#: src/selections.c:4671 src/selections.c:4743 src/selections.c:4752
-#: src/selections.c:4774 src/selections.c:4783 src/selections.c:4856
-#: src/selections.c:4866 src/selections.c:4952 src/selections.c:5023
-#: src/selections.c:5032 src/selections.c:5054 src/selections.c:5063
-#: src/selections.c:5136 src/selections.c:5146 src/selections.c:5273
-#: src/selections.c:5345 src/selections.c:5354 src/selections.c:5376
-#: src/selections.c:5385 src/selections.c:5458 src/selections.c:5468
-#: src/selections.c:5604 src/selections.c:5671 src/selections.c:5680
-#: src/selections.c:5704 src/selections.c:5713 src/selections.c:5789
-#: src/selections.c:5799 src/selections.c:5934 src/selections.c:6001
-#: src/selections.c:6010 src/selections.c:6034 src/selections.c:6043
-#: src/selections.c:6119 src/selections.c:6129 src/selections.c:6255
-#: src/selections.c:6333 src/selections.c:6342 src/selections.c:6367
-#: src/selections.c:6376 src/selections.c:6452 src/selections.c:6462
-#: src/selections.c:6582 src/selections.c:6667 src/selections.c:6676
-#: src/selections.c:6700 src/selections.c:6709 src/selections.c:6785
-#: src/selections.c:6795 src/selections.c:6912 src/selections.c:6997
-#: src/selections.c:7006 src/selections.c:7030 src/selections.c:7039
-#: src/selections.c:7115 src/selections.c:7125 src/selections.c:7228
-#: src/selections.c:7371 src/selections.c:7381 src/selections.c:7442
-#: src/selections.c:7451 src/selections.c:7475 src/selections.c:7484
-#: src/selections.c:7615 src/selections.c:7758 src/selections.c:7768
-#: src/selections.c:7836 src/selections.c:7845 src/selections.c:7876
-#: src/selections.c:7885 src/selections.c:8022 src/selections.c:8165
-#: src/selections.c:8175 src/selections.c:8242 src/selections.c:8251
-#: src/selections.c:8281 src/selections.c:8290 src/selections.c:8426
-#: src/selections.c:8569 src/selections.c:8579 src/selections.c:8646
-#: src/selections.c:8655 src/selections.c:8685 src/selections.c:8694
-#: src/selections.c:9433 src/selections.c:9576 src/selections.c:9586
-#: src/selections.c:9647 src/selections.c:9656 src/selections.c:9680
-#: src/selections.c:9689 src/selections.c:9821 src/selections.c:9964
-#: src/selections.c:9974 src/selections.c:10040 src/selections.c:10049
-#: src/selections.c:10078 src/selections.c:10087
+#: src/selections.c:1789 src/selections.c:3268 src/selections.c:3279
+#: src/selections.c:3400 src/selections.c:3411 src/selections.c:4307
+#: src/selections.c:4428 src/selections.c:4437 src/selections.c:4461
+#: src/selections.c:4470 src/selections.c:4548 src/selections.c:4558
+#: src/selections.c:4677 src/selections.c:4749 src/selections.c:4758
+#: src/selections.c:4780 src/selections.c:4789 src/selections.c:4862
+#: src/selections.c:4872 src/selections.c:4958 src/selections.c:5029
+#: src/selections.c:5038 src/selections.c:5060 src/selections.c:5069
+#: src/selections.c:5142 src/selections.c:5152 src/selections.c:5279
+#: src/selections.c:5351 src/selections.c:5360 src/selections.c:5382
+#: src/selections.c:5391 src/selections.c:5464 src/selections.c:5474
+#: src/selections.c:5610 src/selections.c:5677 src/selections.c:5686
+#: src/selections.c:5710 src/selections.c:5719 src/selections.c:5795
+#: src/selections.c:5805 src/selections.c:5940 src/selections.c:6007
+#: src/selections.c:6016 src/selections.c:6040 src/selections.c:6049
+#: src/selections.c:6125 src/selections.c:6135 src/selections.c:6261
+#: src/selections.c:6339 src/selections.c:6348 src/selections.c:6373
+#: src/selections.c:6382 src/selections.c:6458 src/selections.c:6468
+#: src/selections.c:6588 src/selections.c:6673 src/selections.c:6682
+#: src/selections.c:6706 src/selections.c:6715 src/selections.c:6791
+#: src/selections.c:6801 src/selections.c:6918 src/selections.c:7003
+#: src/selections.c:7012 src/selections.c:7036 src/selections.c:7045
+#: src/selections.c:7121 src/selections.c:7131 src/selections.c:7234
+#: src/selections.c:7377 src/selections.c:7387 src/selections.c:7448
+#: src/selections.c:7457 src/selections.c:7481 src/selections.c:7490
+#: src/selections.c:7621 src/selections.c:7764 src/selections.c:7774
+#: src/selections.c:7842 src/selections.c:7851 src/selections.c:7882
+#: src/selections.c:7891 src/selections.c:8028 src/selections.c:8171
+#: src/selections.c:8181 src/selections.c:8248 src/selections.c:8257
+#: src/selections.c:8287 src/selections.c:8296 src/selections.c:8432
+#: src/selections.c:8575 src/selections.c:8585 src/selections.c:8652
+#: src/selections.c:8661 src/selections.c:8691 src/selections.c:8700
+#: src/selections.c:9439 src/selections.c:9582 src/selections.c:9592
+#: src/selections.c:9653 src/selections.c:9662 src/selections.c:9686
+#: src/selections.c:9695 src/selections.c:9827 src/selections.c:9970
+#: src/selections.c:9980 src/selections.c:10046 src/selections.c:10055
+#: src/selections.c:10084 src/selections.c:10093
 msgid "[  CANCEL  ]"
 msgstr "[ CANCELA  ]"
 
-#: src/selections.c:1803 src/selections.c:1820 src/selections.c:1838
-#: src/selections.c:1855 src/selections.c:1948 src/selections.c:2005
-#: src/selections.c:2021 src/selections.c:2051
+#: src/selections.c:1809 src/selections.c:1826 src/selections.c:1844
+#: src/selections.c:1861 src/selections.c:1954 src/selections.c:2011
+#: src/selections.c:2027 src/selections.c:2057
 msgid "Unknown"
 msgstr "Desconocida"
 
-#: src/selections.c:1814
+#: src/selections.c:1820
 msgid "House System"
 msgstr "Sistema de casas"
 
-#: src/selections.c:1831
+#: src/selections.c:1837
 msgid "Triplicity System"
 msgstr "Sistema de triplicidad"
 
-#: src/selections.c:1850
+#: src/selections.c:1856
 msgid "Terms (bounds) System"
 msgstr "Sistema de términos"
 
-#: src/selections.c:1866
+#: src/selections.c:1872
 msgid "Calculated Stars Classes"
 msgstr "Clases de estrellas calculadas"
 
-#: src/selections.c:1872
+#: src/selections.c:1878
 msgid "Sun orb"
 msgstr "Orbe del Sol"
 
-#: src/selections.c:1876
+#: src/selections.c:1882
 msgid "Moon orb"
 msgstr "Orbe de la Luna"
 
-#: src/selections.c:1880
+#: src/selections.c:1886
 msgid "Mercury orb"
 msgstr "Orbe de Mercurio"
 
-#: src/selections.c:1884
+#: src/selections.c:1890
 msgid "Venus orb"
 msgstr "Orbe de Venus"
 
-#: src/selections.c:1888
+#: src/selections.c:1894
 msgid "Mars orb"
 msgstr "Orbe de Marte"
 
-#: src/selections.c:1892
+#: src/selections.c:1898
 msgid "Jupiter orb"
 msgstr "Orbe de Júpiter"
 
-#: src/selections.c:1896
+#: src/selections.c:1902
 msgid "Saturn orb"
 msgstr "orbe de Saturno"
 
-#: src/selections.c:1900
+#: src/selections.c:1906
 msgid "Uranus orb"
 msgstr "Orbe de Urano"
 
-#: src/selections.c:1904
+#: src/selections.c:1910
 msgid "Neptune orb"
 msgstr "Orbe de Neptuno"
 
-#: src/selections.c:1908
+#: src/selections.c:1914
 msgid "Pluto orb"
 msgstr "Orbe de Plutón"
 
-#: src/selections.c:1912
+#: src/selections.c:1918
 msgid "Lunar Nodes orb"
 msgstr "Orbe de los Nodos lunares"
 
-#: src/selections.c:1917
+#: src/selections.c:1923
 msgid "Parallel / Contra-parallel orb"
 msgstr "Orbe de aspecto Paralelo / Contraparalelo"
 
-#: src/selections.c:1922
+#: src/selections.c:1928
 msgid "Antiscia / Contrantiscia orb"
 msgstr "Orbe de aspecto con Antiscia / Contrantiscia"
 
-#: src/selections.c:1927
+#: src/selections.c:1933
 msgid "Paran orb (time in minutes)"
 msgstr "Orbe de los Parans (tiempo en minutos)"
 
-#: src/selections.c:1933 src/selections.c:1940 src/selections.c:1974
-#: src/selections.c:1981 src/selections.c:2037
+#: src/selections.c:1939 src/selections.c:1946 src/selections.c:1980
+#: src/selections.c:1987 src/selections.c:2043
 msgid "yes"
 msgstr "sí"
 
-#: src/selections.c:1933 src/selections.c:1940 src/selections.c:1974
-#: src/selections.c:1981 src/selections.c:2037
+#: src/selections.c:1939 src/selections.c:1946 src/selections.c:1980
+#: src/selections.c:1987 src/selections.c:2043
 msgid "no"
 msgstr "no"
 
-#: src/selections.c:1934
+#: src/selections.c:1940
 msgid "Consider Modern Planets Rulling by Exaltation?"
 msgstr "¿Considerar Planetas Modernos Regendo por Exaltación?"
 
-#: src/selections.c:1941
+#: src/selections.c:1947
 msgid "Use Modern Planets?"
 msgstr "¿Usar Planetas Modernos?"
 
-#: src/selections.c:1961
+#: src/selections.c:1967
 msgid "Dynamic"
 msgstr "Dinámica"
 
-#: src/selections.c:1969
+#: src/selections.c:1975
 msgid "Time Key (Prim. Directions)"
 msgstr "Clave de tiempo (Dir. Prim.)"
 
-#: src/selections.c:1976
+#: src/selections.c:1982
 msgid "Antiscia/Contrantiscia as Promissors in Primary Directions?"
 msgstr "¿Antiscia/Contrantiscia como Promisores en Direcciones Primarias?"
 
-#: src/selections.c:1983
+#: src/selections.c:1989
 msgid "Fixed Stars as Promissors in Primary Directions?"
 msgstr "¿Las estrellas fijas como promisores en las direcciones primarias?"
 
-#: src/selections.c:2015
+#: src/selections.c:2021
 msgid "Prim Dir Arc Calculation Method"
 msgstr "Método de cálculo del arco de Dir Prim"
 
-#: src/selections.c:2031
+#: src/selections.c:2037
 msgid "Interface Language"
 msgstr "Idioma de la interfaz"
 
-#: src/selections.c:2039
+#: src/selections.c:2045
 msgid "Dark Mode"
 msgstr "Modo oscuro"
 
-#: src/selections.c:2043
+#: src/selections.c:2049
 msgid "Male"
 msgstr "Hombre"
 
-#: src/selections.c:2043
+#: src/selections.c:2049
 msgid "Female"
 msgstr "Mujer"
 
-#: src/selections.c:2044
+#: src/selections.c:2050
 msgid "Default Gender"
 msgstr "Género predeterminado"
 
-#: src/selections.c:2061
+#: src/selections.c:2067
 msgid "Chart Wheel Color Theme"
 msgstr "Esquema de Colores de la Rueda Astrológica"
 
-#: src/selections.c:3655 src/selections.c:3975
+#: src/selections.c:3661 src/selections.c:3981
 msgid " Target Age Selection "
 msgstr " Selección de edad "
 
-#: src/selections.c:3681
+#: src/selections.c:3687
 msgid "Use [↑/↓] [PgUp/PgDn] to adjust."
 msgstr "Use [↑/↓] [PgUp/PgDn] ajustarse."
 
-#: src/selections.c:3682
+#: src/selections.c:3688
 msgid "[Enter] confirm | [ESC] cancel."
 msgstr "[Enter] confirma | [ESC] cancela."
 
-#: src/selections.c:3689 src/selections.c:4008
+#: src/selections.c:3695 src/selections.c:4014
 msgid "years"
 msgstr "años"
 
-#: src/selections.c:4001 src/selections.c:4680 src/selections.c:4961
-#: src/selections.c:5282
+#: src/selections.c:4007 src/selections.c:4686 src/selections.c:4967
+#: src/selections.c:5288
 msgid "Use [↑/↓] to adjust. [Enter] to confirm."
 msgstr "Use [↑/↓] ajustarse. [ENTER] confirmar."
 
-#: src/selections.c:4002 src/selections.c:4310 src/selections.c:4681
-#: src/selections.c:4962 src/selections.c:5283 src/selections.c:7237
-#: src/selections.c:7624 src/selections.c:8031 src/selections.c:8435
-#: src/selections.c:9442 src/selections.c:9830
+#: src/selections.c:4008 src/selections.c:4316 src/selections.c:4687
+#: src/selections.c:4968 src/selections.c:5289 src/selections.c:7243
+#: src/selections.c:7630 src/selections.c:8037 src/selections.c:8441
+#: src/selections.c:9448 src/selections.c:9836
 msgid "[ESC] to cancel."
 msgstr "[ESC] para cancelar."
 
-#: src/selections.c:4284 src/selections.c:8817
+#: src/selections.c:4290 src/selections.c:8823
 msgid " Elevation "
 msgstr " Elevación "
 
-#: src/selections.c:4290 src/selections.c:4392 src/selections.c:4401
-#: src/selections.c:4506 src/selections.c:4515 src/selections.c:4660
-#: src/selections.c:4716 src/selections.c:4725 src/selections.c:4823
-#: src/selections.c:4832 src/selections.c:4941 src/selections.c:4996
-#: src/selections.c:5005 src/selections.c:5103 src/selections.c:5112
-#: src/selections.c:5262 src/selections.c:5318 src/selections.c:5327
-#: src/selections.c:5425 src/selections.c:5434 src/selections.c:5593
-#: src/selections.c:5641 src/selections.c:5650 src/selections.c:5755
-#: src/selections.c:5764 src/selections.c:5923 src/selections.c:5971
-#: src/selections.c:5980 src/selections.c:6085 src/selections.c:6094
-#: src/selections.c:6244 src/selections.c:6303 src/selections.c:6312
-#: src/selections.c:6418 src/selections.c:6427 src/selections.c:6571
-#: src/selections.c:6637 src/selections.c:6646 src/selections.c:6751
-#: src/selections.c:6760 src/selections.c:6901 src/selections.c:6967
-#: src/selections.c:6976 src/selections.c:7081 src/selections.c:7090
-#: src/selections.c:7217 src/selections.c:7339 src/selections.c:7348
-#: src/selections.c:7414 src/selections.c:7423 src/selections.c:7604
-#: src/selections.c:7726 src/selections.c:7735 src/selections.c:7808
-#: src/selections.c:7817 src/selections.c:8011 src/selections.c:8133
-#: src/selections.c:8142 src/selections.c:8214 src/selections.c:8223
-#: src/selections.c:8415 src/selections.c:8537 src/selections.c:8546
-#: src/selections.c:8618 src/selections.c:8627 src/selections.c:9422
-#: src/selections.c:9544 src/selections.c:9553 src/selections.c:9619
-#: src/selections.c:9628 src/selections.c:9810 src/selections.c:9932
-#: src/selections.c:9941 src/selections.c:10012 src/selections.c:10021
+#: src/selections.c:4296 src/selections.c:4398 src/selections.c:4407
+#: src/selections.c:4512 src/selections.c:4521 src/selections.c:4666
+#: src/selections.c:4722 src/selections.c:4731 src/selections.c:4829
+#: src/selections.c:4838 src/selections.c:4947 src/selections.c:5002
+#: src/selections.c:5011 src/selections.c:5109 src/selections.c:5118
+#: src/selections.c:5268 src/selections.c:5324 src/selections.c:5333
+#: src/selections.c:5431 src/selections.c:5440 src/selections.c:5599
+#: src/selections.c:5647 src/selections.c:5656 src/selections.c:5761
+#: src/selections.c:5770 src/selections.c:5929 src/selections.c:5977
+#: src/selections.c:5986 src/selections.c:6091 src/selections.c:6100
+#: src/selections.c:6250 src/selections.c:6309 src/selections.c:6318
+#: src/selections.c:6424 src/selections.c:6433 src/selections.c:6577
+#: src/selections.c:6643 src/selections.c:6652 src/selections.c:6757
+#: src/selections.c:6766 src/selections.c:6907 src/selections.c:6973
+#: src/selections.c:6982 src/selections.c:7087 src/selections.c:7096
+#: src/selections.c:7223 src/selections.c:7345 src/selections.c:7354
+#: src/selections.c:7420 src/selections.c:7429 src/selections.c:7610
+#: src/selections.c:7732 src/selections.c:7741 src/selections.c:7814
+#: src/selections.c:7823 src/selections.c:8017 src/selections.c:8139
+#: src/selections.c:8148 src/selections.c:8220 src/selections.c:8229
+#: src/selections.c:8421 src/selections.c:8543 src/selections.c:8552
+#: src/selections.c:8624 src/selections.c:8633 src/selections.c:9428
+#: src/selections.c:9550 src/selections.c:9559 src/selections.c:9625
+#: src/selections.c:9634 src/selections.c:9816 src/selections.c:9938
+#: src/selections.c:9947 src/selections.c:10018 src/selections.c:10027
 msgid "[  CONFIRM  ]"
 msgstr "[ CONFIRMA  ]"
 
-#: src/selections.c:4312
+#: src/selections.c:4318
 msgid "Enter the Elevation Value"
 msgstr "Introduzca el valor de elevación"
 
-#: src/selections.c:4654
+#: src/selections.c:4660
 msgid " Gender Selection "
 msgstr " Selección de género "
 
-#: src/selections.c:4935
+#: src/selections.c:4941
 msgid " Calendar Selection "
 msgstr " Selección de calendario "
 
-#: src/selections.c:4968
+#: src/selections.c:4974
 msgid "Calendar"
 msgstr "Calendario"
 
-#: src/selections.c:4969
+#: src/selections.c:4975
 msgid "Gregorian"
 msgstr "Gregoriano"
 
-#: src/selections.c:4969
+#: src/selections.c:4975
 msgid "Julian"
 msgstr "Juliano"
 
-#: src/selections.c:5199
+#: src/selections.c:5205
 msgid "abandoned"
 msgstr "abandonados"
 
-#: src/selections.c:5200
+#: src/selections.c:5206
 msgid "adm"
 msgstr "adm"
 
-#: src/selections.c:5201
+#: src/selections.c:5207
 msgid "city"
 msgstr "ciudad"
 
-#: src/selections.c:5202
+#: src/selections.c:5208
 msgid "county"
 msgstr "condado"
 
-#: src/selections.c:5203
+#: src/selections.c:5209
 msgid "destroyed"
 msgstr "destruidos"
 
-#: src/selections.c:5204
+#: src/selections.c:5210
 msgid "district"
 msgstr "distrito"
 
-#: src/selections.c:5205
+#: src/selections.c:5211
 msgid "locality"
 msgstr "localidad"
 
-#: src/selections.c:5206
+#: src/selections.c:5212
 msgid "oblast"
 msgstr "oblast"
 
-#: src/selections.c:5207
+#: src/selections.c:5213
 msgid "parish"
 msgstr "parroquia"
 
-#: src/selections.c:5208
+#: src/selections.c:5214
 msgid "province"
 msgstr "provincia"
 
-#: src/selections.c:5209
+#: src/selections.c:5215
 msgid "regency"
 msgstr "regencia"
 
-#: src/selections.c:5210
+#: src/selections.c:5216
 msgid "section"
 msgstr "sección"
 
-#: src/selections.c:5211
+#: src/selections.c:5217
 msgid "setlement"
 msgstr "asentamiento"
 
-#: src/selections.c:5212
+#: src/selections.c:5218
 msgid "subdistrict"
 msgstr "subdistrito"
 
-#: src/selections.c:5213
+#: src/selections.c:5219
 msgid "town"
 msgstr "ciudad"
 
-#: src/selections.c:5214
+#: src/selections.c:5220
 msgid "village"
 msgstr "aldea"
 
-#: src/selections.c:5215
+#: src/selections.c:5221
 msgid "small village"
 msgstr "pequeño pueblo"
 
-#: src/selections.c:5256
+#: src/selections.c:5262
 msgid " Location Type Selection "
 msgstr " Selección del Tipo de ubicación "
 
-#: src/selections.c:5289
+#: src/selections.c:5295
 msgid "Location Type"
 msgstr "Tipo de ubicación"
 
-#: src/selections.c:5551 src/selections.c:5881
+#: src/selections.c:5557 src/selections.c:5887
 msgid " Date "
 msgstr " Fecha "
 
-#: src/selections.c:5555 src/selections.c:5885 src/selections.c:6217
-#: src/selections.c:6544 src/selections.c:6874
+#: src/selections.c:5561 src/selections.c:5891 src/selections.c:6223
+#: src/selections.c:6550 src/selections.c:6880
 msgid "Use [←↓↑→] to ajust. [Enter] confirm."
 msgstr "Use [←↓↑→] ajustar. [Enter] Confirmar."
 
-#: src/selections.c:5556 src/selections.c:5886 src/selections.c:6218
-#: src/selections.c:6545 src/selections.c:6875
+#: src/selections.c:5562 src/selections.c:5892 src/selections.c:6224
+#: src/selections.c:6551 src/selections.c:6881
 msgid "[ESC] Cancel."
 msgstr "[ESC] Cancelar."
 
-#: src/selections.c:5581 src/selections.c:5911
+#: src/selections.c:5587 src/selections.c:5917
 msgid "Month"
 msgstr "Mes"
 
-#: src/selections.c:6213
+#: src/selections.c:6219
 msgid " Time "
 msgstr " Hora "
 
-#: src/selections.c:6230 src/selections.c:6557 src/selections.c:6887
+#: src/selections.c:6236 src/selections.c:6563 src/selections.c:6893
 msgid "Min"
 msgstr "Min"
 
-#: src/selections.c:6231 src/selections.c:6558 src/selections.c:6888
+#: src/selections.c:6237 src/selections.c:6564 src/selections.c:6894
 msgid "Sec"
 msgstr "Sec"
 
-#: src/selections.c:6540
+#: src/selections.c:6546
 msgid " Longitude "
 msgstr " Longitud "
 
-#: src/selections.c:6556 src/selections.c:6886
+#: src/selections.c:6562 src/selections.c:6892
 msgid "Degree"
 msgstr "Grado"
 
-#: src/selections.c:6870
+#: src/selections.c:6876
 msgid " Latitude "
 msgstr " Latitud "
 
-#: src/selections.c:7210
+#: src/selections.c:7216
 msgid "Search For City in"
 msgstr "Buscar Ciudad en"
 
-#: src/selections.c:7240
+#: src/selections.c:7246
 msgid "Enter location's name or a fragment to search for:"
 msgstr "Nombre de la ubicación o fragmento para busca:"
 
-#: src/selections.c:7598
+#: src/selections.c:7604
 msgid " Location Name "
 msgstr " Nombre de la ubicación "
 
-#: src/selections.c:7627
+#: src/selections.c:7633
 msgid "Enter the Name of the Location"
 msgstr "Introduzca el nombre de la ubicación"
 
-#: src/selections.c:7943
+#: src/selections.c:7949
 msgid "Somewhere"
 msgstr "En algún lugar"
 
-#: src/selections.c:8005
+#: src/selections.c:8011
 msgid " State Name "
 msgstr " Nombre del Estado "
 
-#: src/selections.c:8034
+#: src/selections.c:8040
 msgid "Enter the Name of the State"
 msgstr "Escriba el nombre del Estado"
 
-#: src/selections.c:8347
+#: src/selections.c:8353
 msgid "Some State"
 msgstr "Alguno Estado"
 
-#: src/selections.c:8409
+#: src/selections.c:8415
 msgid " Country Name "
 msgstr " Nombre del país "
 
-#: src/selections.c:8438
+#: src/selections.c:8444
 msgid "Enter the Name of the Country"
 msgstr "Introduzca el nombre del país"
 
-#: src/selections.c:8752
+#: src/selections.c:8758
 msgid "Some Country"
 msgstr "Alguno país"
 
-#: src/selections.c:8828 src/selections.c:9043 src/selections.c:9045
+#: src/selections.c:8834 src/selections.c:9049 src/selections.c:9051
 msgid "Press [Enter] to save"
 msgstr "Presione [Enter] para guardar"
 
-#: src/selections.c:8830 src/selections.c:9048
+#: src/selections.c:8836 src/selections.c:9054
 msgid "Press [ESC] to cancel"
 msgstr "Pulse [ESC] para cancelar"
 
-#: src/selections.c:8831 src/selections.c:9049
+#: src/selections.c:8837 src/selections.c:9055
 msgid "Value: "
 msgstr "Valor: "
 
-#: src/selections.c:9027
+#: src/selections.c:9033
 msgid " Enter TZ Offset "
 msgstr " Ingrese TZ Offset "
 
-#: src/selections.c:9041
+#: src/selections.c:9047
 msgid "Error: Max -12 to +14"
 msgstr "Error: Max -12 a +14"
 
-#: src/selections.c:9247
+#: src/selections.c:9253
 msgid " Select DST "
 msgstr " Seleccionar DST "
 
-#: src/selections.c:9416
+#: src/selections.c:9422
 msgid " Exporting To .csv File "
 msgstr " Exportando a .csv Archivo "
 
-#: src/selections.c:9445
+#: src/selections.c:9451
 msgid "Enter the File Name"
 msgstr "Introduzca el nombre del archivo"
 
-#: src/selections.c:9740
+#: src/selections.c:9746
 msgid "primary_directions"
 msgstr "direcciones_primarias"
 
-#: src/selections.c:9804
+#: src/selections.c:9810
 msgid " Chart's Name "
 msgstr " Nombre de la Carta "
 
-#: src/selections.c:9833
+#: src/selections.c:9839
 msgid "Enter the Name for your Chart"
 msgstr "Introduzca el nombre de su carta"
 
-#: src/selections.c:10145
+#: src/selections.c:10151
 msgid "Unnamed Chart"
 msgstr "Carta sin nombre"
 
-#: src/selections.c:10392 src/selections.c:10539 src/selections.c:10611
-#: src/selections.c:10744
+#: src/selections.c:10398 src/selections.c:10545 src/selections.c:10617
+#: src/selections.c:10750
 msgid " Select a Topic "
 msgstr " Seleccione un tema "
 
-#: src/selections.c:11014 src/selections.c:11346 src/selections.c:11520
-#: src/selections.c:11605 src/selections.c:11751
+#: src/selections.c:11020 src/selections.c:11352 src/selections.c:11526
+#: src/selections.c:11611 src/selections.c:11757
 msgid " Select Country "
 msgstr " Seleccionar país "
 
-#: src/selections.c:11016 src/selections.c:11348 src/selections.c:11522
-#: src/selections.c:11607 src/selections.c:11753
+#: src/selections.c:11022 src/selections.c:11354 src/selections.c:11528
+#: src/selections.c:11613 src/selections.c:11759
 msgid "Country"
 msgstr "País"
 
-#: src/selections.c:11889
+#: src/selections.c:11895
 msgid "No city found for this search criterion:"
 msgstr "Ninguna ciudad encontrada para este criterio de búsqueda:"
 
-#: src/selections.c:11953 src/selections.c:12153 src/selections.c:12264
-#: src/selections.c:12432
+#: src/selections.c:11959 src/selections.c:12159 src/selections.c:12270
+#: src/selections.c:12438
 msgid "Select City in"
 msgstr "Seleccione Ciudad en"
 
-#: src/selections.c:11955 src/selections.c:12155 src/selections.c:12266
-#: src/selections.c:12434
+#: src/selections.c:11961 src/selections.c:12161 src/selections.c:12272
+#: src/selections.c:12440
 msgid "City"
 msgstr "Ciudad"
 
-#: src/selections.c:11955 src/selections.c:12155 src/selections.c:12266
-#: src/selections.c:12434
+#: src/selections.c:11961 src/selections.c:12161 src/selections.c:12272
+#: src/selections.c:12440
 msgid "County / State/Region/Province"
 msgstr "Condado / Estado/Región/Province"
 
-#: src/selections.c:12594
+#: src/selections.c:12600
 msgid "Failed to prepare statement:"
 msgstr "Failed to prepare statement:"
 
-#: src/selections.c:12649
+#: src/selections.c:12655
 msgid "Warning: City not found in database."
 msgstr "Advertencia: Ciudad no encontrada en la base de datos."
 
-#: src/selections.c:12701
+#: src/selections.c:12707
 msgid "Default city has not changed"
 msgstr "La ciudad predeterminada no ha cambiado"
 
-#: src/selections.c:12792
+#: src/selections.c:12798
 msgid "Default city has changed"
 msgstr "Ciudad predeterminada ha cambiado"
 
-#: src/selections.c:12795
+#: src/selections.c:12801
 msgid "City not found! Default city has not changed."
 msgstr "¡Ciudad no encontrada! La ciudad predeterminada no ha cambiado."
 

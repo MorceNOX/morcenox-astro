@@ -20,7 +20,6 @@
 #define NCURSES_WIDECHAR 1
 #include "swephexp.h"
 #include <ncurses.h>
-#include <sys/ioctl.h>
 #include <stdlib.h>
 
 #ifdef _WIN32
@@ -33,6 +32,7 @@
 #else
 #include <unistd.h>
 #include <limits.h>
+#include <sys/ioctl.h>
 #endif
 
 #include <locale.h>

@@ -21,7 +21,13 @@
 #include "swephexp.h"
 #include <ncurses.h>
 #include <ncursesw/curses.h>
+
+#ifdef _WIN32
+#include <windows.h>
+#else
 #include <sys/ioctl.h>
+#endif
+
 #include <stdlib.h>
 #include <unistd.h>
 #include <locale.h>
