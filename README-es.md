@@ -30,7 +30,7 @@ Cuenta con una interfaz gráfica elaborada en formato ASCII-art, animaciones cel
 
 <hr>
 
-![01-chart-pres-es](https://github.com/user-attachments/assets/03a82fe6-da3e-4f13-b913-4e9f24c4e68d)
+![01-chart-pres-es](https://github.com/user-attachments/assets/54168393-2b5c-4793-a6e1-3107aaa146c4)
 
 <hr>
 
