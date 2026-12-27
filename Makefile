@@ -16,7 +16,7 @@
 # along with this program.  If not, see <https://gnu.org>.
 #
 #
-VERSION = 1.65.6
+VERSION = 1.65.7
 
 APP_NAME = MorceNOX-Astro
 DB_SQL   = astro.db.sql
@@ -262,6 +262,27 @@ ifeq ($(PLATFORM),linux)
 	@install -m 644 packaging/morcenox-astro.desktop $(DESTDIR)$(PREFIX)/share/applications/morcenox-astro.desktop
 	@install -d $(DESTDIR)$(PREFIX)/share/icons/hicolor/256x256/apps
 	@install -m 644 packaging/morcenox-astro.png $(DESTDIR)$(PREFIX)/share/icons/hicolor/256x256/apps/morcenox-astro.png
+endif
+
+ifeq ($(PLATFORM),macos)
+	@mkdir -p "$(DESTDIR)/Applications/MorceNOX Astro.app/Contents/MacOS" "$(DESTDIR)/Applications/MorceNOX Astro.app/Contents/Resources"
+	@if [ -f "packaging/morcenox-astro.png" ]; then \
+		ICONSET_DIR=$$(mktemp -d)/AppIcon.iconset; \
+		mkdir -p "$$ICONSET_DIR"; \
+		sips -z 16 16 packaging/morcenox-astro.png --out "$$ICONSET_DIR/icon_16x16.png" >/dev/null 2>&1; \
+		sips -z 32 32 packaging/morcenox-astro.png --out "$$ICONSET_DIR/icon_16x16@2x.png" >/dev/null 2>&1; \
+		sips -z 32 32 packaging/morcenox-astro.png --out "$$ICONSET_DIR/icon_32x32.png" >/dev/null 2>&1; \
+		sips -z 64 64 packaging/morcenox-astro.png --out "$$ICONSET_DIR/icon_32x32@2x.png" >/dev/null 2>&1; \
+		sips -z 128 128 packaging/morcenox-astro.png --out "$$ICONSET_DIR/icon_128x128.png" >/dev/null 2>&1; \
+		sips -z 256 256 packaging/morcenox-astro.png --out "$$ICONSET_DIR/icon_128x128@2x.png" >/dev/null 2>&1; \
+		sips -z 256 256 packaging/morcenox-astro.png --out "$$ICONSET_DIR/icon_256x256.png" >/dev/null 2>&1; \
+		sips -z 512 512 packaging/morcenox-astro.png --out "$$ICONSET_DIR/icon_256x256@2x.png" >/dev/null 2>&1; \
+		iconutil -c icns "$$ICONSET_DIR" -o "$(DESTDIR)/Applications/MorceNOX Astro.app/Contents/Resources/AppIcon.icns" >/dev/null 2>&1 || true; \
+		rm -rf "$$(dirname "$$ICONSET_DIR")"; \
+	fi
+	@printf '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">\n<plist version="1.0">\n<dict>\n<key>CFBundleName</key><string>MorceNOX Astro</string>\n<key>CFBundleDisplayName</key><string>MorceNOX Astro</string>\n<key>CFBundleIdentifier</key><string>com.morcenox.astro</string>\n<key>CFBundleVersion</key><string>$(VERSION)</string>\n<key>CFBundlePackageType</key><string>APPL</string>\n<key>CFBundleExecutable</key><string>MorceNOX-Astro</string>\n<key>CFBundleIconFile</key><string>AppIcon</string>\n</dict>\n</plist>\n' > "$(DESTDIR)/Applications/MorceNOX Astro.app/Contents/Info.plist"
+	@printf '#!/usr/bin/env bash\nopen -a Terminal "$(BINDIR)/$(TARGET)"\n' > "$(DESTDIR)/Applications/MorceNOX Astro.app/Contents/MacOS/MorceNOX-Astro"
+	@chmod +x "$(DESTDIR)/Applications/MorceNOX Astro.app/Contents/MacOS/MorceNOX-Astro"
 endif
 
 uninstall:

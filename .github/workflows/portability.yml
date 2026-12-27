@@ -47,8 +47,6 @@ jobs:
         include:
           - arch_name: arm64 (Apple Silicon)
             runner: macos-latest
-          - arch_name: x86_64 (Intel)
-            runner: macos-15-intel
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
