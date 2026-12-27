@@ -69,15 +69,17 @@ jobs:
   build-windows:
     name: Build Windows (${{ matrix.arch_name }})
     needs: prepare-release
-    runs-on: windows-latest
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - arch_name: x86_64
+            runner: windows-latest
             msystem: UCRT64
             pkg_prefix: mingw-w64-ucrt-x86_64
           - arch_name: arm64
+            runner: windows-11-arm
             msystem: CLANGARM64
             pkg_prefix: mingw-w64-clang-aarch64
     defaults:
