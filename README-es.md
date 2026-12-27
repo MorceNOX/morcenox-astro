@@ -377,46 +377,46 @@ Aquí hay algunas capturas de pantalla de la aplicación. Así podrá hacerse un
 ### Tablas de Aspectos
 <hr>
 
-![10-aspectos-en](https://github.com/user-attachments/assets/f57e087c-a478-49bb-ba23-9712ed9422c4)
+![02-aspectos-es](https://github.com/user-attachments/assets/d9c178c5-9304-441a-b258-346a62a53d8f)
 
-![10-aspectos-paralelos-en](https://github.com/user-attachments/assets/1684cdbf-fce3-401c-91fb-995b1f44d8dd)
+![02-aspects-parallel-es](https://github.com/user-attachments/assets/6f2db586-1ef8-413f-8a43-bf4a9f3c49c4)
 
-![Las casas y sus aspectos en](https://github.com/user-attachments/assets/29b042f0-d563-460f-812f-e9acafe751b8)
+![02-aspects-cusps-es](https://github.com/user-attachments/assets/5f905dfe-f98b-406e-a9a7-f6770c5d55a9)
 
 <hr>
 
 ### Direcciones Primarias
 <hr>
 
-![02-direcciones-en](https://github.com/user-attachments/assets/8873b918-6861-4b89-930f-bb95382b958e)
+![03-direcciones-en](https://github.com/user-attachments/assets/f1f9d805-d280-44de-815c-88d7c0ba758d)
 
 <hr>
 
 ### Firdaria
 <hr>
 
-![04-firdaria-en](https://github.com/user-attachments/assets/e91b3015-3f8d-494c-be7b-b3732c962cf1)
+![04-firdaria-es](https://github.com/user-attachments/assets/b98d1289-0863-48e5-aa8a-088d6278ed89)
 
 <hr>
 
 ### Gráfico de Perfil Energético
 <hr>
 
-![06-energía-en](https://github.com/user-attachments/assets/0e293615-7b0a-4ac0-97d5-32678fc7cb08)
+![05-energy-es](https://github.com/user-attachments/assets/12b705d7-edcd-450d-9676-640ab417b239)
 
 <hr>
 
 ### Gráfico del temperamento
 <hr>
 
-![08-Temperamento-en](https://github.com/user-attachments/assets/f7a9f5ae-0aa0-435e-a06a-1a2a1ba53234)
+![06-temperament-es](https://github.com/user-attachments/assets/9dd291ba-9caf-4b3b-a18e-d387c27a1c6e)
 
 <hr>
 
 ### Interpretación del Temperamento
 <hr>
 
-![08-Interpretación del temperamento-en](https://github.com/user-attachments/assets/cc22feec-5ebb-487d-b279-703bcf4a38e3)
+![06-temperament-info-es](https://github.com/user-attachments/assets/fc3e5181-c505-4a33-8a5f-75d5c241ad97)
 
 <hr>
 
@@ -437,21 +437,21 @@ Aquí hay algunas capturas de pantalla de la aplicación. Así podrá hacerse un
 ### Confrontación de la Rádix en el Retorno Solar
 <hr>
 
-![03-retorno-del-sole-confrontación-en](https://github.com/user-attachments/assets/9c43b115-d1f2-436b-a4ef-6fabf32106f7)
+![07-solar-return-confrontation-es](https://github.com/user-attachments/assets/88c5449a-dfc7-4ea6-8f0c-71c5dcf610d5)
 
 <hr>
 
 ### Proyección de tránsito del Retorno Solar
 <hr>
 
-![Tránsito de regreso solar en](https://github.com/user-attachments/assets/9259b159-2e0f-4b46-951d-e1fd6f6f4230)
+![07-solar-return-transits-es](https://github.com/user-attachments/assets/2c7069d5-6f01-4b61-a886-8a0a465cd633)
 
 <hr>
 
 ### Horas Planetarias
 <hr>
 
-![07-horas-planetares-en](https://github.com/user-attachments/assets/022414d3-15bd-4ed3-891d-56acb215c72e)
+![09-planetary-hours-es](https://github.com/user-attachments/assets/c56af363-cd6a-457a-9dd0-3733b7981ae1)
 
 <hr>
 
