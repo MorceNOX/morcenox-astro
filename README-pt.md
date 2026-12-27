@@ -347,7 +347,7 @@ Aqui estão algumas capturas de tela para que você possa ter uma ideia do que e
 
 ![01a-chart-zoom-pt](https://github.com/user-attachments/assets/198d695b-222e-4dc1-b4d2-5da0f320c864)
 
-![01a-chart-zoom-house-div-pt](https://github.com/user-attachments/assets/5996d9c1-aca6-473d-88c4-c5845f6b7a7d")
+![01a-chart-zoom-house-div-pt](https://github.com/user-attachments/assets/61e962de-d51f-476d-b97d-d4adaae8c3cd")
 
 <hr>
 
