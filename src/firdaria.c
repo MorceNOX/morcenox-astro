@@ -309,10 +309,21 @@ void display_tabela_firdaria(LineFirdariaMajor *tabela, bool mapa_diurno) {
 
     int row = 4;
     for (int i = 0; i < 12; i++) {
+        bool linha_ativa = false;
 
         LineFirdariaMajor *linha = &tabela[i];
 
-        wattron(table_win, COLOR_PAIR(84) | A_BOLD);
+        if (linha->is_current) {
+            linha_ativa = true;
+        }
+
+        if (linha_ativa) {
+            wattron(table_win, A_BOLD | COLOR_PAIR(37) | A_REVERSE);
+            for (int x = 2; x < table_width - 2; x++) mvwprintw(table_win, row, x, " ");
+        } else {
+            wattron(table_win, COLOR_PAIR(84) | A_BOLD);
+        }
+        
 
         mvwprintw(table_win, row, col_glifo, "%s", linha->glifo_major);
         mvwprintw(table_win, row, col_name,  "%s", linha->nome_major);
@@ -325,7 +336,11 @@ void display_tabela_firdaria(LineFirdariaMajor *tabela, bool mapa_diurno) {
             mvwprintw(table_win, row, col_current, "%s", "✔");
         }
 
-        wattroff(table_win, COLOR_PAIR(84) | A_BOLD);
+        if (linha_ativa) {
+            wattroff(table_win, A_BOLD | COLOR_PAIR(37) | A_REVERSE);
+        } else {
+            wattroff(table_win, COLOR_PAIR(84) | A_BOLD);
+        }
 
         wmove(table_win, row + 1, 2);
         whline(table_win, ACS_HLINE, table_width - 4);
