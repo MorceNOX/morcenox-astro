@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 16:51-0300\n"
+"POT-Creation-Date: 2026-12-27 19:34-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -5349,7 +5349,7 @@ msgstr " Tabela da Firdária Maior "
 msgid "Major Lord"
 msgstr "Regente Maior"
 
-#: src/firdaria.c:300 src/firdaria.c:534
+#: src/firdaria.c:300 src/firdaria.c:549
 msgid "Start Date"
 msgstr "Data Inicial"
 
@@ -5365,104 +5365,104 @@ msgstr "Idade Inicial"
 msgid "Final Age"
 msgstr "Idade Final"
 
-#: src/firdaria.c:338
+#: src/firdaria.c:353
 msgid "Firdaria table for diurnal chart."
 msgstr "Tabela da Firdária para mapa diurno."
 
-#: src/firdaria.c:340
+#: src/firdaria.c:355
 msgid "Firdaria table for nocturnal chart."
 msgstr "Tabela da Firdária para mapa noturno."
 
-#: src/firdaria.c:344
+#: src/firdaria.c:359
 msgid "Press ESC to return"
 msgstr "Pressione ESC para retornar"
 
-#: src/firdaria.c:437
+#: src/firdaria.c:452
 msgid " Planetary Firdaria Chronocrators "
 msgstr " Cronocratas Planetários da Firdária "
 
-#: src/firdaria.c:491
+#: src/firdaria.c:506
 msgid "Target Timeline: "
 msgstr "Cronograma-Alvo: "
 
-#: src/firdaria.c:499
+#: src/firdaria.c:514
 msgid "Sect"
 msgstr "Seita"
 
-#: src/firdaria.c:499
+#: src/firdaria.c:514
 msgid "DIURNAL (Sun)"
 msgstr "DIURNA (Sol)"
 
-#: src/firdaria.c:499
+#: src/firdaria.c:514
 msgid "NOCTURNAL (Moon)"
 msgstr "NOTURNA (Lua)"
 
-#: src/firdaria.c:502
+#: src/firdaria.c:517
 msgid "CURRENT MAJOR LORD: "
 msgstr "REGENTE PRINCIPAL ATUAL: "
 
-#: src/firdaria.c:510
+#: src/firdaria.c:525
 msgid "Period [From:"
 msgstr "Período [De:"
 
-#: src/firdaria.c:510
+#: src/firdaria.c:525
 msgid "to"
 msgstr "para"
 
-#: src/firdaria.c:518
+#: src/firdaria.c:533
 msgid "  [CRITICAL ANARETIC CYCLE]"
 msgstr "  [CICLO ANARÉTICO CRÍTICO]"
 
-#: src/firdaria.c:533
+#: src/firdaria.c:548
 msgid "Lord"
 msgstr "Regente"
 
-#: src/firdaria.c:533
+#: src/firdaria.c:548
 msgid "Subperiod"
 msgstr "Subperíodo"
 
-#: src/firdaria.c:534
+#: src/firdaria.c:549
 msgid "End Date"
 msgstr "Data Final"
 
-#: src/firdaria.c:535 src/fixed_stars.c:1468
+#: src/firdaria.c:550 src/fixed_stars.c:1468
 msgid "Status"
 msgstr "Status"
 
-#: src/firdaria.c:547
+#: src/firdaria.c:562
 msgid "  -  [Node periods are focused and do not have sub-governors]"
 msgstr " - [Os períodos de Nodo estão focados e não possuem sub-regentes]"
 
-#: src/firdaria.c:589
+#: src/firdaria.c:604
 msgid "[ ACTIVE ]"
 msgstr "[ ATIVO  ]"
 
-#: src/firdaria.c:593 src/firdaria.c:611 src/firdaria.c:642
+#: src/firdaria.c:608 src/firdaria.c:626 src/firdaria.c:657
 msgid "  Passed  "
 msgstr "  Passado  "
 
-#: src/firdaria.c:597
+#: src/firdaria.c:612
 msgid "  Pending "
 msgstr " Pendente "
 
-#: src/firdaria.c:627
+#: src/firdaria.c:642
 msgid "[ANARETIC RISK]"
 msgstr "[RISCO ANARÉTICO]"
 
-#: src/firdaria.c:629
+#: src/firdaria.c:644
 msgid " Trigger Zone "
 msgstr "Zona de Gatilho"
 
-#: src/firdaria.c:653
+#: src/firdaria.c:668
 msgid "Interpretation Guide:"
 msgstr "Guia de Interpretação:"
 
-#: src/firdaria.c:654
+#: src/firdaria.c:669
 msgid ""
 "The highlighted subperiod marks the active executor of your current timeline."
 msgstr "O período em destaque marca o executor ativo da linha do tempo atual."
 
-#: src/firdaria.c:655
+#: src/firdaria.c:670
 msgid ""
 "Watch transits and solar return positions of the Active Lord for concrete "
 "events."
@@ -5470,7 +5470,7 @@ msgstr ""
 "Observe os trânsitos e as posições de revolução solar do Regente Ativo para "
 "eventos concretos."
 
-#: src/firdaria.c:656
+#: src/firdaria.c:671
 msgid "Press ESC to return to chart ─ F2 to open the Firdaria Major Table"
 msgstr "Pressione ESC para retornar ao mapa ─ F2 Tabela da Firdária Maior"
 

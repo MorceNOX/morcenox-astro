@@ -1266,11 +1266,11 @@ msgid "Use [↑/↓] Select | [e] Edit | [i] Include | [d] Delete | [x] Aspects.
 msgstr ""
 
 #: src/arabic_parts.c:696 src/arabic_parts.c:1281 src/draw-chart.c:4933
-#: src/draw-chart.c:6204 src/draw-chart.c:7371 src/firdaria.c:656
-#: src/fixed_stars.c:784 src/fixed_stars.c:827 src/fixed_stars.c:850
-#: src/fixed_stars.c:872 src/fixed_stars.c:894 src/fixed_stars.c:948
-#: src/fixed_stars.c:996 src/fixed_stars.c:1067 src/hyleg.c:844
-#: src/hyleg.c:1201 src/mind.c:331 src/solar_return.c:2138
+#: src/draw-chart.c:6204 src/draw-chart.c:7371 src/fixed_stars.c:784
+#: src/fixed_stars.c:827 src/fixed_stars.c:850 src/fixed_stars.c:872
+#: src/fixed_stars.c:894 src/fixed_stars.c:948 src/fixed_stars.c:996
+#: src/fixed_stars.c:1067 src/hyleg.c:844 src/hyleg.c:1201 src/mind.c:331
+#: src/solar_return.c:2138
 #, fuzzy
 msgid "Press ESC to return to chart"
 msgstr "Press [ESC] to cancel"
@@ -4954,6 +4954,11 @@ msgid ""
 "Watch transits and solar return positions of the Active Lord for concrete "
 "events."
 msgstr ""
+
+#: src/firdaria.c:656
+#, fuzzy
+msgid "Press ESC to return to chart ─ F2 to open the Firdaria Major Table"
+msgstr "Press [ESC] to cancel"
 
 #: src/fixed_stars.c:100
 msgid ""
