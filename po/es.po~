@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:21-0300\n"
+"POT-Creation-Date: 2026-12-27 00:47-0300\n"
 "PO-Revision-Date: 2026-12-14 20:45-0300\n"
 "Last-Translator:  <>\n"
 "Language-Team: Spanish\n"
@@ -6364,31 +6364,31 @@ msgstr ""
 "  [FIN DE ESTRELLAS FIJAS] - Pulsa «Q» o ESC para volver a la interfaz de la "
 "carta.\n"
 
-#: src/helper.c:559
+#: src/helper.c:584
 msgid "Sunday"
 msgstr "Domingo"
 
-#: src/helper.c:560
+#: src/helper.c:585
 msgid "Monday"
 msgstr "Lunes"
 
-#: src/helper.c:561
+#: src/helper.c:586
 msgid "Tuesday"
 msgstr "Martes"
 
-#: src/helper.c:562
+#: src/helper.c:587
 msgid "Wednesday"
 msgstr "Miércoles"
 
-#: src/helper.c:563
+#: src/helper.c:588
 msgid "Thursday"
 msgstr "Jueves"
 
-#: src/helper.c:564
+#: src/helper.c:589
 msgid "Friday"
 msgstr "Viernes"
 
-#: src/helper.c:565
+#: src/helper.c:590
 msgid "Saturday"
 msgstr "Sábado"
 

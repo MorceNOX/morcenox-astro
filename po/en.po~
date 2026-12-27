@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:21-0300\n"
+"POT-Creation-Date: 2026-12-27 00:47-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -5619,31 +5619,31 @@ msgid ""
 "  [FIXED STARS END] - Press 'Q' or ESC to return to the Chart interface.\n"
 msgstr ""
 
-#: src/helper.c:559
+#: src/helper.c:584
 msgid "Sunday"
 msgstr ""
 
-#: src/helper.c:560
+#: src/helper.c:585
 msgid "Monday"
 msgstr ""
 
-#: src/helper.c:561
+#: src/helper.c:586
 msgid "Tuesday"
 msgstr ""
 
-#: src/helper.c:562
+#: src/helper.c:587
 msgid "Wednesday"
 msgstr ""
 
-#: src/helper.c:563
+#: src/helper.c:588
 msgid "Thursday"
 msgstr ""
 
-#: src/helper.c:564
+#: src/helper.c:589
 msgid "Friday"
 msgstr ""
 
-#: src/helper.c:565
+#: src/helper.c:590
 #, fuzzy
 msgid "Saturday"
 msgstr "Saturn orb"

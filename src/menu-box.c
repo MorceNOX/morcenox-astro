@@ -54,6 +54,13 @@
 #define IS_PATH_SEP(c) ((c) == '/')
 #endif
 
+#ifdef _WIN32
+static inline struct tm *gmtime_r(const time_t *timep, struct tm *result) {
+    return (gmtime_s(result, timep) == 0) ? result : NULL;
+}
+#define timegm _mkgmtime
+#endif
+
 #include <libintl.h>
 #include "draw-chart.h"
 #include "fuso-horario.h"

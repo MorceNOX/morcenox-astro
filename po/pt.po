@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:47-0300\n"
+"POT-Creation-Date: 2026-12-27 01:02-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -3701,11 +3701,11 @@ msgstr "Latitude:"
 msgid "Longitude:"
 msgstr "Longitude:"
 
-#: src/draw-chart.c:4772 src/menu-box.c:1062
+#: src/draw-chart.c:4772 src/menu-box.c:1069
 msgid "Elevation:"
 msgstr "Elevação:"
 
-#: src/draw-chart.c:4778 src/menu-box.c:1009
+#: src/draw-chart.c:4778 src/menu-box.c:1016
 msgid "Timezone:"
 msgstr "Fuso-Horário:"
 
@@ -7366,269 +7366,269 @@ msgstr "Nenhuma Mansão encontrado."
 msgid " Press ESC to return | ENTER show details "
 msgstr "Pressione ESC para retornar | ENTER exibir detalhes "
 
-#: src/menu-box.c:941
+#: src/menu-box.c:948
 msgid "Location not found!"
 msgstr "Localidade não encontrada!"
 
-#: src/menu-box.c:941
+#: src/menu-box.c:948
 msgid "Do you want to search for location again?"
 msgstr "Você quer procurar pela localidade novamente?"
 
-#: src/menu-box.c:962
+#: src/menu-box.c:969
 msgid "To continue you have to enter the coordinates or restart the operation."
 msgstr ""
 "Para continuar você deve informar as coordenadas ou reiniciar a operação."
 
-#: src/menu-box.c:962
+#: src/menu-box.c:969
 msgid "Do you want to enter the coordinates of the location?"
 msgstr "Você quer digitar as coordenadas da localidade?"
 
-#: src/menu-box.c:1023
+#: src/menu-box.c:1030
 msgid "Country not found!"
 msgstr "País não encontrado!"
 
-#: src/menu-box.c:1023
+#: src/menu-box.c:1030
 msgid "Please, verify the coordinates!"
 msgstr "Por favor, verifique as coordenadas!"
 
-#: src/menu-box.c:1038 src/menu-box.c:1112 src/menu-box.c:1132
-#: src/menu-box.c:1191 src/menu-box.c:1210 src/menu-box.c:1272
-#: src/menu-box.c:1289 src/menu-box.c:1306 src/menu-box.c:1346
-#: src/menu-box.c:1367 src/menu-box.c:1428 src/menu-box.c:1449
+#: src/menu-box.c:1045 src/menu-box.c:1119 src/menu-box.c:1139
+#: src/menu-box.c:1198 src/menu-box.c:1217 src/menu-box.c:1279
+#: src/menu-box.c:1296 src/menu-box.c:1313 src/menu-box.c:1353
+#: src/menu-box.c:1374 src/menu-box.c:1435 src/menu-box.c:1456
 msgid "Data have not been changed."
 msgstr "Os dados não foram alterados"
 
-#: src/menu-box.c:1048
+#: src/menu-box.c:1055
 msgid "Country:"
 msgstr "País:"
 
-#: src/menu-box.c:1061
+#: src/menu-box.c:1068
 msgid "State:"
 msgstr "Estado:"
 
-#: src/menu-box.c:1087 src/menu-box.c:1165 src/menu-box.c:1321
-#: src/menu-box.c:1403
+#: src/menu-box.c:1094 src/menu-box.c:1172 src/menu-box.c:1328
+#: src/menu-box.c:1410
 msgid "Select the date again?"
 msgstr "Selecionar a data novamente?"
 
-#: src/menu-box.c:1087 src/menu-box.c:1321
+#: src/menu-box.c:1094 src/menu-box.c:1328
 msgid "The chosen year is not a leap year!"
 msgstr "O ano informado não é bissexto!"
 
-#: src/menu-box.c:1165 src/menu-box.c:1403
+#: src/menu-box.c:1172 src/menu-box.c:1410
 msgid "Invalid date! (It was suppressed during calendar transition)"
 msgstr "Data inválida! (Data suprimida na transição de calendários)"
 
-#: src/menu-box.c:1511
+#: src/menu-box.c:1518
 msgid "City could not be saved!"
 msgstr "Falha ao tentar salvar cidade!"
 
-#: src/menu-box.c:1511 src/menu-box.c:1512 src/menu-box.c:1530
-#: src/menu-box.c:1536
+#: src/menu-box.c:1518 src/menu-box.c:1519 src/menu-box.c:1537
+#: src/menu-box.c:1543
 #, c-format
 msgid "Chart not saved!"
 msgstr "O mapa não foi salvo"
 
-#: src/menu-box.c:1534
+#: src/menu-box.c:1541
 msgid "Are you sure you want to SAVE the chart"
 msgstr "Você tem certeza que quer SALVAR o mapa"
 
-#: src/menu-box.c:1581
+#: src/menu-box.c:1588
 msgid "Chart not saved! (Prepare error)"
 msgstr "O mapa não foi salvo (Erro na preparação)"
 
-#: src/menu-box.c:1630
+#: src/menu-box.c:1637
 msgid "Chart saved!"
 msgstr "Mapa salvo!"
 
-#: src/menu-box.c:1631
+#: src/menu-box.c:1638
 msgid "Chart saved successfully!"
 msgstr "Mapa salvo com sucesso."
 
-#: src/menu-box.c:1633
+#: src/menu-box.c:1640
 msgid "Chart not saved completely!"
 msgstr "O mapa não foi completamente salvo"
 
-#: src/menu-box.c:1634
+#: src/menu-box.c:1641
 msgid "Failed saving chart to Disk!"
 msgstr "Falha ao salvar o mapa em disco!"
 
-#: src/menu-box.c:1678 src/menu-box.c:2399
+#: src/menu-box.c:1685 src/menu-box.c:2406
 msgid "No charts available."
 msgstr "Não há mapas disponíveis."
 
-#: src/menu-box.c:1760
+#: src/menu-box.c:1767
 msgid " Select Chart to Delete "
 msgstr " Selecione o Mapa para Excluir "
 
-#: src/menu-box.c:1898 src/menu-box.c:1976 src/menu-box.c:2115
-#: src/menu-box.c:2484 src/menu-box.c:2624 src/menu-box.c:2702
-#: src/menu-box.c:2841
+#: src/menu-box.c:1905 src/menu-box.c:1983 src/menu-box.c:2122
+#: src/menu-box.c:2491 src/menu-box.c:2631 src/menu-box.c:2709
+#: src/menu-box.c:2848
 msgid " Select Chart to Load "
 msgstr " Selecione o Mapa para Carregar "
 
-#: src/menu-box.c:2275
+#: src/menu-box.c:2282
 msgid "No chart deleted!"
 msgstr "Nenhum mapa excluído!"
 
-#: src/menu-box.c:2335
+#: src/menu-box.c:2342
 msgid "Error deleting chart."
 msgstr "Erro ao excluir mapa."
 
-#: src/menu-box.c:2344
+#: src/menu-box.c:2351
 msgid "Chart deleted successfully."
 msgstr "Mapa excluído com sucesso."
 
-#: src/menu-box.c:3064
+#: src/menu-box.c:3071
 msgid "Chart not found!"
 msgstr "Mapa não encontrado!"
 
-#: src/menu-box.c:3376
+#: src/menu-box.c:3383
 msgid "Location: "
 msgstr "  Cidade: "
 
-#: src/menu-box.c:3384
+#: src/menu-box.c:3391
 msgid "┃ Date/Time: "
 msgstr "┃ Data/Hora: "
 
-#: src/menu-box.c:3392
+#: src/menu-box.c:3399
 msgid "┃ Dst: "
 msgstr "┃ HDV: "
 
-#: src/menu-box.c:3396 src/selections.c:9202 src/selections.c:9353
+#: src/menu-box.c:3403 src/selections.c:9202 src/selections.c:9353
 msgid "Yes "
 msgstr "Sim "
 
-#: src/menu-box.c:3396 src/selections.c:9201 src/selections.c:9356
+#: src/menu-box.c:3403 src/selections.c:9201 src/selections.c:9356
 msgid "No  "
 msgstr "Não "
 
-#: src/menu-box.c:3396 src/selections.c:4975 src/selections.c:9200
+#: src/menu-box.c:3403 src/selections.c:4975 src/selections.c:9200
 msgid "Auto"
 msgstr "Auto"
 
-#: src/menu-box.c:3400
+#: src/menu-box.c:3407
 msgid "┃ Gen: "
 msgstr "┃ Gên: "
 
-#: src/menu-box.c:3613
+#: src/menu-box.c:3620
 #, c-format
 msgid "Here And Now"
 msgstr "Aqui e Agora"
 
-#: src/menu-box.c:4055
+#: src/menu-box.c:4062
 msgid "Are you sure you want to OPEN this link?"
 msgstr "Você tem certeza que quer ABRIR este link?"
 
-#: src/menu-box.c:4543
+#: src/menu-box.c:4550
 msgid "Help file could not be loaded!"
 msgstr "O arquivo de ajuda não pôde ser carregado."
 
-#: src/menu-box.c:4548
+#: src/menu-box.c:4555
 msgid "Showing help file. Press Q or ESC to return."
 msgstr "Exibindo arquivo de ajuda. Pressione Q ou ESC para voltar."
 
-#: src/menu-box.c:4559 src/menu-box.c:4855
+#: src/menu-box.c:4566 src/menu-box.c:4862
 msgid "Help"
 msgstr "Ajuda"
 
-#: src/menu-box.c:4576
+#: src/menu-box.c:4583
 msgid "Topics file could not be loaded!"
 msgstr "O arquivo de tópicos não pôde ser carregado."
 
-#: src/menu-box.c:4580
+#: src/menu-box.c:4587
 msgid "Showing topics file. Press Q or ESC to return."
 msgstr "Exibindo arquivo de tópicos. Pressione Q ou ESC para voltar."
 
-#: src/menu-box.c:4592 src/menu-box.c:4856
+#: src/menu-box.c:4599 src/menu-box.c:4863
 msgid "Technical Topics"
 msgstr "Tópicos de Caráter Técnico"
 
-#: src/menu-box.c:4601
+#: src/menu-box.c:4608
 msgid "Settings unchanged!"
 msgstr "Configurações não foram modificadas!"
 
-#: src/menu-box.c:4664
+#: src/menu-box.c:4671
 msgid "Settings updated!"
 msgstr "Configurações atualizadas!"
 
-#: src/menu-box.c:4847
+#: src/menu-box.c:4854
 msgid "Quick Chart"
 msgstr "Mapa Rápido"
 
-#: src/menu-box.c:4847
+#: src/menu-box.c:4854
 msgid "View the chart for the current moment in the default city."
 msgstr "Veja o mapa para o presente momento na localidade padrão."
 
-#: src/menu-box.c:4848
+#: src/menu-box.c:4855
 msgid "New Chart"
 msgstr "Gerar um Novo Mapa"
 
-#: src/menu-box.c:4848
+#: src/menu-box.c:4855
 msgid "Set the data to load a new chart."
 msgstr "Defina os dados para criar um novo mapa."
 
-#: src/menu-box.c:4849
+#: src/menu-box.c:4856
 msgid "Load Chart"
 msgstr "Abrir um Mapa"
 
-#: src/menu-box.c:4849
+#: src/menu-box.c:4856
 msgid "Load a previously saved chart."
 msgstr "Abrir um mapa previamente salvo."
 
-#: src/menu-box.c:4850
+#: src/menu-box.c:4857
 msgid "Save the Chart"
 msgstr "Salvar o Mapa"
 
-#: src/menu-box.c:4850
+#: src/menu-box.c:4857
 msgid "Save the current chart."
 msgstr "Salvar o mapa aberto."
 
-#: src/menu-box.c:4851
+#: src/menu-box.c:4858
 msgid "Delete Chart"
 msgstr "Excluir um Mapa"
 
-#: src/menu-box.c:4851
+#: src/menu-box.c:4858
 msgid "Delete a previously saved chart."
 msgstr "Escolha um mapa previamente salvo para excluir."
 
-#: src/menu-box.c:4852
+#: src/menu-box.c:4859
 msgid "Display Chart"
 msgstr "Exibir Mapa"
 
-#: src/menu-box.c:4852
+#: src/menu-box.c:4859
 msgid "Display the current chart."
 msgstr "Exibir o mapa que está aberto."
 
-#: src/menu-box.c:4853
+#: src/menu-box.c:4860
 msgid "Change the Default Location"
 msgstr "Mudar a Localidade Padrão"
 
-#: src/menu-box.c:4853
+#: src/menu-box.c:4860
 msgid "Select a new city as default for the Quick Chart."
 msgstr "Selecione uma nova cidade como padrão para o Mapa Rápido."
 
-#: src/menu-box.c:4854
+#: src/menu-box.c:4861
 msgid "Settings"
 msgstr "Configurações"
 
-#: src/menu-box.c:4854
+#: src/menu-box.c:4861
 msgid "Modify the default settings."
 msgstr "Modifica as configurações padrão."
 
-#: src/menu-box.c:4855
+#: src/menu-box.c:4862
 msgid "See the help window for this application."
 msgstr "Abre a janela de ajuda deste programa."
 
-#: src/menu-box.c:4856
+#: src/menu-box.c:4863
 msgid "Some technical topics used in this program."
 msgstr "Tópicos de caráter técnico usados neste programa."
 
-#: src/menu-box.c:4857
+#: src/menu-box.c:4864
 msgid "Exit"
 msgstr "Sair"
 
-#: src/menu-box.c:4857
+#: src/menu-box.c:4864
 msgid "Exit the program."
 msgstr "Sair do programa."
 
