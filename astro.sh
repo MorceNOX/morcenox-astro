@@ -50,6 +50,59 @@ if [ "$(uname -s)" = "Linux" ]; then
         chmod +x "$USER_APPS_DIR/morcenox-astro.desktop"
         command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$USER_APPS_DIR" 2>/dev/null || true
     fi
+elif [ "$(uname -s)" = "Darwin" ]; then
+    MAC_APP_DIR="$HOME/Applications/MorceNOX Astro.app"
+
+    if [ ! -d "$MAC_APP_DIR" ]; then
+        mkdir -p "$MAC_APP_DIR/Contents/MacOS" "$MAC_APP_DIR/Contents/Resources"
+
+        # 1. Converte morcenox-astro.png para AppIcon.icns usando ferramentas nativas do macOS
+        if [ -f "$SELF_DIR/assets/morcenox-astro.png" ] && command -v sips >/dev/null 2>&1 && command -v iconutil >/dev/null 2>&1; then
+            ICONSET_DIR=$(mktemp -d)/AppIcon.iconset
+            mkdir -p "$ICONSET_DIR"
+            sips -z 16 16     "$SELF_DIR/assets/morcenox-astro.png" --out "$ICONSET_DIR/icon_16x16.png" >/dev/null 2>&1
+            sips -z 32 32     "$SELF_DIR/assets/morcenox-astro.png" --out "$ICONSET_DIR/icon_16x16@2x.png" >/dev/null 2>&1
+            sips -z 32 32     "$SELF_DIR/assets/morcenox-astro.png" --out "$ICONSET_DIR/icon_32x32.png" >/dev/null 2>&1
+            sips -z 64 64     "$SELF_DIR/assets/morcenox-astro.png" --out "$ICONSET_DIR/icon_32x32@2x.png" >/dev/null 2>&1
+            sips -z 128 128   "$SELF_DIR/assets/morcenox-astro.png" --out "$ICONSET_DIR/icon_128x128.png" >/dev/null 2>&1
+            sips -z 256 256   "$SELF_DIR/assets/morcenox-astro.png" --out "$ICONSET_DIR/icon_128x128@2x.png" >/dev/null 2>&1
+            sips -z 256 256   "$SELF_DIR/assets/morcenox-astro.png" --out "$ICONSET_DIR/icon_256x256.png" >/dev/null 2>&1
+            sips -z 512 512   "$SELF_DIR/assets/morcenox-astro.png" --out "$ICONSET_DIR/icon_256x256@2x.png" >/dev/null 2>&1
+            iconutil -c icns "$ICONSET_DIR" -o "$MAC_APP_DIR/Contents/Resources/AppIcon.icns" >/dev/null 2>&1 || true
+            rm -rf "$(dirname "$ICONSET_DIR")"
+        fi
+
+        # 2. Cria o Info.plist do bundle macOS
+        cat << 'EOF' > "$MAC_APP_DIR/Contents/Info.plist"
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>MorceNOX Astro</string>
+    <key>CFBundleDisplayName</key>
+    <string>MorceNOX Astro</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.morcenox.astro</string>
+    <key>CFBundleVersion</key>
+    <string>1.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleExecutable</key>
+    <string>MorceNOX-Astro</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+</dict>
+</plist>
+EOF
+
+        # 3. Cria o lançador que abre o astro.sh dentro do Terminal.app com TTY interativo
+        cat << EOF > "$MAC_APP_DIR/Contents/MacOS/MorceNOX-Astro"
+#!/usr/bin/env bash
+open -a Terminal "$SELF_DIR/astro.sh"
+EOF
+        chmod +x "$MAC_APP_DIR/Contents/MacOS/MorceNOX-Astro"
+    fi
 fi
 
 if [ ! -f "$DB_FILE" ]; then

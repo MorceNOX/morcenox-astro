@@ -16,7 +16,7 @@
 # along with this program.  If not, see <https://gnu.org>.
 #
 #
-VERSION = 1.65.4
+VERSION = 1.65.5
 
 APP_NAME = MorceNOX-Astro
 DB_SQL   = astro.db.sql
@@ -54,6 +54,7 @@ ifeq ($(UNAME_S),Darwin)
     INTL_LIBS      := -L$(BREW_PREFIX)/opt/gettext/lib -lintl
 
     LIBS := -lm $(NCURSES_LIBS) $(ICU_LIBS) $(INTL_LIBS) -lpthread
+	WIN_RES_OBJ := 
 
 else ifneq (,$(findstring MINGW,$(UNAME_S))$(findstring MSYS,$(UNAME_S)))
     PLATFORM := windows
@@ -68,6 +69,8 @@ else ifneq (,$(findstring MINGW,$(UNAME_S))$(findstring MSYS,$(UNAME_S)))
     INTL_LIBS      := -lintl
 
     LIBS := -lm $(NCURSES_LIBS) $(ICU_LIBS) $(INTL_LIBS) -lpthread
+	WIN_RES_OBJ := build_win_res.o
+
 
 else
     PLATFORM := linux
@@ -79,6 +82,7 @@ else
     INTL_CFLAGS    :=
 
     LIBS := -lm -lncursesw -lmenuw -licui18n -licuuc -licudata -lpthread -ldl
+	WIN_RES_OBJ := 
 endif
 
 ifneq ($(PLATFORM),windows)
@@ -142,9 +146,14 @@ vendor/sqlite/%.o: vendor/sqlite/%.c
 vendor/swisseph/%.o: vendor/swisseph/%.c
 	$(CC) $(STRICT_MATH_FLAGS) -w -std=gnu11 $(PIC_FLAG) -Ivendor/swisseph -c $< -o $@
 
+# Compila o ícone .ico dentro do objeto de recurso do Windows
+build_win_res.o: packaging/astro.rc packaging/morcenox-astro.png
+	magick packaging/morcenox-astro.png -define icon:auto-resize=256,64,48,32,16 packaging/morcenox-astro.ico
+	windres packaging/astro.rc -o $@
+
 # Regra para linkar o binário final
-$(TARGET): $(OBJS) $(SQLITE_OBJ) $(SWE_OBJS)
-	$(CC) $(OBJS) $(SQLITE_OBJ) $(SWE_OBJS) -o $(TARGET) $(LDFLAGS) $(LIBS)
+$(TARGET): $(OBJS) $(SQLITE_OBJ) $(SWE_OBJS) $(WIN_RES_OBJ)
+	$(CC) $(OBJS) $(SQLITE_OBJ) $(SWE_OBJS) $(WIN_RES_OBJ) -o $(TARGET) $(LDFLAGS) $(LIBS)
 
 
 # Regra para criar a estrutura de diretórios e injetar o banco no $HOME do usuário
@@ -262,6 +271,7 @@ uninstall:
 clean:
 	rm -f src/*.o $(TARGET)
 	rm -rf build_inc
+	rm -f build_win_res.o packaging/morcenox-astro.ico
 
 distclean: clean
 	rm -f $(SQLITE_OBJ) $(SWE_OBJS)
@@ -569,6 +579,7 @@ package-macos: all translate
 	@if [ -d "ephe" ]; then cp -r ephe $(PKG_DIR)/mac_tmp/assets/ ; fi
 	@if [ -d "database" ]; then cp -r database $(PKG_DIR)/mac_tmp/assets/ ; fi
 	@if [ -d "migrations" ]; then cp -r migrations $(PKG_DIR)/mac_tmp/assets/ ; fi
+	@if [ -f "packaging/morcenox-astro.png" ]; then cp packaging/morcenox-astro.png $(PKG_DIR)/mac_tmp/assets/ ; fi
 
 	@if [ -f "astro.sh" ]; then \
 		cp astro.sh $(PKG_DIR)/mac_tmp/; \

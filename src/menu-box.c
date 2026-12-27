@@ -649,6 +649,44 @@ static void ensure_database_initialized(const char *db_path) {
 }
 
 
+#ifdef _WIN32
+static void ensure_windows_start_menu_shortcut(void) {
+    const char *appdata = getenv("APPDATA");
+    if (!appdata || appdata[0] == '\0') return;
+
+    char lnk_path[MAX_PATH];
+    snprintf(lnk_path, sizeof(lnk_path), "%s\\Microsoft\\Windows\\Start Menu\\Programs\\MorceNOX Astro.lnk", appdata);
+
+    // Se o atalho já existe, não recria
+    if (access(lnk_path, F_OK) == 0) return;
+
+    char exe_path[MAX_PATH];
+    DWORD len = GetModuleFileNameA(NULL, exe_path, sizeof(exe_path));
+    if (len == 0 || len >= sizeof(exe_path)) return;
+
+    char work_dir[MAX_PATH];
+    strncpy(work_dir, exe_path, sizeof(work_dir) - 1);
+    work_dir[sizeof(work_dir) - 1] = '\0';
+    char *sep = strrchr(work_dir, '\\');
+    if (sep) *sep = '\0';
+
+    char cmd[2048];
+    snprintf(cmd, sizeof(cmd),
+        "powershell -NoProfile -NonInteractive -WindowStyle Hidden -Command \""
+        "$ws = New-Object -ComObject WScript.Shell; "
+        "$s = $ws.CreateShortcut('%s'); "
+        "$s.TargetPath = '%s'; "
+        "$s.WorkingDirectory = '%s'; "
+        "$s.IconLocation = '%s,0'; "
+        "$s.Description = 'Traditional Astrology calculation engine and TUI'; "
+        "$s.Save()\"",
+        lnk_path, exe_path, work_dir, exe_path);
+
+    system(cmd);
+}
+#endif
+
+
 // Prepara toda a estrutura ~/.config/MorceNOX-Astro na primeira execução
 void ensure_user_environment(const char *config_dir) {
     char sub_dir[512];
@@ -714,7 +752,9 @@ void ensure_user_environment(const char *config_dir) {
         }
     }
 
-
+#ifdef _WIN32
+    ensure_windows_start_menu_shortcut();
+#endif
 }
 
 
