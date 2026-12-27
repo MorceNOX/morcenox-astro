@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 01:02-0300\n"
+"POT-Creation-Date: 2026-12-27 01:13-0300\n"
 "PO-Revision-Date: 2026-12-14 20:45-0300\n"
 "Last-Translator:  <>\n"
 "Language-Team: Spanish\n"
@@ -3722,11 +3722,11 @@ msgstr "Latitud:"
 msgid "Longitude:"
 msgstr "Longitud:"
 
-#: src/draw-chart.c:4772 src/menu-box.c:1069
+#: src/draw-chart.c:4772 src/menu-box.c:1075
 msgid "Elevation:"
 msgstr "Altitud:"
 
-#: src/draw-chart.c:4778 src/menu-box.c:1016
+#: src/draw-chart.c:4778 src/menu-box.c:1022
 msgid "Timezone:"
 msgstr "Zona horaria:"
 
@@ -7423,270 +7423,270 @@ msgstr "No se encontraron Mansiones."
 msgid " Press ESC to return | ENTER show details "
 msgstr " Pulsa ESC para volver  | ENTER mostrar detalles "
 
-#: src/menu-box.c:948
+#: src/menu-box.c:954
 msgid "Location not found!"
 msgstr "¡Ubicación no encontrada!"
 
-#: src/menu-box.c:948
+#: src/menu-box.c:954
 msgid "Do you want to search for location again?"
 msgstr "¿Quieres buscar la ubicación de nuevo?"
 
-#: src/menu-box.c:969
+#: src/menu-box.c:975
 msgid "To continue you have to enter the coordinates or restart the operation."
 msgstr ""
 "Para continuar, debes introducir las coordenadas o reiniciar la operación."
 
-#: src/menu-box.c:969
+#: src/menu-box.c:975
 msgid "Do you want to enter the coordinates of the location?"
 msgstr "¿Quieres introducir las coordenadas de la ubicación?"
 
-#: src/menu-box.c:1030
+#: src/menu-box.c:1036
 msgid "Country not found!"
 msgstr "País no encontrado!"
 
-#: src/menu-box.c:1030
+#: src/menu-box.c:1036
 msgid "Please, verify the coordinates!"
 msgstr "¡Comprueba las coordenadas!"
 
-#: src/menu-box.c:1045 src/menu-box.c:1119 src/menu-box.c:1139
-#: src/menu-box.c:1198 src/menu-box.c:1217 src/menu-box.c:1279
-#: src/menu-box.c:1296 src/menu-box.c:1313 src/menu-box.c:1353
-#: src/menu-box.c:1374 src/menu-box.c:1435 src/menu-box.c:1456
+#: src/menu-box.c:1051 src/menu-box.c:1125 src/menu-box.c:1145
+#: src/menu-box.c:1204 src/menu-box.c:1223 src/menu-box.c:1285
+#: src/menu-box.c:1302 src/menu-box.c:1319 src/menu-box.c:1359
+#: src/menu-box.c:1380 src/menu-box.c:1441 src/menu-box.c:1462
 msgid "Data have not been changed."
 msgstr "Los datos no se han modificado."
 
-#: src/menu-box.c:1055
+#: src/menu-box.c:1061
 msgid "Country:"
 msgstr "País:"
 
-#: src/menu-box.c:1068
+#: src/menu-box.c:1074
 msgid "State:"
 msgstr "Estado:"
 
-#: src/menu-box.c:1094 src/menu-box.c:1172 src/menu-box.c:1328
-#: src/menu-box.c:1410
+#: src/menu-box.c:1100 src/menu-box.c:1178 src/menu-box.c:1334
+#: src/menu-box.c:1416
 msgid "Select the date again?"
 msgstr "¿Seleccionar la fecha de nuevo?"
 
-#: src/menu-box.c:1094 src/menu-box.c:1328
+#: src/menu-box.c:1100 src/menu-box.c:1334
 msgid "The chosen year is not a leap year!"
 msgstr "¡El año elegido no es bisiesto!"
 
-#: src/menu-box.c:1172 src/menu-box.c:1410
+#: src/menu-box.c:1178 src/menu-box.c:1416
 msgid "Invalid date! (It was suppressed during calendar transition)"
 msgstr "¡Fecha no válida! (Se suprimió durante la transición del calendario)"
 
-#: src/menu-box.c:1518
+#: src/menu-box.c:1524
 msgid "City could not be saved!"
 msgstr "¡No se pudo guardar la ciudad!"
 
-#: src/menu-box.c:1518 src/menu-box.c:1519 src/menu-box.c:1537
-#: src/menu-box.c:1543
+#: src/menu-box.c:1524 src/menu-box.c:1525 src/menu-box.c:1543
+#: src/menu-box.c:1549
 #, c-format
 msgid "Chart not saved!"
 msgstr "¡La Carta no se ha guardado!"
 
-#: src/menu-box.c:1541
+#: src/menu-box.c:1547
 msgid "Are you sure you want to SAVE the chart"
 msgstr "¿Seguro que quieres GUARDAR la carta"
 
-#: src/menu-box.c:1588
+#: src/menu-box.c:1594
 msgid "Chart not saved! (Prepare error)"
 msgstr "¡La Carta no se ha guardado! (Error de preparación)"
 
-#: src/menu-box.c:1637
+#: src/menu-box.c:1643
 msgid "Chart saved!"
 msgstr "¡Carta guardada!"
 
-#: src/menu-box.c:1638
+#: src/menu-box.c:1644
 msgid "Chart saved successfully!"
 msgstr "¡La Carta se ha guardado correctamente!"
 
-#: src/menu-box.c:1640
+#: src/menu-box.c:1646
 msgid "Chart not saved completely!"
 msgstr "¡La Carta no se ha guardado por completo!"
 
-#: src/menu-box.c:1641
+#: src/menu-box.c:1647
 msgid "Failed saving chart to Disk!"
 msgstr "¡No se ha podido guardar la carta en el disco!"
 
-#: src/menu-box.c:1685 src/menu-box.c:2406
+#: src/menu-box.c:1691 src/menu-box.c:2412
 msgid "No charts available."
 msgstr "No hay cartas disponibles."
 
-#: src/menu-box.c:1767
+#: src/menu-box.c:1773
 msgid " Select Chart to Delete "
 msgstr " Seleccionar carta para eliminar "
 
-#: src/menu-box.c:1905 src/menu-box.c:1983 src/menu-box.c:2122
-#: src/menu-box.c:2491 src/menu-box.c:2631 src/menu-box.c:2709
-#: src/menu-box.c:2848
+#: src/menu-box.c:1911 src/menu-box.c:1989 src/menu-box.c:2128
+#: src/menu-box.c:2497 src/menu-box.c:2637 src/menu-box.c:2715
+#: src/menu-box.c:2854
 msgid " Select Chart to Load "
 msgstr " Seleccionar la carta que se va a cargar "
 
-#: src/menu-box.c:2282
+#: src/menu-box.c:2288
 msgid "No chart deleted!"
 msgstr "¡No se ha eliminado ninguna carta!"
 
-#: src/menu-box.c:2342
+#: src/menu-box.c:2348
 msgid "Error deleting chart."
 msgstr "Error al eliminar la carta."
 
-#: src/menu-box.c:2351
+#: src/menu-box.c:2357
 msgid "Chart deleted successfully."
 msgstr "La carta se ha eliminado correctamente."
 
-#: src/menu-box.c:3071
+#: src/menu-box.c:3077
 msgid "Chart not found!"
 msgstr "No se encontró ninguna carta!"
 
-#: src/menu-box.c:3383
+#: src/menu-box.c:3389
 msgid "Location: "
 msgstr "Ubicación: "
 
-#: src/menu-box.c:3391
+#: src/menu-box.c:3397
 msgid "┃ Date/Time: "
 msgstr "┃ Fecha/hora: "
 
-#: src/menu-box.c:3399
+#: src/menu-box.c:3405
 msgid "┃ Dst: "
 msgstr "┃ HdV: "
 
-#: src/menu-box.c:3403 src/selections.c:9202 src/selections.c:9353
+#: src/menu-box.c:3409 src/selections.c:9202 src/selections.c:9353
 msgid "Yes "
 msgstr "Sí  "
 
-#: src/menu-box.c:3403 src/selections.c:9201 src/selections.c:9356
+#: src/menu-box.c:3409 src/selections.c:9201 src/selections.c:9356
 msgid "No  "
 msgstr "No  "
 
-#: src/menu-box.c:3403 src/selections.c:4975 src/selections.c:9200
+#: src/menu-box.c:3409 src/selections.c:4975 src/selections.c:9200
 msgid "Auto"
 msgstr "Auto"
 
-#: src/menu-box.c:3407
+#: src/menu-box.c:3413
 msgid "┃ Gen: "
 msgstr "┃ Gén: "
 
-#: src/menu-box.c:3620
+#: src/menu-box.c:3626
 #, c-format
 msgid "Here And Now"
 msgstr "Aquí y ahora"
 
-#: src/menu-box.c:4062
+#: src/menu-box.c:4070
 msgid "Are you sure you want to OPEN this link?"
 msgstr "¿Seguro que quieres ABRIR este enlace?"
 
-#: src/menu-box.c:4550
+#: src/menu-box.c:4558
 msgid "Help file could not be loaded!"
 msgstr "No se pudo cargar el archivo de ayuda!"
 
-#: src/menu-box.c:4555
+#: src/menu-box.c:4563
 msgid "Showing help file. Press Q or ESC to return."
 msgstr "Mostrando archivo de ayuda. Pulsa Q o ESC para volver."
 
-#: src/menu-box.c:4566 src/menu-box.c:4862
+#: src/menu-box.c:4574 src/menu-box.c:4870
 msgid "Help"
 msgstr "Ayuda"
 
-#: src/menu-box.c:4583
+#: src/menu-box.c:4591
 msgid "Topics file could not be loaded!"
 msgstr "¡No se ha podido cargar el archivo de temas!"
 
-#: src/menu-box.c:4587
+#: src/menu-box.c:4595
 msgid "Showing topics file. Press Q or ESC to return."
 msgstr "Mostrando archivo de temas. Pulsa Q o ESC para volver."
 
-#: src/menu-box.c:4599 src/menu-box.c:4863
+#: src/menu-box.c:4607 src/menu-box.c:4871
 msgid "Technical Topics"
 msgstr "Temas técnicos"
 
-#: src/menu-box.c:4608
+#: src/menu-box.c:4616
 msgid "Settings unchanged!"
 msgstr "Configuración sin cambios!"
 
-#: src/menu-box.c:4671
+#: src/menu-box.c:4679
 msgid "Settings updated!"
 msgstr "Ajustes guardados!"
 
-#: src/menu-box.c:4854
+#: src/menu-box.c:4862
 msgid "Quick Chart"
 msgstr "Carta de ahora"
 
-#: src/menu-box.c:4854
+#: src/menu-box.c:4862
 msgid "View the chart for the current moment in the default city."
 msgstr "Ver la carta astral del momento actual en la ciudad predeterminada."
 
-#: src/menu-box.c:4855
+#: src/menu-box.c:4863
 msgid "New Chart"
 msgstr "Nueva carta"
 
-#: src/menu-box.c:4855
+#: src/menu-box.c:4863
 msgid "Set the data to load a new chart."
 msgstr "Establezca los datos para cargar una nueva carta."
 
-#: src/menu-box.c:4856
+#: src/menu-box.c:4864
 msgid "Load Chart"
 msgstr "Cargar una carta"
 
-#: src/menu-box.c:4856
+#: src/menu-box.c:4864
 msgid "Load a previously saved chart."
 msgstr "Cargar una carta guardada anteriormente."
 
-#: src/menu-box.c:4857
+#: src/menu-box.c:4865
 msgid "Save the Chart"
 msgstr "Guardar la carta"
 
-#: src/menu-box.c:4857
+#: src/menu-box.c:4865
 msgid "Save the current chart."
 msgstr "Guardar la carta actual."
 
-#: src/menu-box.c:4858
+#: src/menu-box.c:4866
 msgid "Delete Chart"
 msgstr "Eliminar carta"
 
-#: src/menu-box.c:4858
+#: src/menu-box.c:4866
 msgid "Delete a previously saved chart."
 msgstr "Eliminar una carta guardada anteriormente."
 
-#: src/menu-box.c:4859
+#: src/menu-box.c:4867
 msgid "Display Chart"
 msgstr "Mostrar Carta"
 
-#: src/menu-box.c:4859
+#: src/menu-box.c:4867
 msgid "Display the current chart."
 msgstr "Mostrar la carta actual."
 
-#: src/menu-box.c:4860
+#: src/menu-box.c:4868
 msgid "Change the Default Location"
 msgstr "Cambiar la ubicación predeterminada"
 
-#: src/menu-box.c:4860
+#: src/menu-box.c:4868
 msgid "Select a new city as default for the Quick Chart."
 msgstr ""
 "Selecciona una nueva ciudad como predeterminada para el gráfico rápido."
 
-#: src/menu-box.c:4861
+#: src/menu-box.c:4869
 msgid "Settings"
 msgstr "Configuraciones"
 
-#: src/menu-box.c:4861
+#: src/menu-box.c:4869
 msgid "Modify the default settings."
 msgstr "Modificar la configuración predeterminada."
 
-#: src/menu-box.c:4862
+#: src/menu-box.c:4870
 msgid "See the help window for this application."
 msgstr "Consulta la ventana de ayuda de esta aplicación."
 
-#: src/menu-box.c:4863
+#: src/menu-box.c:4871
 msgid "Some technical topics used in this program."
 msgstr "Algunos temas técnicos utilizados en este programa."
 
-#: src/menu-box.c:4864
+#: src/menu-box.c:4872
 msgid "Exit"
 msgstr "Salir"
 
-#: src/menu-box.c:4864
+#: src/menu-box.c:4872
 msgid "Exit the program."
 msgstr "Salga del programa."
 

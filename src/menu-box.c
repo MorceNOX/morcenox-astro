@@ -61,6 +61,12 @@ static inline struct tm *gmtime_r(const time_t *timep, struct tm *result) {
 #define timegm _mkgmtime
 #endif
 
+#ifdef _WIN32
+static inline struct tm *localtime_r(const time_t *timep, struct tm *result) {
+    return (localtime_s(result, timep) == 0) ? result : NULL;
+}
+#endif
+
 #include <libintl.h>
 #include "draw-chart.h"
 #include "fuso-horario.h"
@@ -3661,7 +3667,9 @@ void call_chart() {
 
 void load_default_values() {
     time_t tempo_atual = time(NULL);
-    struct tm *local = localtime(&tempo_atual);
+
+    struct tm local_tm;
+    struct tm *local = localtime_r(&tempo_atual, &local_tm);
 
     YY = local->tm_year + 1900;
     MM = local->tm_mon + 1;
