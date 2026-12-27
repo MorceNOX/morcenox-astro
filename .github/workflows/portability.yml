@@ -1,20 +1,43 @@
-name: Portability Test (macOS & Windows)
+name: Build & Publish macOS & Windows Packages
 
 on:
+  push:
+    tags:
+      - 'v*' # Dispara automaticamente ao enviar uma tag (ex: v1.65.2)
   workflow_dispatch: # Habilita o botão "Run workflow" na aba Actions do GitHub
     inputs:
       version:
-        description: 'Version number for test build (e.g., 1.65.0-test)'
+        description: 'Version number to build (e.g., 1.65.2)'
         required: true
-        default: '1.65.0-test'
+        default: '1.65.2'
+
+permissions:
+  contents: write
 
 jobs:
   build-macos:
-    name: Build macOS (Apple Silicon)
-    runs-on: macos-latest
+    name: Build macOS (${{ matrix.arch_name }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch_name: arm64 (Apple Silicon)
+            runner: macos-latest
+          - arch_name: x86_64 (Intel)
+            runner: macos-15-intel
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Extract version from Git tag or manual input
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "VERSION=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+          else
+            echo "VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+          fi
 
       - name: Install Homebrew dependencies
         run: |
@@ -23,13 +46,13 @@ jobs:
       - name: Compile and Package for macOS
         run: |
           mkdir -p release_dist
-          make VERSION=${{ github.event.inputs.version }} package-macos -j$(sysctl -n hw.ncpu)
+          make VERSION=${{ steps.meta.outputs.VERSION }} package-macos -j$(sysctl -n hw.ncpu)
 
-      - name: Upload macOS test artifact
-        uses: actions/upload-artifact@v4
+      - name: Upload macOS package to GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: MorceNOX-Astro-macos
-          path: release_dist/*.tar.gz
+          tag_name: v${{ steps.meta.outputs.VERSION }}
+          files: release_dist/*.tar.gz
 
   build-windows:
     name: Build Windows (MSYS2 UCRT64)
@@ -40,6 +63,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Extract version from Git tag or manual input
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "VERSION=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+          else
+            echo "VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+          fi
 
       - name: Setup MSYS2 UCRT64 environment
         uses: msys2/setup-msys2@v2
@@ -58,11 +90,11 @@ jobs:
       - name: Compile and Package for Windows
         run: |
           mkdir -p release_dist
-          make VERSION=${{ github.event.inputs.version }} package-win -j$(nproc)
+          make VERSION=${{ steps.meta.outputs.VERSION }} package-win -j$(nproc)
 
-      - name: Upload Windows test artifact
-        uses: actions/upload-artifact@v4
+      - name: Upload Windows package to GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: MorceNOX-Astro-windows
-          path: release_dist/*.zip
+          tag_name: v${{ steps.meta.outputs.VERSION }}
+          files: release_dist/*.zip
 
