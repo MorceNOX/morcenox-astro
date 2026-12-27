@@ -17,6 +17,7 @@
 [![Platform: Terminal](https://img.shields.io/badge/Platform-Terminal-lightgrey.svg)](https://en.wikipedia.org/wiki/Terminal)
 [![GitHub Release](https://img.shields.io/github/v/release/MorceNOX/morcenox-astro?logo=github&label=Release)](https://github.com/MorceNOX/morcenox-astro/releases)
 [![Build & Publish Universal Linux Packages](https://github.com/MorceNOX/morcenox-astro/actions/workflows/release.yml/badge.svg)](https://github.com/MorceNOX/morcenox-astro/actions/workflows/release.yml)
+[![Build & Publish macOS & Windows Packages](https://github.com/MorceNOX/morcenox-astro/actions/workflows/portability.yml/badge.svg)](https://github.com/MorceNOX/morcenox-astro/actions/workflows/portability.yml)
 [![Copr build status](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/package/MorceNOX-Astro/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/morcenox/morcenox-astro/package/MorceNOX-Astro/)
 [![OBS build result](https://build.opensuse.org/projects/home:MorceNOX/packages/MorceNOX-Astro/badge.svg?type=default)](https://build.opensuse.org/package/show/home:MorceNOX/MorceNOX-Astro)
 
@@ -75,7 +76,7 @@ Possui uma interface rica em arte ASCII, animação celestial em tempo real e ca
 
 ## 🚀 Primeiros Passos
 
-Existem três maneiras de instalar e rodar o **MorceNOX™ ASTRO** no Linux.
+Existem três maneiras de instalar e rodar o **MorceNOX™ ASTRO** no Linux, no macOS e no Windows.
 
 ### 🐧 Opção 1: Pacotes Nativos Linux (Recomendado)
 
@@ -120,74 +121,112 @@ Para usuários de **openSUSE**, recomendamos adicionar o nosso repositório ofic
 
 ---
 
-#### Instalação Manual de Pacote (`.rpm`, `.deb`, `.pkg.tar.zst`)
+#### Instalação Manual de Pacote (`.rpm`, `.deb`, `.pkg.tar.zst`, `.pkg.tar.xz`)
 Alternativamente, pacotes pré-compilados estão disponíveis para as principais famílias de distribuições Linux. Tanto a **Swiss Ephemeris** quanto o **SQLite3** (com suporte a ICU) estão incorporados estaticamente no binário, e todas as bibliotecas de tempo de execução necessárias (`ncurses` e `libicu`) são resolvidas automaticamente pelo seu gerenciador de pacotes.
 
 1. Vá para a página de [Releases](https://github.com/MorceNOX/morcenox-astro/releases) e baixe o pacote para sua distribuição.
 2. Instale usando o gerenciador de pacotes do seu sistema:
 
 ##### Fedora / RHEL / CentOS (`.rpm`)
+
 ```bash
 sudo dnf install ./MorceNOX-Astro-X.Y.Z-1.fc*.x86_64.rpm
 ```
 ou
+
 ```bash
 sudo dnf install ./MorceNOX-Astro-X.Y.Z-1.fc*.aarch64.rpm
 ```
 
 ##### openSUSE (`.rpm`)
+
 ```bash
 sudo zypper install --allow-unsigned-rpm ./MorceNOX-Astro-X.Y.Z-1.suse.x86_64.rpm
 ```
 ou
+
 ```bash
 sudo zypper install --allow-unsigned-rpm ./MorceNOX-Astro-X.Y.Z-1.suse.aarch64.rpm
 ```
 
 ##### Debian / Ubuntu / Linux Mint / Pop!_OS (`.deb`)
+
 ```bash
 sudo apt update
 sudo apt install ./morcenox-astro_X.Y.Z_amd64.deb
 ```
 ou
+
 ```bash
 sudo apt update
 sudo apt install ./morcenox-astro_X.Y.Z_arm64.deb
 ```
 
-##### Arch Linux / Manjaro / EndeavourOS (`.pkg.tar.zst`)
+##### Arch Linux / Manjaro / EndeavourOS (`.pkg.tar.zst` ou `.pkg.tar.xz`)
+
 ```bash
 sudo pacman -U ./morcenox-astro-X.Y.Z-1-x86_64.pkg.tar.zst
 ```
 ou
+
 ```bash
 sudo pacman -U ./morcenox-astro-X.Y.Z-1-aarch64.pkg.tar.xz
 ```
 
 
 3. Inicie o aplicativo de qualquer terminal:
+
 ```bash
 astro
 ```
+
 > **Nota:** Na primeira execução, o `astro` cria automaticamente `$HOME/.config/MorceNOX-Astro`, configura seus arquivos de configuração e inicializa o banco de dados SQLite de cidades.
 
 ---
 
 ### 🌟 Opção 2: Versão Portátil
 
+#### Linux (`.tar.gz` — Sem Instalação)
+
 Use esta opção se preferir rodar o aplicativo a partir de uma pasta autocontida, sem instalação no sistema (requer as bibliotecas de tempo de execução `ncurses` e `libicu` no host).
 
 1. Vá para a página de [Releases](https://github.com/MorceNOX/morcenox-astro/releases).
 2. Baixe o arquivo mais recente `MorceNOX-Astro-vX.Y.Z-linux.tar.gz`.
 3. Extraia para sua pasta preferida:
+
    ```bash
    tar -xzvf MorceNOX-Astro-vX.Y.Z-linux.tar.gz
    ```
+
 4. Execute o launcher:
+
    ```bash
    cd MorceNOX-Astro-vX.Y.Z-linux
    ./astro.sh
    ```
+
+#### Windows (`.zip` — Não requer instalação)
+
+1. Download `MorceNOX-Astro-vX.Y.Z-windows-x86_64.zip` da página de [Releases](https://github.com/MorceNOX/morcenox-astro/releases).
+2. Extraia o arquivo para qualquer pasta (e.g., `C:\MorceNOX-Astro\`).
+3. Dê um duplo-clique em `astro.exe` ou execute o comando dentro do **Terminal do Windows** (recomendado para total suporte aos símbolos Unicode, às cores RGB e ao mouse).
+
+#### macOS (`.tar.gz` — Apple Silicon & Intel)
+
+1. Instale as bibliotecas de tempo de execução via [Homebrew](https://brew.sh "Homebrew"):
+
+   ```bash
+   brew install ncurses icu4c gettext
+   ```
+
+2. Download `MorceNOX-Astro-vX.Y.Z-macos-arm64.tar.gz` (ou `-macos-x86_64.tar.gz`) da página de [Releases](https://github.com/MorceNOX/morcenox-astro/releases), extraia o arquivo e execute:
+
+   ```bash
+   tar -xzvf MorceNOX-Astro-vX.Y.Z-macos-arm64.tar.gz
+   cd MorceNOX-Astro-vX.Y.Z-macos-arm64
+   ./astro.sh
+   ```
+
 
 ---
 
@@ -195,25 +234,48 @@ Use esta opção se preferir rodar o aplicativo a partir de uma pasta autocontid
 
 Use esta opção se desejar customizar o código ou compilar para uma configuração Linux personalizada.
 
-#### Pré-requisitos:
+#### Pré-requisitos para Compilação do Código Fonte para Linux:
+
 * **Fedora / RHEL:**
+
   ```bash
   sudo dnf install gcc make gettext ncurses-devel libicu-devel
   ```
+
 * **openSUSE:**
+
   ```bash
   sudo zypper install gcc make gettext-tools ncurses-devel libicu-devel pkgconf-pkg-config
   ```
+
 * **Ubuntu / Debian:**
+
   ```bash
   sudo apt-get install build-essential gettext libncurses-dev libicu-dev
   ```
+
 * **Arch Linux:**
+
   ```bash
   sudo pacman -S base-devel gettext ncurses icu
   ```
 
+#### Pré-requisitos para Compilação do Código Fonte (macOS & Windows)
+
+* **macOS (Homebrew):**
+
+  ```bash
+  brew install gcc ncurses icu4c gettext pkg-config
+  ```
+
+* **Windows (MSYS2 UCRT64):**
+
+  ```bash
+  pacman -S make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-ncurses mingw-w64-ucrt-x86_64-icu mingw-w64-ucrt-x86_64-gettext mingw-w64-ucrt-x86_64-pkgconf
+  ```
+
 #### Passos de Compilação e Instalação:
+
 ```bash
 # Clone o repositório
 git clone https://github.com/MorceNOX/morcenox-astro.git
@@ -222,7 +284,10 @@ cd morcenox-astro
 # Compile o motor e as traduções
 make -j $(nproc)
 
-# Instale no sistema (prefixo padrão: /usr/local)
+# Instale no sistema (prefixo padrão - onde será automaticamente instalado o executável): 
+#   Linux: /usr
+#   macOS: /usr/local ou /opt/homebrew
+#   Windows: /ucrt64 (C:\msys64\ucrt64)
 sudo make install
 ```
 
@@ -234,8 +299,14 @@ Depois, basta rodar o aplicativo digitando: `astro`
 
 Embora o **MorceNOX™ ASTRO** seja um aplicativo de terminal (`ncurses`), ele inclui integração completa com Freedesktop (`.desktop`) e ícones de alta resolução:
 
-* **Pacotes de Sistema (`.rpm`, `.deb`, Arch):** Instala automaticamente o atalho do aplicativo e o ícone em `/usr/share/applications` e `/usr/share/icons`, tornando o **MorceNOX Astro** imediatamente pesquisável no menu de aplicativos do seu ambiente de desktop (GNOME, KDE, XFCE, etc.).
-* **Versão Portátil (`.tar.gz`):** Na primeira execução de `./astro.sh`, o launcher registra automaticamente uma entrada de desktop e um ícone local dentro de `~/.local/share/applications` apontando para sua pasta extraída — sem a necessidade de privilégios de `root`.
+* **Pacotes de sistema Linux (`.rpm`, `.deb`, Arch):** Instalam automaticamente o atalho e o ícone do aplicativo em `/usr/share/applications` e `/usr/share/icons`, permitindo que o **MorceNOX Astro** seja encontrado imediatamente no menu de aplicativos do seu ambiente de desktop (GNOME, KDE, XFCE, etc.).
+
+* **Versão portátil para Linux (`.tar.gz`):** Na primeira execução do arquivo `./astro.sh`, o inicializador registra automaticamente um atalho (desktop entry) e um ícone em `~/.local/share/applications`, apontando para a pasta onde o programa foi extraído — sem a necessidade de privilégios de `root`.
+
+* **macOS:** Pode ser iniciado diretamente pelo Terminal ou iTerm2, utilizando o comando `./astro.sh` (ou adicionado ao seu Dock/pasta Aplicativos).
+
+* **Windows:** Ao clicar duas vezes em `astro.exe`, o programa é aberto automaticamente no **Windows Terminal** (ou no Prompt de Comando), com suporte completo a UTF-8 e ao uso do mouse; você também pode clicar com o botão direito em `astro.exe` e selecionar **Fixar no menu Iniciar** ou **Criar atalho**.
+
 
 
 ## ⌨️ Uso & Navegação
