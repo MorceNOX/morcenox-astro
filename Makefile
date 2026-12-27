@@ -16,7 +16,7 @@
 # along with this program.  If not, see <https://gnu.org>.
 #
 #
-VERSION = 1.65.1
+VERSION = 1.65.2
 
 APP_NAME = MorceNOX-Astro
 DB_SQL   = astro.db.sql
@@ -141,9 +141,6 @@ vendor/sqlite/%.o: vendor/sqlite/%.c
 # 2. Regra específica da Swiss Ephemeris (sem warnings e compatível com GCC 14+)
 vendor/swisseph/%.o: vendor/swisseph/%.c
 	$(CC) $(STRICT_MATH_FLAGS) -w -std=gnu11 $(PIC_FLAG) -Ivendor/swisseph -c $< -o $@
-
-vendor/sqlite/%.o: vendor/sqlite/%.c
-	$(CC) -O2 -w -std=gnu11 -DSQLITE_ENABLE_ICU -DTRUE=1 -DFALSE=0 $(ICU_CFLAGS) -Ivendor/sqlite -c $< -o $@
 
 # Regra para linkar o binário final
 $(TARGET): $(OBJS) $(SQLITE_OBJ) $(SWE_OBJS)
