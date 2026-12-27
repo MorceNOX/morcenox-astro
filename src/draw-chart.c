@@ -6257,6 +6257,31 @@ void display_houses(PlotObject *plots, double *cusps, char pHouse[12][100], char
 }
 
 
+static void format_hour(char *buffer, size_t size, double total_hours) {
+        
+    int h = (int)total_hours;
+
+    if (h < 0) {
+        snprintf(buffer, size, "--:--:--");
+        return; 
+    }
+    
+    // Extrai os minutos da parte fracionária das horas
+    double total_minutes = (total_hours - h) * 60.0;
+    int m = (int)total_minutes;
+    
+    // Extrai os segundos da parte fracionária dos minutos
+    // O +0.5 serve para arredondar corretamente em vez de truncar
+    int s = (int)((total_minutes - m) * 60.0 + 0.5 / 3600000.0);
+    
+    // Ajuste opcional para o caso do arredondamento dar 60 segundos
+    if (s >= 60) { s = 0; m++; }
+    if (m >= 60) { m = 0; h++; }
+
+    snprintf(buffer, size, "%02d:%02d:%02d", h, m, s);
+}
+
+
 void display_hours(int week_day, double *hours, int planetary_hour, double daytime_hour, double nighttime_hour, int *strength_planets, PlanetDignities *dig) {
     int max_y, max_x;
     getmaxyx(stdscr, max_y, max_x);
@@ -6302,30 +6327,6 @@ void display_hours(int week_day, double *hours, int planetary_hour, double dayti
     mvwprintw(table_win, 2, 4, _("Day:"));
     mvwprintw(table_win, 2, 42, _("Night:"));
     wattroff(table_win, A_BOLD);
-
-    void format_hour(char *buffer, size_t size, double total_hours) {
-        
-        int h = (int)total_hours;
-
-        if (h < 0) {
-            snprintf(buffer, size, "--:--:--");
-            return; 
-        }
-        
-        // Extrai os minutos da parte fracionária das horas
-        double total_minutes = (total_hours - h) * 60.0;
-        int m = (int)total_minutes;
-        
-        // Extrai os segundos da parte fracionária dos minutos
-        // O +0.5 serve para arredondar corretamente em vez de truncar
-        int s = (int)((total_minutes - m) * 60.0 + 0.5 / 3600000.0);
-        
-        // Ajuste opcional para o caso do arredondamento dar 60 segundos
-        if (s >= 60) { s = 0; m++; }
-        if (m >= 60) { m = 0; h++; }
-    
-        snprintf(buffer, size, "%02d:%02d:%02d", h, m, s);
-    }
 
     for (int i = 0; i < 6; i++) {
         // Aumentado para 12 para caber "HH:MM:SS\0" com segurança

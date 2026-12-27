@@ -77,8 +77,8 @@
 #define APPLICATION_NAME "MorceNOX-Astro"
 #endif
 
-#ifndef DATADIR
-#define DATADIR "/usr/share/MorceNOX-Astro"
+#ifndef APP_DATADIR
+#define APP_DATADIR "/usr/share/MorceNOX-Astro"
 #endif
 
 
@@ -467,7 +467,7 @@ static bool copy_file_if_missing(const char *src_path, const char *dst_path) {
 }
 
 
-// Cria ou atualiza um link simbólico apontando para o arquivo mestre (DATADIR ou local)
+// Cria ou atualiza um link simbólico apontando para o arquivo mestre (APP_DATADIR ou local)
 // static void update_symlink_asset(const char *src_path, const char *dst_path) {
 //     char abs_src[1024];
 //     // Converte src_path para caminho absoluto (essencial se estiver rodando ./astro na pasta local)
@@ -526,9 +526,9 @@ static int get_db_user_version(sqlite3 *db) {
 }
 
 
-// Localiza um arquivo base procurando primeiro em DATADIR (/usr/share) e depois localmente
+// Localiza um arquivo base procurando primeiro em APP_DATADIR (/usr/share) e depois localmente
 // static const char *resolve_asset_path(const char *rel_path, char *out_buf, size_t buf_size) {
-//     snprintf(out_buf, buf_size, "%s/%s", DATADIR, rel_path);
+//     snprintf(out_buf, buf_size, "%s/%s", APP_DATADIR, rel_path);
 //     if (access(out_buf, F_OK) == 0) return out_buf;
 
 //     snprintf(out_buf, buf_size, "%s", rel_path);
@@ -540,9 +540,9 @@ static int get_db_user_version(sqlite3 *db) {
 //     return NULL;
 // }
 
-// Localiza um arquivo base procurando em DATADIR, na pasta do executável (Windows) e localmente
+// Localiza um arquivo base procurando em APP_DATADIR, na pasta do executável (Windows) e localmente
 static const char *resolve_asset_path(const char *rel_path, char *out_buf, size_t buf_size) {
-    snprintf(out_buf, buf_size, "%s/%s", DATADIR, rel_path);
+    snprintf(out_buf, buf_size, "%s/%s", APP_DATADIR, rel_path);
     if (access(out_buf, F_OK) == 0) return out_buf;
 
 #ifdef _WIN32
@@ -581,7 +581,7 @@ static void ensure_database_initialized(const char *db_path) {
 
     char sql_path[512];
     if (!resolve_asset_path("astro.db.sql", sql_path, sizeof(sql_path))) {
-        fprintf(stderr, "[ERRO DB] astro.db.sql nao encontrado! DATADIR = '%s'\n", DATADIR);
+        fprintf(stderr, "[ERRO DB] astro.db.sql nao encontrado! APP_DATADIR = '%s'\n", APP_DATADIR);
         return;
     }
 
@@ -647,7 +647,7 @@ void ensure_user_environment(const char *config_dir) {
     snprintf(sub_dir, sizeof(sub_dir), "%s/export", config_dir);
     mkdir_p(sub_dir);
 
-    // Copia o .env padrão (procura default.env em DATADIR ou .env local)
+    // Copia o .env padrão (procura default.env em APP_DATADIR ou .env local)
     snprintf(dst_path, sizeof(dst_path), "%s/.env", config_dir);
     if (resolve_asset_path("default.env", src_path, sizeof(src_path)) ||
         resolve_asset_path(".env", src_path, sizeof(src_path))) {
@@ -4689,7 +4689,7 @@ void set_options() {
 
 //     snprintf(CONFIG_PATH, 256, "%s/%s/%s", home_dir, ".config", APPLICATION_NAME);
 
-//     // 1. Cria ~/.config/MorceNOX-Astro, export/, out_v1/, ephe/ e copia .env e helps de DATADIR
+//     // 1. Cria ~/.config/MorceNOX-Astro, export/, out_v1/, ephe/ e copia .env e helps de APP_DATADIR
 //     ensure_user_environment(CONFIG_PATH);
 
 //     char env_path[512];
@@ -4701,7 +4701,7 @@ void set_options() {
 //     ZD_DATABASE_TIMEZONE_PATH = getenv("ZD_DATABASE_TIMEZONE_PATH");
 //     ZD_DATABASE_COUNTRY_PATH = getenv("ZD_DATABASE_COUNTRY_PATH");
 
-//     // 2. Cria e estrutura o astro.db a partir de DATADIR/astro.db.sql se ainda não existir
+//     // 2. Cria e estrutura o astro.db a partir de APP_DATADIR/astro.db.sql se ainda não existir
 //     if (DB_PATH && DB_PATH[0] != '\0') {
 //         ensure_database_initialized(DB_PATH);
 //         run_database_migrations(DB_PATH);
@@ -4725,7 +4725,7 @@ void load_env_configuration() {
 
     snprintf(CONFIG_PATH, 256, "%s/%s/%s", home_dir, ".config", APPLICATION_NAME);
 
-    // 1. Cria ~/.config/MorceNOX-Astro, export/, out_v1/, ephe/ e copia .env e helps de DATADIR
+    // 1. Cria ~/.config/MorceNOX-Astro, export/, out_v1/, ephe/ e copia .env e helps de APP_DATADIR
     ensure_user_environment(CONFIG_PATH);
 
     char env_path[512];
@@ -4737,7 +4737,7 @@ void load_env_configuration() {
     ZD_DATABASE_TIMEZONE_PATH = getenv("ZD_DATABASE_TIMEZONE_PATH");
     ZD_DATABASE_COUNTRY_PATH = getenv("ZD_DATABASE_COUNTRY_PATH");
 
-    // 2. Cria e estrutura o astro.db a partir de DATADIR/astro.db.sql se ainda não existir
+    // 2. Cria e estrutura o astro.db a partir de APP_DATADIR/astro.db.sql se ainda não existir
     if (DB_PATH && DB_PATH[0] != '\0') {
         ensure_database_initialized(DB_PATH);
         run_database_migrations(DB_PATH);

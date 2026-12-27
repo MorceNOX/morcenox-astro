@@ -1036,8 +1036,8 @@ EpheInitStatus inicializar_swiss_ephemeris(void) {
     snprintf(candidato, sizeof(candidato), "%s/ephe", CONFIG_PATH);
     append_ephe_dir(lista_caminhos, sizeof(lista_caminhos), candidato);
 
-    // 3. DATADIR/ephe (/usr/share/MorceNOX-Astro/ephe)
-    snprintf(candidato, sizeof(candidato), "%s/ephe", DATADIR);
+    // 3. APP_DATADIR/ephe (/usr/share/MorceNOX-Astro/ephe)
+    snprintf(candidato, sizeof(candidato), "%s/ephe", APP_DATADIR);
     append_ephe_dir(lista_caminhos, sizeof(lista_caminhos), candidato);
 
 #ifdef _WIN32
@@ -1097,8 +1097,8 @@ EpheInitStatus inicializar_swiss_ephemeris(void) {
 //         strncat(lista_caminhos, candidato, sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
 //     }
 
-//     // 3. DATADIR/ephe (/usr/share/MorceNOX-Astro/ephe)
-//     snprintf(candidato, sizeof(candidato), "%s/ephe", DATADIR);
+//     // 3. APP_DATADIR/ephe (/usr/share/MorceNOX-Astro/ephe)
+//     snprintf(candidato, sizeof(candidato), "%s/ephe", APP_DATADIR);
 //     if (access(candidato, R_OK | X_OK) == 0) {
 //         if (lista_caminhos[0] != '\0') strncat(lista_caminhos, ":", sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);
 //         strncat(lista_caminhos, candidato, sizeof(lista_caminhos) - strlen(lista_caminhos) - 1);

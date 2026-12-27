@@ -58,7 +58,7 @@ ifeq ($(UNAME_S),Darwin)
 else ifneq (,$(findstring MINGW,$(UNAME_S))$(findstring MSYS,$(UNAME_S)))
     PLATFORM := windows
     TARGET   := astro.exe
-    STRICT_MATH_FLAGS = -O0 -frounding-math -fexcess-precision=standard -ffloat-store -fno-associative-math -fno-fast-math
+    STRICT_MATH_FLAGS = -O0 -frounding-math -fexcess-precision=standard -ffloat-store -fno-associative-math -fno-fast-math -DWIN32_LEAN_AND_MEAN
 
     NCURSES_CFLAGS := $(shell pkg-config --cflags ncursesw 2>/dev/null || echo "-I/ucrt64/include/ncursesw")
     NCURSES_LIBS   := $(shell pkg-config --libs ncursesw menuw 2>/dev/null || echo "-lncursesw -lmenuw")
@@ -94,7 +94,7 @@ override CFLAGS := -Wall -Wextra $(STRICT_MATH_FLAGS) \
                    $(NCURSES_CFLAGS) $(ICU_CFLAGS) $(INTL_CFLAGS) \
                    -D_DEFAULT_SOURCE -Wno-format-security \
                    -DVERSION=\"$(VERSION)\" -DAPPLICATION_NAME=\"$(APP_NAME)\" \
-                   -DDATADIR=\"$(DATADIR)\" -DLOCALEDIR=\"$(LOCALEDIR)\"
+                   -DAPP_DATADIR=\"$(DATADIR)\" -DLOCALEDIR=\"$(LOCALEDIR)\"
 
 SQLITE_SRC := vendor/sqlite/sqlite3.c
 SQLITE_OBJ := vendor/sqlite/sqlite3.o

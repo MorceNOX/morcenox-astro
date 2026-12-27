@@ -9827,39 +9827,39 @@ msgstr ""
 msgid "  [NARRATIVE END] - Press 'Q' or ESC to return to the graphs.\n"
 msgstr ""
 
-#: src/var.c:235
+#: src/var.c:238
 msgid "Brunei"
 msgstr ""
 
-#: src/var.c:236
+#: src/var.c:239
 msgid "Congo DR"
 msgstr ""
 
-#: src/var.c:237
+#: src/var.c:240
 msgid "Iran"
 msgstr ""
 
-#: src/var.c:238
+#: src/var.c:241
 msgid "Kosovo"
 msgstr ""
 
-#: src/var.c:239
+#: src/var.c:242
 msgid "Laos"
 msgstr ""
 
-#: src/var.c:240
+#: src/var.c:243
 msgid "Micronesia"
 msgstr ""
 
-#: src/var.c:241
+#: src/var.c:244
 msgid "Palestine"
 msgstr ""
 
-#: src/var.c:242
+#: src/var.c:245
 msgid "Russia"
 msgstr ""
 
-#: src/var.c:243
+#: src/var.c:246
 msgid "Syria"
 msgstr ""
 
