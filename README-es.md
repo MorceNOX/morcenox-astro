@@ -218,7 +218,7 @@ astro
    brew install ncurses icu4c gettext
    ```
 
-2. Descarga `MorceNOX-Astro-vX.Y.Z-macos-arm64.tar.gz` (o `-macos-x86_64.tar.gz`) de la página de [Lanzamientos](https://github.com/MorceNOX/morcenox-astro/releases), extrae el archivo e ejecuta:
+2. Descarga `MorceNOX-Astro-vX.Y.Z-macos-arm64.tar.gz` de la página de [Lanzamientos](https://github.com/MorceNOX/morcenox-astro/releases), extrae el archivo e ejecuta:
 
    ```bash
    tar -xzvf MorceNOX-Astro-vX.Y.Z-macos-arm64.tar.gz

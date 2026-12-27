@@ -205,18 +205,18 @@ Use this if you prefer to run the application from a self-contained folder witho
 
 #### Windows (`.zip` — No Installation Required)
 
-1. Download `MorceNOX-Astro-vX.Y.Z-windows-x86_64.zip` from the Releases page.
+1. Download `MorceNOX-Astro-vX.Y.Z-windows-x86_64.zip` from the [Releases](https://github.com/MorceNOX/morcenox-astro/releases) page.
 2. Extract the archive to any folder (e.g., `C:\MorceNOX-Astro\`).
 3. Double-click `astro.exe` or run it inside **Windows Terminal** (recommended for full Unicode symbols, RGB colors, and mouse support).
 
-#### macOS (`.tar.gz` — Apple Silicon & Intel)
+#### macOS (`.tar.gz` — Apple Silicon)
 
 1. Install the runtime libraries via [Homebrew](https://brew.sh "Homebrew"):
 
    ```bash
    brew install ncurses icu4c gettext
    ```
-2. Download `MorceNOX-Astro-vX.Y.Z-macos-arm64.tar.gz` (or `-macos-x86_64.tar.gz`) from the Releases page, extract it, and run:
+2. Download `MorceNOX-Astro-vX.Y.Z-macos-arm64.tar.gz` from the [Releases](https://github.com/MorceNOX/morcenox-astro/releases) page, extract it, and run:
 
    ```bash
    tar -xzvf MorceNOX-Astro-vX.Y.Z-macos-arm64.tar.gz

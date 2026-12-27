@@ -211,7 +211,7 @@ Use esta opção se preferir rodar o aplicativo a partir de uma pasta autocontid
 2. Extraia o arquivo para qualquer pasta (e.g., `C:\MorceNOX-Astro\`).
 3. Dê um duplo-clique em `astro.exe` ou execute o comando dentro do **Terminal do Windows** (recomendado para total suporte aos símbolos Unicode, às cores RGB e ao mouse).
 
-#### macOS (`.tar.gz` — Apple Silicon & Intel)
+#### macOS (`.tar.gz` — Apple Silicon)
 
 1. Instale as bibliotecas de tempo de execução via [Homebrew](https://brew.sh "Homebrew"):
 
@@ -219,7 +219,7 @@ Use esta opção se preferir rodar o aplicativo a partir de uma pasta autocontid
    brew install ncurses icu4c gettext
    ```
 
-2. Download `MorceNOX-Astro-vX.Y.Z-macos-arm64.tar.gz` (ou `-macos-x86_64.tar.gz`) da página de [Releases](https://github.com/MorceNOX/morcenox-astro/releases), extraia o arquivo e execute:
+2. Download `MorceNOX-Astro-vX.Y.Z-macos-arm64.tar.gz` da página de [Releases](https://github.com/MorceNOX/morcenox-astro/releases), extraia o arquivo e execute:
 
    ```bash
    tar -xzvf MorceNOX-Astro-vX.Y.Z-macos-arm64.tar.gz
