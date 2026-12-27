@@ -125,7 +125,7 @@ static int wcwidth(wchar_t wc) {
 
     UChar32 cp = (UChar32)wc;
     int32_t gc = u_getIntPropertyValue(cp, UCHAR_GENERAL_CATEGORY);
-    if (gc == U_NON_SPACING_MARK || gc == U_ENCLOSING_MARK || gc == U_FORMAT) {
+    if (gc == U_NON_SPACING_MARK || gc == U_ENCLOSING_MARK || gc == U_FORMAT_CHAR) {
         return 0; // Acentos combinantes e caracteres de largura zero
     }
 
