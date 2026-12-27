@@ -91,6 +91,7 @@ jobs:
             mingw-w64-ucrt-x86_64-icu
             mingw-w64-ucrt-x86_64-gettext
             mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-imagemagick
             zip
 
       - name: Compile and Package for Windows

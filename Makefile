@@ -16,7 +16,7 @@
 # along with this program.  If not, see <https://gnu.org>.
 #
 #
-VERSION = 1.65.5
+VERSION = 1.65.6
 
 APP_NAME = MorceNOX-Astro
 DB_SQL   = astro.db.sql
@@ -148,8 +148,16 @@ vendor/swisseph/%.o: vendor/swisseph/%.c
 
 # Compila o ícone .ico dentro do objeto de recurso do Windows
 build_win_res.o: packaging/astro.rc packaging/morcenox-astro.png
-	magick packaging/morcenox-astro.png -define icon:auto-resize=256,64,48,32,16 packaging/morcenox-astro.ico
-	windres packaging/astro.rc -o $@
+	@if command -v magick >/dev/null 2>&1; then \
+		magick packaging/morcenox-astro.png -define icon:auto-resize=256,64,48,32,16 packaging/morcenox-astro.ico && \
+		windres packaging/astro.rc -o $@; \
+	elif [ -x /ucrt64/bin/magick.exe ]; then \
+		/ucrt64/bin/magick.exe packaging/morcenox-astro.png -define icon:auto-resize=256,64,48,32,16 packaging/morcenox-astro.ico && \
+		windres packaging/astro.rc -o $@; \
+	else \
+		echo "Aviso: magick nao encontrado, compilando sem icone embutido."; \
+		echo "" | windres -o $@; \
+	fi
 
 # Regra para linkar o binário final
 $(TARGET): $(OBJS) $(SQLITE_OBJ) $(SWE_OBJS) $(WIN_RES_OBJ)
