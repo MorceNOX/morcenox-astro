@@ -18,3 +18,4 @@ build_rpm_tmp/
 *.tmp
 update-countries-tr.sh
 astro.db-journal
+release_dist/*

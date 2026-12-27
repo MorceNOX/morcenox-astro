@@ -16,7 +16,7 @@
 # along with this program.  If not, see <https://gnu.org>.
 #
 #
-VERSION = 1.65.0
+VERSION = 1.65.1
 
 APP_NAME = MorceNOX-Astro
 DB_SQL   = astro.db.sql
@@ -81,6 +81,13 @@ else
     LIBS := -lm -lncursesw -lmenuw -licui18n -licuuc -licudata -lpthread -ldl
 endif
 
+ifneq ($(PLATFORM),windows)
+    PIC_FLAG := -fPIC
+else
+    PIC_FLAG :=
+endif
+
+
 # ==============================================================================
 # CAMINHOS DE INSTALAÇÃO E DEFINIÇÕES DE COMPILAÇÃO
 # ==============================================================================
@@ -89,7 +96,7 @@ BINDIR    := $(PREFIX)/bin
 LOCALEDIR := $(PREFIX)/share/locale
 DATADIR   ?= $(PREFIX)/share/$(APP_NAME)
 
-override CFLAGS := -Wall -Wextra $(STRICT_MATH_FLAGS) \
+override CFLAGS := -Wall -Wextra $(STRICT_MATH_FLAGS) $(PIC_FLAG) \
                    -Iinclude -Ivendor/sqlite -Ivendor/swisseph \
                    $(NCURSES_CFLAGS) $(ICU_CFLAGS) $(INTL_CFLAGS) \
                    -D_DEFAULT_SOURCE -Wno-format-security \
@@ -129,15 +136,14 @@ all: $(TARGET) translate
 
 # 1. Regra específica do SQLite (sem warnings e compatível com ICU/GCC recente)
 vendor/sqlite/%.o: vendor/sqlite/%.c
-	$(CC) -O2 -w -std=gnu11 -DSQLITE_ENABLE_ICU -DTRUE=1 -DFALSE=0 $(ICU_CFLAGS) -Ivendor/sqlite -c $< -o $@
+	$(CC) -O2 -w -std=gnu11 $(PIC_FLAG) -DSQLITE_ENABLE_ICU -DTRUE=1 -DFALSE=0 $(ICU_CFLAGS) -Ivendor/sqlite -c $< -o $@
 
 # 2. Regra específica da Swiss Ephemeris (sem warnings e compatível com GCC 14+)
 vendor/swisseph/%.o: vendor/swisseph/%.c
-	$(CC) $(STRICT_MATH_FLAGS) -w -std=gnu11 -Ivendor/swisseph -c $< -o $@
+	$(CC) $(STRICT_MATH_FLAGS) -w -std=gnu11 $(PIC_FLAG) -Ivendor/swisseph -c $< -o $@
 
-# 3. Regra normal para os arquivos do seu projeto (com -Wall -Wextra)
-src/%.o: src/%.c
-	$(CC) $(CFLAGS) -c $< -o $@
+vendor/sqlite/%.o: vendor/sqlite/%.c
+	$(CC) -O2 -w -std=gnu11 -DSQLITE_ENABLE_ICU -DTRUE=1 -DFALSE=0 $(ICU_CFLAGS) -Ivendor/sqlite -c $< -o $@
 
 # Regra para linkar o binário final
 $(TARGET): $(OBJS) $(SQLITE_OBJ) $(SWE_OBJS)
