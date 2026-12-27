@@ -393,15 +393,15 @@ void display_firdaria(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *
             // 2. Classifica a linha em Passada, Ativa ou Pendente baseado na janela de anos
             if (tempo_comparacao >= anos_inicio_sub && tempo_comparacao < anos_fim_sub) {
                 linha_ativa = true;
-                strcpy(status_texto, "[ ACTIVE ]");
+                strcpy(status_texto, _("[ ACTIVE ]"));
             } 
             else if (tempo_comparacao >= anos_fim_sub) {
                 // Se o tempo de vida já ultrapassou o fim deste subperíodo, ele já PASSOU
-                strcpy(status_texto, "  Passed  ");
+                strcpy(status_texto, _("  Passed  "));
             } 
             else {
                 // Se o tempo de vida ainda não atingeu o início deste subperíodo, ele está PENDENTE
-                strcpy(status_texto, "  Pending ");
+                strcpy(status_texto, _("  Pending "));
             }
 
             // 3. Aplica o Realce visual apenas se for a linha ativa
@@ -415,7 +415,7 @@ void display_firdaria(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *
                 wattron(table_win, A_BOLD | COLOR_PAIR(37) | A_REVERSE);
                 for (int x = 2; x < table_width - 2; x++) mvwprintw(table_win, row_tabela, x, " ");
             } else {
-                if (strcmp(status_texto, "  Passed  ") == 0) wattron(table_win, A_DIM);
+                if (strcmp(status_texto, _("  Passed  ")) == 0) wattron(table_win, A_DIM);
             }
 
             // Impressão das colunas alinhadas da tabela

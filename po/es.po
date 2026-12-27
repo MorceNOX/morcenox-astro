@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 05:36-0300\n"
+"POT-Creation-Date: 2026-12-27 12:55-0300\n"
 "PO-Revision-Date: 2026-12-14 20:45-0300\n"
 "Last-Translator:  <>\n"
 "Language-Team: Spanish\n"
@@ -5441,6 +5441,18 @@ msgid "  -  [Node periods are focused and do not have sub-governors]"
 msgstr ""
 "  -  [Los períodos de los nodos son específicos y no tienen subgobernadores]"
 
+#: src/firdaria.c:396
+msgid "[ ACTIVE ]"
+msgstr "[ ACTIVO ]"
+
+#: src/firdaria.c:400 src/firdaria.c:418 src/firdaria.c:449
+msgid "  Passed  "
+msgstr "  Pasado  "
+
+#: src/firdaria.c:404
+msgid "  Pending "
+msgstr " Pendiente "
+
 #: src/firdaria.c:434
 msgid "[ANARETIC RISK]"
 msgstr "[RIESGO ANARETICO]"
@@ -5448,10 +5460,6 @@ msgstr "[RIESGO ANARETICO]"
 #: src/firdaria.c:436
 msgid " Trigger Zone "
 msgstr " Punto gatillo  "
-
-#: src/firdaria.c:449
-msgid "  Passed  "
-msgstr "  Aprobado  "
 
 #: src/firdaria.c:460
 msgid "Interpretation Guide:"

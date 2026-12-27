@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 05:36-0300\n"
+"POT-Creation-Date: 2026-12-27 12:55-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -5397,6 +5397,18 @@ msgstr "Status"
 msgid "  -  [Node periods are focused and do not have sub-governors]"
 msgstr " - [Os períodos de Nodo estão focados e não possuem sub-regentes]"
 
+#: src/firdaria.c:396
+msgid "[ ACTIVE ]"
+msgstr "[ ATIVO  ]"
+
+#: src/firdaria.c:400 src/firdaria.c:418 src/firdaria.c:449
+msgid "  Passed  "
+msgstr "  Passado  "
+
+#: src/firdaria.c:404
+msgid "  Pending "
+msgstr " Pendente "
+
 #: src/firdaria.c:434
 msgid "[ANARETIC RISK]"
 msgstr "[RISCO ANARÉTICO]"
@@ -5404,10 +5416,6 @@ msgstr "[RISCO ANARÉTICO]"
 #: src/firdaria.c:436
 msgid " Trigger Zone "
 msgstr "Zona de Gatilho"
-
-#: src/firdaria.c:449
-msgid "  Passed  "
-msgstr "  Passado  "
 
 #: src/firdaria.c:460
 msgid "Interpretation Guide:"

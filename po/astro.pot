@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 05:36-0300\n"
+"POT-Creation-Date: 2026-12-27 12:55-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4760,16 +4760,24 @@ msgstr ""
 msgid "  -  [Node periods are focused and do not have sub-governors]"
 msgstr ""
 
+#: src/firdaria.c:396
+msgid "[ ACTIVE ]"
+msgstr ""
+
+#: src/firdaria.c:400 src/firdaria.c:418 src/firdaria.c:449
+msgid "  Passed  "
+msgstr ""
+
+#: src/firdaria.c:404
+msgid "  Pending "
+msgstr ""
+
 #: src/firdaria.c:434
 msgid "[ANARETIC RISK]"
 msgstr ""
 
 #: src/firdaria.c:436
 msgid " Trigger Zone "
-msgstr ""
-
-#: src/firdaria.c:449
-msgid "  Passed  "
 msgstr ""
 
 #: src/firdaria.c:460

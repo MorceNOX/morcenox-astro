@@ -16,7 +16,7 @@
 # along with this program.  If not, see <https://gnu.org>.
 #
 #
-VERSION = 1.65.10
+VERSION = 1.65.11
 
 APP_NAME = MorceNOX-Astro
 DB_SQL   = astro.db.sql
