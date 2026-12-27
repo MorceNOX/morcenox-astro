@@ -263,6 +263,8 @@ Atajos
     
     • F12 - Firdaria
     
+        - F2 - Tabla de la Firdaria Mayor
+    
     • F13 (Mayús + F1) o 1: Cronocrátors Vitales (Hyleg y Alcocodén)
     
     • F14 (Mayús + F2) o 2 – Anareta (Destructora de la Vida)
@@ -1591,6 +1593,8 @@ El subperíodo anareético se indicará como una zona de activación.
 El regente y subregente calculados mediante el sistema de la Firdaria se confrontarán automáticamente con los datos del Retorno Solar en el módulo correspondiente.
 
 Nota: Al abrir el módulo de la Firdaria, se le pedirá que indique su edad, y esta edad debe ser un número de punto flotante cuya parte decimal es crucial para determinar el regente del subperíodo correspondiente en la Firdaria, ya que este puede variar en función de la edad fraccionaria seleccionada. El programa siempre mostrará la edad calculada para la fecha y hora actual, junto con su parte fraccionaria correspondiente, teniendo en cuenta los criterios precisos de cálculo de la Firdaria. Puede modificar el valor de la edad según desee, siempre y cuando esto sea útil para consultar períodos de tiempo anteriores o futuros. Para el análisis en el momento actual, debería utilizar la edad calculada, ya que es la opción que este programa presenta por defecto como primera opción.
+
+Al pulsar F2 en este panel, se abrirá la tabla de Firdaria Mayor, que muestra las fechas y edades correspondientes a cada señor del tiempo principal.
 
 
 

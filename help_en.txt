@@ -263,6 +263,8 @@ Shortcuts
     
     • F12 - Firdaria
     
+        - F2 - Firdaria Major Table
+    
     • F13 (shift + F1) or 1 - Vital Chronocrators (Hyleg & Alcochoden)
     
     • F14 (shift + F2) or 2 - Anareta (Destructor of Life)
@@ -1616,6 +1618,8 @@ The Firdaria's calculated regent and sub-regent will be confrontated with the So
 Note: When opening the Firdaria's module you will be asked for the age and this age is a floating point number whose decimal part is important to find the correct Firdaria's sub-period regent, as the Firdaria sub-regents may be one or another depending on the selected fractionary age.
 The program will always present the calculated age for the current date and time, with its current fractioned part, bearing in mind the exact Firdaria's calculation.
 You are free to change the age's value as you wish, which must be usefull for consulting previous or future periiods of time. For current moment's analysis you should use the calculated age, as it is presented by default by this program as the first option.
+
+By pressing F2 in this panel, it will open the Firdaria Major Table, with the dates and ages for each major time lord.
 
 
 

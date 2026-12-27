@@ -261,6 +261,8 @@ Atalhos
 
 • F12 - Firdária
 
+    - F2 - Tabela da Firdária Maior
+
 • F13 (shift+F1) ou 1 - Cronocratas Vitais (Hyleg & Alcochoden)
 
 • F14 (shift+F2) ou 2 - Anareta (Destruidor da Vida)
@@ -1624,6 +1626,8 @@ Nota: Ao abrir o módulo Firdária, você será perguntado pela idade e esta é 
 O programa sempre apresentará a idade calculada para a data e hora atuais, com sua parte fracionada atual, levando em conta o cálculo exato da Firdária.
 
 Você é livre para alterar o valor da idade como desejar, o que deve ser útil para consultar períodos passados ou futuros. Para a análise do momento atual, você deve usar a idade calculada, conforme apresentada por padrão por este programa como a primeira opção.
+
+Ao pressionar F2 neste painel, será aberta a Tabela de Firdaria Principal (Firdaria Major Table), contendo as datas e idades referentes a cada regente de período principal (major time lord).
 
 
 

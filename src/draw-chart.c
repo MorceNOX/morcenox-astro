@@ -5008,15 +5008,14 @@ void display_table(PlotObject *plots, PlanetTableMatrix *matrix, PlanetDignities
     const char *title = _(" Dignities & Rulership ");
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(table_win) - 4;
 
-    wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 0, col_fechar, "[");
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 

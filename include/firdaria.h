@@ -40,8 +40,19 @@ typedef struct {
     DataFirdaria fim_sub;
 } RelatorioFirdaria;
 
+typedef struct {
+    int id_major;
+    char glifo_major[10];
+    char nome_major[20];
+    DataFirdaria inicio_major;
+    DataFirdaria fim_major;
+    int age_start;
+    int age_end;
+    bool is_current;
+} LineFirdariaMajor;
 
 int checar_alerta_anaretico(int id_anareta, int id_major_firdaria, int id_sub_firdaria);
+void create_table_firdaria(double idade_fracao, bool mapa_diurno, LineFirdariaMajor *tabela_firdaria);
 RelatorioFirdaria processar_dados_firdaria(double idade_fracao, bool mapa_diurno);
 void display_firdaria(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *dig, PontosHylegiacos pontos, int signo_casa8, int regente_dia, int regente_hora, int tipo_san);
 

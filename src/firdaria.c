@@ -30,7 +30,11 @@
 #include "firdaria.h"
 #include "hyleg.h"
 
-
+#ifdef _WIN32
+static inline struct tm *localtime_r(const time_t *timep, struct tm *result) {
+    return (localtime_s(result, timep) == 0) ? result : NULL;
+}
+#endif
 
 
 #define RISCO_NENHUM   0
@@ -198,6 +202,194 @@ RelatorioFirdaria processar_dados_firdaria(double idade_fracao, bool mapa_diurno
 }
 
 
+void create_table_firdaria(double idade_fracao, bool mapa_diurno, LineFirdariaMajor *tabela_firdaria) {
+       
+    DataFirdaria nasc = {DD, MM, YY};
+    double idade_double = idade_fracao;
+
+    int seq_major[12];
+    if (mapa_diurno) {
+        int ordem[] = {1, 4, 3, 2, 7, 6, 5, 11, 12, 1, 4, 3}; // ☉ -> ♀ -> ☿ -> ☾ -> ♄ -> ♃ -> ♂ -> ☊ -> ☋
+        memcpy(seq_major, ordem, sizeof(ordem));
+    } else {
+        int ordem[] = {2, 5, 6, 7, 1, 4, 3, 11, 12, 2, 5, 6}; // ☾ -> ♂ -> ♃ -> ♄ -> ☉ -> ♀ -> ☿ -> ☊ -> ☋
+        memcpy(seq_major, ordem, sizeof(ordem));
+    }
+
+    // 1. Localiza o Governante Principal (Major Lord) acumulando os tempos
+    double acumulado = 0.0;
+    //double duracao_major = 0.0;
+
+    int idade = 0;
+
+    memset(tabela_firdaria, 0, sizeof(LineFirdariaMajor) * 12);
+
+    for (int i = 0; i < 12; i++) {
+        LineFirdariaMajor *linha = &tabela_firdaria[i]; 
+
+        int id_p = seq_major[i];
+        double duracao = (double)FIRD_DURACOES[id_p];
+        double fim_bloco = acumulado + duracao;
+        
+        linha->id_major = id_p;
+        linha->inicio_major = somar_tempo_firdaria(nasc, acumulado);
+        linha->fim_major = somar_tempo_firdaria(nasc, fim_bloco);
+        linha->age_start = idade;
+        linha->age_end = idade + FIRD_DURACOES[id_p];
+        //duracao_major = duracao;
+        
+        if (idade_double >= acumulado && idade_double < fim_bloco) {
+            linha->is_current = true;
+        } else {
+            linha->is_current = false; 
+        }
+        acumulado += duracao;
+        idade += FIRD_DURACOES[id_p];
+
+        preencher_dados_texto_planeta(linha->id_major, linha->nome_major, linha->glifo_major);
+    }
+    
+}
+
+
+void display_tabela_firdaria(LineFirdariaMajor *tabela, bool mapa_diurno) {
+    
+    int max_y, max_x;
+    getmaxyx(stdscr, max_y, max_x);
+    
+    int table_height = 33;
+    int table_width = max_x - 60 > 100 ? max_x - 60 : 100;
+    int start_y = (max_y - table_height) / 2;
+    int start_x = (max_x - table_width) / 2;
+    
+    WINDOW *table_win = newwin(table_height, table_width, start_y, start_x);
+    WINDOW *shadow_win = newwin(table_height, table_width, start_y + 1, start_x + 1);
+        
+    werase(shadow_win);
+    wattron(shadow_win, COLOR_PAIR(9));
+    box(shadow_win, 0, 0);
+    wattroff(shadow_win, COLOR_PAIR(9));
+    wnoutrefresh(shadow_win);
+
+    box(table_win, 0, 0);
+    wbkgd(table_win, COLOR_PAIR(13) | FLAGS);
+    
+    wattron(table_win, A_BOLD);
+    const char *title = _(" Firdaria Major Table ");
+    mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
+
+
+    int col_fechar = getmaxx(table_win) - 4;
+
+    wattron(table_win, COLOR_PAIR(13));
+    mvwprintw(table_win, 0, col_fechar, "[");
+    mvwprintw(table_win, 0, col_fechar + 2, "]");
+    wattroff(table_win, COLOR_PAIR(13));
+
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
+    mvwprintw(table_win, 0, col_fechar + 1, "✖");
+    wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
+
+    mousemask(BUTTON1_PRESSED | BUTTON1_RELEASED, NULL);
+    mouseinterval(100);
+
+    int col_glifo = 5, col_name = 10, col_dt_ini = 25, col_dt_fim = 43, col_age_ini = 56, col_age_fim = 73, col_current = 90;
+
+    wattron(table_win, A_BOLD);
+    mvwprintw(table_win, 2, col_glifo, "%s", _("Major Lord"));
+    mvwprintw(table_win, 2, col_dt_ini, "%s", _("Start Date"));
+    mvwprintw(table_win, 2, col_dt_fim, "%s", _("Final Date"));
+    mvwprintw(table_win, 2, col_age_ini, "%s", _("Start Age"));
+    mvwprintw(table_win, 2, col_age_fim, "%s", _("Final Age"));
+
+    wmove(table_win, 3, 2);
+    whline(table_win, ACS_HLINE, table_width - 4);
+
+    wattroff(table_win, A_BOLD);
+
+    int row = 4;
+    for (int i = 0; i < 12; i++) {
+
+        LineFirdariaMajor *linha = &tabela[i];
+
+        wattron(table_win, COLOR_PAIR(84) | A_BOLD);
+
+        mvwprintw(table_win, row, col_glifo, "%s", linha->glifo_major);
+        mvwprintw(table_win, row, col_name,  "%s", linha->nome_major);
+        mvwprintw(table_win, row, col_dt_ini + 2, "%02d/%02d/%04d", linha->inicio_major.dia, linha->inicio_major.mes, linha->inicio_major.ano);
+        mvwprintw(table_win, row, col_dt_fim, "%02d/%02d/%04d", linha->fim_major.dia, linha->fim_major.mes, linha->fim_major.ano);
+        mvwprintw(table_win, row, col_age_ini + 6, "%3d", linha->age_start);
+        mvwprintw(table_win, row, col_age_fim + 5, "%3d", linha->age_end);
+
+        if (linha->is_current) {
+            mvwprintw(table_win, row, col_current, "%s", "✔");
+        }
+
+        wattroff(table_win, COLOR_PAIR(84) | A_BOLD);
+
+        wmove(table_win, row + 1, 2);
+        whline(table_win, ACS_HLINE, table_width - 4);
+
+        row += 2;
+    }
+    
+    wattron(table_win, A_BOLD);
+    if (mapa_diurno) {
+        mvwprintw(table_win, table_height - 3, 2, _("Firdaria table for diurnal chart."));
+    } else {
+        mvwprintw(table_win, table_height - 3, 2, _("Firdaria table for nocturnal chart."));
+    }
+    wattroff(table_win, A_BOLD);
+
+    mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return"));
+    
+    // Refresh the window
+    wnoutrefresh(table_win);
+
+    doupdate();
+
+    keypad(table_win, TRUE);
+    nodelay(table_win, FALSE);
+    
+    int ch;
+
+    do {
+        ch = wgetch(table_win);
+        
+        if (ch == KEY_MOUSE) {
+            MEVENT event;
+            if (getmouse(&event) == OK) {
+                // Coordenadas do clique convertidas para o plano local da janela
+                int linha_clique_janela = event.y - getbegy(table_win);
+                int col_clique_janela = event.x - getbegx(table_win);
+                
+                // Define matematicamente a caixa de clique do botão fechar
+                int col_inicio_fechar = getmaxx(table_win) - 4;
+                int col_fim_fechar = col_inicio_fechar + 3; // Abrange '[X]'
+
+                // ========================================================
+                // NOVO ROTEAMENTO: O clique acertou o botão [X]?
+                // ========================================================
+                if (linha_clique_janela == 0 && col_clique_janela >= col_inicio_fechar && col_clique_janela < col_fim_fechar) {
+                    if (event.bstate & (BUTTON1_PRESSED | BUTTON1_RELEASED | BUTTON1_DOUBLE_CLICKED)) {
+                        break;
+                    }
+                }                                
+            }
+
+        }
+
+    } while (ch != 27 && ch != 'q');
+    
+    delwin(shadow_win);
+    delwin(table_win);
+    touchwin(stdscr);
+    wrefresh(stdscr);
+
+}
+
+
+
 // ────────────────────────────────────────────────────────────────────────
 // 3. INTERFACE VISUAL INTERATIVA (NCURSES)
 // ────────────────────────────────────────────────────────────────────────
@@ -206,7 +398,8 @@ void display_firdaria(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *
 
     // Calcula idade exata de aniversário hoje via time.h
     time_t t_bruto = time(NULL);
-    struct tm *t_loc = localtime(&t_bruto);
+    struct tm tm_loc;
+    struct tm *t_loc = localtime_r(&t_bruto, &tm_loc);
     int ano_at = t_loc->tm_year + 1900;
     int mes_at = t_loc->tm_mon + 1;
     int dia_at = t_loc->tm_mday;
@@ -295,7 +488,7 @@ void display_firdaria(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *
 
     // Cabeçalho informando a idade e a seita do mapa
     wattron(table_win, A_BOLD | COLOR_PAIR(13)); 
-    mvwprintw(table_win, 2, 4, "Target Timeline: ");
+    mvwprintw(table_win, 2, 4, _("Target Timeline: "));
     wattroff(table_win, A_BOLD | COLOR_PAIR(13));
 
     wattron(table_win, A_BOLD | COLOR_PAIR(7)); 
@@ -460,7 +653,7 @@ void display_firdaria(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *
         mvwprintw(table_win, 18, 4, _("Interpretation Guide:"));
         mvwprintw(table_win, 19, 6, _("The highlighted subperiod marks the active executor of your current timeline."));
         mvwprintw(table_win, 20, 6, _("Watch transits and solar return positions of the Active Lord for concrete events."));
-        wattroff(table_win, A_DIM);mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart"));
+        wattroff(table_win, A_DIM);mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart ─ F2 to open the Firdaria Major Table"));
         
         wnoutrefresh(table_win);
 
@@ -471,9 +664,22 @@ void display_firdaria(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *
         
         int ch;
         do { 
-            ch = wgetch(table_win);
+            ch = wgetch(table_win);            
             
-            if (ch == KEY_MOUSE) {
+            if (ch == KEY_F(2)) {
+                LineFirdariaMajor tabela[12] = {0}; 
+                create_table_firdaria(idade_selecionada, MAPA_DIURNO_GEOMETRICO, tabela);
+    
+                display_tabela_firdaria(tabela, MAPA_DIURNO_GEOMETRICO);
+                
+                touchwin(shadow_win);
+                wnoutrefresh(shadow_win);
+                touchwin(table_win);
+                wnoutrefresh(table_win);
+
+                doupdate();
+            }
+            else if (ch == KEY_MOUSE) {
                 MEVENT event;
                 if (getmouse(&event) == OK) {
                     // Coordenadas do clique convertidas para o plano local da janela
