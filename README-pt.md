@@ -90,7 +90,7 @@ sudo dnf install MorceNOX-Astro
 
 #### openSUSE (Tumbleweed, Slowroll, Factory ARM, Leap 16.1, Leap 16.0, Leap 15.6) — Via openSUSE Build Service (Atualizações Automáticas)
 
-Para usuários do openSUSE, recomendamos adicionar nosso repositório oficial no openSUSE Build Service (OBS) (x86_64 e aarch64) para receber atualizações automáticas via zypper:
+Para usuários do openSUSE, recomendamos adicionar nosso repositório oficial no openSUSE Build Service (OBS) (`x86_64` e `aarch64`) para receber atualizações automáticas via `zypper`:
 
 * **openSUSE Tumbleweed:**
   ```bash
