@@ -336,18 +336,18 @@ Aquí hay algunas capturas de pantalla de la aplicación. Así podrá hacerse un
 ### Menú Principal
 <hr>
 
-![00-menú-principal-es](https://github.com/user-attachments/assets/5aec2f79-b6a9-4e13-8196-1aba264a4ebd)
+![00-main-menu-es](https://github.com/user-attachments/assets/82e67de0-4cfe-4f74-9a2d-e9def2b7f34a)
 
 <hr>
 
 ### La Rueda Astrológica
 <hr>
 
-![Rueda astrológica 01a](https://github.com/user-attachments/assets/334f4e39-1ca7-466d-9b05-d5f2ebe47aa0)
+![Rueda astrológica 01a](https://github.com/user-attachments/assets/a753a1a0-d826-4388-8d79-fded5e9da53d)
 
-![01a-carta-zoomado](https://github.com/user-attachments/assets/7f962aee-b2fa-4873-af42-61c27763370c)
+![01a-carta-zoomado](https://github.com/user-attachments/assets/89207c05-28d6-4252-9778-6a7b14a0aba8)
 
-![01a-carta-zoom-casa-div-en](https://github.com/user-attachments/assets/a0b72c5a-3480-4979-bda4-145524b191ae)
+![01a-carta-zoom-casa-div-en](https://github.com/user-attachments/assets/4bed74c7-2db0-4430-a3ad-a0fd25ad7c28)
 
 <hr>
 
@@ -397,10 +397,17 @@ Aquí hay algunas capturas de pantalla de la aplicación. Así podrá hacerse un
 
 <hr>
 
+### Carta de la Sizigia prenatal
+<hr>
+
+![08-syzygy-chart-es](https://github.com/user-attachments/assets/e46a46e1-144b-4274-bacb-25d8ab5d05cb)
+
+<hr>
+
 ### Carta del Retorno Solar
 <hr>
 
-![03a-carta-de-retorno-del-sole-en](https://github.com/user-attachments/assets/d1051e50-2b61-4e19-8c09-7d91534536e6)
+![07-solar-return-chart-es](https://github.com/user-attachments/assets/a4f984ba-f7ce-4acb-b2b6-ca80cc6c5333)
 
 <hr>
 
