@@ -116,6 +116,31 @@ void abrir_no_navegador(const char *url) {
 }
 
 
+#ifdef _WIN32
+#include <unicode/uchar.h>
+
+static int wcwidth(wchar_t wc) {
+    if (wc == 0) return 0;
+    if (wc < 32 || (wc >= 0x7f && wc < 0xa0)) return -1;
+
+    UChar32 cp = (UChar32)wc;
+    int32_t gc = u_getIntPropertyValue(cp, UCHAR_GENERAL_CATEGORY);
+    if (gc == U_NON_SPACING_MARK || gc == U_ENCLOSING_MARK || gc == U_FORMAT) {
+        return 0; // Acentos combinantes e caracteres de largura zero
+    }
+
+    int32_t eaw = u_getIntPropertyValue(cp, UCHAR_EAST_ASIAN_WIDTH);
+    if (eaw == U_EA_FULLWIDTH || eaw == U_EA_WIDE) {
+        return 2; // Caracteres largos (CJK / símbolos fullwidth)
+    }
+
+    return 1;
+}
+#endif
+
+
+
+
 // Função auxiliar para descobrir quantos bytes um caractere UTF-8 ocupa na string
 // baseando-se em quantas colunas ele ocupa na tela (usando a biblioteca wchar)
 int converter_coluna_para_indice_byte(const char *str, int col_alvo) {
