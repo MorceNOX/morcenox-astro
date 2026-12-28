@@ -570,13 +570,16 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                 bool is_major_lot = (strcmp(p->name, "Part of Fortune") == 0 || 
                                      strcmp(p->name, "Part of Spirit") == 0 || 
                                      strcmp(p->name, "Spirit") == 0 ||
+                                     strcmp(p->name, "Espíritu") == 0 ||
                                      strcmp(p->name, "Espírito") == 0 ||
                                      strcmp(p->name, "Parte do Espírito") == 0 || 
                                      strcmp(p->name, "Parte da Fortuna") == 0 ||
                                      strcmp(p->name, "Parte de la Fortuna") == 0 ||
+                                     strcmp(p->name, "Lote de la Fortuna") == 0 ||
                                      strcmp(p->name, "Lot of Fortune") == 0 || 
                                      strcmp(p->name, "Lot of Spirit") == 0 || 
                                      strcmp(p->name, "Parte del Espíritu") == 0 ||
+                                     strcmp(p->name, "Lote del Espíritu") == 0 ||
                                      strcmp(p->name, "Lot do Espírito") == 0 || 
                                      strcmp(p->name, "Lot da Fortuna") == 0 ||
                                      strcmp(p->name, "Fortuna") == 0 ||
@@ -848,8 +851,187 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                                             }
                                         }
 
+                                        werase(table_win);
+                                        werase(scroll_pad);        
+                                        
+                                        box(table_win, 0, 0); 
+                                        
+                                        wattron(table_win, A_BOLD);
+                                        const char *title = _(" Arabic Parts & Hermetic Lots ");
+                                        mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
+                                        wattroff(table_win, A_BOLD);
+
+                                        wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+                                        mvwprintw(table_win, 0, col_fechar, "[");
+                                        mvwprintw(table_win, 0, col_fechar + 2, "]");
+                                        wattroff(table_win, COLOR_PAIR(13));
+
+                                        wattron(table_win, COLOR_PAIR(13) | A_BOLD);
+                                        mvwprintw(table_win, 0, col_fechar + 1, "✖");
+                                        wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
+                                        
+                                        // Cabeçalho de Status Fixo
+                                        mvwprintw(table_win, 2, 4, _("Current Chart Parameters: "));
+                                        wattron(table_win, A_BOLD | COLOR_PAIR(15));
+                                        wprintw(table_win, "%s", MAPA_DIURNO_GEOMETRICO ? _("Diurnal Formulae") : _("Nocturnal Formulae"));
+                                        wprintw(table_win, " | %s: %s", _("Gender"), (GENDER == 1) ? _("Masculine") : (GENDER == 2) ? _("Feminine") : _("Neuter"));
+                                        wattroff(table_win, A_BOLD | COLOR_PAIR(15));
+
+                                        //wattron(table_win, COLOR_PAIR(10));
+                                        cchar_t traco_horizontal;
+                                        setcchar(&traco_horizontal, L"─", A_NORMAL, 0, NULL);
+                                        mvwhline_set(table_win, 4, 2, &traco_horizontal, table_width - 5);
+
+                                        int col_name = 1, col_pos = 33, col_house = 42, col_ruler = 49, col_link = 58, col_desc = 69;
+                                        wattron(table_win, A_BOLD | COLOR_PAIR(13));
+                                        mvwprintw(table_win, 5, col_name + 4, _("Part Name"));
+                                        mvwprintw(table_win, 5, col_pos + 4, _("Position"));
+                                        mvwprintw(table_win, 5, col_house + 4, _("House"));
+                                        mvwprintw(table_win, 5, col_ruler + 4, _("Lords"));
+                                        mvwprintw(table_win, 5, col_link + 4, _("Link"));
+                                        mvwprintw(table_win, 5, col_desc + 4, _("Core Traditional Governance"));
+                                        wattroff(table_win, A_BOLD | COLOR_PAIR(13));
+
+                                        mvwhline_set(table_win, 6, 2, &traco_horizontal, table_width - 5);
+
+                                        int row_pad = 0;
+
+                                        if (qtd_partes == 0) {
+                                            wattron(scroll_pad, A_DIM);
+                                            mvwprintw(scroll_pad, row_pad, col_name, _("No Arabic Parts available for this chart configuration."));
+                                            wattroff(scroll_pad, A_DIM);
+                                        } else {
+                                            for (int i = 0; i < qtd_partes; i++) {
+                                                ArabicPartCalculada *p = &lista[i];
+                                                linha_inicio_registro[i] = row_pad; // Salva o marco zero visual do lote i
+                                
+                                                double total_graus = p->longitude;
+                                                int sign_id = (int)floor(total_graus / 30.0);
+                                                double de_graus_signo = fmod(total_graus, 30.0);
+                                                int graus_inteiros = (int)floor(de_graus_signo);
+                                                int minutos_inteiros = (int)round((de_graus_signo - graus_inteiros) * 60.0);
+                                                if (minutos_inteiros == 60) { minutos_inteiros = 0; graus_inteiros++; }
+                                
+                                                char coord_texto[32];
+                                                snprintf(coord_texto, sizeof(coord_texto), "%2d°%s%02d'", graus_inteiros, get_sign(sign_id), minutos_inteiros);
+                                
+                                                // NOVO: Se este registro for o selecionado atual, aplica o REVERSE na linha inteira!
+                                                bool is_linha_focada = (i == seletor_linha_atual);
+                                                bool is_major_lot = (strcmp(p->name, "Part of Fortune") == 0 || 
+                                                                     strcmp(p->name, "Part of Spirit") == 0 || 
+                                                                     strcmp(p->name, "Spirit") == 0 ||
+                                                                     strcmp(p->name, "Espíritu") == 0 ||
+                                                                     strcmp(p->name, "Espírito") == 0 ||
+                                                                     strcmp(p->name, "Parte do Espírito") == 0 || 
+                                                                     strcmp(p->name, "Parte da Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Parte de la Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Lote de la Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Lot of Fortune") == 0 || 
+                                                                     strcmp(p->name, "Lot of Spirit") == 0 || 
+                                                                     strcmp(p->name, "Parte del Espíritu") == 0 ||
+                                                                     strcmp(p->name, "Lote del Espíritu") == 0 ||
+                                                                     strcmp(p->name, "Lot do Espírito") == 0 || 
+                                                                     strcmp(p->name, "Lot da Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Fortune") == 0);
+                                
+                                                if (is_linha_focada) {
+                                                    wattron(table_win, A_BOLD);
+                                                    mvwprintw(table_win, 2, col_desc + 1, _("|  Formula: "));
+                                                    wattron(table_win, A_BOLD | COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                    wprintw(table_win, "[ %s + %s - %s ]", p->pp, p->sig, p->trig);
+                                                    wattroff(table_win, A_BOLD | COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                }
+                                
+                                                
+                                                // Determina o tom da linha
+                                                if (is_linha_focada) {
+                                                    wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                    // Limpa e ilumina o fundo da primeira linha do registro
+                                                    for(int x=0; x < table_width-8; x++) mvwprintw(scroll_pad, row_pad, x, " ");
+                                                } else if (is_major_lot) {
+                                                    wattron(scroll_pad, COLOR_PAIR(13) | A_BOLD); 
+                                                } else {
+                                                    wattron(scroll_pad, COLOR_PAIR(13));
+                                                }
+                                
+                                                
+                                
+                                                mvwprintw(scroll_pad, row_pad, col_name, "%-26s", p->name);
+                                                mvwprintw(scroll_pad, row_pad, col_pos, "%-16s", coord_texto);
+                                                mvwprintw(scroll_pad, row_pad, col_house, " %-3s", p->house);
+                                                
+                                                wattron(scroll_pad, A_BOLD); 
+                                                mvwprintw(scroll_pad, row_pad, col_ruler, " %s", p->lord);
+                                                wattroff(scroll_pad, A_BOLD); 
+                                                
+                                                if (is_linha_focada) wattroff(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else if (is_major_lot) wattroff(scroll_pad, COLOR_PAIR(13) | A_BOLD);
+                                                else wattroff(scroll_pad, COLOR_PAIR(13));
+                                
+                                                if (is_linha_focada) wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else wattron(scroll_pad, COLOR_PAIR(13) | A_BOLD);
+                                                mvwprintw(scroll_pad, row_pad, col_link, "%-3s %-3s", p->link, p->link2);
+                                                if (is_linha_focada) wattroff(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else wattroff(scroll_pad, COLOR_PAIR(13) | A_BOLD);
+                                
+                                                // Word Wrap da descrição
+                                                if (is_linha_focada) wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else wattron(scroll_pad, A_DIM);
+                                                
+                                                char *texto_restante = p->description;
+                                
+                                                part_lines = (int)ceil((double)get_visual_width(p->description) / max_desc_width);
+                                
+                                                while (get_visual_width(texto_restante) > 0) {
+                                                    char linha_buffer[256] = {0};
+                                
+                                                    if (get_visual_width(texto_restante) <= max_desc_width) {
+                                                        strcpy(linha_buffer, texto_restante);
+                                                        mvwprintw(scroll_pad, row_pad, col_desc, "%s", linha_buffer);
+                                                        texto_restante += get_visual_width(texto_restante);
+                                                    } else {
+                                                        int quebra_id = max_desc_width;
+                                                        while (quebra_id > 0 && texto_restante[quebra_id] != ' ' && texto_restante[quebra_id] != '\0') {
+                                                            quebra_id--;
+                                                        }
+                                                        if (quebra_id == 0) quebra_id = max_desc_width;
+                                
+                                                        strncpy(linha_buffer, texto_restante, quebra_id);
+                                                        linha_buffer[quebra_id] = '\0';
+                                
+                                                        mvwprintw(scroll_pad, row_pad, col_desc, "%s", linha_buffer);
+                                                        texto_restante += quebra_id;
+                                                        if (*texto_restante == ' ') texto_restante++; 
+                                                    }
+                                
+                                                    if (get_visual_width(texto_restante) > 0) {
+                                                        row_pad++;
+                                                        if (is_linha_focada) {
+                                                            for(int x=0; x < table_width-8; x++) mvwprintw(scroll_pad, row_pad, x, " ");
+                                                        }
+                                                    }
+                                                }
+                                                if (is_linha_focada) wattroff(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else wattroff(scroll_pad, A_DIM);
+                                
+                                                row_pad += 2; 
+                                            }
+                                        }
+
+                                        // Rodapé Fixo
+                                        mvwhline_set(table_win, table_height - 4, 2, &traco_horizontal, table_width - 5);
+                                        wattron(table_win, A_DIM);
+                                        mvwprintw(table_win, table_height - 3, 4, _("Use [↑/↓] Select | [e] Edit | [i] Include | [d] Delete | [x] Aspects."));
+                                        wattroff(table_win, A_DIM);
+                                        mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart"));
+
                                         // Redesenho imediato
                                         desenhar_scrollbar(table_win, scroll_offset, row_pad, max_linhas_exibicao, 6);
+                                        
+                                        mvwaddstr(table_win, 6, table_width - 2, "▲");
+                                        mvwaddstr(table_win, 6 + max_linhas_exibicao + 1, table_width - 2, "▼");
+
                                         wnoutrefresh(table_win);
                                         pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
                                         doupdate();
@@ -857,7 +1039,7 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                                         scroll_offset = 0;
                                     }
 
-                                    napms(100); // Ritmo confortável para o pulo duplo
+                                    napms(60); // Ritmo confortável para o pulo duplo
 
                                     int ch_check = wgetch(table_win);
                                     if (ch_check == KEY_MOUSE) {
@@ -891,8 +1073,187 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                                             }
                                         }
 
+                                        werase(table_win);
+                                        werase(scroll_pad);        
+                                        
+                                        box(table_win, 0, 0); 
+                                        
+                                        wattron(table_win, A_BOLD);
+                                        const char *title = _(" Arabic Parts & Hermetic Lots ");
+                                        mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
+                                        wattroff(table_win, A_BOLD);
+
+                                        wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+                                        mvwprintw(table_win, 0, col_fechar, "[");
+                                        mvwprintw(table_win, 0, col_fechar + 2, "]");
+                                        wattroff(table_win, COLOR_PAIR(13));
+
+                                        wattron(table_win, COLOR_PAIR(13) | A_BOLD);
+                                        mvwprintw(table_win, 0, col_fechar + 1, "✖");
+                                        wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
+                                        
+                                        // Cabeçalho de Status Fixo
+                                        mvwprintw(table_win, 2, 4, _("Current Chart Parameters: "));
+                                        wattron(table_win, A_BOLD | COLOR_PAIR(15));
+                                        wprintw(table_win, "%s", MAPA_DIURNO_GEOMETRICO ? _("Diurnal Formulae") : _("Nocturnal Formulae"));
+                                        wprintw(table_win, " | %s: %s", _("Gender"), (GENDER == 1) ? _("Masculine") : (GENDER == 2) ? _("Feminine") : _("Neuter"));
+                                        wattroff(table_win, A_BOLD | COLOR_PAIR(15));
+
+                                        //wattron(table_win, COLOR_PAIR(10));
+                                        cchar_t traco_horizontal;
+                                        setcchar(&traco_horizontal, L"─", A_NORMAL, 0, NULL);
+                                        mvwhline_set(table_win, 4, 2, &traco_horizontal, table_width - 5);
+
+                                        int col_name = 1, col_pos = 33, col_house = 42, col_ruler = 49, col_link = 58, col_desc = 69;
+                                        wattron(table_win, A_BOLD | COLOR_PAIR(13));
+                                        mvwprintw(table_win, 5, col_name + 4, _("Part Name"));
+                                        mvwprintw(table_win, 5, col_pos + 4, _("Position"));
+                                        mvwprintw(table_win, 5, col_house + 4, _("House"));
+                                        mvwprintw(table_win, 5, col_ruler + 4, _("Lords"));
+                                        mvwprintw(table_win, 5, col_link + 4, _("Link"));
+                                        mvwprintw(table_win, 5, col_desc + 4, _("Core Traditional Governance"));
+                                        wattroff(table_win, A_BOLD | COLOR_PAIR(13));
+
+                                        mvwhline_set(table_win, 6, 2, &traco_horizontal, table_width - 5);
+
+                                        int row_pad = 0;
+                                        
+                                        if (qtd_partes == 0) {
+                                            wattron(scroll_pad, A_DIM);
+                                            mvwprintw(scroll_pad, row_pad, col_name, _("No Arabic Parts available for this chart configuration."));
+                                            wattroff(scroll_pad, A_DIM);
+                                        } else {
+                                            for (int i = 0; i < qtd_partes; i++) {
+                                                ArabicPartCalculada *p = &lista[i];
+                                                linha_inicio_registro[i] = row_pad; // Salva o marco zero visual do lote i
+                                
+                                                double total_graus = p->longitude;
+                                                int sign_id = (int)floor(total_graus / 30.0);
+                                                double de_graus_signo = fmod(total_graus, 30.0);
+                                                int graus_inteiros = (int)floor(de_graus_signo);
+                                                int minutos_inteiros = (int)round((de_graus_signo - graus_inteiros) * 60.0);
+                                                if (minutos_inteiros == 60) { minutos_inteiros = 0; graus_inteiros++; }
+                                
+                                                char coord_texto[32];
+                                                snprintf(coord_texto, sizeof(coord_texto), "%2d°%s%02d'", graus_inteiros, get_sign(sign_id), minutos_inteiros);
+                                
+                                                // NOVO: Se este registro for o selecionado atual, aplica o REVERSE na linha inteira!
+                                                bool is_linha_focada = (i == seletor_linha_atual);
+                                                bool is_major_lot = (strcmp(p->name, "Part of Fortune") == 0 || 
+                                                                     strcmp(p->name, "Part of Spirit") == 0 || 
+                                                                     strcmp(p->name, "Spirit") == 0 ||
+                                                                     strcmp(p->name, "Espíritu") == 0 ||
+                                                                     strcmp(p->name, "Espírito") == 0 ||
+                                                                     strcmp(p->name, "Parte do Espírito") == 0 || 
+                                                                     strcmp(p->name, "Parte da Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Parte de la Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Lote de la Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Lot of Fortune") == 0 || 
+                                                                     strcmp(p->name, "Lot of Spirit") == 0 || 
+                                                                     strcmp(p->name, "Parte del Espíritu") == 0 ||
+                                                                     strcmp(p->name, "Lote del Espíritu") == 0 ||
+                                                                     strcmp(p->name, "Lot do Espírito") == 0 || 
+                                                                     strcmp(p->name, "Lot da Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Fortune") == 0);
+                                
+                                                if (is_linha_focada) {
+                                                    wattron(table_win, A_BOLD);
+                                                    mvwprintw(table_win, 2, col_desc + 1, _("|  Formula: "));
+                                                    wattron(table_win, A_BOLD | COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                    wprintw(table_win, "[ %s + %s - %s ]", p->pp, p->sig, p->trig);
+                                                    wattroff(table_win, A_BOLD | COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                }
+                                
+                                                
+                                                // Determina o tom da linha
+                                                if (is_linha_focada) {
+                                                    wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                    // Limpa e ilumina o fundo da primeira linha do registro
+                                                    for(int x=0; x < table_width-8; x++) mvwprintw(scroll_pad, row_pad, x, " ");
+                                                } else if (is_major_lot) {
+                                                    wattron(scroll_pad, COLOR_PAIR(13) | A_BOLD); 
+                                                } else {
+                                                    wattron(scroll_pad, COLOR_PAIR(13));
+                                                }
+                                
+                                                
+                                
+                                                mvwprintw(scroll_pad, row_pad, col_name, "%-26s", p->name);
+                                                mvwprintw(scroll_pad, row_pad, col_pos, "%-16s", coord_texto);
+                                                mvwprintw(scroll_pad, row_pad, col_house, " %-3s", p->house);
+                                                
+                                                wattron(scroll_pad, A_BOLD); 
+                                                mvwprintw(scroll_pad, row_pad, col_ruler, " %s", p->lord);
+                                                wattroff(scroll_pad, A_BOLD); 
+                                                
+                                                if (is_linha_focada) wattroff(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else if (is_major_lot) wattroff(scroll_pad, COLOR_PAIR(13) | A_BOLD);
+                                                else wattroff(scroll_pad, COLOR_PAIR(13));
+                                
+                                                if (is_linha_focada) wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else wattron(scroll_pad, COLOR_PAIR(13) | A_BOLD);
+                                                mvwprintw(scroll_pad, row_pad, col_link, "%-3s %-3s", p->link, p->link2);
+                                                if (is_linha_focada) wattroff(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else wattroff(scroll_pad, COLOR_PAIR(13) | A_BOLD);
+                                
+                                                // Word Wrap da descrição
+                                                if (is_linha_focada) wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else wattron(scroll_pad, A_DIM);
+                                                
+                                                char *texto_restante = p->description;
+                                
+                                                part_lines = (int)ceil((double)get_visual_width(p->description) / max_desc_width);
+                                
+                                                while (get_visual_width(texto_restante) > 0) {
+                                                    char linha_buffer[256] = {0};
+                                
+                                                    if (get_visual_width(texto_restante) <= max_desc_width) {
+                                                        strcpy(linha_buffer, texto_restante);
+                                                        mvwprintw(scroll_pad, row_pad, col_desc, "%s", linha_buffer);
+                                                        texto_restante += get_visual_width(texto_restante);
+                                                    } else {
+                                                        int quebra_id = max_desc_width;
+                                                        while (quebra_id > 0 && texto_restante[quebra_id] != ' ' && texto_restante[quebra_id] != '\0') {
+                                                            quebra_id--;
+                                                        }
+                                                        if (quebra_id == 0) quebra_id = max_desc_width;
+                                
+                                                        strncpy(linha_buffer, texto_restante, quebra_id);
+                                                        linha_buffer[quebra_id] = '\0';
+                                
+                                                        mvwprintw(scroll_pad, row_pad, col_desc, "%s", linha_buffer);
+                                                        texto_restante += quebra_id;
+                                                        if (*texto_restante == ' ') texto_restante++; 
+                                                    }
+                                
+                                                    if (get_visual_width(texto_restante) > 0) {
+                                                        row_pad++;
+                                                        if (is_linha_focada) {
+                                                            for(int x=0; x < table_width-8; x++) mvwprintw(scroll_pad, row_pad, x, " ");
+                                                        }
+                                                    }
+                                                }
+                                                if (is_linha_focada) wattroff(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else wattroff(scroll_pad, A_DIM);
+                                
+                                                row_pad += 2; 
+                                            }
+                                        }
+
+                                        // Rodapé Fixo
+                                        mvwhline_set(table_win, table_height - 4, 2, &traco_horizontal, table_width - 5);
+                                        wattron(table_win, A_DIM);
+                                        mvwprintw(table_win, table_height - 3, 4, _("Use [↑/↓] Select | [e] Edit | [i] Include | [d] Delete | [x] Aspects."));
+                                        wattroff(table_win, A_DIM);
+                                        mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart"));
+
                                         // Redesenho imediato
                                         desenhar_scrollbar(table_win, scroll_offset, row_pad, max_linhas_exibicao, 6);
+                                        
+                                        mvwaddstr(table_win, 6, table_width - 2, "▲");
+                                        mvwaddstr(table_win, 6 + max_linhas_exibicao + 1, table_width - 2, "▼");
+
                                         wnoutrefresh(table_win);
                                         pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
                                         doupdate();
@@ -900,7 +1261,7 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                                         scroll_offset = max_scroll_y;
                                     }
 
-                                    napms(100);
+                                    napms(60);
 
                                     int ch_check = wgetch(table_win);
                                     if (ch_check == KEY_MOUSE) {
@@ -966,7 +1327,187 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                                             }
                                         }
                                     }
+
+                                    werase(table_win);
+                                    werase(scroll_pad);        
+                                    
+                                    box(table_win, 0, 0); 
+                                    
+                                    wattron(table_win, A_BOLD);
+                                    const char *title = _(" Arabic Parts & Hermetic Lots ");
+                                    mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
+                                    wattroff(table_win, A_BOLD);
+
+                                    wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+                                    mvwprintw(table_win, 0, col_fechar, "[");
+                                    mvwprintw(table_win, 0, col_fechar + 2, "]");
+                                    wattroff(table_win, COLOR_PAIR(13));
+
+                                    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
+                                    mvwprintw(table_win, 0, col_fechar + 1, "✖");
+                                    wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
+                                    
+                                    // Cabeçalho de Status Fixo
+                                    mvwprintw(table_win, 2, 4, _("Current Chart Parameters: "));
+                                    wattron(table_win, A_BOLD | COLOR_PAIR(15));
+                                    wprintw(table_win, "%s", MAPA_DIURNO_GEOMETRICO ? _("Diurnal Formulae") : _("Nocturnal Formulae"));
+                                    wprintw(table_win, " | %s: %s", _("Gender"), (GENDER == 1) ? _("Masculine") : (GENDER == 2) ? _("Feminine") : _("Neuter"));
+                                    wattroff(table_win, A_BOLD | COLOR_PAIR(15));
+
+                                    //wattron(table_win, COLOR_PAIR(10));
+                                    cchar_t traco_horizontal;
+                                    setcchar(&traco_horizontal, L"─", A_NORMAL, 0, NULL);
+                                    mvwhline_set(table_win, 4, 2, &traco_horizontal, table_width - 5);
+
+                                    int col_name = 1, col_pos = 33, col_house = 42, col_ruler = 49, col_link = 58, col_desc = 69;
+                                    wattron(table_win, A_BOLD | COLOR_PAIR(13));
+                                    mvwprintw(table_win, 5, col_name + 4, _("Part Name"));
+                                    mvwprintw(table_win, 5, col_pos + 4, _("Position"));
+                                    mvwprintw(table_win, 5, col_house + 4, _("House"));
+                                    mvwprintw(table_win, 5, col_ruler + 4, _("Lords"));
+                                    mvwprintw(table_win, 5, col_link + 4, _("Link"));
+                                    mvwprintw(table_win, 5, col_desc + 4, _("Core Traditional Governance"));
+                                    wattroff(table_win, A_BOLD | COLOR_PAIR(13));
+
+                                    mvwhline_set(table_win, 6, 2, &traco_horizontal, table_width - 5);
+
+                                    int row_pad = 0;
+
+                                    if (qtd_partes == 0) {
+                                        wattron(scroll_pad, A_DIM);
+                                        mvwprintw(scroll_pad, row_pad, col_name, _("No Arabic Parts available for this chart configuration."));
+                                        wattroff(scroll_pad, A_DIM);
+                                    } else {
+                                        for (int i = 0; i < qtd_partes; i++) {
+                                            ArabicPartCalculada *p = &lista[i];
+                                            linha_inicio_registro[i] = row_pad; // Salva o marco zero visual do lote i
+                            
+                                            double total_graus = p->longitude;
+                                            int sign_id = (int)floor(total_graus / 30.0);
+                                            double de_graus_signo = fmod(total_graus, 30.0);
+                                            int graus_inteiros = (int)floor(de_graus_signo);
+                                            int minutos_inteiros = (int)round((de_graus_signo - graus_inteiros) * 60.0);
+                                            if (minutos_inteiros == 60) { minutos_inteiros = 0; graus_inteiros++; }
+                            
+                                            char coord_texto[32];
+                                            snprintf(coord_texto, sizeof(coord_texto), "%2d°%s%02d'", graus_inteiros, get_sign(sign_id), minutos_inteiros);
+                            
+                                            // NOVO: Se este registro for o selecionado atual, aplica o REVERSE na linha inteira!
+                                            bool is_linha_focada = (i == seletor_linha_atual);
+                                            bool is_major_lot = (strcmp(p->name, "Part of Fortune") == 0 || 
+                                                                 strcmp(p->name, "Part of Spirit") == 0 || 
+                                                                 strcmp(p->name, "Spirit") == 0 ||
+                                                                 strcmp(p->name, "Espíritu") == 0 ||
+                                                                 strcmp(p->name, "Espírito") == 0 ||
+                                                                 strcmp(p->name, "Parte do Espírito") == 0 || 
+                                                                 strcmp(p->name, "Parte da Fortuna") == 0 ||
+                                                                 strcmp(p->name, "Parte de la Fortuna") == 0 ||
+                                                                 strcmp(p->name, "Lote de la Fortuna") == 0 ||
+                                                                 strcmp(p->name, "Lot of Fortune") == 0 || 
+                                                                 strcmp(p->name, "Lot of Spirit") == 0 || 
+                                                                 strcmp(p->name, "Parte del Espíritu") == 0 ||
+                                                                 strcmp(p->name, "Lote del Espíritu") == 0 ||
+                                                                 strcmp(p->name, "Lot do Espírito") == 0 || 
+                                                                 strcmp(p->name, "Lot da Fortuna") == 0 ||
+                                                                 strcmp(p->name, "Fortuna") == 0 ||
+                                                                 strcmp(p->name, "Fortune") == 0);
+                            
+                                            if (is_linha_focada) {
+                                                wattron(table_win, A_BOLD);
+                                                mvwprintw(table_win, 2, col_desc + 1, _("|  Formula: "));
+                                                wattron(table_win, A_BOLD | COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                wprintw(table_win, "[ %s + %s - %s ]", p->pp, p->sig, p->trig);
+                                                wattroff(table_win, A_BOLD | COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                            }
+                            
+                                            
+                                            // Determina o tom da linha
+                                            if (is_linha_focada) {
+                                                wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                // Limpa e ilumina o fundo da primeira linha do registro
+                                                for(int x=0; x < table_width-8; x++) mvwprintw(scroll_pad, row_pad, x, " ");
+                                            } else if (is_major_lot) {
+                                                wattron(scroll_pad, COLOR_PAIR(13) | A_BOLD); 
+                                            } else {
+                                                wattron(scroll_pad, COLOR_PAIR(13));
+                                            }
+                            
+                                            
+                            
+                                            mvwprintw(scroll_pad, row_pad, col_name, "%-26s", p->name);
+                                            mvwprintw(scroll_pad, row_pad, col_pos, "%-16s", coord_texto);
+                                            mvwprintw(scroll_pad, row_pad, col_house, " %-3s", p->house);
+                                            
+                                            wattron(scroll_pad, A_BOLD); 
+                                            mvwprintw(scroll_pad, row_pad, col_ruler, " %s", p->lord);
+                                            wattroff(scroll_pad, A_BOLD); 
+                                            
+                                            if (is_linha_focada) wattroff(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                            else if (is_major_lot) wattroff(scroll_pad, COLOR_PAIR(13) | A_BOLD);
+                                            else wattroff(scroll_pad, COLOR_PAIR(13));
+                            
+                                            if (is_linha_focada) wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                            else wattron(scroll_pad, COLOR_PAIR(13) | A_BOLD);
+                                            mvwprintw(scroll_pad, row_pad, col_link, "%-3s %-3s", p->link, p->link2);
+                                            if (is_linha_focada) wattroff(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                            else wattroff(scroll_pad, COLOR_PAIR(13) | A_BOLD);
+                            
+                                            // Word Wrap da descrição
+                                            if (is_linha_focada) wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                            else wattron(scroll_pad, A_DIM);
+                                            
+                                            char *texto_restante = p->description;
+                            
+                                            part_lines = (int)ceil((double)get_visual_width(p->description) / max_desc_width);
+                            
+                                            while (get_visual_width(texto_restante) > 0) {
+                                                char linha_buffer[256] = {0};
+                            
+                                                if (get_visual_width(texto_restante) <= max_desc_width) {
+                                                    strcpy(linha_buffer, texto_restante);
+                                                    mvwprintw(scroll_pad, row_pad, col_desc, "%s", linha_buffer);
+                                                    texto_restante += get_visual_width(texto_restante);
+                                                } else {
+                                                    int quebra_id = max_desc_width;
+                                                    while (quebra_id > 0 && texto_restante[quebra_id] != ' ' && texto_restante[quebra_id] != '\0') {
+                                                        quebra_id--;
+                                                    }
+                                                    if (quebra_id == 0) quebra_id = max_desc_width;
+                            
+                                                    strncpy(linha_buffer, texto_restante, quebra_id);
+                                                    linha_buffer[quebra_id] = '\0';
+                            
+                                                    mvwprintw(scroll_pad, row_pad, col_desc, "%s", linha_buffer);
+                                                    texto_restante += quebra_id;
+                                                    if (*texto_restante == ' ') texto_restante++; 
+                                                }
+                            
+                                                if (get_visual_width(texto_restante) > 0) {
+                                                    row_pad++;
+                                                    if (is_linha_focada) {
+                                                        for(int x=0; x < table_width-8; x++) mvwprintw(scroll_pad, row_pad, x, " ");
+                                                    }
+                                                }
+                                            }
+                                            if (is_linha_focada) wattroff(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                            else wattroff(scroll_pad, A_DIM);
+                            
+                                            row_pad += 2; 
+                                        }
+                                    }
+
+                                    // Rodapé Fixo
+                                    mvwhline_set(table_win, table_height - 4, 2, &traco_horizontal, table_width - 5);
+                                    wattron(table_win, A_DIM);
+                                    mvwprintw(table_win, table_height - 3, 4, _("Use [↑/↓] Select | [e] Edit | [i] Include | [d] Delete | [x] Aspects."));
+                                    wattroff(table_win, A_DIM);
+                                    mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart"));
+
                                     desenhar_scrollbar(table_win, scroll_offset, row_pad, max_linhas_exibicao, 6);
+                                    
+                                    mvwaddstr(table_win, 6, table_width - 2, "▲");
+                                    mvwaddstr(table_win, 6 + max_linhas_exibicao + 1, table_width - 2, "▼");
+                                    
                                     wnoutrefresh(table_win);
                                     pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
                                     doupdate();
@@ -1029,11 +1570,192 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                                     // Opcional: se clicar duas vezes (ou clicar em uma linha que JÁ estava selecionada), abre os detalhes
                                     if (event.bstate & BUTTON1_DOUBLE_CLICKED) {
 
+                                        werase(table_win);
+                                        werase(scroll_pad);        
+                                        
+                                        box(table_win, 0, 0); 
+                                        
+                                        wattron(table_win, A_BOLD);
+                                        const char *title = _(" Arabic Parts & Hermetic Lots ");
+                                        mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
+                                        wattroff(table_win, A_BOLD);
+
+                                        wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+                                        mvwprintw(table_win, 0, col_fechar, "[");
+                                        mvwprintw(table_win, 0, col_fechar + 2, "]");
+                                        wattroff(table_win, COLOR_PAIR(13));
+
+                                        wattron(table_win, COLOR_PAIR(13) | A_BOLD);
+                                        mvwprintw(table_win, 0, col_fechar + 1, "✖");
+                                        wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
+                                        
+                                        // Cabeçalho de Status Fixo
+                                        mvwprintw(table_win, 2, 4, _("Current Chart Parameters: "));
+                                        wattron(table_win, A_BOLD | COLOR_PAIR(15));
+                                        wprintw(table_win, "%s", MAPA_DIURNO_GEOMETRICO ? _("Diurnal Formulae") : _("Nocturnal Formulae"));
+                                        wprintw(table_win, " | %s: %s", _("Gender"), (GENDER == 1) ? _("Masculine") : (GENDER == 2) ? _("Feminine") : _("Neuter"));
+                                        wattroff(table_win, A_BOLD | COLOR_PAIR(15));
+
+                                        //wattron(table_win, COLOR_PAIR(10));
+                                        cchar_t traco_horizontal;
+                                        setcchar(&traco_horizontal, L"─", A_NORMAL, 0, NULL);
+                                        mvwhline_set(table_win, 4, 2, &traco_horizontal, table_width - 5);
+
+                                        int col_name = 1, col_pos = 33, col_house = 42, col_ruler = 49, col_link = 58, col_desc = 69;
+                                        wattron(table_win, A_BOLD | COLOR_PAIR(13));
+                                        mvwprintw(table_win, 5, col_name + 4, _("Part Name"));
+                                        mvwprintw(table_win, 5, col_pos + 4, _("Position"));
+                                        mvwprintw(table_win, 5, col_house + 4, _("House"));
+                                        mvwprintw(table_win, 5, col_ruler + 4, _("Lords"));
+                                        mvwprintw(table_win, 5, col_link + 4, _("Link"));
+                                        mvwprintw(table_win, 5, col_desc + 4, _("Core Traditional Governance"));
+                                        wattroff(table_win, A_BOLD | COLOR_PAIR(13));
+
+                                        mvwhline_set(table_win, 6, 2, &traco_horizontal, table_width - 5);
+
+                                        int row_pad = 0;
+                               
+                                        if (qtd_partes == 0) {
+                                            wattron(scroll_pad, A_DIM);
+                                            mvwprintw(scroll_pad, row_pad, col_name, _("No Arabic Parts available for this chart configuration."));
+                                            wattroff(scroll_pad, A_DIM);
+                                        } else {
+                                            for (int i = 0; i < qtd_partes; i++) {
+                                                ArabicPartCalculada *p = &lista[i];
+                                                linha_inicio_registro[i] = row_pad; // Salva o marco zero visual do lote i
+                                
+                                                double total_graus = p->longitude;
+                                                int sign_id = (int)floor(total_graus / 30.0);
+                                                double de_graus_signo = fmod(total_graus, 30.0);
+                                                int graus_inteiros = (int)floor(de_graus_signo);
+                                                int minutos_inteiros = (int)round((de_graus_signo - graus_inteiros) * 60.0);
+                                                if (minutos_inteiros == 60) { minutos_inteiros = 0; graus_inteiros++; }
+                                
+                                                char coord_texto[32];
+                                                snprintf(coord_texto, sizeof(coord_texto), "%2d°%s%02d'", graus_inteiros, get_sign(sign_id), minutos_inteiros);
+                                
+                                                // NOVO: Se este registro for o selecionado atual, aplica o REVERSE na linha inteira!
+                                                bool is_linha_focada = (i == seletor_linha_atual);
+                                                bool is_major_lot = (strcmp(p->name, "Part of Fortune") == 0 || 
+                                                                     strcmp(p->name, "Part of Spirit") == 0 || 
+                                                                     strcmp(p->name, "Spirit") == 0 ||
+                                                                     strcmp(p->name, "Espíritu") == 0 ||
+                                                                     strcmp(p->name, "Espírito") == 0 ||
+                                                                     strcmp(p->name, "Parte do Espírito") == 0 || 
+                                                                     strcmp(p->name, "Parte da Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Parte de la Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Lote de la Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Lot of Fortune") == 0 || 
+                                                                     strcmp(p->name, "Lot of Spirit") == 0 || 
+                                                                     strcmp(p->name, "Parte del Espíritu") == 0 ||
+                                                                     strcmp(p->name, "Lote del Espíritu") == 0 ||
+                                                                     strcmp(p->name, "Lot do Espírito") == 0 || 
+                                                                     strcmp(p->name, "Lot da Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Fortuna") == 0 ||
+                                                                     strcmp(p->name, "Fortune") == 0);
+                                
+                                                if (is_linha_focada) {
+                                                    wattron(table_win, A_BOLD);
+                                                    mvwprintw(table_win, 2, col_desc + 1, _("|  Formula: "));
+                                                    wattron(table_win, A_BOLD | COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                    wprintw(table_win, "[ %s + %s - %s ]", p->pp, p->sig, p->trig);
+                                                    wattroff(table_win, A_BOLD | COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                }
+                                
+                                                
+                                                // Determina o tom da linha
+                                                if (is_linha_focada) {
+                                                    wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                    // Limpa e ilumina o fundo da primeira linha do registro
+                                                    for(int x=0; x < table_width-8; x++) mvwprintw(scroll_pad, row_pad, x, " ");
+                                                } else if (is_major_lot) {
+                                                    wattron(scroll_pad, COLOR_PAIR(13) | A_BOLD); 
+                                                } else {
+                                                    wattron(scroll_pad, COLOR_PAIR(13));
+                                                }
+                                
+                                                
+                                
+                                                mvwprintw(scroll_pad, row_pad, col_name, "%-26s", p->name);
+                                                mvwprintw(scroll_pad, row_pad, col_pos, "%-16s", coord_texto);
+                                                mvwprintw(scroll_pad, row_pad, col_house, " %-3s", p->house);
+                                                
+                                                wattron(scroll_pad, A_BOLD); 
+                                                mvwprintw(scroll_pad, row_pad, col_ruler, " %s", p->lord);
+                                                wattroff(scroll_pad, A_BOLD); 
+                                                
+                                                if (is_linha_focada) wattroff(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else if (is_major_lot) wattroff(scroll_pad, COLOR_PAIR(13) | A_BOLD);
+                                                else wattroff(scroll_pad, COLOR_PAIR(13));
+                                
+                                                if (is_linha_focada) wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else wattron(scroll_pad, COLOR_PAIR(13) | A_BOLD);
+                                                mvwprintw(scroll_pad, row_pad, col_link, "%-3s %-3s", p->link, p->link2);
+                                                if (is_linha_focada) wattroff(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else wattroff(scroll_pad, COLOR_PAIR(13) | A_BOLD);
+                                
+                                                // Word Wrap da descrição
+                                                if (is_linha_focada) wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else wattron(scroll_pad, A_DIM);
+                                                
+                                                char *texto_restante = p->description;
+                                
+                                                part_lines = (int)ceil((double)get_visual_width(p->description) / max_desc_width);
+                                
+                                                while (get_visual_width(texto_restante) > 0) {
+                                                    char linha_buffer[256] = {0};
+                                
+                                                    if (get_visual_width(texto_restante) <= max_desc_width) {
+                                                        strcpy(linha_buffer, texto_restante);
+                                                        mvwprintw(scroll_pad, row_pad, col_desc, "%s", linha_buffer);
+                                                        texto_restante += get_visual_width(texto_restante);
+                                                    } else {
+                                                        int quebra_id = max_desc_width;
+                                                        while (quebra_id > 0 && texto_restante[quebra_id] != ' ' && texto_restante[quebra_id] != '\0') {
+                                                            quebra_id--;
+                                                        }
+                                                        if (quebra_id == 0) quebra_id = max_desc_width;
+                                
+                                                        strncpy(linha_buffer, texto_restante, quebra_id);
+                                                        linha_buffer[quebra_id] = '\0';
+                                
+                                                        mvwprintw(scroll_pad, row_pad, col_desc, "%s", linha_buffer);
+                                                        texto_restante += quebra_id;
+                                                        if (*texto_restante == ' ') texto_restante++; 
+                                                    }
+                                
+                                                    if (get_visual_width(texto_restante) > 0) {
+                                                        row_pad++;
+                                                        if (is_linha_focada) {
+                                                            for(int x=0; x < table_width-8; x++) mvwprintw(scroll_pad, row_pad, x, " ");
+                                                        }
+                                                    }
+                                                }
+                                                if (is_linha_focada) wattroff(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                else wattroff(scroll_pad, A_DIM);
+                                
+                                                row_pad += 2; 
+                                            }
+                                        }
+
+                                        // Rodapé Fixo
+                                        mvwhline_set(table_win, table_height - 4, 2, &traco_horizontal, table_width - 5);
+                                        wattron(table_win, A_DIM);
+                                        mvwprintw(table_win, table_height - 3, 4, _("Use [↑/↓] Select | [e] Edit | [i] Include | [d] Delete | [x] Aspects."));
+                                        wattroff(table_win, A_DIM);
+                                        mvwprintw(table_win, table_height - 1, 2, _("Press ESC to return to chart"));
+
                                         // Redesenho imediato
                                         desenhar_scrollbar(table_win, scroll_offset, row_pad, max_linhas_exibicao, 6);
+                                        
+                                        mvwaddstr(table_win, 6, table_width - 2, "▲");
+                                        mvwaddstr(table_win, 6 + max_linhas_exibicao + 1, table_width - 2, "▼");
+                                        
                                         wnoutrefresh(table_win);
                                         pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
                                         doupdate();
+
+                                        
 
                                         int id_banco_alvo = obter_id_parte_por_nome(lista[seletor_linha_atual].name);
                                         form_arabic_part(obj, num_objects, id_banco_alvo);
@@ -2626,13 +3348,13 @@ static void display_part_aspects_data(WINDOW *aspects_win, int linhas_nesta_tela
                     wattron(aspects_win, A_REVERSE);
                     //if (DARK_MODE) {
                         if (strcmp(cell.symbol, "☌") == 0) {
-                            wattron(aspects_win, COLOR_PAIR(37));
+                            wattron(aspects_win, COLOR_PAIR(7) | A_BOLD);
                         }
                         else if (strcmp(cell.symbol, "□") == 0 || strcmp(cell.symbol, "☍") == 0) {
-                            wattron(aspects_win, COLOR_PAIR(36));
+                            wattron(aspects_win, COLOR_PAIR(11) | A_BOLD);
                         }
                         else {
-                            wattron(aspects_win, COLOR_PAIR(38));
+                            wattron(aspects_win, COLOR_PAIR(12));
                         }
                     //}
                 }
@@ -2662,25 +3384,25 @@ static void display_part_aspects_data(WINDOW *aspects_win, int linhas_nesta_tela
                 }
 
                 char ag_txt[8];
-                snprintf(ag_txt, sizeof(ag_txt), "%5.1f", orbe_real);
+                snprintf(ag_txt, sizeof(ag_txt), "%4.1f", orbe_real);
 
                 if (cell.is_reverse && DARK_MODE) {
                     wattron(aspects_win, COLOR_PAIR(35));
                 }
-                mvwprintw(aspects_win, y_pos_angulo, x_pos - 1, " %s ", ag_txt);
+                mvwprintw(aspects_win, y_pos_angulo, x_pos - 1, "──%s──", ag_txt);
                 wattroff(aspects_win, COLOR_PAIR(10));
 
                 if (cell.is_reverse) {
                     wattroff(aspects_win, A_REVERSE);
                     //if (DARK_MODE) {
                         if (strcmp(cell.symbol, "☌") == 0) {
-                            wattroff(aspects_win, COLOR_PAIR(37));
+                            wattroff(aspects_win, COLOR_PAIR(7) | A_BOLD);
                         }
                         else if (strcmp(cell.symbol, "□") == 0 || strcmp(cell.symbol, "☍") == 0) {
-                            wattroff(aspects_win, COLOR_PAIR(36));
+                            wattroff(aspects_win, COLOR_PAIR(11) | A_BOLD);
                         }
                         else {
-                            wattroff(aspects_win, COLOR_PAIR(38));
+                            wattroff(aspects_win, COLOR_PAIR(12));
                         }
                         wattroff(aspects_win, COLOR_PAIR(35));
                     //}

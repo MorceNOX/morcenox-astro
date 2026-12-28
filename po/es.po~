@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:39-0300\n"
+"POT-Creation-Date: 2026-12-28 01:36-0300\n"
 "PO-Revision-Date: 2026-12-14 20:45-0300\n"
 "Last-Translator:  <>\n"
 "Language-Team: Spanish\n"
@@ -1648,101 +1648,120 @@ msgstr ""
 " [FIN DE LA NARRACIÓN] - Pulsa «Q» o ESC para volver al panel de la "
 "Revolución Solar.\n"
 
-#: src/arabic_parts.c:498
+#: src/arabic_parts.c:498 src/arabic_parts.c:860 src/arabic_parts.c:1082
+#: src/arabic_parts.c:1337 src/arabic_parts.c:1579
 msgid " Arabic Parts & Hermetic Lots "
 msgstr " Partes árabes y lotes herméticos "
 
-#: src/arabic_parts.c:512 src/arabic_parts.c:1162
+#: src/arabic_parts.c:512 src/arabic_parts.c:874 src/arabic_parts.c:1096
+#: src/arabic_parts.c:1351 src/arabic_parts.c:1593 src/arabic_parts.c:1884
 msgid "Current Chart Parameters: "
 msgstr "Parámetros del mapa actual: "
 
-#: src/arabic_parts.c:514 src/arabic_parts.c:1164
+#: src/arabic_parts.c:514 src/arabic_parts.c:876 src/arabic_parts.c:1098
+#: src/arabic_parts.c:1353 src/arabic_parts.c:1595 src/arabic_parts.c:1886
 msgid "Diurnal Formulae"
 msgstr "Fórmula diurna"
 
-#: src/arabic_parts.c:514 src/arabic_parts.c:1164
+#: src/arabic_parts.c:514 src/arabic_parts.c:876 src/arabic_parts.c:1098
+#: src/arabic_parts.c:1353 src/arabic_parts.c:1595 src/arabic_parts.c:1886
 msgid "Nocturnal Formulae"
 msgstr "Fórmula nocturna"
 
-#: src/arabic_parts.c:515 src/arabic_parts.c:1165 src/selections.c:4686
+#: src/arabic_parts.c:515 src/arabic_parts.c:877 src/arabic_parts.c:1099
+#: src/arabic_parts.c:1354 src/arabic_parts.c:1596 src/arabic_parts.c:1887
+#: src/selections.c:4686
 msgid "Gender"
 msgstr "Género"
 
-#: src/arabic_parts.c:515 src/arabic_parts.c:1165 src/arabic_parts.c:1979
-#: src/draw-chart.c:2756 src/selections.c:4687
+#: src/arabic_parts.c:515 src/arabic_parts.c:877 src/arabic_parts.c:1099
+#: src/arabic_parts.c:1354 src/arabic_parts.c:1596 src/arabic_parts.c:1887
+#: src/arabic_parts.c:2701 src/draw-chart.c:2756 src/selections.c:4687
 msgid "Masculine"
 msgstr "Masculino"
 
-#: src/arabic_parts.c:515 src/arabic_parts.c:1165 src/arabic_parts.c:1979
-#: src/draw-chart.c:2756 src/selections.c:4687
+#: src/arabic_parts.c:515 src/arabic_parts.c:877 src/arabic_parts.c:1099
+#: src/arabic_parts.c:1354 src/arabic_parts.c:1596 src/arabic_parts.c:1887
+#: src/arabic_parts.c:2701 src/draw-chart.c:2756 src/selections.c:4687
 msgid "Feminine"
 msgstr "Femenino"
 
-#: src/arabic_parts.c:515 src/arabic_parts.c:1165 src/draw-chart.c:2756
-#: src/selections.c:2048 src/selections.c:4687
+#: src/arabic_parts.c:515 src/arabic_parts.c:877 src/arabic_parts.c:1099
+#: src/arabic_parts.c:1354 src/arabic_parts.c:1596 src/arabic_parts.c:1887
+#: src/draw-chart.c:2756 src/selections.c:2048 src/selections.c:4687
 msgid "Neuter"
 msgstr "Neutro"
 
-#: src/arabic_parts.c:525 src/arabic_parts.c:1175
+#: src/arabic_parts.c:525 src/arabic_parts.c:887 src/arabic_parts.c:1109
+#: src/arabic_parts.c:1364 src/arabic_parts.c:1606 src/arabic_parts.c:1897
 msgid "Part Name"
 msgstr "Nombre de la parte"
 
-#: src/arabic_parts.c:526 src/arabic_parts.c:1176 src/draw-chart.c:4091
-#: src/draw-chart.c:5020 src/fixed_stars.c:1466
+#: src/arabic_parts.c:526 src/arabic_parts.c:888 src/arabic_parts.c:1110
+#: src/arabic_parts.c:1365 src/arabic_parts.c:1607 src/arabic_parts.c:1898
+#: src/draw-chart.c:4091 src/draw-chart.c:5020 src/fixed_stars.c:1466
 msgid "Position"
 msgstr "Posición"
 
-#: src/arabic_parts.c:527 src/arabic_parts.c:1177 src/draw-chart.c:2935
-#: src/draw-chart.c:4096 src/draw-chart.c:5021 src/eclipse.c:468
-#: src/profections.c:344 src/profections.c:802
+#: src/arabic_parts.c:527 src/arabic_parts.c:889 src/arabic_parts.c:1111
+#: src/arabic_parts.c:1366 src/arabic_parts.c:1608 src/arabic_parts.c:1899
+#: src/draw-chart.c:2935 src/draw-chart.c:4096 src/draw-chart.c:5021
+#: src/eclipse.c:468 src/profections.c:344 src/profections.c:802
 msgid "House"
 msgstr "Casa"
 
-#: src/arabic_parts.c:528 src/arabic_parts.c:1178
+#: src/arabic_parts.c:528 src/arabic_parts.c:890 src/arabic_parts.c:1112
+#: src/arabic_parts.c:1367 src/arabic_parts.c:1609 src/arabic_parts.c:1900
 msgid "Lords"
 msgstr "Señores"
 
-#: src/arabic_parts.c:529 src/arabic_parts.c:1179
+#: src/arabic_parts.c:529 src/arabic_parts.c:891 src/arabic_parts.c:1113
+#: src/arabic_parts.c:1368 src/arabic_parts.c:1610 src/arabic_parts.c:1901
 msgid "Link"
 msgstr "Enlace"
 
-#: src/arabic_parts.c:530
+#: src/arabic_parts.c:530 src/arabic_parts.c:892 src/arabic_parts.c:1114
+#: src/arabic_parts.c:1369 src/arabic_parts.c:1611
 msgid "Core Traditional Governance"
 msgstr "Gobernanza tradicional básica"
 
-#: src/arabic_parts.c:551 src/arabic_parts.c:1196
+#: src/arabic_parts.c:551 src/arabic_parts.c:901 src/arabic_parts.c:1123
+#: src/arabic_parts.c:1378 src/arabic_parts.c:1620 src/arabic_parts.c:1918
 msgid "No Arabic Parts available for this chart configuration."
 msgstr "No hay partes árabes disponibles para esta configuración de carta."
 
-#: src/arabic_parts.c:587 src/arabic_parts.c:1231
+#: src/arabic_parts.c:590 src/arabic_parts.c:940 src/arabic_parts.c:1162
+#: src/arabic_parts.c:1417 src/arabic_parts.c:1659 src/arabic_parts.c:1953
 msgid "|  Formula: "
 msgstr "|  Fórmula: "
 
-#: src/arabic_parts.c:691
+#: src/arabic_parts.c:694 src/arabic_parts.c:1025 src/arabic_parts.c:1247
+#: src/arabic_parts.c:1502 src/arabic_parts.c:1744
 msgid "Use [↑/↓] Select | [e] Edit | [i] Include | [d] Delete | [x] Aspects."
 msgstr ""
 "Use [↑/↓] Seleccionar | [e] Editar | [i] Incluir | [d] Eliminar | [x] "
 "Aspectos."
 
-#: src/arabic_parts.c:694 src/arabic_parts.c:1285 src/draw-chart.c:4924
-#: src/draw-chart.c:6193 src/draw-chart.c:7356 src/fixed_stars.c:784
-#: src/fixed_stars.c:827 src/fixed_stars.c:850 src/fixed_stars.c:872
-#: src/fixed_stars.c:894 src/fixed_stars.c:948 src/fixed_stars.c:996
-#: src/fixed_stars.c:1067 src/hyleg.c:843 src/hyleg.c:1199 src/mind.c:330
-#: src/solar_return.c:2136
+#: src/arabic_parts.c:697 src/arabic_parts.c:1027 src/arabic_parts.c:1249
+#: src/arabic_parts.c:1504 src/arabic_parts.c:1746 src/arabic_parts.c:2007
+#: src/draw-chart.c:4924 src/draw-chart.c:6193 src/draw-chart.c:7356
+#: src/fixed_stars.c:784 src/fixed_stars.c:827 src/fixed_stars.c:850
+#: src/fixed_stars.c:872 src/fixed_stars.c:894 src/fixed_stars.c:948
+#: src/fixed_stars.c:996 src/fixed_stars.c:1067 src/hyleg.c:843
+#: src/hyleg.c:1199 src/mind.c:330 src/solar_return.c:2136
 msgid "Press ESC to return to chart"
 msgstr "Pulsa ESC para volver al mapa"
 
-#: src/arabic_parts.c:1148
+#: src/arabic_parts.c:1870
 msgid " Arabic Parts of Solar Revolution / Radix Confrontation "
 msgstr ""
 " Partes árabes de la revolución solar / Confrontación con la carta natal "
 
-#: src/arabic_parts.c:1180
+#: src/arabic_parts.c:1902
 msgid "Radical House"
 msgstr "Casa radical"
 
-#: src/arabic_parts.c:1282
+#: src/arabic_parts.c:2004
 msgid ""
 "Use [↑/↓] Select | [x] or [F3] Aspects between Solar Return Parts and "
 "Radical Planets."
@@ -1750,56 +1769,56 @@ msgstr ""
 "Utilizar [↑/↓] Selecciona | [x] o [F3] Aspectos entre partes de la "
 "revolución solar y planetas radicales."
 
-#: src/arabic_parts.c:1865
+#: src/arabic_parts.c:2587
 msgid "New Custom Part"
 msgstr "Nueva parte personalizada"
 
-#: src/arabic_parts.c:1872
+#: src/arabic_parts.c:2594
 msgid "User defined hermetic lot formula."
 msgstr "Fórmula de lote hermético definida por el usuario."
 
-#: src/arabic_parts.c:1952
+#: src/arabic_parts.c:2674
 msgid " Edit Arabic Part Formula "
 msgstr " Editar fórmula de la parte árabe "
 
-#: src/arabic_parts.c:1952
+#: src/arabic_parts.c:2674
 msgid " New Arabic Part Formula "
 msgstr " Nueva fórmula de parte árabe "
 
-#: src/arabic_parts.c:1966
+#: src/arabic_parts.c:2688
 msgid "         Part Name: "
 msgstr "Nombre de la parte: "
 
-#: src/arabic_parts.c:1975
+#: src/arabic_parts.c:2697
 msgid "Gender Scope: "
 msgstr "Ámbito de género: "
 
-#: src/arabic_parts.c:1979
+#: src/arabic_parts.c:2701
 msgid "Neuter/Universal"
 msgstr "Neutro/Universal"
 
-#: src/arabic_parts.c:1984
+#: src/arabic_parts.c:2706
 msgid "Diurnal Formula (Personal Point + Significator - Trigger):"
 msgstr "Fórmula diurna (punto personal + significador - desencadenante):"
 
-#: src/arabic_parts.c:1999
+#: src/arabic_parts.c:2721
 msgid "Nocturnal Formula (Personal Point + Significatpr - Trigger):"
 msgstr "Fórmula nocturna (punto personal + significante - desencadenante):"
 
-#: src/arabic_parts.c:2014
+#: src/arabic_parts.c:2736
 msgid "Traditional Links: "
 msgstr "Enlaces: "
 
-#: src/arabic_parts.c:2027
+#: src/arabic_parts.c:2749
 msgid "Description: "
 msgstr "Descripción: "
 
-#: src/arabic_parts.c:2063 src/arabic_parts.c:2173 src/arabic_parts.c:2181
-#: src/arabic_parts.c:2218 src/arabic_parts.c:2226
+#: src/arabic_parts.c:2785 src/arabic_parts.c:2895 src/arabic_parts.c:2903
+#: src/arabic_parts.c:2940 src/arabic_parts.c:2948
 msgid "[ SAVE FORMULA ]"
 msgstr "[    GUARDAR   ]"
 
-#: src/arabic_parts.c:2072
+#: src/arabic_parts.c:2794
 msgid ""
 "Use [↑/↓] Vertical Fields | [←/→] Adjust Value | [TAB] Horizontal Fields | "
 "[ENTER] Edit Text / Save"
@@ -1807,46 +1826,46 @@ msgstr ""
 "Usar [↑/↓] Campos verticales | [←/→] Ajustar valor | [TAB] Campos "
 "horizontales | [INTRO] Editar texto / Guardar"
 
-#: src/arabic_parts.c:2760 src/arabic_parts.c:2791
+#: src/arabic_parts.c:3482 src/arabic_parts.c:3513
 msgid "[←/→] More Parts [↑/↓] Scroll"
 msgstr "[←/→] Más partes [↑/↓] Desplazarse"
 
-#: src/arabic_parts.c:2772
+#: src/arabic_parts.c:3494
 msgid " Aspects of Radical Planets over Solar Return Arabic Parts "
 msgstr ""
 " Aspectos de los planetas radicales sobre las partes árabes de la revolución "
 "solar "
 
-#: src/arabic_parts.c:2775
+#: src/arabic_parts.c:3497
 msgid " Arabic Parts Aspect Matrix Grid "
 msgstr " Cuadrícula de la matriz de aspectos de las partes árabes "
 
-#: src/arabic_parts.c:2832 src/aspects.c:612 src/aspects.c:1027
+#: src/arabic_parts.c:3554 src/aspects.c:612 src/aspects.c:1027
 #: src/aspects.c:3074 src/aspects.c:3507
 msgid "(*) Numbers = angular difference in degrees"
 msgstr "(*) Números = diferencia angular en grados"
 
-#: src/arabic_parts.c:2835
+#: src/arabic_parts.c:3557
 msgid "ESC: Exit - [ ←/→ ] Parts"
 msgstr "ESC: Salir - [ ←/→ ] Partes"
 
-#: src/arabic_parts.c:2835
+#: src/arabic_parts.c:3557
 msgid "Scroll Planets"
 msgstr "Desplazar planetas"
 
-#: src/arabic_parts.c:3212 src/selections.c:708
+#: src/arabic_parts.c:3934 src/selections.c:708
 msgid " CONFIRM DELETE "
 msgstr " Confirmar la eliminación "
 
-#: src/arabic_parts.c:3216 src/selections.c:712
+#: src/arabic_parts.c:3938 src/selections.c:712
 msgid "Are you sure you want to permanently delete:"
 msgstr "¿Está seguro que desea eliminar de forma permanente:"
 
-#: src/arabic_parts.c:3222 src/arabic_parts.c:3289 src/arabic_parts.c:3298
+#: src/arabic_parts.c:3944 src/arabic_parts.c:4011 src/arabic_parts.c:4020
 msgid "   YES   "
 msgstr "   SÍ    "
 
-#: src/arabic_parts.c:3233 src/arabic_parts.c:3322 src/arabic_parts.c:3331
+#: src/arabic_parts.c:3955 src/arabic_parts.c:4044 src/arabic_parts.c:4053
 #: src/selections.c:738 src/selections.c:790 src/selections.c:799
 #: src/selections.c:819 src/selections.c:828 src/selections.c:931
 #: src/selections.c:940 src/selections.c:3677 src/selections.c:3775
@@ -1857,11 +1876,11 @@ msgstr "   SÍ    "
 msgid "  CANCEL  "
 msgstr " CANCELAR "
 
-#: src/arabic_parts.c:3386 src/arabic_parts.c:3412
+#: src/arabic_parts.c:4108 src/arabic_parts.c:4134
 msgid "Failed deleting arabic part!"
 msgstr "¡Error al eliminar la parte árabe!"
 
-#: src/arabic_parts.c:3416
+#: src/arabic_parts.c:4138
 msgid "Arabic Part deleted successfully!"
 msgstr "¡La parte árabe se ha eliminado correctamente!"
 
@@ -7361,15 +7380,15 @@ msgstr "Regencia planetaria de la mansión:"
 msgid "Mansion's Nature:"
 msgstr "Naturaleza de la mansión:"
 
-#: src/lunar.c:567 src/lunar.c:726 src/lunar.c:1185 src/lunar.c:1581
+#: src/lunar.c:567 src/lunar.c:726 src/lunar.c:1185 src/lunar.c:1583
 msgid "Fortunate"
 msgstr "Afortunada"
 
-#: src/lunar.c:567 src/lunar.c:727 src/lunar.c:1185 src/lunar.c:1581
+#: src/lunar.c:567 src/lunar.c:727 src/lunar.c:1185 src/lunar.c:1583
 msgid "Unfortunate"
 msgstr "Desafortunada"
 
-#: src/lunar.c:567 src/lunar.c:728 src/lunar.c:1185 src/lunar.c:1581
+#: src/lunar.c:567 src/lunar.c:728 src/lunar.c:1185 src/lunar.c:1583
 msgid "Mixed"
 msgstr "Mezclada"
 

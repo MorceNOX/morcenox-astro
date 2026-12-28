@@ -4116,6 +4116,12 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                              
                                 if (url_detectada != NULL) {
                                     if (show_confirm_yesno(url_detectada, _("Are you sure you want to OPEN this link?"))) {
+                                        touchwin(shadow_bar);
+                                        wnoutrefresh(shadow_bar);
+                                        touchwin(bar_win);
+                                        wnoutrefresh(bar_win);
+                                        touchwin(shadow_win);
+                                        wnoutrefresh(shadow_win);
                                         touchwin(help_win);
                                         wnoutrefresh(help_win);
                                         touchwin(txt_win);
@@ -4125,6 +4131,12 @@ void show_text_file(const char* filename, const char* title, int from_line) {
                                         abrir_no_navegador(url_detectada);
 
                                     } else {
+                                        touchwin(shadow_bar);
+                                        wnoutrefresh(shadow_bar);
+                                        touchwin(bar_win);
+                                        wnoutrefresh(bar_win);
+                                        touchwin(shadow_win);
+                                        wnoutrefresh(shadow_win);
                                         touchwin(help_win);
                                         wnoutrefresh(help_win);
                                         touchwin(txt_win);
