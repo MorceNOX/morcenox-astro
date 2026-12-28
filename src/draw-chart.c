@@ -12896,6 +12896,27 @@ void open_menu_tables(ContextoMenu *ctx) {
                                 selected_index = indice_clicado;
 
                                 if (event.bstate & BUTTON1_DOUBLE_CLICKED) {
+
+                                    for (int i = 0; i < max_display_items; i++) {
+                                        int item_index = i + scroll_offset;
+                                        if (item_index < total_opcoes) {
+                                            int attr = (item_index == selected_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(color_pair);
+                                            wattron(win, attr);
+                                            mvwprintw(win, i + 1, 1, " %s%*s ", opcoes[item_index], (menu_width - 1 - 4) - get_visual_width(opcoes[item_index]) - 1, " ");
+                                            wattroff(win, attr);
+                                        }
+                                    }
+
+                                    desenhar_scrollbar3(win, scroll_offset, total_opcoes, max_display_items, altura_barra, 1);
+                                    
+                                    mvwaddstr(win, 1, menu_width - 2, "▲");
+                                    mvwaddstr(win, menu_height - 2, menu_width - 2, "▼");
+                                    
+                                    wnoutrefresh(win);
+                                    doupdate();
+
+                                    napms(40);
+
                                     menu_selected = 1;
                                     break; 
                                 }

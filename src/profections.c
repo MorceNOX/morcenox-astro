@@ -337,7 +337,7 @@ void exibir_janela_tabela_profecoes(LinhaProfecao *cronograma_prof, int qtd_prof
 
                 wattron(scroll_pad, par_cor_ativo | atributo_extra);
 
-                mvwprintw(scroll_pad, row_pad, col_idade, "%3d y", p->idade);
+                mvwprintw(scroll_pad, row_pad, col_idade, _("%3d y"), p->idade);
                 mvwprintw(scroll_pad, row_pad, col_ano, "%4d", p->ano_calendario);
                 
                 // Exibe a casa de profecção anual tradicional (1 a 12)

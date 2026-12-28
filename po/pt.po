@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:11-0300\n"
+"POT-Creation-Date: 2026-12-27 23:39-0300\n"
 "PO-Revision-Date: 2026-08-12 20:50-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: Portuguese <translation-team-pt@googlegroups.com>\n"
@@ -51,7 +51,7 @@ msgstr "Parte da Fortuna"
 msgid "Previous Syzygy"
 msgstr "Sizígia Pré-Natal        "
 
-#: src/almuten.c:598 src/almuten.c:608 src/almuten.c:619 src/eclipse.c:1250
+#: src/almuten.c:598 src/almuten.c:608 src/almuten.c:619 src/eclipse.c:1346
 msgid "Tie"
 msgstr "Empate"
 
@@ -1638,57 +1638,57 @@ msgstr ""
 msgid " Arabic Parts & Hermetic Lots "
 msgstr " Partes Árabes & Lots Herméticos "
 
-#: src/arabic_parts.c:512 src/arabic_parts.c:1155
+#: src/arabic_parts.c:512 src/arabic_parts.c:1162
 msgid "Current Chart Parameters: "
 msgstr "Parâmetros Atuais do Mapa: "
 
-#: src/arabic_parts.c:514 src/arabic_parts.c:1157
+#: src/arabic_parts.c:514 src/arabic_parts.c:1164
 msgid "Diurnal Formulae"
 msgstr "Fórmula Diurna"
 
-#: src/arabic_parts.c:514 src/arabic_parts.c:1157
+#: src/arabic_parts.c:514 src/arabic_parts.c:1164
 msgid "Nocturnal Formulae"
 msgstr "Fórmula Noturna"
 
-#: src/arabic_parts.c:515 src/arabic_parts.c:1158 src/selections.c:4686
+#: src/arabic_parts.c:515 src/arabic_parts.c:1165 src/selections.c:4686
 msgid "Gender"
 msgstr "Gênero"
 
-#: src/arabic_parts.c:515 src/arabic_parts.c:1158 src/arabic_parts.c:1972
+#: src/arabic_parts.c:515 src/arabic_parts.c:1165 src/arabic_parts.c:1979
 #: src/draw-chart.c:2756 src/selections.c:4687
 msgid "Masculine"
 msgstr "Masculino"
 
-#: src/arabic_parts.c:515 src/arabic_parts.c:1158 src/arabic_parts.c:1972
+#: src/arabic_parts.c:515 src/arabic_parts.c:1165 src/arabic_parts.c:1979
 #: src/draw-chart.c:2756 src/selections.c:4687
 msgid "Feminine"
 msgstr "Feminino"
 
-#: src/arabic_parts.c:515 src/arabic_parts.c:1158 src/draw-chart.c:2756
+#: src/arabic_parts.c:515 src/arabic_parts.c:1165 src/draw-chart.c:2756
 #: src/selections.c:2048 src/selections.c:4687
 msgid "Neuter"
 msgstr "Neutro"
 
-#: src/arabic_parts.c:525 src/arabic_parts.c:1168
+#: src/arabic_parts.c:525 src/arabic_parts.c:1175
 msgid "Part Name"
 msgstr "Nome da Parte"
 
-#: src/arabic_parts.c:526 src/arabic_parts.c:1169 src/draw-chart.c:4091
+#: src/arabic_parts.c:526 src/arabic_parts.c:1176 src/draw-chart.c:4091
 #: src/draw-chart.c:5020 src/fixed_stars.c:1466
 msgid "Position"
 msgstr "Posição"
 
-#: src/arabic_parts.c:527 src/arabic_parts.c:1170 src/draw-chart.c:2935
+#: src/arabic_parts.c:527 src/arabic_parts.c:1177 src/draw-chart.c:2935
 #: src/draw-chart.c:4096 src/draw-chart.c:5021 src/eclipse.c:468
 #: src/profections.c:344 src/profections.c:802
 msgid "House"
 msgstr "Casa"
 
-#: src/arabic_parts.c:528 src/arabic_parts.c:1171
+#: src/arabic_parts.c:528 src/arabic_parts.c:1178
 msgid "Lords"
 msgstr "Regentes"
 
-#: src/arabic_parts.c:529 src/arabic_parts.c:1172
+#: src/arabic_parts.c:529 src/arabic_parts.c:1179
 msgid "Link"
 msgstr "Link"
 
@@ -1696,11 +1696,11 @@ msgstr "Link"
 msgid "Core Traditional Governance"
 msgstr "Governança Tradicional Central"
 
-#: src/arabic_parts.c:551 src/arabic_parts.c:1189
+#: src/arabic_parts.c:551 src/arabic_parts.c:1196
 msgid "No Arabic Parts available for this chart configuration."
 msgstr "Não há Partes Árabes disponíveis para a configuração deste mapa."
 
-#: src/arabic_parts.c:587 src/arabic_parts.c:1224
+#: src/arabic_parts.c:587 src/arabic_parts.c:1231
 msgid "|  Formula: "
 msgstr "|  Fórmula: "
 
@@ -1709,7 +1709,7 @@ msgid "Use [↑/↓] Select | [e] Edit | [i] Include | [d] Delete | [x] Aspects.
 msgstr ""
 "Use [↑/↓] Seleciona | [e] Editar | [i] Incluir | [d] Excluir | [x] Aspectos."
 
-#: src/arabic_parts.c:694 src/arabic_parts.c:1278 src/draw-chart.c:4924
+#: src/arabic_parts.c:694 src/arabic_parts.c:1285 src/draw-chart.c:4924
 #: src/draw-chart.c:6193 src/draw-chart.c:7356 src/fixed_stars.c:784
 #: src/fixed_stars.c:827 src/fixed_stars.c:850 src/fixed_stars.c:872
 #: src/fixed_stars.c:894 src/fixed_stars.c:948 src/fixed_stars.c:996
@@ -1718,15 +1718,15 @@ msgstr ""
 msgid "Press ESC to return to chart"
 msgstr "Pressione ESC para retornar ao mapa"
 
-#: src/arabic_parts.c:1141
+#: src/arabic_parts.c:1148
 msgid " Arabic Parts of Solar Revolution / Radix Confrontation "
 msgstr " Partes Árabes da Revolução Solar / Confrontação com Radix "
 
-#: src/arabic_parts.c:1173
+#: src/arabic_parts.c:1180
 msgid "Radical House"
 msgstr "Casa Radical"
 
-#: src/arabic_parts.c:1275
+#: src/arabic_parts.c:1282
 msgid ""
 "Use [↑/↓] Select | [x] or [F3] Aspects between Solar Return Parts and "
 "Radical Planets."
@@ -1734,56 +1734,56 @@ msgstr ""
 "Use [↑/↓] Seleciona | [x] ou [F3] Aspectos entre as Partes do Retorno Solar "
 "e os Planetas Radicais."
 
-#: src/arabic_parts.c:1858
+#: src/arabic_parts.c:1865
 msgid "New Custom Part"
 msgstr "Nova Parte Personalizada"
 
-#: src/arabic_parts.c:1865
+#: src/arabic_parts.c:1872
 msgid "User defined hermetic lot formula."
 msgstr "Fórmula de lote hermético definida pelo usuário."
 
-#: src/arabic_parts.c:1945
+#: src/arabic_parts.c:1952
 msgid " Edit Arabic Part Formula "
 msgstr " Editar Fórmula da Parte Árabe "
 
-#: src/arabic_parts.c:1945
+#: src/arabic_parts.c:1952
 msgid " New Arabic Part Formula "
 msgstr " Nova Fórmula da Parte Árabe "
 
-#: src/arabic_parts.c:1959
+#: src/arabic_parts.c:1966
 msgid "         Part Name: "
 msgstr "     Nome da Parte: "
 
-#: src/arabic_parts.c:1968
+#: src/arabic_parts.c:1975
 msgid "Gender Scope: "
 msgstr "Escopo de Gênero: "
 
-#: src/arabic_parts.c:1972
+#: src/arabic_parts.c:1979
 msgid "Neuter/Universal"
 msgstr "Neutro/Universal"
 
-#: src/arabic_parts.c:1977
+#: src/arabic_parts.c:1984
 msgid "Diurnal Formula (Personal Point + Significator - Trigger):"
 msgstr "Fórmula Diurna (Ponto Pesoal + Significador - Gatilho):"
 
-#: src/arabic_parts.c:1992
+#: src/arabic_parts.c:1999
 msgid "Nocturnal Formula (Personal Point + Significatpr - Trigger):"
 msgstr "Fórmula Noturna (Ponto Pesoal + Significador - Gatilho):"
 
-#: src/arabic_parts.c:2007
+#: src/arabic_parts.c:2014
 msgid "Traditional Links: "
 msgstr "Links Tradicionais: "
 
-#: src/arabic_parts.c:2020
+#: src/arabic_parts.c:2027
 msgid "Description: "
 msgstr "Descrição: "
 
-#: src/arabic_parts.c:2056 src/arabic_parts.c:2166 src/arabic_parts.c:2174
-#: src/arabic_parts.c:2211 src/arabic_parts.c:2219
+#: src/arabic_parts.c:2063 src/arabic_parts.c:2173 src/arabic_parts.c:2181
+#: src/arabic_parts.c:2218 src/arabic_parts.c:2226
 msgid "[ SAVE FORMULA ]"
 msgstr "[    SALVAR    ]"
 
-#: src/arabic_parts.c:2065
+#: src/arabic_parts.c:2072
 msgid ""
 "Use [↑/↓] Vertical Fields | [←/→] Adjust Value | [TAB] Horizontal Fields | "
 "[ENTER] Edit Text / Save"
@@ -1791,45 +1791,45 @@ msgstr ""
 "Use [↑/↓] Campos Verticais | [←/→] Ajustar Valor | [TAB] Campos Horizontais "
 "| [ENTER] Editar Texto / Salvar"
 
-#: src/arabic_parts.c:2714 src/arabic_parts.c:2745
+#: src/arabic_parts.c:2760 src/arabic_parts.c:2791
 msgid "[←/→] More Parts [↑/↓] Scroll"
 msgstr "[←/→] Mais Partes [↑/↓] Rolagem"
 
-#: src/arabic_parts.c:2726
+#: src/arabic_parts.c:2772
 msgid " Aspects of Radical Planets over Solar Return Arabic Parts "
 msgstr ""
 " Aspectos dos Planetas Radicais sobre as Partes Árabes do Retorno Solar "
 
-#: src/arabic_parts.c:2729
+#: src/arabic_parts.c:2775
 msgid " Arabic Parts Aspect Matrix Grid "
 msgstr " Matriz de Aspectos das Partes Árabes "
 
-#: src/arabic_parts.c:2786 src/aspects.c:612 src/aspects.c:1027
+#: src/arabic_parts.c:2832 src/aspects.c:612 src/aspects.c:1027
 #: src/aspects.c:3074 src/aspects.c:3507
 msgid "(*) Numbers = angular difference in degrees"
 msgstr "(*) Numerais = diferença angular em graus"
 
-#: src/arabic_parts.c:2789
+#: src/arabic_parts.c:2835
 msgid "ESC: Exit - [ ←/→ ] Parts"
 msgstr "ESC: Sair - [ ←/→ ] Partes"
 
-#: src/arabic_parts.c:2789
+#: src/arabic_parts.c:2835
 msgid "Scroll Planets"
 msgstr "Rolar Planetas"
 
-#: src/arabic_parts.c:3166 src/selections.c:708
+#: src/arabic_parts.c:3212 src/selections.c:708
 msgid " CONFIRM DELETE "
 msgstr " CONFIRMA APAGAR "
 
-#: src/arabic_parts.c:3170 src/selections.c:712
+#: src/arabic_parts.c:3216 src/selections.c:712
 msgid "Are you sure you want to permanently delete:"
 msgstr "Tem certeza que você quer apagar permanentemente:"
 
-#: src/arabic_parts.c:3176 src/arabic_parts.c:3243 src/arabic_parts.c:3252
+#: src/arabic_parts.c:3222 src/arabic_parts.c:3289 src/arabic_parts.c:3298
 msgid "   YES   "
 msgstr "   SIM   "
 
-#: src/arabic_parts.c:3187 src/arabic_parts.c:3276 src/arabic_parts.c:3285
+#: src/arabic_parts.c:3233 src/arabic_parts.c:3322 src/arabic_parts.c:3331
 #: src/selections.c:738 src/selections.c:790 src/selections.c:799
 #: src/selections.c:819 src/selections.c:828 src/selections.c:931
 #: src/selections.c:940 src/selections.c:3677 src/selections.c:3775
@@ -1840,11 +1840,11 @@ msgstr "   SIM   "
 msgid "  CANCEL  "
 msgstr "  CANCELA "
 
-#: src/arabic_parts.c:3340 src/arabic_parts.c:3366
+#: src/arabic_parts.c:3386 src/arabic_parts.c:3412
 msgid "Failed deleting arabic part!"
 msgstr "Falha ao deletar parte árabe!"
 
-#: src/arabic_parts.c:3370
+#: src/arabic_parts.c:3416
 msgid "Arabic Part deleted successfully!"
 msgstr "Parte Árabe excluída com sucesso."
 
@@ -3212,11 +3212,11 @@ msgstr "Placidus"
 msgid "Regio"
 msgstr "Regio"
 
-#: src/directions.c:5702 src/eclipse.c:975 src/profections.c:163
+#: src/directions.c:5702 src/eclipse.c:1071 src/profections.c:163
 msgid "File already exists! Overwrite it?"
 msgstr "O arquivo já existe! Deseja sobrescrevê-lo?"
 
-#: src/directions.c:5706 src/eclipse.c:979 src/profections.c:167
+#: src/directions.c:5706 src/eclipse.c:1075 src/profections.c:167
 msgid "Please, choose a name different than"
 msgstr "Por favor, escolha um nome diferente de"
 
@@ -3790,11 +3790,11 @@ msgstr "Ascendente Equatorial: "
 msgid "Last Eclipse: "
 msgstr "Último Eclipse: "
 
-#: src/draw-chart.c:4902 src/eclipse.c:524 src/eclipse.c:1053
+#: src/draw-chart.c:4902 src/eclipse.c:524 src/eclipse.c:958 src/eclipse.c:1149
 msgid "Solar"
 msgstr "Solar"
 
-#: src/draw-chart.c:4902 src/eclipse.c:524 src/eclipse.c:1053
+#: src/draw-chart.c:4902 src/eclipse.c:524 src/eclipse.c:958 src/eclipse.c:1149
 msgid "Lunar"
 msgstr "Lunar"
 
@@ -4833,22 +4833,22 @@ msgid "Cusp %d"
 msgstr "Cúspide %d"
 
 #: src/draw-chart.c:11590 src/draw-chart.c:11657 src/draw-chart.c:12053
-#: src/draw-chart.c:12084 src/draw-chart.c:13061 src/draw-chart.c:13076
-#: src/draw-chart.c:13110 src/fixed_stars.c:241 src/fixed_stars.c:430
+#: src/draw-chart.c:12084 src/draw-chart.c:13082 src/draw-chart.c:13097
+#: src/draw-chart.c:13131 src/fixed_stars.c:241 src/fixed_stars.c:430
 msgid "Check if 'sefstars.txt' is inside your ephe folder."
 msgstr "Verifique se 'sefstars.txt' existe na sua pasta ephe."
 
 #: src/draw-chart.c:11591 src/draw-chart.c:11658 src/draw-chart.c:12054
-#: src/draw-chart.c:12085 src/draw-chart.c:13062 src/draw-chart.c:13077
-#: src/draw-chart.c:13111 src/fixed_stars.c:242 src/fixed_stars.c:431
+#: src/draw-chart.c:12085 src/draw-chart.c:13083 src/draw-chart.c:13098
+#: src/draw-chart.c:13132 src/fixed_stars.c:242 src/fixed_stars.c:431
 msgid "Fixed Stars catalog not loaded!"
 msgstr "Catálogo de Estrelas Fixas não carregado!"
 
-#: src/draw-chart.c:11779 src/draw-chart.c:13260
+#: src/draw-chart.c:11779 src/draw-chart.c:13281
 msgid "Pre solar return syzygy"
 msgstr "Sizígia Pré-Retorno Solar"
 
-#: src/draw-chart.c:11779 src/draw-chart.c:13405
+#: src/draw-chart.c:11779 src/draw-chart.c:13426
 msgid "Pre-Natal Syzygy"
 msgstr "Sizígia Pré-natal"
 
@@ -5049,9 +5049,9 @@ msgstr "29. Mapa da Sizígia Pré-Retorno Solar"
 msgid " Select a Module or Action "
 msgstr " Selecione um Módulo ou Ação "
 
-#: src/eclipse.c:260 src/eclipse.c:524 src/eclipse.c:1053 src/eclipse.c:1332
-#: src/firdaria.c:110 src/hyleg.c:353 src/hyleg.c:354 src/hyleg.c:719
-#: src/hyleg.c:888
+#: src/eclipse.c:260 src/eclipse.c:524 src/eclipse.c:958 src/eclipse.c:1149
+#: src/eclipse.c:1428 src/firdaria.c:110 src/hyleg.c:353 src/hyleg.c:354
+#: src/hyleg.c:719 src/hyleg.c:888
 msgid "None"
 msgstr "Nenhum"
 
@@ -5107,23 +5107,23 @@ msgstr "Ref"
 msgid "No Eclipses found."
 msgstr "Nenhum eclipse encontrado."
 
-#: src/eclipse.c:553
+#: src/eclipse.c:553 src/eclipse.c:987
 msgid "[SAN]"
 msgstr ""
 
-#: src/eclipse.c:554 src/eclipse.c:1028
+#: src/eclipse.c:554 src/eclipse.c:988 src/eclipse.c:1124
 msgid "Previous"
 msgstr "Anterior"
 
-#: src/eclipse.c:555 src/eclipse.c:1029
+#: src/eclipse.c:555 src/eclipse.c:989 src/eclipse.c:1125
 msgid "Future"
 msgstr "Futuro"
 
-#: src/eclipse.c:556
+#: src/eclipse.c:556 src/eclipse.c:990
 msgid "[This Chart]"
 msgstr "[Este Mapa]"
 
-#: src/eclipse.c:557
+#: src/eclipse.c:557 src/eclipse.c:991
 msgid "[This Chart / No Eclipse]"
 msgstr "[Este Mapa / Sem Eclipse]"
 
@@ -5133,211 +5133,211 @@ msgstr ""
 "Pressione ESC para retornar ao mapa ─ [P] Imprimir em Arquivo ─ [ENTER] "
 "Detalhes "
 
-#: src/eclipse.c:956 src/profections.c:144
+#: src/eclipse.c:1052 src/profections.c:144
 msgid "Nothing to Print!"
 msgstr "Nada para imprimir!"
 
-#: src/eclipse.c:956 src/profections.c:144
+#: src/eclipse.c:1052 src/profections.c:144
 msgid "No file created!"
 msgstr "Nenhum arquivo gerado!"
 
-#: src/eclipse.c:965 src/eclipse.c:980
+#: src/eclipse.c:1061 src/eclipse.c:1076
 msgid "eclipses_table"
 msgstr "tabela_de_eclipses"
 
-#: src/eclipse.c:989
+#: src/eclipse.c:1085
 msgid "Error attempting to save eclipses to file!"
 msgstr "Erro ao tentar salvar eclipses para arquivo!"
 
-#: src/eclipse.c:1000
+#: src/eclipse.c:1096
 msgid "Category;Subtype;Start_Date_Time_Penumbral;End_Date_Time_Penumbral;Start_Date_Time_Partial;End_Date_Time_Partial;Start_Date_Time_Total;End_Date_Time_Total;Apex_Date_Time_Global;Apex_Date_Time_Local;Magnitude;Obscuration;Zodiacal_Longitude;Main_House;Opposite_House;Local?;Ref"
 msgstr "Categoria;Subtipo;Data_Hora_Inicial_Penumbral;Data_Hora_Final_Penumbral;Data_Hora_Parcial_Inicial;Data_Hora_Parcial_Final;Data_Hora_Total_Inicial;Data_Hora_Total_Final;Data_Hora_Apice_Global;Data_Hora_Apice_Local;Magnitude;Obscurescimento;Longitude_Zodiacal;Casa_Principal;Casa_Oposta;Local?;Ref"
 
-#: src/eclipse.c:1022
+#: src/eclipse.c:1118
 msgid "[SAN] "
 msgstr ""
 
-#: src/eclipse.c:1025
+#: src/eclipse.c:1121
 msgid "[This Chart] "
 msgstr "[Este Mapa] "
 
-#: src/eclipse.c:1068 src/eclipse.c:1512
+#: src/eclipse.c:1164 src/eclipse.c:1608
 msgid "Yes"
 msgstr "Sim "
 
-#: src/eclipse.c:1068 src/eclipse.c:1512
+#: src/eclipse.c:1164 src/eclipse.c:1608
 msgid "No"
 msgstr "Não"
 
-#: src/eclipse.c:1080
+#: src/eclipse.c:1176
 msgid "Eclipses File:"
 msgstr "Arquivo de Eclipses:"
 
-#: src/eclipse.c:1278
+#: src/eclipse.c:1374
 msgid " Eclipse Details "
 msgstr " Detalhes do Eclipse "
 
-#: src/eclipse.c:1299
+#: src/eclipse.c:1395
 msgid " [↓↑|JK]: Scroll │ Q|ESC: Return "
 msgstr " [↓↑|JK]: Rolagem │ Q|ESC: Retornar "
 
-#: src/eclipse.c:1318
+#: src/eclipse.c:1414
 msgid "Type:"
 msgstr "Tipo:"
 
-#: src/eclipse.c:1329
+#: src/eclipse.c:1425
 msgid "Category:"
 msgstr "Categoria:"
 
-#: src/eclipse.c:1332
+#: src/eclipse.c:1428
 msgid "Eclipse Solar"
 msgstr "Eclipse Solar"
 
-#: src/eclipse.c:1332
+#: src/eclipse.c:1428
 msgid "Eclipse Lunar"
 msgstr "Eclipse Lunar"
 
-#: src/eclipse.c:1336
+#: src/eclipse.c:1432
 msgid "Subtype:"
 msgstr "Subtipo:"
 
-#: src/eclipse.c:1346
+#: src/eclipse.c:1442
 msgid "Traditional Analysis:"
 msgstr "Análise Tradicional:"
 
-#: src/eclipse.c:1354
+#: src/eclipse.c:1450
 msgid "Zodiacal Longitude:"
 msgstr "Longitude Zodiacal:"
 
-#: src/eclipse.c:1361
+#: src/eclipse.c:1457
 msgid "House:"
 msgstr "Casa:"
 
-#: src/eclipse.c:1368
+#: src/eclipse.c:1464
 #, c-format
 msgid " %s (Sun in %s)"
 msgstr " %s (Sol em %s)"
 
-#: src/eclipse.c:1376
+#: src/eclipse.c:1472
 msgid "Caput Draconis (☊)"
 msgstr "Cabeça do Dragão (☊)"
 
-#: src/eclipse.c:1376
+#: src/eclipse.c:1472
 msgid "Cauda Draconis (☋)"
 msgstr "Cauda do Dragão (☋)"
 
-#: src/eclipse.c:1377
+#: src/eclipse.c:1473
 msgid "North"
 msgstr "Norte"
 
-#: src/eclipse.c:1377
+#: src/eclipse.c:1473
 msgid "South"
 msgstr "Sul"
 
-#: src/eclipse.c:1378
+#: src/eclipse.c:1474
 msgid "Applying"
 msgstr "Aplicativo"
 
-#: src/eclipse.c:1378
+#: src/eclipse.c:1474
 msgid "Separative"
 msgstr "Separativo"
 
-#: src/eclipse.c:1381
+#: src/eclipse.c:1477
 msgid "Lunar Node:"
 msgstr "Nodo Lunar:"
 
-#: src/eclipse.c:1384
+#: src/eclipse.c:1480
 #, c-format
 msgid " %s at %.2f° (%s)"
 msgstr " %s a %.2f (%s)"
 
-#: src/eclipse.c:1388
+#: src/eclipse.c:1484
 msgid "Moon's Latitude:"
 msgstr "Latitude da Lua:"
 
-#: src/eclipse.c:1392
+#: src/eclipse.c:1488
 #, c-format
 msgid " %+.2f° (%s of Ecliptic)"
 msgstr " %+.2f° (%s da Eclíptica)"
 
-#: src/eclipse.c:1396
+#: src/eclipse.c:1492
 msgid "Almuten:"
 msgstr "Almuten:"
 
-#: src/eclipse.c:1406
+#: src/eclipse.c:1502
 msgid "Chronology:"
 msgstr "Cronologia:"
 
-#: src/eclipse.c:1416
+#: src/eclipse.c:1512
 msgid "Start Date/Time Penumbral:"
 msgstr "Data/Hora Início Penumbral:"
 
-#: src/eclipse.c:1423 src/eclipse.c:1440
+#: src/eclipse.c:1519 src/eclipse.c:1536
 msgid "End Date/Time Penumbral:"
 msgstr "Data/Hora Final Penumbral:"
 
-#: src/eclipse.c:1433
+#: src/eclipse.c:1529
 msgid "Start Date/Time Partial:"
 msgstr "Data/Hora Início Parcial:"
 
-#: src/eclipse.c:1449
+#: src/eclipse.c:1545
 msgid "Start Date/Time Annular:"
 msgstr "Data/Hora Início Anular:"
 
-#: src/eclipse.c:1449
+#: src/eclipse.c:1545
 msgid "Start Date/Time Total:"
 msgstr "Data/Hora Início Total:"
 
-#: src/eclipse.c:1450
+#: src/eclipse.c:1546
 msgid "End Date/Time Annular:"
 msgstr "Data/Hora Final Anular:"
 
-#: src/eclipse.c:1450
+#: src/eclipse.c:1546
 msgid "End Date/Time Total:"
 msgstr "Data/Hora Final Total:"
 
-#: src/eclipse.c:1468
+#: src/eclipse.c:1564
 msgid "Date/Time Apex Global:"
 msgstr "Data/Hora Ápice Global:"
 
-#: src/eclipse.c:1476
+#: src/eclipse.c:1572
 msgid "Phenomenon Duration:"
 msgstr "Duração do Fenômeno:"
 
-#: src/eclipse.c:1483
+#: src/eclipse.c:1579
 msgid "Effects Duration (Ptolemy):"
 msgstr "Duração dos Efeitos (Ptolomeu):"
 
-#: src/eclipse.c:1490
+#: src/eclipse.c:1586
 msgid "Scheduled Start:"
 msgstr "Início Previsto:"
 
-#: src/eclipse.c:1493
+#: src/eclipse.c:1589
 #, c-format
 msgid " Between %d and %d months after the Eclipse"
 msgstr " Entre %d e %d meses depois do Eclipse"
 
-#: src/eclipse.c:1501
+#: src/eclipse.c:1597
 msgid "Local:"
 msgstr "Local:"
 
-#: src/eclipse.c:1509
+#: src/eclipse.c:1605
 msgid "Visible in the Location?"
 msgstr "Visível no Local?"
 
-#: src/eclipse.c:1517
+#: src/eclipse.c:1613
 msgid "Date/Time Apex Local:"
 msgstr "Data/Hora Ápice Local:"
 
-#: src/eclipse.c:1524
+#: src/eclipse.c:1620
 msgid "Magnitude:"
 msgstr "Magnitude:"
 
-#: src/eclipse.c:1532
+#: src/eclipse.c:1628
 msgid "Obscuration:"
 msgstr "Obscurecimento:"
 
-#: src/eclipse.c:1568
+#: src/eclipse.c:1664
 msgid "  [END] - Press 'Q' or ESC to return.\n"
 msgstr "  [FIM] - Pressione 'Q' ou ESC para retornar.\n"
 
@@ -7303,15 +7303,15 @@ msgstr "Regência Planetária da Mansão:"
 msgid "Mansion's Nature:"
 msgstr "Natureza da Mansão:"
 
-#: src/lunar.c:567 src/lunar.c:726 src/lunar.c:1185
+#: src/lunar.c:567 src/lunar.c:726 src/lunar.c:1185 src/lunar.c:1583
 msgid "Fortunate"
 msgstr "Afortunada"
 
-#: src/lunar.c:567 src/lunar.c:727 src/lunar.c:1185
+#: src/lunar.c:567 src/lunar.c:727 src/lunar.c:1185 src/lunar.c:1583
 msgid "Unfortunate"
 msgstr "Desafortunada"
 
-#: src/lunar.c:567 src/lunar.c:728 src/lunar.c:1185
+#: src/lunar.c:567 src/lunar.c:728 src/lunar.c:1185 src/lunar.c:1583
 msgid "Mixed"
 msgstr "Mista"
 
@@ -7559,124 +7559,124 @@ msgstr "Auto"
 msgid "┃ Gen: "
 msgstr "┃ Gên: "
 
-#: src/menu-box.c:3662
+#: src/menu-box.c:3675
 #, c-format
 msgid "Here And Now"
 msgstr "Aqui e Agora"
 
-#: src/menu-box.c:4105
+#: src/menu-box.c:4118
 msgid "Are you sure you want to OPEN this link?"
 msgstr "Você tem certeza que quer ABRIR este link?"
 
-#: src/menu-box.c:4593
+#: src/menu-box.c:4606
 msgid "Help file could not be loaded!"
 msgstr "O arquivo de ajuda não pôde ser carregado."
 
-#: src/menu-box.c:4598
+#: src/menu-box.c:4611
 msgid "Showing help file. Press Q or ESC to return."
 msgstr "Exibindo arquivo de ajuda. Pressione Q ou ESC para voltar."
 
-#: src/menu-box.c:4609 src/menu-box.c:4905
+#: src/menu-box.c:4622 src/menu-box.c:4918
 msgid "Help"
 msgstr "Ajuda"
 
-#: src/menu-box.c:4626
+#: src/menu-box.c:4639
 msgid "Topics file could not be loaded!"
 msgstr "O arquivo de tópicos não pôde ser carregado."
 
-#: src/menu-box.c:4630
+#: src/menu-box.c:4643
 msgid "Showing topics file. Press Q or ESC to return."
 msgstr "Exibindo arquivo de tópicos. Pressione Q ou ESC para voltar."
 
-#: src/menu-box.c:4642 src/menu-box.c:4906
+#: src/menu-box.c:4655 src/menu-box.c:4919
 msgid "Technical Topics"
 msgstr "Tópicos de Caráter Técnico"
 
-#: src/menu-box.c:4651
+#: src/menu-box.c:4664
 msgid "Settings unchanged!"
 msgstr "Configurações não foram modificadas!"
 
-#: src/menu-box.c:4714
+#: src/menu-box.c:4727
 msgid "Settings updated!"
 msgstr "Configurações atualizadas!"
 
-#: src/menu-box.c:4897
+#: src/menu-box.c:4910
 msgid "Quick Chart"
 msgstr "Mapa Rápido"
 
-#: src/menu-box.c:4897
+#: src/menu-box.c:4910
 msgid "View the chart for the current moment in the default city."
 msgstr "Veja o mapa para o presente momento na localidade padrão."
 
-#: src/menu-box.c:4898
+#: src/menu-box.c:4911
 msgid "New Chart"
 msgstr "Gerar um Novo Mapa"
 
-#: src/menu-box.c:4898
+#: src/menu-box.c:4911
 msgid "Set the data to load a new chart."
 msgstr "Defina os dados para criar um novo mapa."
 
-#: src/menu-box.c:4899
+#: src/menu-box.c:4912
 msgid "Load Chart"
 msgstr "Abrir um Mapa"
 
-#: src/menu-box.c:4899
+#: src/menu-box.c:4912
 msgid "Load a previously saved chart."
 msgstr "Abrir um mapa previamente salvo."
 
-#: src/menu-box.c:4900
+#: src/menu-box.c:4913
 msgid "Save the Chart"
 msgstr "Salvar o Mapa"
 
-#: src/menu-box.c:4900
+#: src/menu-box.c:4913
 msgid "Save the current chart."
 msgstr "Salvar o mapa aberto."
 
-#: src/menu-box.c:4901
+#: src/menu-box.c:4914
 msgid "Delete Chart"
 msgstr "Excluir um Mapa"
 
-#: src/menu-box.c:4901
+#: src/menu-box.c:4914
 msgid "Delete a previously saved chart."
 msgstr "Escolha um mapa previamente salvo para excluir."
 
-#: src/menu-box.c:4902
+#: src/menu-box.c:4915
 msgid "Display Chart"
 msgstr "Exibir Mapa"
 
-#: src/menu-box.c:4902
+#: src/menu-box.c:4915
 msgid "Display the current chart."
 msgstr "Exibir o mapa que está aberto."
 
-#: src/menu-box.c:4903
+#: src/menu-box.c:4916
 msgid "Change the Default Location"
 msgstr "Mudar a Localidade Padrão"
 
-#: src/menu-box.c:4903
+#: src/menu-box.c:4916
 msgid "Select a new city as default for the Quick Chart."
 msgstr "Selecione uma nova cidade como padrão para o Mapa Rápido."
 
-#: src/menu-box.c:4904
+#: src/menu-box.c:4917
 msgid "Settings"
 msgstr "Configurações"
 
-#: src/menu-box.c:4904
+#: src/menu-box.c:4917
 msgid "Modify the default settings."
 msgstr "Modifica as configurações padrão."
 
-#: src/menu-box.c:4905
+#: src/menu-box.c:4918
 msgid "See the help window for this application."
 msgstr "Abre a janela de ajuda deste programa."
 
-#: src/menu-box.c:4906
+#: src/menu-box.c:4919
 msgid "Some technical topics used in this program."
 msgstr "Tópicos de caráter técnico usados neste programa."
 
-#: src/menu-box.c:4907
+#: src/menu-box.c:4920
 msgid "Exit"
 msgstr "Sair"
 
-#: src/menu-box.c:4907
+#: src/menu-box.c:4920
 msgid "Exit the program."
 msgstr "Sair do programa."
 
@@ -8537,6 +8537,11 @@ msgstr "Ano Crítico?"
 msgid "No profection data available for this chart."
 msgstr "Não há dados de profecção disponíveis para este mapa."
 
+#: src/profections.c:340
+#, c-format
+msgid "%3d y"
+msgstr "%3d a"
+
 #: src/profections.c:390 src/profections.c:509
 msgid "[↑/↓][PgUp/PgDn] Scroll"
 msgstr "[↑/↓][PgUp/PgDn] Rolar"
@@ -9157,52 +9162,52 @@ msgstr "Mapa Sem Nome"
 msgid " Select a Topic "
 msgstr " Selecione um Tópico "
 
-#: src/selections.c:10996 src/selections.c:11327 src/selections.c:11501
-#: src/selections.c:11586 src/selections.c:11732
+#: src/selections.c:11017 src/selections.c:11348 src/selections.c:11522
+#: src/selections.c:11607 src/selections.c:11753
 msgid " Select Country "
 msgstr " Selecione o País "
 
-#: src/selections.c:10998 src/selections.c:11329 src/selections.c:11503
-#: src/selections.c:11588 src/selections.c:11734
+#: src/selections.c:11019 src/selections.c:11350 src/selections.c:11524
+#: src/selections.c:11609 src/selections.c:11755
 msgid "Country"
 msgstr "País"
 
-#: src/selections.c:11891
+#: src/selections.c:11912
 msgid "No city found for this search criterion:"
 msgstr "Nenhuma cidade encontrada por este critério de seleção:"
 
-#: src/selections.c:11954 src/selections.c:12154 src/selections.c:12265
-#: src/selections.c:12433
+#: src/selections.c:11975 src/selections.c:12175 src/selections.c:12286
+#: src/selections.c:12454
 msgid "Select City in"
 msgstr "Selecione uma Cidade em"
 
-#: src/selections.c:11956 src/selections.c:12156 src/selections.c:12267
-#: src/selections.c:12435
+#: src/selections.c:11977 src/selections.c:12177 src/selections.c:12288
+#: src/selections.c:12456
 msgid "City"
 msgstr "Cidade"
 
-#: src/selections.c:11956 src/selections.c:12156 src/selections.c:12267
-#: src/selections.c:12435
+#: src/selections.c:11977 src/selections.c:12177 src/selections.c:12288
+#: src/selections.c:12456
 msgid "County / State/Region/Province"
 msgstr "Condado / Estado/Região/Província"
 
-#: src/selections.c:12636
+#: src/selections.c:12657
 msgid "Failed to prepare statement:"
 msgstr "Falha ao preparar statement"
 
-#: src/selections.c:12691
+#: src/selections.c:12712
 msgid "Warning: City not found in database."
 msgstr "Aviso: Cidade não encontrada no banco de dados."
 
-#: src/selections.c:12743
+#: src/selections.c:12764
 msgid "Default city has not changed"
 msgstr "Cidade padrão não alterada"
 
-#: src/selections.c:12834
+#: src/selections.c:12855
 msgid "Default city has changed"
 msgstr "Cidade padrão alterada"
 
-#: src/selections.c:12837
+#: src/selections.c:12858
 msgid "City not found! Default city has not changed."
 msgstr "Cidade não encontrada! Cidade padrão não alterada."
 

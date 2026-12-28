@@ -920,6 +920,102 @@ void display_tabela_eclipses(LinhaTabelaEclipse *lista, int total_itens, AspectM
                                 // Opcional: se clicar duas vezes (ou clicar em uma linha que JÁ estava selecionada), abre os detalhes
                                 if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
                                     if (!(lista[seletor_linha_atual].flags_ref & REF_MARCADOR_MAPA)) {
+
+                                        int row_pad = 0;
+        
+                                        // Array para guardar em qual linha física do PAD cada registro começou
+                                        // Essencial para o cálculo matemático do scroll automático acompanhar o seletor
+                                        int linha_inicio_registro[total_itens];
+                                        memset(linha_inicio_registro, 0, sizeof(linha_inicio_registro));
+                                        
+                                        werase(scroll_pad);
+
+                                        for (int i = 0; i < total_itens; i++) {
+                
+                                            linha_inicio_registro[i] = row_pad; // Salva o marco zero visual do lote i
+                                            bool is_linha_focada = (i == seletor_linha_atual);
+                            
+                                            LinhaTabelaEclipse *e = &lista[i];
+                            
+                                            char ecl_time_max[32] = "";
+                            
+                                            snprintf(ecl_time_max, 32, "%s", e->dados.visivel_no_local ? e->dt_max_local : e->dt_max_global);
+                                                   
+                                            int color_pair = e->dados.categoria == ECL_SOLAR ? 84 : (e->dados.categoria == ECL_LUNAR ? 62 : 12);
+                                            int attr = (e->flags_ref & REF_MARCADOR_MAPA || e->flags_ref & REF_ECL_SAN || e->flags_ref & REF_ECL_MAPA_ATUAL) ? A_BOLD | A_ITALIC : A_BOLD;
+                            
+                                            
+                                            
+                                            if (is_linha_focada) {
+                                                wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                                mvwhline(scroll_pad, row_pad, 0, ' ', table_width - 7);
+                                            }
+                                            else {
+                                                wattron(scroll_pad, COLOR_PAIR(color_pair) | attr);
+                                            }
+                            
+                            
+                                            mvwprintw(scroll_pad, row_pad, col_type, "%s", e->dados.categoria == ECL_SOLAR ? _("Solar") : (e->dados.categoria == ECL_LUNAR ? _("Lunar") : _("None")));
+                                            mvwprintw(scroll_pad, row_pad, col_sub_type, "%s", get_subtipo_ecl(e->dados.subtipo));
+                                            
+                                            mvwprintw(scroll_pad, row_pad, col_dt_time, "%s", ecl_time_max);
+                                            
+                                            if (!(e->flags_ref & REF_MARCADOR_MAPA)) {                    
+                                                if (e->dados.visivel_no_local && e->dados.categoria == ECL_SOLAR) {
+                                                    mvwprintw(scroll_pad, row_pad, col_mag, "%8.4f %%", e->dados.obscurecimento * 100);
+                                                } else {
+                                                    mvwprintw(scroll_pad, row_pad, col_mag, "    %s", "-");
+                                                }
+                                                mvwprintw(scroll_pad, row_pad, col_zod, "%02d°%s%02d'%02d\"", e->degree, e->sign_str, e->min, e->seg);
+                                                char *hc1 = intToRoman(e->casa_principal);
+                                                char *hc2 = intToRoman(e->casa_oposta);
+                            
+                                                if (e->dados.categoria == ECL_SOLAR) {
+                                                    mvwprintw(scroll_pad, row_pad, col_house, "%s", hc1);
+                                                } else {
+                                                    mvwprintw(scroll_pad, row_pad, col_house, "%s (%s)", hc1, hc2);
+                                                }
+                                                
+                                                mvwprintw(scroll_pad, row_pad, col_local, "%s", e->dados.visivel_no_local ? "✔️" : "");
+                                                free(hc1);
+                                                free(hc2); 
+                                            }
+                                            
+                                            char ref_str[50];
+                                            memset(ref_str, 0, sizeof(ref_str));
+                            
+                                            if (e->flags_ref & REF_ECL_SAN)                snprintf(ref_str, 50, "%s", _("[SAN]"));
+                                            else if (e->flags_ref & REF_ECL_ANTERIOR)      snprintf(ref_str, 50, "%s", _("Previous"));
+                                            else if (e->flags_ref & REF_ECL_FUTURO)        snprintf(ref_str, 50, "%s", _("Future"));
+                                            else if (e->flags_ref & REF_ECL_MAPA_ATUAL)    snprintf(ref_str, 50, "%s", _("[This Chart]"));
+                                            else if (e->flags_ref & REF_MARCADOR_MAPA)     snprintf(ref_str, 50, "%s", _("[This Chart / No Eclipse]"));
+                            
+                                            
+                                            if (e->flags_ref & REF_ECL_SAN || e->flags_ref & REF_ECL_MAPA_ATUAL) wattron(scroll_pad, COLOR_PAIR(11) | A_BOLD | A_BLINK);
+                                            mvwprintw(scroll_pad, row_pad, col_ref, "%s", ref_str);
+                                            if (e->flags_ref & REF_ECL_SAN || e->flags_ref & REF_ECL_MAPA_ATUAL) wattroff(scroll_pad, COLOR_PAIR(11) | A_BOLD | A_BLINK);
+                            
+                                            
+                                            wattroff(scroll_pad, COLOR_PAIR(color_pair) | attr);                
+                                            wattroff(scroll_pad, COLOR_PAIR(37) | COLOR_PAIR(13) | A_BOLD | A_REVERSE);
+                            
+                                            
+                                            wattron(scroll_pad, COLOR_PAIR(10));
+                                            mvwhline_set(scroll_pad, row_pad + 1, 2, &traco_horizontal, table_width - 7);
+                                            wattroff(scroll_pad, COLOR_PAIR(10));
+                            
+                            
+                                            row_pad += 2; 
+                                        }
+                                        
+                                        
+                                        desenhar_scrollbar3(table_win, scroll_offset, total_linhas_virtuais_pad, max_linhas_exibicao, altura_barra, 6);
+                                        wnoutrefresh(table_win);
+                                        pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
+                                        doupdate();
+
+                                        napms(15);
+
                                         abrir_janela_detalhes_eclipse(&lista[seletor_linha_atual], matrix, plots);
                                         drag_and_drop_on();
                                     }

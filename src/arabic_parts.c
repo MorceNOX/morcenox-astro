@@ -1028,6 +1028,13 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
                 
                                     // Opcional: se clicar duas vezes (ou clicar em uma linha que JÁ estava selecionada), abre os detalhes
                                     if (event.bstate & BUTTON1_DOUBLE_CLICKED) {
+
+                                        // Redesenho imediato
+                                        desenhar_scrollbar(table_win, scroll_offset, row_pad, max_linhas_exibicao, 6);
+                                        wnoutrefresh(table_win);
+                                        pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
+                                        doupdate();
+
                                         int id_banco_alvo = obter_id_parte_por_nome(lista[seletor_linha_atual].name);
                                         form_arabic_part(obj, num_objects, id_banco_alvo);
                                         qtd_partes = load_and_calculate_arabic_parts(obj, num_objects, cusps, lista);
@@ -1920,9 +1927,9 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
     wattroff(shadow, COLOR_PAIR(9)); 
     wnoutrefresh(shadow);
 
-    int col_fechar = getmaxx(win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(win) - 4;
 
-    wattron(win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(win, COLOR_PAIR(13));
     mvwprintw(win, 0, col_fechar, "[");
     mvwprintw(win, 0, col_fechar + 2, "]");
     wattroff(win, COLOR_PAIR(13));
@@ -1944,7 +1951,7 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
         wattron(win, A_BOLD);
         mvwprintw(win, 0, (w_width - 28) / 2, part_id_edicao > 0 ? _(" Edit Arabic Part Formula ") : _(" New Arabic Part Formula "));
 
-        wattron(win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+        wattron(win, COLOR_PAIR(13));
         mvwprintw(win, 0, col_fechar, "[");
         mvwprintw(win, 0, col_fechar + 2, "]");
         wattroff(win, COLOR_PAIR(13));
@@ -1959,18 +1966,18 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
         mvwprintw(win, 2, 4, _("         Part Name: "));
         wattroff(win, A_BOLD);
 
-        if (campo_atual == 0) wattron(win, COLOR_PAIR(28) | A_REVERSE);
+        if (campo_atual == 0) wattron(win, COLOR_PAIR(32) | A_REVERSE | A_BOLD);
         mvwprintw(win, 2, 24, " %-32s ", f_name);
-        wattroff(win, campo_atual == 0 ? (COLOR_PAIR(28) | A_REVERSE) : 0);
+        wattroff(win, campo_atual == 0 ? (COLOR_PAIR(32) | A_REVERSE | A_BOLD) : 0);
 
         // 2. Gender Scope
         wattron(win, A_BOLD);
         mvwprintw(win, 4, 4, _("Gender Scope: "));
         wattroff(win, A_BOLD);
 
-        if (campo_atual == 1) wattron(win, COLOR_PAIR(28) | A_REVERSE);
+        if (campo_atual == 1) wattron(win, COLOR_PAIR(32) | A_REVERSE | A_BOLD);
         mvwprintw(win, 4, 22, " <%s> ", f_gender == 1 ? _("Masculine") : f_gender == 2 ? _("Feminine") : _("Neuter/Universal"));
-        wattroff(win, campo_atual == 1 ? (COLOR_PAIR(28) | A_REVERSE) : 0);
+        wattroff(win, campo_atual == 1 ? (COLOR_PAIR(32) | A_REVERSE | A_BOLD) : 0);
 
         // 3. Diurnal Formula
         wattron(win, A_BOLD);
@@ -2020,7 +2027,7 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
         mvwprintw(win, 15, 4, _("Description: "));
         wattroff(win, A_BOLD);
 
-        if (campo_atual == 6) wattron(win, COLOR_PAIR(28) | A_REVERSE);
+        if (campo_atual == 6) wattron(win, COLOR_PAIR(32) | A_REVERSE | A_BOLD);
         
         // 1. Coleta dinamicamente os limites de largura da janela atual
         int w_max_y, w_max_x;
@@ -2047,7 +2054,7 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
         // 5. Imprime o texto truncado com segurança dentro da área reservada
         mvwprintw(win, 16, 5, "%s", f_desc_visivel);
 
-        if (campo_atual == 6) wattroff(win, COLOR_PAIR(28) | A_REVERSE);
+        if (campo_atual == 6) wattroff(win, COLOR_PAIR(32) | A_REVERSE | A_BOLD);
 
 
         // 7. Botão de Gravação (Empurrado para a linha 17)
@@ -2198,7 +2205,7 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
             case 10: // ENTER
                 if (campo_atual == 0) { // Campo Part Name: mvwprintw na coordenada (2, 17)
                     // Passamos x = 17 exatamente para sincronizar com mvwprintw(win, 2, 17, ...)
-                    campo_texto_amigavel_avancado(win, 2, 17, f_name, 32);
+                    campo_texto_amigavel_avancado(win, 2, 24, f_name, 32);
                 }
                 if (campo_atual == 6) { // Campo Description: mvwprintw na coordenada (15, 4)
                     // Passamos x = 17 exatamente para sincronizar com mvwprintw(win, 14, 17, ...)
@@ -2471,6 +2478,9 @@ void get_part_abbreviation(char *name, char *abreviacao) {
     if (strncmp(name, "Part of ", 8) == 0) {
         copy_upper3_utf8(&name[8], abreviacao);
     }
+    else if (strncmp(name, "Part of the ", 12) == 0) {
+        copy_upper3_utf8(&name[12], abreviacao);
+    }
     else if (strncmp(name, "Lot of ", 7) == 0) {
         copy_upper3_utf8(&name[7], abreviacao);
     }
@@ -2512,6 +2522,42 @@ void get_part_abbreviation(char *name, char *abreviacao) {
     }
     else if (strncmp(name, "Parte das ", 10) == 0) {
         copy_upper3_utf8(&name[10], abreviacao); 
+    }
+    else if (strncmp(name, "Parte de la ", 12) == 0) {
+        copy_upper3_utf8(&name[12], abreviacao); 
+    }
+    else if (strncmp(name, "Parte del ", 10) == 0) {
+        copy_upper3_utf8(&name[10], abreviacao); 
+    }
+    else if (strncmp(name, "Parte de las ", 13) == 0) {
+        copy_upper3_utf8(&name[13], abreviacao); 
+    }
+    else if (strncmp(name, "Parte de los ", 13) == 0) {
+        copy_upper3_utf8(&name[13], abreviacao); 
+    }
+    else if (strncmp(name, "Lote de la ", 11) == 0) {
+        copy_upper3_utf8(&name[11], abreviacao); 
+    }
+    else if (strncmp(name, "Lote del ", 9) == 0) {
+        copy_upper3_utf8(&name[9], abreviacao); 
+    }
+    else if (strncmp(name, "Lote de las ", 12) == 0) {
+        copy_upper3_utf8(&name[12], abreviacao); 
+    }
+    else if (strncmp(name, "Lote de los ", 12) == 0) {
+        copy_upper3_utf8(&name[12], abreviacao); 
+    }
+    else if (strncmp(name, "Lot de la ", 10) == 0) {
+        copy_upper3_utf8(&name[10], abreviacao); 
+    }
+    else if (strncmp(name, "Lot del ", 8) == 0) {
+        copy_upper3_utf8(&name[8], abreviacao); 
+    }
+    else if (strncmp(name, "Lot de las ", 11) == 0) {
+        copy_upper3_utf8(&name[11], abreviacao); 
+    }
+    else if (strncmp(name, "Lot de los ", 11) == 0) {
+        copy_upper3_utf8(&name[11], abreviacao); 
     }
     else {
         copy_upper3_utf8(&name[0], abreviacao);

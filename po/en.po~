@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:11-0300\n"
+"POT-Creation-Date: 2026-12-27 23:39-0300\n"
 "PO-Revision-Date: 2026-08-12 22:30-0300\n"
 "Last-Translator: morcenox <morcenox@fedora>\n"
 "Language-Team: English\n"
@@ -51,7 +51,7 @@ msgstr ""
 msgid "Previous Syzygy"
 msgstr ""
 
-#: src/almuten.c:598 src/almuten.c:608 src/almuten.c:619 src/eclipse.c:1250
+#: src/almuten.c:598 src/almuten.c:608 src/almuten.c:619 src/eclipse.c:1346
 #, fuzzy
 msgid "Tie"
 msgstr " Time "
@@ -1192,60 +1192,60 @@ msgstr ""
 msgid " Arabic Parts & Hermetic Lots "
 msgstr ""
 
-#: src/arabic_parts.c:512 src/arabic_parts.c:1155
+#: src/arabic_parts.c:512 src/arabic_parts.c:1162
 msgid "Current Chart Parameters: "
 msgstr ""
 
-#: src/arabic_parts.c:514 src/arabic_parts.c:1157
+#: src/arabic_parts.c:514 src/arabic_parts.c:1164
 #, fuzzy
 msgid "Diurnal Formulae"
 msgstr "Display Chart"
 
-#: src/arabic_parts.c:514 src/arabic_parts.c:1157
+#: src/arabic_parts.c:514 src/arabic_parts.c:1164
 msgid "Nocturnal Formulae"
 msgstr ""
 
-#: src/arabic_parts.c:515 src/arabic_parts.c:1158 src/selections.c:4686
+#: src/arabic_parts.c:515 src/arabic_parts.c:1165 src/selections.c:4686
 msgid "Gender"
 msgstr "Gender"
 
-#: src/arabic_parts.c:515 src/arabic_parts.c:1158 src/arabic_parts.c:1972
+#: src/arabic_parts.c:515 src/arabic_parts.c:1165 src/arabic_parts.c:1979
 #: src/draw-chart.c:2756 src/selections.c:4687
 msgid "Masculine"
 msgstr "Masculine"
 
-#: src/arabic_parts.c:515 src/arabic_parts.c:1158 src/arabic_parts.c:1972
+#: src/arabic_parts.c:515 src/arabic_parts.c:1165 src/arabic_parts.c:1979
 #: src/draw-chart.c:2756 src/selections.c:4687
 msgid "Feminine"
 msgstr "Feminine"
 
-#: src/arabic_parts.c:515 src/arabic_parts.c:1158 src/draw-chart.c:2756
+#: src/arabic_parts.c:515 src/arabic_parts.c:1165 src/draw-chart.c:2756
 #: src/selections.c:2048 src/selections.c:4687
 msgid "Neuter"
 msgstr "Neuter"
 
-#: src/arabic_parts.c:525 src/arabic_parts.c:1168
+#: src/arabic_parts.c:525 src/arabic_parts.c:1175
 #, fuzzy
 msgid "Part Name"
 msgstr " Chart's Name "
 
-#: src/arabic_parts.c:526 src/arabic_parts.c:1169 src/draw-chart.c:4091
+#: src/arabic_parts.c:526 src/arabic_parts.c:1176 src/draw-chart.c:4091
 #: src/draw-chart.c:5020 src/fixed_stars.c:1466
 msgid "Position"
 msgstr ""
 
-#: src/arabic_parts.c:527 src/arabic_parts.c:1170 src/draw-chart.c:2935
+#: src/arabic_parts.c:527 src/arabic_parts.c:1177 src/draw-chart.c:2935
 #: src/draw-chart.c:4096 src/draw-chart.c:5021 src/eclipse.c:468
 #: src/profections.c:344 src/profections.c:802
 #, fuzzy
 msgid "House"
 msgstr "House System"
 
-#: src/arabic_parts.c:528 src/arabic_parts.c:1171
+#: src/arabic_parts.c:528 src/arabic_parts.c:1178
 msgid "Lords"
 msgstr ""
 
-#: src/arabic_parts.c:529 src/arabic_parts.c:1172
+#: src/arabic_parts.c:529 src/arabic_parts.c:1179
 msgid "Link"
 msgstr ""
 
@@ -1253,11 +1253,11 @@ msgstr ""
 msgid "Core Traditional Governance"
 msgstr ""
 
-#: src/arabic_parts.c:551 src/arabic_parts.c:1189
+#: src/arabic_parts.c:551 src/arabic_parts.c:1196
 msgid "No Arabic Parts available for this chart configuration."
 msgstr ""
 
-#: src/arabic_parts.c:587 src/arabic_parts.c:1224
+#: src/arabic_parts.c:587 src/arabic_parts.c:1231
 msgid "|  Formula: "
 msgstr ""
 
@@ -1265,7 +1265,7 @@ msgstr ""
 msgid "Use [↑/↓] Select | [e] Edit | [i] Include | [d] Delete | [x] Aspects."
 msgstr ""
 
-#: src/arabic_parts.c:694 src/arabic_parts.c:1278 src/draw-chart.c:4924
+#: src/arabic_parts.c:694 src/arabic_parts.c:1285 src/draw-chart.c:4924
 #: src/draw-chart.c:6193 src/draw-chart.c:7356 src/fixed_stars.c:784
 #: src/fixed_stars.c:827 src/fixed_stars.c:850 src/fixed_stars.c:872
 #: src/fixed_stars.c:894 src/fixed_stars.c:948 src/fixed_stars.c:996
@@ -1275,118 +1275,118 @@ msgstr ""
 msgid "Press ESC to return to chart"
 msgstr "Press [ESC] to cancel"
 
-#: src/arabic_parts.c:1141
+#: src/arabic_parts.c:1148
 msgid " Arabic Parts of Solar Revolution / Radix Confrontation "
 msgstr ""
 
-#: src/arabic_parts.c:1173
+#: src/arabic_parts.c:1180
 msgid "Radical House"
 msgstr ""
 
-#: src/arabic_parts.c:1275
+#: src/arabic_parts.c:1282
 msgid ""
 "Use [↑/↓] Select | [x] or [F3] Aspects between Solar Return Parts and "
 "Radical Planets."
 msgstr ""
 
-#: src/arabic_parts.c:1858
+#: src/arabic_parts.c:1865
 #, fuzzy
 msgid "New Custom Part"
 msgstr "New Chart"
 
-#: src/arabic_parts.c:1865
+#: src/arabic_parts.c:1872
 msgid "User defined hermetic lot formula."
 msgstr ""
 
-#: src/arabic_parts.c:1945
+#: src/arabic_parts.c:1952
 msgid " Edit Arabic Part Formula "
 msgstr ""
 
-#: src/arabic_parts.c:1945
+#: src/arabic_parts.c:1952
 msgid " New Arabic Part Formula "
 msgstr ""
 
-#: src/arabic_parts.c:1959
+#: src/arabic_parts.c:1966
 #, fuzzy
 msgid "         Part Name: "
 msgstr " Chart's Name "
 
-#: src/arabic_parts.c:1968
+#: src/arabic_parts.c:1975
 #, fuzzy
 msgid "Gender Scope: "
 msgstr " Gender Selection "
 
-#: src/arabic_parts.c:1972
+#: src/arabic_parts.c:1979
 msgid "Neuter/Universal"
 msgstr ""
 
-#: src/arabic_parts.c:1977
+#: src/arabic_parts.c:1984
 msgid "Diurnal Formula (Personal Point + Significator - Trigger):"
 msgstr ""
 
-#: src/arabic_parts.c:1992
+#: src/arabic_parts.c:1999
 msgid "Nocturnal Formula (Personal Point + Significatpr - Trigger):"
 msgstr ""
 
-#: src/arabic_parts.c:2007
+#: src/arabic_parts.c:2014
 msgid "Traditional Links: "
 msgstr ""
 
-#: src/arabic_parts.c:2020
+#: src/arabic_parts.c:2027
 #, fuzzy
 msgid "Description: "
 msgstr "Location: "
 
-#: src/arabic_parts.c:2056 src/arabic_parts.c:2166 src/arabic_parts.c:2174
-#: src/arabic_parts.c:2211 src/arabic_parts.c:2219
+#: src/arabic_parts.c:2063 src/arabic_parts.c:2173 src/arabic_parts.c:2181
+#: src/arabic_parts.c:2218 src/arabic_parts.c:2226
 msgid "[ SAVE FORMULA ]"
 msgstr ""
 
-#: src/arabic_parts.c:2065
+#: src/arabic_parts.c:2072
 msgid ""
 "Use [↑/↓] Vertical Fields | [←/→] Adjust Value | [TAB] Horizontal Fields | "
 "[ENTER] Edit Text / Save"
 msgstr ""
 
-#: src/arabic_parts.c:2714 src/arabic_parts.c:2745
+#: src/arabic_parts.c:2760 src/arabic_parts.c:2791
 msgid "[←/→] More Parts [↑/↓] Scroll"
 msgstr ""
 
-#: src/arabic_parts.c:2726
+#: src/arabic_parts.c:2772
 msgid " Aspects of Radical Planets over Solar Return Arabic Parts "
 msgstr ""
 
-#: src/arabic_parts.c:2729
+#: src/arabic_parts.c:2775
 msgid " Arabic Parts Aspect Matrix Grid "
 msgstr ""
 
-#: src/arabic_parts.c:2786 src/aspects.c:612 src/aspects.c:1027
+#: src/arabic_parts.c:2832 src/aspects.c:612 src/aspects.c:1027
 #: src/aspects.c:3074 src/aspects.c:3507
 msgid "(*) Numbers = angular difference in degrees"
 msgstr ""
 
-#: src/arabic_parts.c:2789
+#: src/arabic_parts.c:2835
 msgid "ESC: Exit - [ ←/→ ] Parts"
 msgstr ""
 
-#: src/arabic_parts.c:2789
+#: src/arabic_parts.c:2835
 msgid "Scroll Planets"
 msgstr ""
 
-#: src/arabic_parts.c:3166 src/selections.c:708
+#: src/arabic_parts.c:3212 src/selections.c:708
 msgid " CONFIRM DELETE "
 msgstr " CONFIRM DELETE "
 
-#: src/arabic_parts.c:3170 src/selections.c:712
+#: src/arabic_parts.c:3216 src/selections.c:712
 msgid "Are you sure you want to permanently delete:"
 msgstr "Are you sure you want to permanently delete:"
 
-#: src/arabic_parts.c:3176 src/arabic_parts.c:3243 src/arabic_parts.c:3252
+#: src/arabic_parts.c:3222 src/arabic_parts.c:3289 src/arabic_parts.c:3298
 #, fuzzy
 msgid "   YES   "
 msgstr "    YES    "
 
-#: src/arabic_parts.c:3187 src/arabic_parts.c:3276 src/arabic_parts.c:3285
+#: src/arabic_parts.c:3233 src/arabic_parts.c:3322 src/arabic_parts.c:3331
 #: src/selections.c:738 src/selections.c:790 src/selections.c:799
 #: src/selections.c:819 src/selections.c:828 src/selections.c:931
 #: src/selections.c:940 src/selections.c:3677 src/selections.c:3775
@@ -1397,12 +1397,12 @@ msgstr "    YES    "
 msgid "  CANCEL  "
 msgstr "  CANCEL  "
 
-#: src/arabic_parts.c:3340 src/arabic_parts.c:3366
+#: src/arabic_parts.c:3386 src/arabic_parts.c:3412
 #, fuzzy
 msgid "Failed deleting arabic part!"
 msgstr "Failed saving chart!"
 
-#: src/arabic_parts.c:3370
+#: src/arabic_parts.c:3416
 #, fuzzy
 msgid "Arabic Part deleted successfully!"
 msgstr "Chart deleted successfully."
@@ -2778,11 +2778,11 @@ msgstr ""
 msgid "Regio"
 msgstr ""
 
-#: src/directions.c:5702 src/eclipse.c:975 src/profections.c:163
+#: src/directions.c:5702 src/eclipse.c:1071 src/profections.c:163
 msgid "File already exists! Overwrite it?"
 msgstr ""
 
-#: src/directions.c:5706 src/eclipse.c:979 src/profections.c:167
+#: src/directions.c:5706 src/eclipse.c:1075 src/profections.c:167
 msgid "Please, choose a name different than"
 msgstr ""
 
@@ -3368,11 +3368,11 @@ msgstr ""
 msgid "Last Eclipse: "
 msgstr ""
 
-#: src/draw-chart.c:4902 src/eclipse.c:524 src/eclipse.c:1053
+#: src/draw-chart.c:4902 src/eclipse.c:524 src/eclipse.c:958 src/eclipse.c:1149
 msgid "Solar"
 msgstr ""
 
-#: src/draw-chart.c:4902 src/eclipse.c:524 src/eclipse.c:1053
+#: src/draw-chart.c:4902 src/eclipse.c:524 src/eclipse.c:958 src/eclipse.c:1149
 msgid "Lunar"
 msgstr ""
 
@@ -4277,22 +4277,22 @@ msgid "Cusp %d"
 msgstr ""
 
 #: src/draw-chart.c:11590 src/draw-chart.c:11657 src/draw-chart.c:12053
-#: src/draw-chart.c:12084 src/draw-chart.c:13061 src/draw-chart.c:13076
-#: src/draw-chart.c:13110 src/fixed_stars.c:241 src/fixed_stars.c:430
+#: src/draw-chart.c:12084 src/draw-chart.c:13082 src/draw-chart.c:13097
+#: src/draw-chart.c:13131 src/fixed_stars.c:241 src/fixed_stars.c:430
 msgid "Check if 'sefstars.txt' is inside your ephe folder."
 msgstr ""
 
 #: src/draw-chart.c:11591 src/draw-chart.c:11658 src/draw-chart.c:12054
-#: src/draw-chart.c:12085 src/draw-chart.c:13062 src/draw-chart.c:13077
-#: src/draw-chart.c:13111 src/fixed_stars.c:242 src/fixed_stars.c:431
+#: src/draw-chart.c:12085 src/draw-chart.c:13083 src/draw-chart.c:13098
+#: src/draw-chart.c:13132 src/fixed_stars.c:242 src/fixed_stars.c:431
 msgid "Fixed Stars catalog not loaded!"
 msgstr ""
 
-#: src/draw-chart.c:11779 src/draw-chart.c:13260
+#: src/draw-chart.c:11779 src/draw-chart.c:13281
 msgid "Pre solar return syzygy"
 msgstr ""
 
-#: src/draw-chart.c:11779 src/draw-chart.c:13405
+#: src/draw-chart.c:11779 src/draw-chart.c:13426
 msgid "Pre-Natal Syzygy"
 msgstr ""
 
@@ -4507,9 +4507,9 @@ msgstr ""
 msgid " Select a Module or Action "
 msgstr " Select a Topic "
 
-#: src/eclipse.c:260 src/eclipse.c:524 src/eclipse.c:1053 src/eclipse.c:1332
-#: src/firdaria.c:110 src/hyleg.c:353 src/hyleg.c:354 src/hyleg.c:719
-#: src/hyleg.c:888
+#: src/eclipse.c:260 src/eclipse.c:524 src/eclipse.c:958 src/eclipse.c:1149
+#: src/eclipse.c:1428 src/firdaria.c:110 src/hyleg.c:353 src/hyleg.c:354
+#: src/hyleg.c:719 src/hyleg.c:888
 msgid "None"
 msgstr ""
 
@@ -4569,25 +4569,25 @@ msgstr ""
 msgid "No Eclipses found."
 msgstr ""
 
-#: src/eclipse.c:553
+#: src/eclipse.c:553 src/eclipse.c:987
 msgid "[SAN]"
 msgstr ""
 
-#: src/eclipse.c:554 src/eclipse.c:1028
+#: src/eclipse.c:554 src/eclipse.c:988 src/eclipse.c:1124
 msgid "Previous"
 msgstr ""
 
-#: src/eclipse.c:555 src/eclipse.c:1029
+#: src/eclipse.c:555 src/eclipse.c:989 src/eclipse.c:1125
 #, fuzzy
 msgid "Future"
 msgstr "Saturn orb"
 
-#: src/eclipse.c:556
+#: src/eclipse.c:556 src/eclipse.c:990
 #, fuzzy
 msgid "[This Chart]"
 msgstr "Display Chart"
 
-#: src/eclipse.c:557
+#: src/eclipse.c:557 src/eclipse.c:991
 msgid "[This Chart / No Eclipse]"
 msgstr ""
 
@@ -4596,228 +4596,228 @@ msgstr ""
 msgid " Press ESC to return to chart ─ [P] Print to File ─ [ENTER] Details "
 msgstr "Press [ESC] to cancel"
 
-#: src/eclipse.c:956 src/profections.c:144
+#: src/eclipse.c:1052 src/profections.c:144
 msgid "Nothing to Print!"
 msgstr ""
 
-#: src/eclipse.c:956 src/profections.c:144
+#: src/eclipse.c:1052 src/profections.c:144
 msgid "No file created!"
 msgstr ""
 
-#: src/eclipse.c:965 src/eclipse.c:980
+#: src/eclipse.c:1061 src/eclipse.c:1076
 #, fuzzy
 msgid "eclipses_table"
 msgstr "Location: "
 
-#: src/eclipse.c:989
+#: src/eclipse.c:1085
 msgid "Error attempting to save eclipses to file!"
 msgstr ""
 
-#: src/eclipse.c:1000
+#: src/eclipse.c:1096
 msgid "Category;Subtype;Start_Date_Time_Penumbral;End_Date_Time_Penumbral;Start_Date_Time_Partial;End_Date_Time_Partial;Start_Date_Time_Total;End_Date_Time_Total;Apex_Date_Time_Global;Apex_Date_Time_Local;Magnitude;Obscuration;Zodiacal_Longitude;Main_House;Opposite_House;Local?;Ref"
 msgstr ""
 
-#: src/eclipse.c:1022
+#: src/eclipse.c:1118
 msgid "[SAN] "
 msgstr ""
 
-#: src/eclipse.c:1025
+#: src/eclipse.c:1121
 #, fuzzy
 msgid "[This Chart] "
 msgstr "Display Chart"
 
-#: src/eclipse.c:1068 src/eclipse.c:1512
+#: src/eclipse.c:1164 src/eclipse.c:1608
 #, fuzzy
 msgid "Yes"
 msgstr "Yes "
 
-#: src/eclipse.c:1068 src/eclipse.c:1512
+#: src/eclipse.c:1164 src/eclipse.c:1608
 #, fuzzy
 msgid "No"
 msgstr "No  "
 
-#: src/eclipse.c:1080
+#: src/eclipse.c:1176
 msgid "Eclipses File:"
 msgstr ""
 
-#: src/eclipse.c:1278
+#: src/eclipse.c:1374
 msgid " Eclipse Details "
 msgstr ""
 
-#: src/eclipse.c:1299
+#: src/eclipse.c:1395
 msgid " [↓↑|JK]: Scroll │ Q|ESC: Return "
 msgstr ""
 
-#: src/eclipse.c:1318
+#: src/eclipse.c:1414
 msgid "Type:"
 msgstr ""
 
-#: src/eclipse.c:1329
+#: src/eclipse.c:1425
 msgid "Category:"
 msgstr ""
 
-#: src/eclipse.c:1332
+#: src/eclipse.c:1428
 msgid "Eclipse Solar"
 msgstr ""
 
-#: src/eclipse.c:1332
+#: src/eclipse.c:1428
 msgid "Eclipse Lunar"
 msgstr ""
 
-#: src/eclipse.c:1336
+#: src/eclipse.c:1432
 msgid "Subtype:"
 msgstr ""
 
-#: src/eclipse.c:1346
+#: src/eclipse.c:1442
 msgid "Traditional Analysis:"
 msgstr ""
 
-#: src/eclipse.c:1354
+#: src/eclipse.c:1450
 msgid "Zodiacal Longitude:"
 msgstr ""
 
-#: src/eclipse.c:1361
+#: src/eclipse.c:1457
 #, fuzzy
 msgid "House:"
 msgstr "House System"
 
-#: src/eclipse.c:1368
+#: src/eclipse.c:1464
 #, c-format
 msgid " %s (Sun in %s)"
 msgstr ""
 
-#: src/eclipse.c:1376
+#: src/eclipse.c:1472
 msgid "Caput Draconis (☊)"
 msgstr ""
 
-#: src/eclipse.c:1376
+#: src/eclipse.c:1472
 msgid "Cauda Draconis (☋)"
 msgstr ""
 
-#: src/eclipse.c:1377
+#: src/eclipse.c:1473
 msgid "North"
 msgstr ""
 
-#: src/eclipse.c:1377
+#: src/eclipse.c:1473
 msgid "South"
 msgstr ""
 
-#: src/eclipse.c:1378
+#: src/eclipse.c:1474
 msgid "Applying"
 msgstr ""
 
-#: src/eclipse.c:1378
+#: src/eclipse.c:1474
 msgid "Separative"
 msgstr ""
 
-#: src/eclipse.c:1381
+#: src/eclipse.c:1477
 #, fuzzy
 msgid "Lunar Node:"
 msgstr "Lunar Nodes orb"
 
-#: src/eclipse.c:1384
+#: src/eclipse.c:1480
 #, c-format
 msgid " %s at %.2f° (%s)"
 msgstr ""
 
-#: src/eclipse.c:1388
+#: src/eclipse.c:1484
 msgid "Moon's Latitude:"
 msgstr ""
 
-#: src/eclipse.c:1392
+#: src/eclipse.c:1488
 #, c-format
 msgid " %+.2f° (%s of Ecliptic)"
 msgstr ""
 
-#: src/eclipse.c:1396
+#: src/eclipse.c:1492
 msgid "Almuten:"
 msgstr ""
 
-#: src/eclipse.c:1406
+#: src/eclipse.c:1502
 msgid "Chronology:"
 msgstr ""
 
-#: src/eclipse.c:1416
+#: src/eclipse.c:1512
 #, fuzzy
 msgid "Start Date/Time Penumbral:"
 msgstr "┃ Date/Time: "
 
-#: src/eclipse.c:1423 src/eclipse.c:1440
+#: src/eclipse.c:1519 src/eclipse.c:1536
 #, fuzzy
 msgid "End Date/Time Penumbral:"
 msgstr "┃ Date/Time: "
 
-#: src/eclipse.c:1433
+#: src/eclipse.c:1529
 #, fuzzy
 msgid "Start Date/Time Partial:"
 msgstr "┃ Date/Time: "
 
-#: src/eclipse.c:1449
+#: src/eclipse.c:1545
 #, fuzzy
 msgid "Start Date/Time Annular:"
 msgstr "┃ Date/Time: "
 
-#: src/eclipse.c:1449
+#: src/eclipse.c:1545
 #, fuzzy
 msgid "Start Date/Time Total:"
 msgstr "┃ Date/Time: "
 
-#: src/eclipse.c:1450
+#: src/eclipse.c:1546
 #, fuzzy
 msgid "End Date/Time Annular:"
 msgstr "┃ Date/Time: "
 
-#: src/eclipse.c:1450
+#: src/eclipse.c:1546
 #, fuzzy
 msgid "End Date/Time Total:"
 msgstr "┃ Date/Time: "
 
-#: src/eclipse.c:1468
+#: src/eclipse.c:1564
 #, fuzzy
 msgid "Date/Time Apex Global:"
 msgstr "┃ Date/Time: "
 
-#: src/eclipse.c:1476
+#: src/eclipse.c:1572
 msgid "Phenomenon Duration:"
 msgstr ""
 
-#: src/eclipse.c:1483
+#: src/eclipse.c:1579
 msgid "Effects Duration (Ptolemy):"
 msgstr ""
 
-#: src/eclipse.c:1490
+#: src/eclipse.c:1586
 msgid "Scheduled Start:"
 msgstr ""
 
-#: src/eclipse.c:1493
+#: src/eclipse.c:1589
 #, c-format
 msgid " Between %d and %d months after the Eclipse"
 msgstr ""
 
-#: src/eclipse.c:1501
+#: src/eclipse.c:1597
 #, fuzzy
 msgid "Local:"
 msgstr " Time "
 
-#: src/eclipse.c:1509
+#: src/eclipse.c:1605
 msgid "Visible in the Location?"
 msgstr ""
 
-#: src/eclipse.c:1517
+#: src/eclipse.c:1613
 #, fuzzy
 msgid "Date/Time Apex Local:"
 msgstr "┃ Date/Time: "
 
-#: src/eclipse.c:1524
+#: src/eclipse.c:1620
 msgid "Magnitude:"
 msgstr ""
 
-#: src/eclipse.c:1532
+#: src/eclipse.c:1628
 #, fuzzy
 msgid "Obscuration:"
 msgstr "Location: "
 
-#: src/eclipse.c:1568
+#: src/eclipse.c:1664
 msgid "  [END] - Press 'Q' or ESC to return.\n"
 msgstr ""
 
@@ -6499,15 +6499,15 @@ msgstr ""
 msgid "Mansion's Nature:"
 msgstr ""
 
-#: src/lunar.c:567 src/lunar.c:726 src/lunar.c:1185
+#: src/lunar.c:567 src/lunar.c:726 src/lunar.c:1185 src/lunar.c:1581
 msgid "Fortunate"
 msgstr ""
 
-#: src/lunar.c:567 src/lunar.c:727 src/lunar.c:1185
+#: src/lunar.c:567 src/lunar.c:727 src/lunar.c:1185 src/lunar.c:1581
 msgid "Unfortunate"
 msgstr ""
 
-#: src/lunar.c:567 src/lunar.c:728 src/lunar.c:1185
+#: src/lunar.c:567 src/lunar.c:728 src/lunar.c:1185 src/lunar.c:1581
 msgid "Mixed"
 msgstr ""
 
@@ -6714,7 +6714,7 @@ msgstr "Chart not saved!"
 msgid "Failed saving chart to Disk!"
 msgstr "Failed saving chart!"
 
-#: src/menu-box.c:1731 src/menu-box.c:2451
+#: src/menu-box.c:1731 src/menu-box.c:2450
 msgid "No charts available."
 msgstr "No charts available."
 
@@ -6724,176 +6724,176 @@ msgid " Select Chart to Delete "
 msgstr "Select Chart to Delete"
 
 #: src/menu-box.c:1950 src/menu-box.c:2028 src/menu-box.c:2167
-#: src/menu-box.c:2535 src/menu-box.c:2675 src/menu-box.c:2753
-#: src/menu-box.c:2892
+#: src/menu-box.c:2534 src/menu-box.c:2674 src/menu-box.c:2752
+#: src/menu-box.c:2891
 #, fuzzy
 msgid " Select Chart to Load "
 msgstr "Select Chart to Load"
 
-#: src/menu-box.c:2327
+#: src/menu-box.c:2326
 msgid "No chart deleted!"
 msgstr ""
 
-#: src/menu-box.c:2387
+#: src/menu-box.c:2386
 msgid "Error deleting chart."
 msgstr "Error deleting chart."
 
-#: src/menu-box.c:2396
+#: src/menu-box.c:2395
 msgid "Chart deleted successfully."
 msgstr "Chart deleted successfully."
 
-#: src/menu-box.c:3114
+#: src/menu-box.c:3113
 msgid "Chart not found!"
 msgstr "Chart not found!"
 
-#: src/menu-box.c:3426
+#: src/menu-box.c:3425
 msgid "Location: "
 msgstr "Location: "
 
-#: src/menu-box.c:3434
+#: src/menu-box.c:3433
 msgid "┃ Date/Time: "
 msgstr "┃ Date/Time: "
 
-#: src/menu-box.c:3442
+#: src/menu-box.c:3441
 msgid "┃ Dst: "
 msgstr "┃ Dst: "
 
-#: src/menu-box.c:3446 src/selections.c:9184 src/selections.c:9334
+#: src/menu-box.c:3445 src/selections.c:9184 src/selections.c:9334
 msgid "Yes "
 msgstr "Yes "
 
-#: src/menu-box.c:3446 src/selections.c:9183 src/selections.c:9337
+#: src/menu-box.c:3445 src/selections.c:9183 src/selections.c:9337
 msgid "No  "
 msgstr "No  "
 
-#: src/menu-box.c:3446 src/selections.c:4966 src/selections.c:9182
+#: src/menu-box.c:3445 src/selections.c:4966 src/selections.c:9182
 msgid "Auto"
 msgstr "Auto"
 
-#: src/menu-box.c:3450
+#: src/menu-box.c:3449
 msgid "┃ Gen: "
 msgstr "┃ Gen: "
 
-#: src/menu-box.c:3663
+#: src/menu-box.c:3675
 #, c-format
 msgid "Here And Now"
 msgstr ""
 
-#: src/menu-box.c:4106
+#: src/menu-box.c:4118
 #, fuzzy
 msgid "Are you sure you want to OPEN this link?"
 msgstr "Are you sure you want to SAVE the chart"
 
-#: src/menu-box.c:4594
+#: src/menu-box.c:4606
 msgid "Help file could not be loaded!"
 msgstr "Help file could not be loaded."
 
-#: src/menu-box.c:4599
+#: src/menu-box.c:4611
 msgid "Showing help file. Press Q or ESC to return."
 msgstr ""
 
-#: src/menu-box.c:4610 src/menu-box.c:4906
+#: src/menu-box.c:4622 src/menu-box.c:4918
 msgid "Help"
 msgstr "Help"
 
-#: src/menu-box.c:4627
+#: src/menu-box.c:4639
 msgid "Topics file could not be loaded!"
 msgstr "Topics file could not be loaded."
 
-#: src/menu-box.c:4631
+#: src/menu-box.c:4643
 msgid "Showing topics file. Press Q or ESC to return."
 msgstr ""
 
-#: src/menu-box.c:4643 src/menu-box.c:4907
+#: src/menu-box.c:4655 src/menu-box.c:4919
 msgid "Technical Topics"
 msgstr "Technical Topics"
 
-#: src/menu-box.c:4652
+#: src/menu-box.c:4664
 msgid "Settings unchanged!"
 msgstr "Settings unchanged!"
 
-#: src/menu-box.c:4715
+#: src/menu-box.c:4727
 msgid "Settings updated!"
 msgstr "Settings updated!"
 
-#: src/menu-box.c:4898
+#: src/menu-box.c:4910
 msgid "Quick Chart"
 msgstr "Quick Chart"
 
-#: src/menu-box.c:4898
+#: src/menu-box.c:4910
 msgid "View the chart for the current moment in the default city."
 msgstr "View the chart for the current moment in the default city."
 
-#: src/menu-box.c:4899
+#: src/menu-box.c:4911
 msgid "New Chart"
 msgstr "New Chart"
 
-#: src/menu-box.c:4899
+#: src/menu-box.c:4911
 msgid "Set the data to load a new chart."
 msgstr "Set the data to load a new chart."
 
-#: src/menu-box.c:4900
+#: src/menu-box.c:4912
 msgid "Load Chart"
 msgstr "Load Chart"
 
-#: src/menu-box.c:4900
+#: src/menu-box.c:4912
 msgid "Load a previously saved chart."
 msgstr "Load a previously saved chart."
 
-#: src/menu-box.c:4901
+#: src/menu-box.c:4913
 msgid "Save the Chart"
 msgstr "Save the Chart"
 
-#: src/menu-box.c:4901
+#: src/menu-box.c:4913
 msgid "Save the current chart."
 msgstr "Save the current chart."
 
-#: src/menu-box.c:4902
+#: src/menu-box.c:4914
 msgid "Delete Chart"
 msgstr "Delete Chart"
 
-#: src/menu-box.c:4902
+#: src/menu-box.c:4914
 msgid "Delete a previously saved chart."
 msgstr "Delete a previously saved chart."
 
-#: src/menu-box.c:4903
+#: src/menu-box.c:4915
 msgid "Display Chart"
 msgstr "Display Chart"
 
-#: src/menu-box.c:4903
+#: src/menu-box.c:4915
 msgid "Display the current chart."
 msgstr "Display the current chart."
 
-#: src/menu-box.c:4904
+#: src/menu-box.c:4916
 msgid "Change the Default Location"
 msgstr "Change the Default Location"
 
-#: src/menu-box.c:4904
+#: src/menu-box.c:4916
 msgid "Select a new city as default for the Quick Chart."
 msgstr "Select a new city as default for the Quick Chart."
 
-#: src/menu-box.c:4905
+#: src/menu-box.c:4917
 msgid "Settings"
 msgstr "Settings"
 
-#: src/menu-box.c:4905
+#: src/menu-box.c:4917
 msgid "Modify the default settings."
 msgstr "Modify the default settings."
 
-#: src/menu-box.c:4906
+#: src/menu-box.c:4918
 msgid "See the help window for this application."
 msgstr "See the help window for this application."
 
-#: src/menu-box.c:4907
+#: src/menu-box.c:4919
 #, fuzzy
 msgid "Some technical topics used in this program."
 msgstr "Technical topics used in this program."
 
-#: src/menu-box.c:4908
+#: src/menu-box.c:4920
 msgid "Exit"
 msgstr "Exit"
 
-#: src/menu-box.c:4908
+#: src/menu-box.c:4920
 msgid "Exit the program."
 msgstr "Exit the program."
 
@@ -7595,6 +7595,11 @@ msgstr ""
 msgid "No profection data available for this chart."
 msgstr ""
 
+#: src/profections.c:340
+#, c-format
+msgid "%3d y"
+msgstr ""
+
 #: src/profections.c:390 src/profections.c:509
 #, fuzzy
 msgid "[↑/↓][PgUp/PgDn] Scroll"
@@ -8246,53 +8251,53 @@ msgstr "Unnamed Chart"
 msgid " Select a Topic "
 msgstr " Select a Topic "
 
-#: src/selections.c:10996 src/selections.c:11327 src/selections.c:11501
-#: src/selections.c:11586 src/selections.c:11732
+#: src/selections.c:11017 src/selections.c:11348 src/selections.c:11522
+#: src/selections.c:11607 src/selections.c:11753
 #, fuzzy
 msgid " Select Country "
 msgstr "Select Country"
 
-#: src/selections.c:10998 src/selections.c:11329 src/selections.c:11503
-#: src/selections.c:11588 src/selections.c:11734
+#: src/selections.c:11019 src/selections.c:11350 src/selections.c:11524
+#: src/selections.c:11609 src/selections.c:11755
 msgid "Country"
 msgstr "Country"
 
-#: src/selections.c:11891
+#: src/selections.c:11912
 msgid "No city found for this search criterion:"
 msgstr ""
 
-#: src/selections.c:11954 src/selections.c:12154 src/selections.c:12265
-#: src/selections.c:12433
+#: src/selections.c:11975 src/selections.c:12175 src/selections.c:12286
+#: src/selections.c:12454
 msgid "Select City in"
 msgstr "Select City in"
 
-#: src/selections.c:11956 src/selections.c:12156 src/selections.c:12267
-#: src/selections.c:12435
+#: src/selections.c:11977 src/selections.c:12177 src/selections.c:12288
+#: src/selections.c:12456
 msgid "City"
 msgstr ""
 
-#: src/selections.c:11956 src/selections.c:12156 src/selections.c:12267
-#: src/selections.c:12435
+#: src/selections.c:11977 src/selections.c:12177 src/selections.c:12288
+#: src/selections.c:12456
 msgid "County / State/Region/Province"
 msgstr ""
 
-#: src/selections.c:12636
+#: src/selections.c:12657
 msgid "Failed to prepare statement:"
 msgstr "Failed to prepare statement:"
 
-#: src/selections.c:12691
+#: src/selections.c:12712
 msgid "Warning: City not found in database."
 msgstr "Warning: City not found in database."
 
-#: src/selections.c:12743
+#: src/selections.c:12764
 msgid "Default city has not changed"
 msgstr "Default city has not changed"
 
-#: src/selections.c:12834
+#: src/selections.c:12855
 msgid "Default city has changed"
 msgstr "Default city has changed"
 
-#: src/selections.c:12837
+#: src/selections.c:12858
 #, fuzzy
 msgid "City not found! Default city has not changed."
 msgstr "Default city has not changed"

@@ -1549,6 +1549,60 @@ void display_tabela_mansoes(LinhaMansao *lista, char *tz_iana, double lon) {
             
                                 // Opcional: se clicar duas vezes (ou clicar em uma linha que JÁ estava selecionada), abre os detalhes
                                 if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
+                                    
+                                    int row_pad = 0;
+        
+                                    // Array para guardar em qual linha física do PAD cada registro começou
+                                    // Essencial para o cálculo matemático do scroll automático acompanhar o seletor
+                                    int linha_inicio_registro[total_itens];
+                                    memset(linha_inicio_registro, 0, sizeof(linha_inicio_registro));
+                                    
+                                    werase(scroll_pad);
+                                    
+                                    for (int i = 0; i < total_itens; i++) {
+                                        
+                                        linha_inicio_registro[i] = row_pad; // Salva o marco zero visual do lote i
+                                        bool is_linha_focada = (i == seletor_linha_atual);
+
+                                        LinhaMansao *e = &lista[i];
+                                        
+                                        if (is_linha_focada) {
+                                            wattron(scroll_pad, COLOR_PAIR(37) | A_BOLD | A_REVERSE);
+                                            mvwhline(scroll_pad, row_pad, 0, ' ', table_width - 7);
+                                        }
+                                        else {
+                                            wattron(scroll_pad, COLOR_PAIR(color_pair) | attr);
+                                        }
+
+                                        mvwprintw(scroll_pad, row_pad, col_num, "%02d", e->m.numero);
+                                        mvwprintw(scroll_pad, row_pad, col_man, "%s", e->m.nome_arabe);
+                                        mvwprintw(scroll_pad, row_pad, col_name, "%s", _(e->m.nome_en));
+
+                                        mvwprintw(scroll_pad, row_pad, col_dt_time, "%s", e->dt_entrada);
+
+                                        mvwprintw(scroll_pad, row_pad, col_nat, "%s", e->m.natureza == MANSAO_FORTUNA ? _("Fortunate") : (e->m.natureza == MANSAO_INFORTUNIO ? _("Unfortunate") : _("Mixed")));
+                                        mvwprintw(scroll_pad, row_pad, col_zod, "%02d°%s%02d'%02d\"", e->degree, e->sign_str, e->min, e->seg);
+                                        
+                                        
+                                        wattroff(scroll_pad, COLOR_PAIR(color_pair) | attr);                
+                                        wattroff(scroll_pad, COLOR_PAIR(37) | COLOR_PAIR(13) | A_BOLD | A_REVERSE);
+
+                                        
+                                        wattron(scroll_pad, COLOR_PAIR(10));
+                                        mvwhline_set(scroll_pad, row_pad + 1, 2, &traco_horizontal, table_width - 7);
+                                        wattroff(scroll_pad, COLOR_PAIR(10));
+
+
+                                        row_pad += 2; 
+                                    }
+                                
+                                    desenhar_scrollbar3(table_win, scroll_offset, total_linhas_virtuais_pad, max_linhas_exibicao, altura_barra, 6);
+                                    wnoutrefresh(table_win);
+                                    pnoutrefresh(scroll_pad, scroll_offset, 0, start_y + 7, start_x + 4, start_y + 7 + max_linhas_exibicao - 2, start_x + table_width - 5);
+                                    doupdate();
+
+                                    napms(15);
+                                    
                                     double jd_seguro = lista[seletor_linha_atual].p.jd_entrada + (1.0 / 86400.0);
 
                                     display_mansion(

@@ -3538,6 +3538,19 @@ int menu(MenuOption *options, int n_choices, int *highlight, int *delay) {
                             // 3. Verifica se foi um DUPLO CLIQUE para disparar a ação do ENTER
                             if (event.bstate & BUTTON1_DOUBLE_CLICKED) {
                                 choice = *highlight;
+
+                                // 3. Draw Menu Options
+                                for(int i = 0; i < n_choices; i++) {
+                                    int attr = (i == *highlight) ? (COLOR_PAIR(3) | A_REVERSE | A_BOLD) : COLOR_PAIR(cor_menu);
+                                    
+                                    // The usable width inside the box is box_width - 2 (to account for borders)
+                                    draw_centered_text(main_menu_win, i + 1, 1, box_width - 2, options[i].option, attr);
+                                }
+                                wnoutrefresh(main_menu_win);
+                                doupdate();
+
+                                napms(40);
+
                                 break; 
                             }
                         }
