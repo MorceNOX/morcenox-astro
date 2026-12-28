@@ -6505,7 +6505,7 @@ GrausEdition set_lon() {
     unsigned short term_w = 80, term_h = 24;
     getmaxyx(stdscr, term_h, term_w);
     
-    int w_width = 50, w_height = 9;
+    int w_width = 50, w_height = 10;
     WINDOW *win = newwin(w_height, w_width, (term_h - w_height)/2, (term_w - w_width)/2);
     WINDOW *shadow = newwin(w_height, w_width, (term_h - w_height)/2 + 1, (term_w - w_width)/2 + 1);
 
@@ -6555,6 +6555,10 @@ GrausEdition set_lon() {
             if (i == 1) mvwprintw(win, 2, 18, " %s: %02d'", mt, hn.min);
             if (i == 2) mvwprintw(win, 2, 29, " %s: %02d\"", st, hn.sec);
 
+            wattron(win, COLOR_PAIR(23) | A_ITALIC);
+            mvwprintw(win, 4, 2, _("Positive = East (E), Negative = West (W)."));
+            wattroff(win, COLOR_PAIR(23) | A_ITALIC);
+
             if (i == campo_atual) {
                 wattroff(win, COLOR_PAIR(23) | A_BOLD | A_REVERSE);
             } else {
@@ -6563,23 +6567,23 @@ GrausEdition set_lon() {
 
             int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
             wattron(win, attr_confirm);
-            mvwprintw(win, 5, 9, _("[  CONFIRM  ]"));
+            mvwprintw(win, 6, 9, _("[  CONFIRM  ]"));
             wattroff(win, attr_confirm);
 
             wattron(win, COLOR_PAIR(57));
-            mvwprintw(win, 5, 22, "▖");
-            mvwprintw(win, 6, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+            mvwprintw(win, 6, 22, "▖");
+            mvwprintw(win, 7, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
             wattroff(win, COLOR_PAIR(57));
 
             // Botão CANCEL
             int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
             wattron(win, attr_cancel);
-            mvwprintw(win, 5, 28, _("[  CANCEL  ]"));
+            mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
             wattroff(win, attr_cancel);
 
             wattron(win, COLOR_PAIR(57));
-            mvwprintw(win, 5, 40, "▖");
-            mvwprintw(win, 6, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+            mvwprintw(win, 6, 40, "▖");
+            mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
             wattroff(win, COLOR_PAIR(57));
         
         }
@@ -6626,10 +6630,10 @@ GrausEdition set_lon() {
                 
             case 10: // Enter
                 if (botao_focado == 0) {
-                    mvwprintw(win, 5, 9, "              ");
+                    mvwprintw(win, 6, 9, "              ");
                     int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                     wattron(win, attr_confirm);
-                    mvwprintw(win, 6, 10, _("[  CONFIRM  ]"));
+                    mvwprintw(win, 7, 10, _("[  CONFIRM  ]"));
                     wattroff(win, attr_confirm);
 
                     wnoutrefresh(win);
@@ -6638,12 +6642,12 @@ GrausEdition set_lon() {
 
                     attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                     wattron(win, attr_confirm);
-                    mvwprintw(win, 5, 9, _("[  CONFIRM  ]"));
+                    mvwprintw(win, 6, 9, _("[  CONFIRM  ]"));
                     wattroff(win, attr_confirm);
         
                     wattron(win, COLOR_PAIR(57));
-                    mvwprintw(win, 5, 22, "▖");
-                    mvwprintw(win, 6, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+                    mvwprintw(win, 6, 22, "▖");
+                    mvwprintw(win, 7, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
                     wattroff(win, COLOR_PAIR(57));
 
                     wnoutrefresh(win);
@@ -6655,11 +6659,11 @@ GrausEdition set_lon() {
                     ed.changed = 1;
                 }
                 else {
-                    mvwprintw(win, 5, 28, "             ");
+                    mvwprintw(win, 6, 28, "             ");
                                 
                     int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                     wattron(win, attr_cancel);
-                    mvwprintw(win, 6, 29, _("[  CANCEL  ]"));
+                    mvwprintw(win, 7, 29, _("[  CANCEL  ]"));
                     wattroff(win, attr_cancel);
 
                     wnoutrefresh(win);
@@ -6668,12 +6672,12 @@ GrausEdition set_lon() {
 
                     attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                     wattron(win, attr_cancel);
-                    mvwprintw(win, 5, 28, _("[  CANCEL  ]"));
+                    mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
                     wattroff(win, attr_cancel);
         
                     wattron(win, COLOR_PAIR(57));
-                    mvwprintw(win, 5, 40, "▖");
-                    mvwprintw(win, 6, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                    mvwprintw(win, 6, 40, "▖");
+                    mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
                     wattroff(win, COLOR_PAIR(57));
 
                     wnoutrefresh(win);
@@ -6688,11 +6692,11 @@ GrausEdition set_lon() {
                 break;
                 
             case 27: // ESC
-                mvwprintw(win, 5, 28, "             ");
+                mvwprintw(win, 6, 28, "             ");
                                     
                 int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                 wattron(win, attr_cancel);
-                mvwprintw(win, 6, 29, _("[  CANCEL  ]"));
+                mvwprintw(win, 7, 29, _("[  CANCEL  ]"));
                 wattroff(win, attr_cancel);
 
                 wnoutrefresh(win);
@@ -6701,12 +6705,12 @@ GrausEdition set_lon() {
 
                 attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                 wattron(win, attr_cancel);
-                mvwprintw(win, 5, 28, _("[  CANCEL  ]"));
+                mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
                 wattroff(win, attr_cancel);
 
                 wattron(win, COLOR_PAIR(57));
-                mvwprintw(win, 5, 40, "▖");
-                mvwprintw(win, 6, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                mvwprintw(win, 6, 40, "▖");
+                mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
                 wattroff(win, COLOR_PAIR(57));
 
                 wnoutrefresh(win);
@@ -6726,7 +6730,7 @@ GrausEdition set_lon() {
                     int col_clique_janela = event.x - getbegx(win);
                     
                     // 2. Define matematicamente as coordenadas exatas onde o botão "OK" reside
-                    int linha_botao = 5;
+                    int linha_botao = 6;
                     int col_inicio_botao_ok = 9;
                     int col_fim_botao_ok = col_inicio_botao_ok + 13;
                     
@@ -6740,10 +6744,10 @@ GrausEdition set_lon() {
                         if (col_clique_janela >= col_inicio_botao_ok && col_clique_janela < col_fim_botao_ok) {                        
                             botao_focado = 0;
                             if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
-                                mvwprintw(win, 5, 9, "              ");
+                                mvwprintw(win, 6, 9, "              ");
                                 int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                                 wattron(win, attr_confirm);
-                                mvwprintw(win, 6, 10, _("[  CONFIRM  ]"));
+                                mvwprintw(win, 7, 10, _("[  CONFIRM  ]"));
                                 wattroff(win, attr_confirm);
 
                                 wnoutrefresh(win);
@@ -6752,12 +6756,12 @@ GrausEdition set_lon() {
 
                                 attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                                 wattron(win, attr_confirm);
-                                mvwprintw(win, 5, 9, _("[  CONFIRM  ]"));
+                                mvwprintw(win, 6, 9, _("[  CONFIRM  ]"));
                                 wattroff(win, attr_confirm);
                     
                                 wattron(win, COLOR_PAIR(57));
-                                mvwprintw(win, 5, 22, "▖");
-                                mvwprintw(win, 6, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+                                mvwprintw(win, 6, 22, "▖");
+                                mvwprintw(win, 7, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
                                 wattroff(win, COLOR_PAIR(57));
 
                                 wnoutrefresh(win);
@@ -6773,11 +6777,11 @@ GrausEdition set_lon() {
                         // 🌟 CASO 2: Clicou exatamente no NO
                         else if (col_clique_janela >= col_inicio_botao_cancel && col_clique_janela < col_fim_botao_cancel) { 
                             if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) { 
-                                mvwprintw(win, 5, 28, "             ");
+                                mvwprintw(win, 6, 28, "             ");
                                 
                                 int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                                 wattron(win, attr_cancel);
-                                mvwprintw(win, 6, 29, _("[  CANCEL  ]"));
+                                mvwprintw(win, 7, 29, _("[  CANCEL  ]"));
                                 wattroff(win, attr_cancel);
 
                                 wnoutrefresh(win);
@@ -6787,12 +6791,12 @@ GrausEdition set_lon() {
 
                                 attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                                 wattron(win, attr_cancel);
-                                mvwprintw(win, 5, 28, _("[  CANCEL  ]"));
+                                mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
                                 wattroff(win, attr_cancel);
                     
                                 wattron(win, COLOR_PAIR(57));
-                                mvwprintw(win, 5, 40, "▖");
-                                mvwprintw(win, 6, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                                mvwprintw(win, 6, 40, "▖");
+                                mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
                                 wattroff(win, COLOR_PAIR(57));
 
                                 wnoutrefresh(win);
@@ -6835,7 +6839,7 @@ GrausEdition set_lat() {
     unsigned short term_w = 80, term_h = 24;
     getmaxyx(stdscr, term_h, term_w);
     
-    int w_width = 50, w_height = 9;
+    int w_width = 50, w_height = 10;
     WINDOW *win = newwin(w_height, w_width, (term_h - w_height)/2, (term_w - w_width)/2);
     WINDOW *shadow = newwin(w_height, w_width, (term_h - w_height)/2 + 1, (term_w - w_width)/2 + 1);
 
@@ -6885,6 +6889,10 @@ GrausEdition set_lat() {
             if (i == 1) mvwprintw(win, 2, 18, " %s: %02d'", mt, hn.min);
             if (i == 2) mvwprintw(win, 2, 29, " %s: %02d\"", st, hn.sec);
 
+            wattron(win, COLOR_PAIR(23) | A_ITALIC);
+            mvwprintw(win, 4, 2, _("Positive = North (N), Negative = South (S)."));
+            wattroff(win, COLOR_PAIR(23) | A_ITALIC);
+
             if (i == campo_atual) {
                 wattroff(win, COLOR_PAIR(23) | A_BOLD | A_REVERSE);
             } else {
@@ -6893,23 +6901,23 @@ GrausEdition set_lat() {
 
             int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
             wattron(win, attr_confirm);
-            mvwprintw(win, 5, 9, _("[  CONFIRM  ]"));
+            mvwprintw(win, 6, 9, _("[  CONFIRM  ]"));
             wattroff(win, attr_confirm);
 
             wattron(win, COLOR_PAIR(57));
-            mvwprintw(win, 5, 22, "▖");
-            mvwprintw(win, 6, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+            mvwprintw(win, 6, 22, "▖");
+            mvwprintw(win, 7, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
             wattroff(win, COLOR_PAIR(57));
 
             // Botão CANCEL
             int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
             wattron(win, attr_cancel);
-            mvwprintw(win, 5, 28, _("[  CANCEL  ]"));
+            mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
             wattroff(win, attr_cancel);
 
             wattron(win, COLOR_PAIR(57));
-            mvwprintw(win, 5, 40, "▖");
-            mvwprintw(win, 6, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+            mvwprintw(win, 6, 40, "▖");
+            mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
             wattroff(win, COLOR_PAIR(57));
         
         }
@@ -6956,10 +6964,10 @@ GrausEdition set_lat() {
                 
             case 10: // Enter
                 if (botao_focado == 0) {
-                    mvwprintw(win, 5, 9, "              ");
+                    mvwprintw(win, 6, 9, "              ");
                     int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                     wattron(win, attr_confirm);
-                    mvwprintw(win, 6, 10, _("[  CONFIRM  ]"));
+                    mvwprintw(win, 7, 10, _("[  CONFIRM  ]"));
                     wattroff(win, attr_confirm);
 
                     wnoutrefresh(win);
@@ -6968,12 +6976,12 @@ GrausEdition set_lat() {
 
                     attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                     wattron(win, attr_confirm);
-                    mvwprintw(win, 5, 9, _("[  CONFIRM  ]"));
+                    mvwprintw(win, 6, 9, _("[  CONFIRM  ]"));
                     wattroff(win, attr_confirm);
         
                     wattron(win, COLOR_PAIR(57));
-                    mvwprintw(win, 5, 22, "▖");
-                    mvwprintw(win, 6, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+                    mvwprintw(win, 6, 22, "▖");
+                    mvwprintw(win, 7, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
                     wattroff(win, COLOR_PAIR(57));
 
                     wnoutrefresh(win);
@@ -6985,11 +6993,11 @@ GrausEdition set_lat() {
                     ed.changed = 1;
                 }
                 else {
-                    mvwprintw(win, 5, 28, "             ");
+                    mvwprintw(win, 6, 28, "             ");
                                 
                     int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                     wattron(win, attr_cancel);
-                    mvwprintw(win, 6, 29, _("[  CANCEL  ]"));
+                    mvwprintw(win, 7, 29, _("[  CANCEL  ]"));
                     wattroff(win, attr_cancel);
 
                     wnoutrefresh(win);
@@ -6998,12 +7006,12 @@ GrausEdition set_lat() {
 
                     attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                     wattron(win, attr_cancel);
-                    mvwprintw(win, 5, 28, _("[  CANCEL  ]"));
+                    mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
                     wattroff(win, attr_cancel);
         
                     wattron(win, COLOR_PAIR(57));
-                    mvwprintw(win, 5, 40, "▖");
-                    mvwprintw(win, 6, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                    mvwprintw(win, 6, 40, "▖");
+                    mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
                     wattroff(win, COLOR_PAIR(57));
 
                     wnoutrefresh(win);
@@ -7018,11 +7026,11 @@ GrausEdition set_lat() {
                 break;
                 
             case 27: // ESC
-                mvwprintw(win, 5, 28, "             ");
+                mvwprintw(win, 6, 28, "             ");
                                     
                 int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                 wattron(win, attr_cancel);
-                mvwprintw(win, 6, 29, _("[  CANCEL  ]"));
+                mvwprintw(win, 7, 29, _("[  CANCEL  ]"));
                 wattroff(win, attr_cancel);
 
                 wnoutrefresh(win);
@@ -7031,12 +7039,12 @@ GrausEdition set_lat() {
 
                 attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                 wattron(win, attr_cancel);
-                mvwprintw(win, 5, 28, _("[  CANCEL  ]"));
+                mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
                 wattroff(win, attr_cancel);
 
                 wattron(win, COLOR_PAIR(57));
-                mvwprintw(win, 5, 40, "▖");
-                mvwprintw(win, 6, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                mvwprintw(win, 6, 40, "▖");
+                mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
                 wattroff(win, COLOR_PAIR(57));
 
                 wnoutrefresh(win);
@@ -7056,7 +7064,7 @@ GrausEdition set_lat() {
                     int col_clique_janela = event.x - getbegx(win);
                     
                     // 2. Define matematicamente as coordenadas exatas onde o botão "OK" reside
-                    int linha_botao = 5;
+                    int linha_botao = 6;
                     int col_inicio_botao_ok = 9;
                     int col_fim_botao_ok = col_inicio_botao_ok + 13;
                     
@@ -7070,10 +7078,10 @@ GrausEdition set_lat() {
                         if (col_clique_janela >= col_inicio_botao_ok && col_clique_janela < col_fim_botao_ok) {                        
                             botao_focado = 0;
                             if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
-                                mvwprintw(win, 5, 9, "              ");
+                                mvwprintw(win, 6, 9, "              ");
                                 int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                                 wattron(win, attr_confirm);
-                                mvwprintw(win, 6, 10, _("[  CONFIRM  ]"));
+                                mvwprintw(win, 7, 10, _("[  CONFIRM  ]"));
                                 wattroff(win, attr_confirm);
 
                                 wnoutrefresh(win);
@@ -7082,12 +7090,12 @@ GrausEdition set_lat() {
 
                                 attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                                 wattron(win, attr_confirm);
-                                mvwprintw(win, 5, 9, _("[  CONFIRM  ]"));
+                                mvwprintw(win, 6, 9, _("[  CONFIRM  ]"));
                                 wattroff(win, attr_confirm);
                     
                                 wattron(win, COLOR_PAIR(57));
-                                mvwprintw(win, 5, 22, "▖");
-                                mvwprintw(win, 6, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+                                mvwprintw(win, 6, 22, "▖");
+                                mvwprintw(win, 7, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
                                 wattroff(win, COLOR_PAIR(57));
 
                                 wnoutrefresh(win);
@@ -7103,11 +7111,11 @@ GrausEdition set_lat() {
                         // 🌟 CASO 2: Clicou exatamente no NO
                         else if (col_clique_janela >= col_inicio_botao_cancel && col_clique_janela < col_fim_botao_cancel) { 
                             if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) { 
-                                mvwprintw(win, 5, 28, "             ");
+                                mvwprintw(win, 6, 28, "             ");
                                 
                                 int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                                 wattron(win, attr_cancel);
-                                mvwprintw(win, 6, 29, _("[  CANCEL  ]"));
+                                mvwprintw(win, 7, 29, _("[  CANCEL  ]"));
                                 wattroff(win, attr_cancel);
 
                                 wnoutrefresh(win);
@@ -7117,12 +7125,12 @@ GrausEdition set_lat() {
 
                                 attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                                 wattron(win, attr_cancel);
-                                mvwprintw(win, 5, 28, _("[  CANCEL  ]"));
+                                mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
                                 wattroff(win, attr_cancel);
                     
                                 wattron(win, COLOR_PAIR(57));
-                                mvwprintw(win, 5, 40, "▖");
-                                mvwprintw(win, 6, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                                mvwprintw(win, 6, 40, "▖");
+                                mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
                                 wattroff(win, COLOR_PAIR(57));
 
                                 wnoutrefresh(win);

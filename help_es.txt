@@ -311,7 +311,7 @@ Atajos
     
     • L – Mansión Lunar
     
-        - F2 – Tabla de las Casas Lunares
+        - F2 – Tabla de las Mansiones Lunares
     
     • E – Eclipse
     
@@ -347,7 +347,7 @@ Atajos
     
     • B: Mostrar los términos superpuestos en la rueda de cartas astrológicas.
     
-    • H: Mostrar las fronteras de las casas superpuestas en la rueda del mapa astral.
+    • H: Mostrar las fronteras de las casas superpuestas en la rueda astrológica.
     
     • Q o ESC: Volver al Menú Principal
     
@@ -388,7 +388,7 @@ Descripción general
 
 Esta aplicación está diseñada para ser tu compañera astrológica. Aquí puedes calcular y visualizar cartas astrológicas, consultar la carta de tránsitos actual, y acceder a tablas y paneles que te ayudarán en un análisis detallado e una interpretación completa del horóscopo.
 
-Puede acercar y alejar el carta de los planetas, desplazarlo por la pantalla y utilizar el modo de animación para visualizar los movimientos pasados y futuros de los planetas y otros objetos celestes. ¡Incluso puede controlar el ritmo de la animación!
+Puede acercar y alejar ka rueda astrológica, desplazarla por la pantalla y utilizar el modo de animación para visualizar los movimientos pasados y futuros de los planetas y otros objetos celestes. ¡Incluso puede controlar el ritmo de la animación!
 
 La navegación se realiza íntegramente con el ratón, las teclas de flecha, las teclas de función, los menús y los atajos intuitivos; todo ello dentro de su terminal.
 
@@ -396,9 +396,9 @@ Los módulos proporcionan cartas, tablas y paneles, a los que se puede acceder m
 
 Los textos son directos y objetivos, pero al mismo tiempo lo suficientemente completos como para guiarle a través de los cartas y tablas. También se utiliza la codificación por colores en todas partes para ayudarle a interpretar rápidamente el significado de los datos.
 
-También utilizamos colores en el mapa astral para diferenciar los cuerpos celestes según su tipo y sus características matemáticas.
+También utilizamos colores en la carta astral para diferenciar los cuerpos celestes según su tipo y los puntos matemáticas.
 
-Todos los cálculos se realizan bajo los principios de la Astrología Clásica; no obstante, también se exhiben los planetas exteriores y sus relaciones con todos los demás cuerpos presentes en el mapa astral y las tablas correspondientes. El uso de estos elementos modernos queda completamente a su discreción.
+Todos los cálculos se realizan bajo los principios de la Astrología Clásica; no obstante, también se exhiben los planetas exteriores y sus relaciones con todos los demás cuerpos presentes en la carta astral y las tablas correspondientes. El uso de estos elementos modernos queda completamente a su discreción.
 
 Además, puede acceder a las configuraciones para ajustar sus cartas según diversos sistemas de astrología clásica. También puede establecer una ciudad predeterminada para generar rápidamente cartas basadas en su ubicación y hora actual.
 
@@ -406,7 +406,7 @@ El núcleo de la aplicación fue diseñado para garantizar la precisión en todo
  
 La interfaz fue diseñada para ofrecer eficiencia y belleza; la mayoría de las acciones requieren solo uno o dos golpes de tecla o clics, y el sistema de colores muestra información relevante en todos los módulos.
  
-Para guardar un mapa astral personalizado, simplemente introduzca los datos y seleccione la opción de guardar desde el menú principal.
+Para guardar una carta astral personalizada, simplemente introduzca los datos y seleccione la opción de guardar desde el menú principal.
 
 Para ver e interactuar con los módulos de acción, presione las teclas funcionales o numéricas del teclado mientras se muestra la rueda de la carta astrológica, o utilice la tecla [M] para abrir el menú de acciones y elegir el que desee. También puede hacer clic en el botón [ MENÚ ] para acceder a cualquier módulo de acción disponible.
 
@@ -416,9 +416,9 @@ Siempre que lo desee, puede abrir esta pantalla de ayuda y ver de inmediato las 
 
 A partir de la versión v1.50.0, es posible interactuar con las Estrellas Fijas. A continuación, se encuentra una sección dedicada exclusivamente a este tema.
 
-Esta aplicación está desarrollada en C, utilizando la biblioteca ncurses para los elementos visuales y el Ephemeris Suizo para los cálculos astronómicos. Esto garantiza un sistema rápido, fiable y preciso, que también es atractivo visualmente, incluso en un entorno de terminal.
+Esta aplicación está desarrollada en C, utilizando la biblioteca ncurses para los elementos visuales y las Efemérides Suizas (Swiss Ephemeris) para los cálculos astronómicos. Esto garantiza un sistema rápido, fiable y preciso, que también es atractivo visualmente, incluso en un entorno de terminal.
 
-Para obtener cartas y tablas precisas, todos los cálculos astronómicos relativos a las posiciones de los planetas y otros cuerpos celestes se realizan basándose en el sistema topocéntrico, teniendo en cuenta las coordenadas y la elevación del lugar correspondiente al mapa cargado. Este enfoque tiene en cuenta la paralaje diurna lunar (que puede alcanzar hasta aproximadamente 1°), asegura una completa coherencia en los estudios relacionados con la Sizigia Prenatal (elaborar una carta en el momento exacto de dicha sizigia hace que el Sol y la Luna se encuentren en el mismo grado o en oposición) y garantiza una precisión rigurosa en las direcciones primarias que involucran a la Luna, de acuerdo con la metodología astronómica clásica.
+Para obtener cartas y tablas precisas, todos los cálculos astronómicos relativos a las posiciones de los planetas y otros cuerpos celestes se realizan basándose en el sistema topocéntrico, teniendo en cuenta las coordenadas y la elevación del lugar correspondiente a la carta cargada. Este enfoque tiene en cuenta la paralaje diurna lunar (que puede alcanzar hasta aproximadamente 1°), asegura una completa coherencia en los estudios relacionados con la Sizigia Prenatal (elaborar una carta en el momento exacto de dicha sizigia hace que el Sol y la Luna se encuentren en el mismo grado o en oposición) y garantiza una precisión rigurosa en las direcciones primarias que involucran a la Luna, de acuerdo con la metodología astronómica clásica.
 
 Todos los datos se almacenan en una base de datos SQLite proporcionada por esta aplicación.
 
@@ -428,11 +428,11 @@ La base de datos de ciudades contiene aproximadamente 181 mil ciudades. Es sufic
 
 Por ejemplo, la princesa Diana nació en Sandringham, un pequeño pueblo ubicado en el distrito de King’s Lynn, en el condado de Norfolk. Observarán que Sandringham no aparece en la lista. Por lo tanto, para obtener su carta astral, deben seleccionar el Reino Unido como país y luego buscar King’s Lynn en el condado de Norfolk. (El campo “Condado o Estado” corresponde a la segunda columna de la tabla de ciudades). O bien pueden cerrar la ventana de selección de ciudades e introducir las coordenadas manualmente.
 
-Lo mismo ocurre con el mapa astral de Friedrich Nietzsche. Nació en Röcken, un pequeño pueblo que recientemente fue anexado a la ciudad de Lützen, en Alemania. Por lo tanto, es necesario seleccionar Lützen, en el estado de Sajonia-Anhalt, como el lugar de nacimiento de Nietzsche, o introducir manualmente las coordenadas de Röcken.
+Lo mismo ocurre con la carta astral de Friedrich Nietzsche. Nació en Röcken, un pequeño pueblo que recientemente fue anexado a la ciudad de Lützen, en Alemania. Por lo tanto, es necesario seleccionar Lützen, en el estado de Sajonia-Anhalt, como el lugar de nacimiento de Nietzsche, o introducir manualmente las coordenadas de Röcken.
 
 Para obtener la zona horaria y los ajustes relacionados con el horario de verano, este software utiliza la biblioteca ICU (libicu), la cual está licenciada bajo las licencias ICU y Unicode. Puede encontrar el texto completo de la licencia en github.io (https://github.com/unicode-org/icu/blob/main/LICENSE).
 
-Para identificar el país y la zona horaria correctos basándose en las coordenadas, esta aplicación —a partir de la versión v1.40.0— utiliza la biblioteca ZoneDetect y sus bases de datos asociadas para permitir el cálculo de un mapa astrológico a partir de coordenadas geográficas.
+Para identificar el país y la zona horaria correctos basándose en las coordenadas, esta aplicación —a partir de la versión v1.40.0— utiliza la biblioteca ZoneDetect y sus bases de datos asociadas para permitir el cálculo de una carta astrológica a partir de coordenadas geográficas.
 
 La información astrológica ha sido recopilada a partir de diversas fuentes autoritarias relacionadas con la Astrología Tradicional; algunas de ellas se incluyen en los Temas Técnicos.
 
@@ -464,22 +464,22 @@ La pantalla inicial y el menú principal
 
 Al abrir la aplicación, verá una animación que solo se muestra al iniciarla, así como 2 elementos activos: un menú en el centro, que es el Menú Principal, y una barra debajo de él, que es la Barra de Estado.
 
-El Menú Principal le proporciona comandos para gestionar los mapas astrológicos y las configuraciones de la aplicación, así como para acceder a alguna ayuda. Puede acceder a este Menú Principal y sus opciones en cualquier momento que lo desee cerrando la pantalla del selector de mapas. Al hacerlo, el mapa cargado permanecerá disponible, a menos que seleccione la opción “Mapa Rápido”, cargue otro mapa o cree uno nuevo. De lo contrario, podrá volver a acceder al mapa eligiendo la opción “Mostrar Mapa” en el Menú Principal y presionando <ENTER> o haciendo doble clic en ella.
+El Menú Principal le proporciona comandos para gestionar las cartas astrológicas y las configuraciones de la aplicación, así como para acceder a alguna ayuda. Puede acceder a este Menú Principal y sus opciones en cualquier momento que lo desee cerrando la pantalla del selector de cartas. Al hacerlo, la carta cargada permanecerá disponible, a menos que seleccione la opción “Carta de Ahora”, cargue otra carta o cree una nueva. De lo contrario, podrá volver a acceder a la carta eligiendo la opción “Mostrar Carta” en el Menú Principal y presionando <ENTER> o haciendo doble clic en ella.
 
-La barra de estado muestra la ubicación (la ciudad), la hora (hora exacta), el género (M para Masculino, F para Femenino y N para Neutro) y el estado del horario de verano para el mapa astrológico actual. De esta manera, puede identificar fácilmente si su mapa astrológico sigue siendo activo o no.
+La barra de estado muestra la ubicación (la ciudad), la hora (hora exacta), el género (M para Masculino, F para Femenino y N para Neutro) y el estado del horario de verano para la carta astrológica actual. De esta manera, puede identificar fácilmente si su carta astrológica sigue siendo activo o no.
 
-Cuando se inicia la aplicación, el mapa astral actual se generará automáticamente para la ubicación predeterminada y la hora actual. Por defecto, este mapa inicial no se guarda en la base de datos. Para guardarlo, o para guardar o duplicar cualquier otro mapa, es necesario estar en esta pantalla inicial y seleccionar la opción “Guardar mapa” en el Menú Principal, presionando <ENTER> o haciendo doble clic en dicha opción.
+Cuando se inicia la aplicación, la carta astral actual se generará automáticamente para la ubicación predeterminada y la hora actual. Por defecto, esta carta inicial no se guarda en la base de datos. Para guardarla, o para guardar o duplicar cualquier otra carta, es necesario estar en esta pantalla inicial y seleccionar la opción “Guardar la carta” en el Menú Principal, presionando <ENTER> o haciendo doble clic en dicha opción.
 
 
 Opciones disponibles en el Menú Principal:
 
 
-• Carta Rápida: Visualiza la carta astral correspondiente al tiempo y lugar actual.
+• Carta de Ahora: Visualiza la carta astral correspondiente al tiempo y lugar actual.
 ───────────────────────────────────────────────────────────────────
 
-Muestra la rueda de cartas astrológicas correspondiente al tiempo actual y a la ubicación predeterminada por defecto. La carta se muestra de forma animada y se actualiza cada segundo.
+Muestra la rueda astrológica correspondiente al tiempo actual y a la ubicación predeterminada por defecto. La carta se muestra de forma animada y se actualiza cada segundo.
 
-Al seleccionar esta opción, el carta previamente cargado se reemplaza por uno nuevo y rápido. Si no lo guardó, lo habrá perdido.
+Al seleccionar esta opción, la carta previamente cargada se reemplaza por uno nuevo y rápido. Si no la guardó, la habrá perdido.
 
 Nota: La información de la carta astral cargada se muestra en la barra de estado inferior.
 
@@ -491,7 +491,7 @@ Definen los parámetros necesarios para la generación de cartas astrológicas. 
 
 Los cuadros de selección aparecen en el siguiente orden:
 
-1. Fecha: Selecciona el año, mes y día utilizando las teclas de flecha. Para los mapas astrológicos históricos, el programa determina automáticamente —en función de la fecha y la ubicación— si dicha fecha corresponde al calendario gregoriano o al juliano. Algunos sitios web, libros o manuales que contienen mapas astrológicos históricos suelen convertir las fechas julianas en gregorianas. Para garantizar que el cálculo del mapa se realice correctamente, prioriza las fuentes que proporcionan la fecha juliana original y evita utilizar fechas convertidas.
+1. Fecha: Selecciona el año, mes y día utilizando las teclas de flecha. Para las cartas astrológicas históricas, el programa determina automáticamente —en función de la fecha y la ubicación— si dicha fecha corresponde al calendario gregoriano o al juliano. Algunos sitios web, libros o manuales que contienen cartas astrológicas históricas suelen convertir las fechas julianas en gregorianas. Para garantizar que el cálculo de la carta se realice correctamente, prioriza las fuentes que proporcionan la fecha juliana original y evita utilizar fechas convertidas.
 
 2. Hora: Se pueden configurar la hora, el minuto y el segundo utilizando las teclas de flecha. Debe indicarse la hora local, es decir, la hora que rige en el lugar de nacimiento, y no la hora universal.
 
@@ -499,7 +499,7 @@ Los cuadros de selección aparecen en el siguiente orden:
 
 4. País (Elija de la lista desplazable). A partir de la versión v1.58.0, el nombre del país se mostrará de acuerdo con el idioma seleccionado para la interfaz.
 
-5. Ciudad: Seleccione una opción de la lista desplazable. El condado, cuando existe, así como el estado/provincia/región, se muestran en la segunda columna para ayudarle a distinguir ciudades homónimas. Nota: A diferencia de los nombres de países, los nombres de ciudades se presentan utilizando la ortografía internacional, manteniéndose cualquier signo diacrítico original cuando sea aplicable. Por ejemplo, si desea generar un mapa para alguien nacido en Múnich, Alemania, seleccione “Alemania” como país y “Múnich” como ciudad. En el caso de países cuyo idioma utiliza un alfabeto distinto del latino, la ubicación se indica según su transliteración estándar.
+5. Ciudad: Seleccione una opción de la lista desplazable. El condado, cuando existe, así como el estado/provincia/región, se muestran en la segunda columna para ayudarle a distinguir ciudades homónimas. Nota: A diferencia de los nombres de países, los nombres de ciudades se presentan utilizando la ortografía internacional, manteniéndose cualquier signo diacrítico original cuando sea aplicable. Por ejemplo, si desea generar una carta para alguien nacido en Múnich, Alemania, seleccione “Alemania” como país y “Munich” como ciudad. En el caso de países cuyo idioma utiliza un alfabeto distinto del latino, la ubicación se indica según su transliteración estándar.
 
 6. Zona horaria: Muestra la zona horaria correspondiente a la ciudad seleccionada en la base de datos; es posible confirmarla o introducir una nueva de forma manual. En realidad, esta información se muestra únicamente a efectos informativos, ya que el programa calcula automáticamente la zona horaria correcta para la ciudad elegida. A partir de la versión v1.40.0, esta opción se selecciona automáticamente y ya no aparece en el diálogo. (Descontinuado desde la versión v1.40.0).
 
@@ -511,11 +511,11 @@ Los valores se seleccionan utilizando las teclas de flecha y se confirman presio
 
 Puede presionar la tecla <ESC> en cualquier cuadro para cancelar la edición.
 
-Después de introducir los datos, recuerde guardar la carta astral. Si cierra la aplicación sin guardarla, o si abre la opción de “Carta Rápida”, los datos se perderán.
+Después de introducir los datos, recuerde guardar la carta astral. Si cierra la aplicación sin guardarla, o si abre la opción de Carta Rápida (Carta de Ahora), los datos se perderán.
 
-Si su ciudad o ubicación no se encuentra en el punto 5, puede cerrar la ventana de selección de ciudades o la ventana de selección de países, y se le pedirá que introduzca las coordenadas manualmente. Todo lo que tiene que hacer es ingresar la longitud y la latitud en los respectivos cuadros de diálogo; así, el sistema encontrará el país y la zona horaria correctos para esas coordenadas. El sistema también calculará aproximadamente la altitud. En los siguientes cuadros de diálogo, debe ingresar el nombre de la ubicación, seleccionar su tipo y confirmar o ajustar el valor de la altitud. Luego, ingresará el nombre del mapa, y este se mostrará en el ruedo de mapas.
+Si su ciudad o ubicación no se encuentra en el punto 5, puede cerrar la ventana de selección de ciudades o la ventana de selección de países, y se le pedirá que introduzca las coordenadas manualmente. Todo lo que tiene que hacer es ingresar la longitud y la latitud en los respectivos cuadros de diálogo; así, el sistema encontrará el país y la zona horaria correctos para esas coordenadas. El sistema también calculará aproximadamente la altitud. En los siguientes cuadros de diálogo, debe ingresar el nombre de la ubicación, seleccionar su tipo y confirmar o ajustar el valor de la altitud. Luego, ingresará el nombre de la carta, y esta se mostrará en la rueda astrológica.
 
-El Carta Rápido sobrescribirá los datos seleccionados con la información actualizada en tiempo real y la ubicación predeterminada.
+La Carta Rápida (Carta de Ahora) sobrescribirá los datos seleccionados con la información actualizada en tiempo real y la ubicación predeterminada.
 
 
 • Cargar carta astral: cargar una carta astral previamente guardada.
@@ -534,7 +534,7 @@ Se abrirá un diálogo en el que se te preguntará por el nombre de la carta ast
 
 Esta opción también se puede utilizar para guardar la carta actual cargada con un nombre diferente (de modo que pueda eliminarse o no la anterior).
 
-Si intentas guardar el nuevo mapa astral después de introducir las coordenadas manualmente, el programa tratará de guardar primero la nueva ubicación antes de salvar el mapa en sí. Si todo se ha realizado correctamente, tanto la nueva ubicación como el nuevo mapa astral se guardarán.
+Si intentas guardar la nueva carta astral después de introducir las coordenadas manualmente, el programa tratará de guardar primero la nueva ubicación antes de salvar la carta en sí. Si todo se ha realizado correctamente, tanto la nueva ubicación como la nueva carta astral se guardarán.
 
 Si cambias el nombre de un chat existente, el anterior se sobrescribirá tras la confirmación.
 
@@ -543,7 +543,7 @@ Si cambias el nombre de un chat existente, el anterior se sobrescribirá tras la
 • Borrar carta: Eliminar una carta que se haya guardado previamente.
 ───────────────────────────────────────────────────────────────────
 
-Seleccione un mapa del listado y presione <ENTER> para eliminarlo. Nota: Esta acción es permanente y elimina el mapa de la base de datos.
+Seleccione una carta del listado y presione <ENTER> para eliminarlo. Nota: Esta acción es permanente y elimina la carta de la base de datos.
 
 Es muy útil organizar y aclarar las cosas.
 
@@ -599,7 +599,7 @@ Puedes configurar lo siguiente:
      Establezca el sistema de términos utilizado por la aplicación. Puede elegir entre el Sistema Egipcio y el Sistema Tolméico.
      
    • Clases de Estrellas Fijas:
-     Elija las estrellas fijas con las que trabajará seleccionando sus categorías. De esta manera, solo se calcularán en el mapa las estrellas que pertenezcan a las clases seleccionadas.
+     Elija las estrellas fijas con las que trabajará seleccionando sus categorías. De esta manera, solo se calcularán en la carta las estrellas que pertenezcan a las clases seleccionadas.
     
    • Orbe planetario:
      Modifique el valor del “órbita” para todos los planetas, luminarios y nodos lunares utilizados en los cálculos de aspectos. Nota: No se utiliza el concepto de “órbita según el aspecto”; cada planeta tiene un valor fijo de órbita que se aplica a todos sus aspectos.
@@ -707,11 +707,11 @@ La Rueda Astrológica
 • La Rueda Astrológica:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Cuando se carga un mapa astral, la rueda astrológica se calcula basándose en los datos previamente guardados o seleccionados y luego se muestra debidamente.
+Cuando se carga una carta astral, la rueda astrológica se calcula basándose en los datos previamente guardados o seleccionados y luego se muestra debidamente.
 
 La información de la carta astrológica se muestra en la esquina superior izquierda de la pantalla.
 
-Si el mapa astrológico se encuentra bajo la influencia de un eclipse, se mostrará una alerta visual en esta pantalla.
+Si la carta astrológica se encuentra bajo la influencia de un eclipse, se mostrará una alerta visual en esta pantalla.
 
 La pantalla de la carta astrológica también muestra información detallada, al tiempo que presenta el círculo zodiacal y tu horóscopo en el centro.
 
@@ -733,17 +733,17 @@ Cada regente de un término se representa al inicio de dicho término.
 
 Existen cinco términos relacionados con cada signo del zodíaco, y sus grados varían en función del sistema elegido; estos ajustes pueden configurarse en los parámetros del programa.
 
-De esta manera, puede visualizar de forma gráfica a los gobernantes por término y decanato de un cuerpo en la rueda del mapa astral.
+De esta manera, puede visualizar de forma gráfica a los gobernantes por término y decanato de un cuerpo en la rueda de la carta astral.
 
 A partir del nivel de zoom 3, también aparecerá el símbolo del signo correspondiente para cada planeta (o punto), ubicado entre el grado y el minuto.
 
-El mapa astral muestra 12 números, cada uno ubicado dentro de los círculos interno y exterior, indicando la posición correspondiente de la cúspide de cada casa. De esta manera, se pueden visualizar los límites de las casas. Si presiona [H], se mostrarán las divisiones de las casas en forma superpuesta.
+La carta astral muestra 12 números, cada uno ubicado dentro de los círculos interno y exterior, indicando la posición correspondiente de la cúspide de cada casa. De esta manera, se pueden visualizar los límites de las casas. Si presiona [H], se mostrarán las divisiones de las casas en forma superpuesta.
 
 En el centro, representados mediante arte ASCII, aparecen los símbolos de los planetas que rigen respectivamente el día y la hora en vigor en la fecha/hora de la carta astral.
 
 En el lado derecho, puede ver una tabla que indica las posiciones de los planetas y otros cuerpos celestes.
 
-Por encima de la carta con las posiciones de los cuerpos celestes, se encuentran datos sobre la marca horaria local del último sincigio (o lunación), la fase actual de la Luna (en este contexto, “actual” se refiere al momento en que se elabora el mapa astral), los regentes planetarios para ese día (o noche) y hora concreta, así como el reloj solar o el tiempo solar aparente local correspondiente a la ubicación y hora del mapa astral.
+Por encima de la carta con las posiciones de los cuerpos celestes, se encuentran datos sobre la marca horaria local del último sincigio (o lunación), la fase actual de la Luna (en este contexto, “actual” se refiere al momento en que se elabora la carta astral), los regentes planetarios para ese día (o noche) y hora concreta, así como el reloj solar o el tiempo solar aparente local correspondiente a la ubicación y hora de la carta astral.
 
 En el texto anterior sobre las informaciones sobre las sizigias, se puede determinar si la última lunación fue de luna nueva cuando el símbolo del SAN (Syzygy Ante-Nativitatem) se representa como un círculo lleno de color azul oscuro, lo que indica luna nueva; o si se representa como un círculo lleno de color amarillo brillante, lo que indica que se trató de una lunación de luna llena. Cabe destacar que el símbolo mencionado para el SAN es el mismo que se utiliza para identificarlo en el conjunto de cartas astrológicas, así como en cualquier lugar de esta aplicación donde se muestra o hace referencia al SAN.
 
@@ -751,9 +751,9 @@ Las fases de la Luna también se indican mediante símbolos correspondientes en 
 
 También puede ver la tabla de las posiciones de las cúspides de los hogares en el lado izquierdo de la pantalla.
 
-Todavía en el lado izquierdo, debajo de la carta de las cúspides de las casas, se representa en formato ASCII-Art el símbolo del Sol (☉) si el mapa es diurno, o el símbolo de la Luna (☾) si el mapa es nocturno.
+Todavía en el lado izquierdo, debajo de la carta de las cúspides de las casas, se representa en formato ASCII-Art el símbolo del Sol (☉) si la carta es diurna, o el símbolo de la Luna (☾) si la carta es nocturna.
 
-Al hacer zoom en el mapa astral, toda la información que se encuentra junto al círculo zodiacal se oculta si el quinto nivel de zoom está activo.
+Al hacer zoom en la carta astral, toda la información que se encuentra junto al círculo zodiacal se oculta si el quinto nivel de zoom está activo.
 
 Puede acercar o alejar la imagen de la carta y desplazarla utilizando los atajos del ratón o del teclado.
 
@@ -765,7 +765,7 @@ Utilice las teclas de flecha o arrastre y suelte el ratón sobre el cursor para 
 
 Dos clics consecutivos en el ruedo de zum permitirán aumentar el tamaño hasta el nivel 3. Si ya está ampliado, en cualquier nivel que sea, dos clics más lo devolverán a su tamaño normal.
 
-Escriba [H] para visualizar los límites de las casas en el mapa astral.
+Escriba [H] para visualizar los límites de las casas en la carta astral.
 
 Puede activar o desactivar el modo de animación presionando [A] o la barra espaciadora. Utilice ] y [ para ajustar la velocidad de la animación en incrementos de 60 segundos (más rápida o más lenta), o } y { para incrementos de 1 segundo (más rápida o más lenta). Los valores positivos muestran eventos futuros; los valores negativos simulan un viaje hacia atrás en el tiempo.
 
@@ -779,13 +779,13 @@ Recuerda que puedes desplazar y acercar o alejar el gráfico de la rueda astral 
 
 Cada planeta o punto que se muestra dentro del círculo astrológico se posicionará lo más cerca posible de su verdadera posición angular, respetando al mismo tiempo los límites de los signos y las casas astrológicas, así como la posición ordinal real de cada uno de ellos.
 
-Cuando dos o más elementos se encuentran en conjunción, o a muy pocos grados de separación, el programa calcula la posición real de cada uno de ellos e intenta mostrarlos por separado. En consecuencia, es posible que uno o más elementos aparezcan fuera de los límites de su signo; no obstante, su posición real se puede identificar fácilmente a través de su grado y del color de fondo, que coincide con el color del segmento correspondiente al signo en el mapa astral. Si un elemento no es visible, se puede hacer zum para verlo representado en el mapa.
+Cuando dos o más elementos se encuentran en conjunción, o a muy pocos grados de separación, el programa calcula la posición real de cada uno de ellos e intenta mostrarlos por separado. En consecuencia, es posible que uno o más elementos aparezcan fuera de los límites de su signo; no obstante, su posición real se puede identificar fácilmente a través de su grado y del color de fondo, que coincide con el color del segmento correspondiente al signo en la carta astral. Si un elemento no es visible, se puede hacer zum para verlo representado en la carta.
 
 En la parte inferior, a ambos lados, se encuentran etiquetas que indican la mayoría de los atajos de teclado disponibles en esta pantalla.
 
-En la esquina inferior derecha, se puede ver si el modo de animación está activado y la velocidad de la animación en segundos; es decir, la velocidad con la que se actualiza la animación en cada instante, o más concretamente, cuántos segundos avanza el tiempo representado en el mapa cada segundo.
+En la esquina inferior derecha, se puede ver si el modo de animación está activado y la velocidad de la animación en segundos; es decir, la velocidad con la que se actualiza la animación en cada instante, o más concretamente, cuántos segundos avanza el tiempo representado en la carta cada segundo.
 
-También a la derecha, debajo de la carta de planetas y por encima de las leyendas, hay un botón etiquetado como [ MENÚ ]. Este botón abre el Menú de Acciones. Se trata de un menú desplazable que proporciona acceso a todos los módulos del programa que calculan datos y generan tablas o paneles que contienen información relevante sobre el mapa astrológico abierto. Este menú sirve como la vía de acceso a todas las acciones que se pueden realizar dentro de esta pantalla del círculo astrológico; también se puede acceder a él presionando la tecla [M].
+También a la derecha, debajo de la carta de planetas y por encima de las leyendas, hay un botón etiquetado como [ MENÚ ]. Este botón abre el Menú de Acciones. Se trata de un menú desplazable que proporciona acceso a todos los módulos del programa que calculan datos y generan tablas o paneles que contienen información relevante sobre la carta astrológica abierta. Este menú sirve como la vía de acceso a todas las acciones que se pueden realizar dentro de esta pantalla del círculo astrológico; también se puede acceder a él presionando la tecla [M].
 
 Algunas acciones no aparecen en el Menú de Acciones, pero se vuelven disponibles una vez que se invoca un módulo específico y su pantalla se abre; por ejemplo, el texto interpretativo relativo al Temperamento calculado. Este texto solo puede accederse después de que se realice el cálculo del temperamento y cuando su panel esté visible. Por lo tanto, en este caso, se puede acceder a él seleccionando la opción “Análisis del Temperamento” en el Menú de Acciones, o presionando la tecla de acceso rápido [F8] y luego [i] para obtener información adicional.
 
@@ -799,7 +799,7 @@ Todos los comandos de este menú también pueden ejecutarse utilizando teclas de
 • Los colores:
 ───────────────────────────────────────────────────────────────────
 
-Para diferenciar fácilmente los cuerpos celestes, el mapa utiliza un sistema de codificación por colores:
+Para diferenciar fácilmente los cuerpos celestes, la carta utiliza un sistema de codificación por colores:
 
    • Los 7 planetas principales:
       – El Sol se representa en naranja oscuro.
@@ -842,13 +842,13 @@ Por defecto, la “Carta Rápida” se anima cada 1 segundo, lo que le permite s
 
 La animación actualiza la carta astral cada segundo, a la velocidad que se muestra en la esquina inferior derecha de la pantalla.
 
-Para animar un mapa astral cargado, presione [A]. Utilice ] para aumentar la velocidad y [ para disminuirla en 1 minuto por paso. El reloj y la fase lunar en las esquinas superiores se actualizarán de acuerdo con el ritmo de la animación, al igual que los objetos dentro del círculo de los mapas astrales y los regentes planetarios.
+Para animar una carta astral cargada, presione [A]. Utilice ] para aumentar la velocidad y [ para disminuirla en 1 minuto por paso. El reloj y la fase lunar en las esquinas superiores se actualizarán de acuerdo con el ritmo de la animación, al igual que los objetos dentro del círculo de las cartas astrales y los regentes planetarios.
 
 La rueda gira 1° en sentido horario cada vez que el Ascendente aumenta en 1°.
 
-De igual manera, cada elemento en el mapa astrológico cambia de posición cada vez que su grado alcanza el siguiente.
+De igual manera, cada elemento en la caarta astrológico cambia de posición cada vez que su grado alcanza el siguiente.
 
-Los relojes, la fase lunar, las reglas que indican el día/noche y la hora, los fenómenos de sizigia en las esquinas superiores, así como las tablas de posiciones junto al carril de los mapas celestes, se actualizan en consecuencia. A velocidades más altas, es posible seguir el movimiento de los planetas y otros cuerpos celestes dentro del carril de los mapas.
+Los relojes, la fase lunar, las reglas que indican el día/noche y la hora, los fenómenos de sizigia en las esquinas superiores, así como las tablas de posiciones junto al carril de las cartas celestes, se actualizan en consecuencia. A velocidades más altas, es posible seguir el movimiento de los planetas y otros cuerpos celestes dentro del carril de las cartas.
 
 Puedes presionar [ENTER] para acelerar el tiempo de actualización en el ritmo de la animación, sin tener que esperar los 1 segundo necesarios para la actualización normal de la pantalla. Hazlo varias veces para observar cómo la rueda gira más rápido.
 
@@ -938,7 +938,7 @@ Aquí puede ver la información básica de su carta astral.
 
 • Última eclipse;
 
-Si el mapa astral o el SAN se encuentran bajo eclipse, se mostrará una alerta visual en este panel.
+Si la carta astral o la SAN se encuentran bajo eclipse, se mostrará una alerta visual en este panel.
 
 
 
@@ -985,11 +985,11 @@ Posiciones, Dignidades y Regencias
   
   Es posible que más de un planeta esté en recepción mutua. En este caso, verá que la línea correspondiente a esa pareja mostrará los mismos dos planetas en recepción mutua.
 
-Al presionar F2 en esta carta, podrá ver lo que comúnmente se conoce como Speculum, lo que los antiguos denominaban “Mediciones Esféricas del Cielo”. Se trata de mediciones astronómicas locales y ecuatoriales que proporcionan datos sobre el estado real y las coordenadas de los planetas y otros puntos en el momento exacto del nacimiento (es decir, en el momento en que se elabora el mapa astral).
+Al presionar F2 en esta carta, podrá ver lo que comúnmente se conoce como Speculum, lo que los antiguos denominaban “Mediciones Esféricas del Cielo”. Se trata de mediciones astronómicas locales y ecuatoriales que proporcionan datos sobre el estado real y las coordenadas de los planetas y otros puntos en el momento exacto del nacimiento (es decir, en el momento en que se elabora la carta astral).
 
 Al presionar F3, podrá ver los detalles de las dignidades accidentales, así como el estado de los planetas y otros cuerpos celestes.
 
-La casilla F4 muestra la fuerza de cada planeta en el mapa astral, basándose en sus dignidades y en su relevancia.
+La casilla F4 muestra la fuerza de cada planeta en la carta astral, basándose en sus dignidades y en su relevancia.
 
 La tecla F5 muestra el Perfil de Energía Planetaria, un gráfico compuesto por barras que ilustran de forma visual la fuerza y la relevancia de cada planeta (también se puede presionar el botón [8] en la pantalla del selector de gráficos).
 
@@ -1172,7 +1172,7 @@ Perfil de Energía Planetaria
 
 Aquí mostramos la fuerza de cada planeta según las puntuaciones de sus dignidades esenciales y accidentales, así como el peso que se atribuye a cada planeta en función de su relevancia.
 
-Puedes observar las barras que indican la fuerza de los planetas y identificar visualmente su impacto y relevancia en el mapa astral.
+Puedes observar las barras que indican la fuerza de los planetas y identificar visualmente su impacto y relevancia en la carta astral.
 
 Esta información visual (el gráfico de barras) es extremadamente útil para evaluar la capacidad y las condiciones de un planeta para llevar a cabo con éxito —o no— las acciones que se le han asignado.
 
@@ -1327,7 +1327,7 @@ Muestra las horas planetarias para todo el día astrológico, la duración de ca
 
 Cada hora planetaria representa 1/12 de la duración del período (día o noche), y estos períodos se calculan según los horarios de amanecer y atardecer, teniendo en cuenta que el día planetario comienza con el amanecer y termina con el siguiente amanecer. La aplicación tiene esto en cuenta al trabajar con las horas planetarias.
 
-Notarás que, después de medianoche, cuando el tiempo indicado en el mapa es, por ejemplo, miércoles —es decir, el verdadero miércoles oficial—, el regente de esa noche será el mismo que el del martes, ya que todo el “día planetario” finaliza solo con el siguiente amanecer.
+Notarás que, después de medianoche, cuando el tiempo indicado en la carta es, por ejemplo, miércoles —es decir, el verdadero miércoles oficial—, el regente de esa noche será el mismo que el del martes, ya que todo el “día planetario” finaliza solo con el siguiente amanecer.
 
 Presione [i] en esta pantalla para abrir la ventana de Análisis de la Hora Planetaria.
 
@@ -1337,9 +1337,9 @@ Presione [i] en esta pantalla para abrir la ventana de Análisis de la Hora Plan
 • Interpretación de la Hora Planetaria: Presione [i] en la tabla de Horas Planetarias.
 ───────────────────────────────────────────────────────────────────
 
-Un informe que muestra el significado e interpretación de los gobernantes del día (o de la noche) y de la hora planetaria en el momento actual del mapa astral que se está analizando.
+Un informe que muestra el significado e interpretación de los gobernantes del día (o de la noche) y de la hora planetaria en el momento actual de la carta astral que se está analizando.
 
-Además de la interpretación, el módulo analiza la fuerza y la capacidad operativa de los planetas reinantes basándose en sus respectivas dignidades en el mapa astral, indicando si sus funciones pueden ser llevadas a cabo con éxito o no.
+Además de la interpretación, el módulo analiza la fuerza y la capacidad operativa de los planetas reinantes basándose en sus respectivas dignidades en la carta astral, indicando si sus funciones pueden ser llevadas a cabo con éxito o no.
 
 
 
@@ -1401,7 +1401,7 @@ Casas
 
 • Cúspides de las casas, sus posiciones, regentes y los planetas y objetos que se encuentran dentro de ellas.
 
-La carta también indica el sistema de casas utilizado en el mapa astral, el cual se puede seleccionar en los ajustes.
+La carta también indica el sistema de casas utilizado en la carta astral, el cual se puede seleccionar en los ajustes.
 
 Con esta tabla abierta, presione [F3] o [x] para ver los Aspectos de los Planetas con las Cúspides de las Casas, utilizando un rango fijo de 5.0 grados.
 
@@ -1433,7 +1433,7 @@ Almutén
 
 Aquí podemos ver qué planetas son los señores de la carta y de los puntos hilegíacos, como el Ascendente, el Sol, la Luna, la Parte de Fortuna y la Sizigia Ante-Nativitatem (SAN).
 
-El almutén es el planeta que posee más dignidades en una determinada longitud o punto del mapa astral.
+El almutén es el planeta que posee más dignidades en una determinada longitud o punto de la carta astral.
 
 El planeta que posee más dignidades en los puntos hilegíacos es el Almutén Figuris, o el Señor del Carta.
 
@@ -1444,10 +1444,10 @@ El Almutén Figuris es el planeta que posee más dignidades en los cinco puntos 
 Si dos o más planetas obtienen la misma puntuación, los criterios para elegir al ganador son los siguientes:
 
 1) Aquel que posee más dignidades en los puntos hilegíacos.
-2) Aquel que rige a más planetas y puntos en el mapa astral, y…
+2) Aquel que rige a más planetas y puntos en la carta astral, y…
 3) Aquel que, en general, cuenta con más aspectos.
 
-Después de aplicar estos criterios, si persiste el empate, ambos (o más) planetas elegidos compartirán el “trono” del mapa astral y todos ellos serán considerados conjuntamente como Almutenes.
+Después de aplicar estos criterios, si persiste el empate, ambos (o más) planetas elegidos compartirán el “trono” de la carta astral y todos ellos serán considerados conjuntamente como Almutenes.
 
 
 
@@ -1516,7 +1516,7 @@ El temperamento es la suma de las cualidades primitivas de estos elementos y rep
 • Análisis del Temperamento: Presione [i] en el panel de Temperamento.
 ───────────────────────────────────────────────────────────────────
 
-Indique las características psicológicas del individuo según la combinación de las cualidades primarias presentes en la figura del mapa astral.
+Indique las características psicológicas del individuo según la combinación de las cualidades primarias presentes en la figura de la carta astral.
 
 En el análisis también se tienen en cuenta las sutilezas de los demás temperamentos que componen el temperamento del individuo, según sus respectivos porcentajes.
 
@@ -1550,7 +1550,7 @@ Puedes observar qué área de la vida del individuo y qué fuerzas se activan en
 
 Seleccionas una edad y la aplicación muestra el planeta reinante del año, la casa astrológica que se activa en ese momento y los planetas que se encuentran en esa casa, los cuales también serán activados.
 
-El módulo también indica qué Lots o Partes Árabes están activadas (es decir, aquellas que se encuentran entre las partes disponibles y calculadas para el mapa astral actual).
+El módulo también indica qué Lots o Partes Árabes están activadas (es decir, aquellas que se encuentran entre las partes disponibles y calculadas para la carta astral actual).
 
 Aparecerá una alerta cuando la edad coincida con el ciclo de pulsación del Alcocodén.
 
@@ -1627,7 +1627,7 @@ Muestra el Hyleg (el dador de vida) y el Alcocodén (el dador de años), así co
 El Hyleg (Dador de Vida) y el Alcocodén (Dador de Años) constituyen la base del análisis tradicional de la longevidad y de la vitalidad constitucional, tal como lo estructuraron Ptolomeo, Ibn Ezra y Guido Bonatti.
 
     • Hyleg:
-      El hyleg es el planeta que posee más fuerza vital en el mapa astral, y se elige según criterios que se basan principalmente en la secta del mapa y en la posición que ocupa dentro de las casas astrológicas.
+      El hyleg es el planeta que posee más fuerza vital en la carta astral, y se elige según criterios que se basan principalmente en la secta de la carta y en la posición que ocupa dentro de las casas astrológicas.
 
         El punto elegido actúa como el foco geométrico principal para los escudos físicos y como el objetivo final de las técnicas de proyección temporal (Direcciones Primarias).
         
@@ -1762,7 +1762,7 @@ El código de colores indica direcciones potencialmente destructivas, direccione
     
     • Los aspectos negativos que no están dirigidos por planetas maléficos, así como sus períodos de influencia (marcados en amarillo), indican una situación de alerta.
     
-    • Los buenos aspectos generados por planetas beneficiosos, así como las posiciones de estos planetas en el mapa astral (representadas en verde), constituyen direcciones muy positivas.
+    • Los buenos aspectos generados por planetas beneficiosos, así como las posiciones de estos planetas en la carta astral (representadas en verde), constituyen direcciones muy positivas.
     
     • Los buenos aspectos generados por la interacción con otros planetas, así como las características propias de estos planetas (representados en azul), representan potencialmente direcciones positivas.
       
@@ -1796,9 +1796,9 @@ Utilice [↓↑][PgUp/PgDn] para desplazarse por la tabla. Use [ ← / → ] par
 • Direcciones primarias de las partes árabes (F16) (Mayús + F4) o 4
 ───────────────────────────────────────────────────────────────────
 
-Idéntico al módulo anterior, pero aquí calculamos y mostramos las direcciones únicamente para las Partes Árabes de su colección, ya que son activas en el mapa astral.
+Idéntico al módulo anterior, pero aquí calculamos y mostramos las direcciones únicamente para las Partes Árabes de su colección, ya que son activas en la carta astral.
 
-En un mapa astrológico de tipo masculino, solo se muestran las partes masculinas y neutras; en el caso de los mapas nocturnos, las partes que se exhiben se calculan según sus fórmulas específicas para este tipo de mapas.
+En una carta astrológica de tipo masculino, solo se muestran las partes masculinas y neutras; en el caso de las cartas nocturnas, las partes que se exhiben se calculan según sus fórmulas específicas para este tipo de carta.
 
 Las partes astronómicas árabes incluidas en este módulo se calculan según las fórmulas de las Posiciones Mundanas de Plácido o las fórmulas de Regiomontano, en función del algoritmo de Direcciones Primarias seleccionado (Plácido para las direcciones de Plácido; Regiomontano para las direcciones de Regiomontano o las direcciones topocéntricas). Por lo tanto, sus longitudes son diferentes de las correspondientes en la eclíptica.
 
@@ -1845,7 +1845,7 @@ Despliega las partes en árabe que has registrado, de acuerdo con el género y l
 
 Si tu carta astral corresponde a una persona de sexo masculino, las partes femeninas no se mostrarán en la lista ni en los demás módulos relacionados con las partes árabes.
 
-Algunas partes contienen dos fórmulas distintas, una para los mapas diurnos y otra para los nocturnos. Por lo tanto, al cargar este módulo, las fórmulas se ajustarán en función del tipo de mapa (diurno o nocturno).
+Algunas partes contienen dos fórmulas distintas, una para las cartas diurnas y otra para las nocturnas. Por lo tanto, al cargar este módulo, las fórmulas se ajustarán en función del tipo de carta (diurna o nocturna).
 
 Puedes agregar una nueva parte en árabe presionando [a] o [i], editarla presionando [e] y eliminarla presionando [d].
 
@@ -1871,7 +1871,7 @@ Utilice [↓↑] para desplazarse por la tabla.
 • Aspectos de las partes árabes: Presione [x] en la tabla de partes árabes.
 ───────────────────────────────────────────────────────────────────
 
-Muestra una carta con los aspectos entre los planetas y las partes árabes que son activas en el mapa astral.
+Muestra una carta con los aspectos entre los planetas y las partes árabes que son activas en la carta astral.
 
 Estos atajos abren la tabla de aspectos, en la que se puede navegar presionando [ ← / → ], para ver más aspectos de otro grupo de elementos, en caso de que la anchura de la tabla no sea suficiente para mostrar todos los elementos registrados.
 
@@ -1939,19 +1939,19 @@ Retorno Solar
 1. Motor Arquitectónico Central
 
     • Retorno astronómico exacto:
-      El módulo utiliza un algoritmo de efemérides suizo para determinar con precisión el día juliano correspondiente al tiempo universal (UTC) en el que el Sol en tránsito regresa a la longitud eclíptica exacta indicada en el mapa natal.
+      El módulo utiliza un algoritmo de efemérides suizo para determinar con precisión el día juliano correspondiente al tiempo universal (UTC) en el que el Sol en tránsito regresa a la longitud eclíptica exacta indicada en la carta natal.
       
     • Reubicación y Dominación:
       El instante matemático del regreso es absoluto e independiente de la ubicación del usuario. Sin embargo, las cúspides de las casas astrológicas y las orientaciones espaciales son dinámicas. El sistema determina si el aniversario tiene lugar en las coordenadas del nacimiento o en una ciudad distinta, calculando así el Ascendente local, el Medio Cielo y las 12 cúspides de las casas.
       
-      Nota: Algunos astrólogos utilizan siempre la misma ciudad de nacimiento para el mapa del Retorno Solar, pero otros tienen en cuenta la ciudad en la que se ha producido el cambio de residencia. Por lo tanto, el programa presentará por defecto la ciudad de nacimiento y te ofrecerá la opción de seleccionar otra. La elección es tuya.
+      Nota: Algunos astrólogos utilizan siempre la misma ciudad de nacimiento para la carta del Retorno Solar, pero otros tienen en cuenta la ciudad en la que se ha producido el cambio de residencia. Por lo tanto, el programa presentará por defecto la ciudad de nacimiento y te ofrecerá la opción de seleccionar otra. La elección es tuya.
       
     • Sincronización temporal:
       Las variables temporales se unifican estrictamente utilizando números de punto flotante de doble precisión para evitar errores de truncación. Los cronócratas relacionados con la edad (subperíodos de la firdaria y profecciones) se ajustan al introducir la fracción decimal de la vida en los algoritmos correspondientes, lo que garantiza una continuidad absoluta entre diferentes períodos.
       
-      Nota: Al abrir el mapa del Retorno Solar, se le pedirá su edad, y esta edad es un número de punto flotante cuyos valores decimales no influyen en el propio mapa del nuevo Retorno Solar. No obstante, es importante que coincida adecuadamente con el regente del subperíodo correspondiente en la Firdaria, ya que este regente puede variar en función de la edad fraccionaria seleccionada. El programa siempre mostrará la edad calculada para la fecha y hora actual, junto con su parte fraccionaria correspondiente, teniendo en cuenta la correspondencia exacta con la Firdaria. Puede cambiar el valor de la edad según desee, siempre y cuando esto sea útil para consultar períodos anteriores o futuros. Para el análisis del momento actual, debe utilizar la edad calculada, ya que es la primera opción que ofrece por defecto este programa.
+      Nota: Al abrir la carta del Retorno Solar, se le pedirá su edad, y esta edad es un número de punto flotante cuyos valores decimales no influyen en la propia carta del nuevo Retorno Solar. No obstante, es importante que coincida adecuadamente con el regente del subperíodo correspondiente en la Firdaria, ya que este regente puede variar en función de la edad fraccionaria seleccionada. El programa siempre mostrará la edad calculada para la fecha y hora actual, junto con su parte fraccionaria correspondiente, teniendo en cuenta la correspondencia exacta con la Firdaria. Puede cambiar el valor de la edad según desee, siempre y cuando esto sea útil para consultar períodos anteriores o futuros. Para el análisis del momento actual, debe utilizar la edad calculada, ya que es la primera opción que ofrece por defecto este programa.
       
-    • El mapa del Retorno Solar se presentará en un color diferente al del mapa Radical para facilitar su identificación.
+    • La carta del Retorno Solar se presentará en un color diferente al de la carta Radical para facilitar su identificación.
 
 
 
@@ -1960,7 +1960,7 @@ Retorno Solar
 Este módulo previene las predicciones anuales aisladas y generales al realizar un examen cruzado jerárquico tradicional entre el Retorno Solar y la Carta Natal (Radix), a través de siete puntos de control distintos.
    
    • [VERIFICAR I] Señor del Año anual (Figura del Almutén):
-     Identifica el planeta que domina el mapa anual, basándose en las dignidades esenciales y accidentales calculadas para el momento del regreso de dicho planeta. Su potencia operativa bruta se compara con su puntuación total de dignidad natal, lo que indica si sus promesas anuales se manifestarán sin obstáculos (radix fuerte) o a través de grandes dificultades evolutivas (radix débil).
+     Identifica el planeta que domina la carta anual, basándose en las dignidades esenciales y accidentales calculadas para el momento del regreso de dicho planeta. Su potencia operativa bruta se compara con su puntuación total de dignidad natal, lo que indica si sus promesas anuales se manifestarán sin obstáculos (radix fuerte) o a través de grandes dificultades evolutivas (radix débil).
    
    • [VERIFICAR II] Tránsito por la Casa de la Rádix:
      Proyecta las coordenadas eclípticas del Almutén anual sobre el horizonte de nacimiento del individuo mediante la función swe_house_pos(armc_natal, lat_natal, …). Esto permite determinar con exactitud qué sector de la vida del individuo está siendo influenciado físicamente por el “Gerente del Año”. (Por ejemplo: La carrera profesional se encuentra en la Casa 10; las finanzas, en la Casa 2.)
@@ -1969,7 +1969,7 @@ Este módulo previene las predicciones anuales aisladas y generales al realizar 
      Se realiza una comprobación cruzada entre el Almutén anual y el Señor de la Profección helénística del año. Una coincidencia perfecta indica que se trata de un “año de punto de inflexión” extraordinario, lo que otorga a ese planeta doble autorización cósmica para desencadenar eventos inevitables que cambiarán profundamente la vida de las personas.
    
    • [VERIFICAR IV] Alineación de la Firdaria Cronocrátor:
-     Integra el mapa anual en el flujo temporal a largo plazo de la época medieval. Verifica si el Señor del Año coincide con el Regente Principal actual de la firdaria (macrociclo) o con el Subregente (subperíodo activo), validando así si los eventos diarios inmediatos están respaldados por tendencias de destino a largo plazo.
+     Integra la carta anual en el flujo temporal a largo plazo de la época medieval. Verifica si el Señor del Año coincide con el Regente Principal actual de la firdaria (macrociclo) o con el Subregente (subperíodo activo), validando así si los eventos diarios inmediatos están respaldados por tendencias de destino a largo plazo.
    
    • [VERIFICAR V] Proyección anual del Ascendente:
      Calcula en qué puntos el horizonte local anual corta las casas natales. Esto revela el objetivo principal de la energía vital y el enfoque del individuo durante estos 12 meses específicos.
@@ -2009,7 +2009,7 @@ Este módulo previene las predicciones anuales aisladas y generales al realizar 
         • Ponderación funcional:
           El relato se ajusta dinámicamente en función de la naturaleza del planeta en tránsito. Cuando Saturno o Marte en tránsito se conjuncionan con un punto natal, se genera fricción estructural o un gasto repentino de energía; por otro lado, cuando Júpiter en tránsito interviene en ese sector, aporta protección cósmica y posibilidades de expansión, lo que permite al usuario distinguir con facilidad entre los años de alto estrés y las etapas de crecimiento estructural.
           
-En el mapa de Retorno Solar, los módulos de predicción no están disponibles, al igual que la información relativa al Temperamento, el Análisis Mental y la Motivación Primaria, ya que estos cálculos son relevantes únicamente para los mapas natales (de Radix).
+En la carta de Retorno Solar, los módulos de predicción no están disponibles, al igual que la información relativa al Temperamento, el Análisis Mental y la Motivación Primaria, ya que estos cálculos son relevantes únicamente para las cartas natales (de Radix).
 
 
 
@@ -2099,7 +2099,7 @@ Estrellas Fijas
 • El Módulo de las Estrellas Fijas
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-El módulo de Estrellas Fijas proporciona un análisis exhaustivo basado en los principios de la Astrología Tradicional (helénica, árabe y del Renacimiento), lo que permite evaluar el impacto que las estrellas y nebulosas más importantes tienen en un mapa natal, así como en las técnicas de predicción.
+El módulo de Estrellas Fijas proporciona un análisis exhaustivo basado en los principios de la Astrología Tradicional (helénica, árabe y del Renacimiento), lo que permite evaluar el impacto que las estrellas y nebulosas más importantes tienen en una carta natal, así como en las técnicas de predicción.
 
 Catálogo seleccionado (51 objetos clásicos)
 
@@ -2127,7 +2127,7 @@ Características y visualizaciones del módulo
 
 2. Direcciones primarias con estrellas fijas:
 
-	• Cuando se activa en los ajustes, las estrellas fijas actúan como indicadores (tanto zodiacales como mundanas) en relación con los significadores y ángulos del mapa astral.
+	• Cuando se activa en los ajustes, las estrellas fijas actúan como indicadores (tanto zodiacales como mundanas) en relación con los significadores y ángulos de la carta astral.
 	
 	• Siguiendo la doctrina clásica más estricta, solo se consideran las Conjunciones, los Paralelos de Declinación y los Parallel Rapti, evitando así el efecto de los aspectos mayores que no son generados por las estrellas.
 	
@@ -2137,7 +2137,7 @@ Características y visualizaciones del módulo
 	
 3. Parans (Paranatellonta):
 
-	• Indica qué estrellas cruzan simultáneamente con los planetas los cuatro ángulos locales (Ascenso, Culminación en el MC, Ocaso o en el IC) en la fecha de nacimiento, calculado según la latitud geográfica exacta del mapa astral.
+	• Indica qué estrellas cruzan simultáneamente con los planetas los cuatro ángulos locales (Ascenso, Culminación en el MC, Ocaso o en el IC) en la fecha de nacimiento, calculado según la latitud geográfica exacta de la carta astral.
 
 	• Presione la tecla ‘S’ para cambiar el orden de clasificación entre “Planeta”, “Orbe más pequeño” y “Fases de la vida” según Bernadette Brady.
 
@@ -2155,7 +2155,7 @@ Características y visualizaciones del módulo
 	
 	• Comprobar si los ángulos (ASC, MC, DSC, IC) o los planetas del Retorno Solar se encuentran en conjunción exacta con estrellas fijas durante el año del retorno.
 	
-	• Marque con la etiqueta [Activa en el mapa natal] aquellas estrellas que ya tienen una conexión fuerte dentro del mapa natal, indicando si dicha estrella era visible o “bajo los rayos” (sub radiis) en el momento del nacimiento.
+	• Marque con la etiqueta [Activa en la carta natal] aquellas estrellas que ya tienen una conexión fuerte dentro de la carta natal, indicando si dicha estrella era visible o “bajo los rayos” (sub radiis) en el momento del nacimiento.
 
 
 
@@ -2193,7 +2193,7 @@ Las Mansiones Lunares (Manāzil al-Qamar en la tradición árabe) representan un
 
 Cómo funciona el módulo
 
-El módulo determina en cuál de las 28 mansiones se encuentra la Luna en el momento exacto en que se calcula el mapa astral, midiendo esta posición dentro del zodiaco tropical a partir de los 0° de Aries. Utilizando efemérides lunares de alta precisión, el sistema calcula:
+El módulo determina en cuál de las 28 mansiones se encuentra la Luna en el momento exacto en que se calcula la carta astral, midiendo esta posición dentro del zodiaco tropical a partir de los 0° de Aries. Utilizando efemérides lunares de alta precisión, el sistema calcula:
 
 • Identificación y correspondencias:
 
@@ -2209,7 +2209,7 @@ Muestra el tiempo total que pasa la Luna en cada casa del zodíaco (que varía e
 
 • Próxima presentación de la mansión siguiente:
 
-Ofrece un resumen de la próxima posición astrológica, junto con el recuento regresivo hasta el momento de su transición, lo que te ayuda a evaluar cuándo sería el momento más favorable para realizar acciones como elecciones, sin necesidad de cambiar la fecha del mapa astral.
+Ofrece un resumen de la próxima posición astrológica, junto con el recuento regresivo hasta el momento de su transición, lo que te ayuda a evaluar cuándo sería el momento más favorable para realizar acciones como elecciones, sin necesidad de cambiar la fecha de la carta astral.
 
 Cómo interactuar con el panel
 
@@ -2221,7 +2221,7 @@ Utilice las teclas Flecha Arriba (↑) y Flecha Abajo (↓) (o haga clic sobre l
 
 • Cerrar / Regresar:
 
-Pulse ESC o q (o haga clic en el botón [X]) para salir del panel y regresar a la pantalla principal del mapa astral.
+Pulse ESC o q (o haga clic en el botón [X]) para salir del panel y regresar a la pantalla principal de la carta astral.
 
 Al presionar F2, se abrirá la Tabla de las Mansiones Lunares, que contiene las 28 mansiones lunares y sus respectivas fechas/horas de ingreso. Puede ver los detalles de una mansión seleccionada al presionar ENTER o al hacer doble clic en la línea correspondiente.
 
@@ -2253,13 +2253,13 @@ Eclipses
 
 Presione [E] para abrir la tabla de eclipses.
 
-En este módulo puede ver la fecha y hora de los últimos eclipses y de los próximos, así como si el mapa astral actual corresponde a un eclipse.
+En este módulo puede ver la fecha y hora de los últimos eclipses y de los próximos, así como si la carta astral actual corresponde a un eclipse.
 
 El panel también indica si el fenómeno astronómico registrado fue un eclipse.
 
 La hora que se muestra es la hora del máximo de este eclipse.
 
-La tabla también indica si el eclipse fue o será visible en la ubicación del mapa actual, y, en el caso de que se trate de un eclipse solar, muestra su porcentaje de ocultación.
+La tabla también indica si el eclipse fue o será visible en la ubicación de la carta actual, y, en el caso de que se trate de un eclipse solar, muestra su porcentaje de ocultación.
 
 Los colores sirven para distinguir entre los eclipses solares y los lunares.
 
@@ -2293,17 +2293,17 @@ Sizigia anterior
 • Sizigia anterior:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Este programa calcula y muestra, por defecto, la Sizigia anterior en todos los mapas —ya sean radicales o de retorno solar—, incluyéndola automáticamente en las ruedas astrológicas, el panel de datos del mapa, las tablas de posiciones, dignidades y fuerza planetaria, el perfil planetario, así como en las matrices de aspectos y en las direcciones primarias como uno de los significadores disponibles.
+Este programa calcula y muestra, por defecto, la Sizigia anterior en todas las cartas —ya sean radicales o de retorno solar—, incluyéndola automáticamente en las ruedas astrológicas, el panel de datos de la carta, las tablas de posiciones, dignidades y fuerza planetaria, el perfil planetario, así como en las matrices de aspectos y en las direcciones primarias como uno de los significadores disponibles.
 
 El módulo de almutens también calcula y muestra el Almuten de la Sizigia anterior, junto con los de otros puntos hylegíacos.
 
-Asimismo, está presente en el cálculo y las tablas de eclipses, los cuales indican si el mapa de la Sizigia anterior coincidió o no con un eclipse.
+Asimismo, está presente en el cálculo y las tablas de eclipses, los cuales indican si la carta de la Sizigia anterior coincidió o no con un eclipse.
 
 En las ruedas astrológicas, así como en las tablas y paneles donde aparece la Sizigia, verá el icono de luna nueva ( 🌑 ) o de luna llena ( 🌕 ) que la representa, según el tipo de lunación de la Sizigia anterior: conjuncional (para la Luna Nueva) o prevencional (para la Luna Llena).
 
-El módulo de datos del mapa muestra la información principal sobre la Sizigia, como la fecha y hora, el tipo de lunación, la longitud zodiacal y si se trató o no de un eclipse.
+El módulo de datos de la carta muestra la información principal sobre la Sizigia, como la fecha y hora, el tipo de lunación, la longitud zodiacal y si se trató o no de un eclipse.
 
-Para obtener más detalles —o si desea analizar con mayor profundidad la Sizigia prenatal o la Sizigia previa a un retorno solar—, puede presionar la tecla [Z] en la pantalla de la Rueda Astrológica, o seleccionar la opción correspondiente en el Menú de Acciones. Esto abrirá el mapa de la Sizigia anterior con todos los módulos habituales disponibles, permitiendo realizar cualquier análisis en el que dicho mapa resulte relevante para el astrólogo.
+Para obtener más detalles —o si desea analizar con mayor profundidad la Sizigia prenatal o la Sizigia previa a un retorno solar—, puede presionar la tecla [Z] en la pantalla de la Rueda Astrológica, o seleccionar la opción correspondiente en el Menú de Acciones. Esto abrirá la carta de la Sizigia anterior con todos los módulos habituales disponibles, permitiendo realizar cualquier análisis en el que dicha carta resulte relevante para el astrólogo.
 
 
 
@@ -2375,7 +2375,7 @@ Licencias
 • Licencias:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-• Efemérides Suizas
+• Efemérides Suizas (Swiss Ephemeris)
 
   https://github.com/aloistr/swisseph 
   Licencia Pública General GNU Affero (AGPL) 
