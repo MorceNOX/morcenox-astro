@@ -225,8 +225,7 @@ void display_motivation(PlotObject *plots, int *house_rulers, AspectMatrix *matr
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
     wattroff(table_win, A_BOLD);
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(table_win) - 4;
 
     wattron(table_win, COLOR_PAIR(13)); 
     mvwprintw(table_win, 0, col_fechar, "[");
@@ -771,7 +770,6 @@ void display_motivation(PlotObject *plots, int *house_rulers, AspectMatrix *matr
         }
     }
     
-    // CLEAN UP: Desaloca todas as janelas do escopo e devolve o controle para a stdscr limpa
     delwin(pad);
     delwin(shadow_win);
     delwin(table_win);

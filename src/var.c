@@ -139,8 +139,8 @@ int COLOR_BACK_2 = 225; //THEMES.color_2;
 
 // void update_interface_language() {
 //     // 1. Configura a variável LANGUAGE com fallback para o sistema
-//     // Se LANGUAGE no seu .env for "pt", passamos "pt_BR:pt" para o libintl achar
-//     // tanto o seu "./locale/pt" quanto o "/usr/share/locale/pt_BR/LC_MESSAGES/iso_3166-1.mo"
+//     // Se LANGUAGE no .env for "pt", passamos "pt_BR:pt" para o libintl achar
+//     // tanto o "./locale/pt" quanto o "/usr/share/locale/pt_BR/LC_MESSAGES/iso_3166-1.mo"
 //     if (strcmp(LANGUAGE, "pt") == 0) {
 //         setenv("LANGUAGE", "pt_BR:pt", 1);
 //         setenv("LC_ALL", "pt_BR.UTF-8", 1);

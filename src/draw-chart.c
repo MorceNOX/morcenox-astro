@@ -1210,7 +1210,7 @@ void draw_circle_points_delay(int center_y, int center_x, float radius,
     float r = radius * current_scale;
     
     for (int i = 0; i < steps; i++) {
-        float angle = i * M_PI / 180.0; // Usando M_PI padrão ou seu PI definido
+        float angle = i * M_PI / 180.0; // Usando M_PI padrão ou PI definido
 
         float my = 0.0, mx = 0.0;
         if (clockwise) {
@@ -2757,7 +2757,7 @@ void draw_chart(int center_y, int center_x, int max_y, int max_x, float aspect_r
 
     attroff(A_REVERSE);
 
-    int col_fechar = getmaxx(stdscr) - 3; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(stdscr) - 3;
 
     mvwprintw(stdscr, 0, col_fechar, "[");
     mvwprintw(stdscr, 0, col_fechar + 2, "]");
@@ -3345,15 +3345,14 @@ void display_planetary_energy_profile(PlotObject *plots, int *strength_planets) 
 
 
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(table_win) - 4;
 
-    wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 0, col_fechar, "[");
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 
@@ -3713,15 +3712,14 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(table_win) - 4;
 
-    wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 0, col_fechar, "[");
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 
@@ -3748,13 +3746,8 @@ void display_force(PlotObject *plots, PlanetDignities *dig, int *strength_planet
 
     int row_pad = 0;
     for (int i = 0; i < NUM_OBJECTS - object_diff; i++) {
-        // if ((show_modern_planets && (i >= 14 && i <= 17)) || 
-        //     (!show_modern_planets && (i >= 13 && i <= 14))) {
-        //     continue;
-        // }
-
-               
-        /* CORREÇÃO 1: Captura o aproveitamento (0 a 100) direto do seu array reformulado */
+                       
+        /* CORREÇÃO 1: Captura o aproveitamento (0 a 100) direto do array reformulado */
         int aproveitamento_puro = strength_planets[i];
 
         /* CORREÇÃO 2: Aplica os mesmos filtros de cores tripartidos das barras (65% e 35%) */
@@ -4076,15 +4069,14 @@ void display_dignities(PlotObject *plots, PlanetDignities *dig, int *strength_pl
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(table_win) - 4;
 
-    wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 0, col_fechar, "[");
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 
@@ -4707,15 +4699,14 @@ void display_table_data(TipoChart tipo_chart, double jd, struct tm *local_time, 
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(table_win) - 4;
 
-    wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 0, col_fechar, "[");
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 
@@ -6087,16 +6078,14 @@ void display_houses(PlotObject *plots, double *cusps, char pHouse[12][100], char
     const char *title = _(" Houses ");
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
+    int col_fechar = getmaxx(table_win) - 4;
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
-
-    wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 0, col_fechar, "[");
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 
@@ -6310,15 +6299,14 @@ void display_hours(int week_day, double *hours, int planetary_hour, double dayti
     const char *title = _(" Planetary Hours ");
     mvwprintw(table_win, 0, (table_width - 17) / 2, title);
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(table_win) - 4;
 
-    wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 0, col_fechar, "[");
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 
@@ -6546,15 +6534,14 @@ void abrir_janela_interpretacao_horas(int regente_dia, int regente_hora, const c
     mvwprintw(border_win, 0, (i_width - get_visual_width(title)) / 2, title);
     wattroff(border_win, A_BOLD);
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(border_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(border_win) - 4;
 
-    wattron(border_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(border_win, COLOR_PAIR(13));
     mvwprintw(border_win, 0, col_fechar, "[");
     mvwprintw(border_win, 0, col_fechar + 2, "]");
     wattroff(border_win, COLOR_PAIR(13));
 
-    wattron(border_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(border_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(border_win, 0, col_fechar + 1, "✖");
     wattroff(border_win, COLOR_PAIR(13) | A_BOLD);
 
@@ -7265,8 +7252,6 @@ void display_rising_times(PlotObject *plots, double tz_offset, int tipo_time) {
     mvwprintw(table_win, 3, 3, "────────────────────────────────────────────────────────────────────────────────────────────────────"); 
     wattroff(table_win, A_BOLD);
 
-
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(table_win) - 4;
 
     wattron(table_win, COLOR_PAIR(13));
@@ -8683,7 +8668,7 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
         //                           (utc_time->tm_sec / 3600.0);
 
         
-        // 1.1. Extrai a hora local decimal diretamente do seu struct tm (sem usar timegm!)
+        // 1.1. Extrai a hora local decimal diretamente do struct tm (sem usar timegm!)
         double hora_local_decimal = local_time->tm_hour + 
                                     (local_time->tm_min / 60.0) + 
                                     (local_time->tm_sec / 3600.0);
@@ -12465,7 +12450,6 @@ void open_menu_tables(ContextoMenu *ctx) {
 
     wbkgd(win, COLOR_PAIR(color_pair) | FLAGS);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(win) - 4;
 
     wattron(win, COLOR_PAIR(color_pair));
@@ -12537,7 +12521,7 @@ void open_menu_tables(ContextoMenu *ctx) {
         
         // Se houver timeout do loop principal do gráfico ao fundo (ch == ERR)
         if (key == ERR) {
-            // Chame aqui a função que atualiza seu gráfico em tempo real, se necessário:
+            // Chame aqui a função que atualiza o gráfico em tempo real, se necessário:
             // atualizar_chart(ctx->janela_chart);
             
             continue; 
@@ -12853,7 +12837,7 @@ void open_menu_tables(ContextoMenu *ctx) {
                                     mvwprintw(win, 0, col_fechar + 1, "✖");
                                     wattroff(win, COLOR_PAIR(color_pair) | A_BOLD);
                                     
-                                    // Draw options items with proper scrolling (idêntico ao seu loop do chart)
+                                    // Draw options items with proper scrolling (idêntico ao loop do chart)
                                     for (int i = 0; i < max_display_items; i++) {
                                         int item_index = i + scroll_offset;
                                         if (item_index < total_opcoes) {

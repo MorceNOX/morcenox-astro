@@ -1078,7 +1078,6 @@ void display_tabela_mansoes(LinhaMansao *lista, char *tz_iana, double lon) {
 
     wbkgd(table_win, COLOR_PAIR(13) | FLAGS);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(table_win) - 4;
 
     wattron(table_win, COLOR_PAIR(13));

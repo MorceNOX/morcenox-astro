@@ -601,7 +601,6 @@ void display_life_givers(PontosHylegiacos pontos, PlanetDignities *dig, PlotObje
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
     wattroff(table_win, A_BOLD);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -609,7 +608,7 @@ void display_life_givers(PontosHylegiacos pontos, PlanetDignities *dig, PlotObje
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 
@@ -837,7 +836,7 @@ void display_life_givers(PontosHylegiacos pontos, PlanetDignities *dig, PlotObje
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
     // Instruções de Encerramento Padrão
@@ -936,7 +935,7 @@ ResultadoAnareta calcular_anareta(int idx_hileg_grid, AspectMatrix *matrix, Plot
 
         // D) Aflições Acidentais Graves (Vindas da matriz de dignidades atualizada)
         if (idx_matriz_dig != -1) {
-            // Se o seu motor marcou o planeta como Combusto
+            // Se o motor marcou o planeta como Combusto
             if (dig[idx_matriz_dig].row.combust == 1) {
                 pesos_ameaca[id_p] += 30; // Pior aflição acidental
             }
@@ -1022,7 +1021,6 @@ void display_anareta(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *d
     const char *title = _(" Vital Threats: The Anareta ");
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -1030,7 +1028,7 @@ void display_anareta(PlotObject *plots, AspectMatrix *matrix, PlanetDignities *d
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 

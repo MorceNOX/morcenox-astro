@@ -544,7 +544,6 @@ void abrir_janela_confronto_natal_revolucao(
     mvwprintw(border_win, 0, (i_width - get_visual_width(title)) / 2, title);
     wattroff(border_win, A_BOLD);
     
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(border_win) - 4;
 
     wattron(border_win, COLOR_PAIR(13));
@@ -1486,7 +1485,6 @@ void abrir_janela_transitos_revolucao(
     mvwprintw(border_win, 0, (i_width - get_visual_width(title)) / 2, title);
     wattroff(border_win, A_BOLD);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(border_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(border_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -1494,7 +1492,7 @@ void abrir_janela_transitos_revolucao(
     mvwprintw(border_win, 0, col_fechar + 2, "]");
     wattroff(border_win, COLOR_PAIR(13));
 
-    wattron(border_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(border_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(border_win, 0, col_fechar + 1, "✖");
     wattroff(border_win, COLOR_PAIR(13) | A_BOLD);
 

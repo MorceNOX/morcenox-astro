@@ -1653,7 +1653,7 @@ char** split_lines_wrap(char* content, int* line_count, int max_width) {
         }
     }
 
-    // Adiciona o terminador nulo para o seu laço de cleanup
+    // Adiciona o terminador nulo para o laço de cleanup
     char **temp = realloc(lines, (contador + 1) * sizeof(char*));
     if (temp) {
         lines = temp;

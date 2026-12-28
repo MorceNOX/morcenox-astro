@@ -483,7 +483,6 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
     const char *title = _(" Parallel & Contra-Parallel Aspects ");
     mvwprintw(aspects_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(aspects_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(aspects_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -491,7 +490,7 @@ void display_declination_aspects(PlotObject *plots, DeclMatrix *matrix) {
     mvwprintw(aspects_win, 0, col_fechar + 2, "]");
     wattroff(aspects_win, COLOR_PAIR(13));
 
-    wattron(aspects_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(aspects_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(aspects_win, 0, col_fechar + 1, "✖");
     wattroff(aspects_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(aspects_win);
@@ -889,7 +888,6 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
     const char *title = _(" Parallel & Contra-Parallel Aspects with Fixed Stars ");
     mvwprintw(aspects_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(aspects_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(aspects_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -897,7 +895,7 @@ void display_declination_aspects_stars(PlotObject *plots, CalculatedStar *stars,
     mvwprintw(aspects_win, 0, col_fechar + 2, "]");
     wattroff(aspects_win, COLOR_PAIR(13));
 
-    wattron(aspects_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(aspects_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(aspects_win, 0, col_fechar + 1, "✖");
     wattroff(aspects_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(aspects_win);
@@ -1303,7 +1301,6 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
     const char *title = _(" Aspects Matrix Grid ");
     mvwprintw(aspects_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(aspects_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(aspects_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -1311,7 +1308,7 @@ void display_aspects(PlotObject *plots, AspectMatrix *matrix, DeclMatrix *matrix
     mvwprintw(aspects_win, 0, col_fechar + 2, "]");
     wattroff(aspects_win, COLOR_PAIR(13));
 
-    wattron(aspects_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(aspects_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(aspects_win, 0, col_fechar + 1, "✖");
     wattroff(aspects_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(aspects_win);
@@ -2378,7 +2375,6 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
     const char *title = _(" Aspects by Sign Table ");
     mvwprintw(aspects_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(aspects_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(aspects_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -2386,7 +2382,7 @@ void display_aspects_by_sign(PlotObject *plots, AspectMatrix *matrix) {
     mvwprintw(aspects_win, 0, col_fechar + 2, "]");
     wattroff(aspects_win, COLOR_PAIR(13));
 
-    wattron(aspects_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(aspects_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(aspects_win, 0, col_fechar + 1, "✖");
     wattroff(aspects_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(aspects_win);
@@ -2929,7 +2925,6 @@ void display_aspects_with_cusps(PlotObject *plots, double *cusps, AspectHouseMat
     mvwprintw(aspects_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(aspects_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(aspects_win, COLOR_PAIR(13));
@@ -3351,7 +3346,6 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
     mvwprintw(aspects_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(aspects_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(aspects_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -3359,7 +3353,7 @@ void display_aspects_antissium(PlotObject *plots, AntObject *ants, int num_ants,
     mvwprintw(aspects_win, 0, col_fechar + 2, "]");
     wattroff(aspects_win, COLOR_PAIR(13));
 
-    wattron(aspects_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(aspects_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(aspects_win, 0, col_fechar + 1, "✖");
     wattroff(aspects_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(aspects_win);

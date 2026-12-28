@@ -1729,13 +1729,12 @@ OptionsEdition select_options() {
 
     wattroff(win, A_BOLD);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     mvwprintw(win, 0, col_fechar, "[");
     mvwprintw(win, 0, col_fechar + 2, "]");
 
-    wattron(win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(win, A_BOLD);
     mvwprintw(win, 0, col_fechar + 1, "✖");
     wattroff(win, A_BOLD);
     
@@ -1767,7 +1766,7 @@ OptionsEdition select_options() {
         mvwprintw(win, 0, col_fechar, "[");
         mvwprintw(win, 0, col_fechar + 2, "]");
     
-        wattron(win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(win, A_BOLD);
         mvwprintw(win, 0, col_fechar + 1, "✖");
         wattroff(win, A_BOLD);
 
@@ -3648,7 +3647,6 @@ double selecionar_idade_visual_fracionada(double idade_inicial) {
 
     while (!confirmado) {
 
-        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
         werase(win);
         wattron(win, COLOR_PAIR(22));
         box(win, 0, 0);
@@ -3970,7 +3968,6 @@ int selecionar_idade_visual(int idade_inicial) {
 
     while (!confirmado) {
 
-        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
         werase(win);
         wattron(win, COLOR_PAIR(22));
         box(win, 0, 0);
@@ -4273,14 +4270,12 @@ int set_elevation() {
     mouseinterval(100);
 
     while (!confirmado) {
-        // Renderiza sombra (Usando seu par de cor 4 ou 9 dependendo do seu setup)
         werase(shadow);
         wattron(shadow, COLOR_PAIR(24)); 
         box(shadow, 0, 0);
         wattroff(shadow, COLOR_PAIR(24));
         wnoutrefresh(shadow);
 
-        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
         werase(win);
         wattron(win, COLOR_PAIR(22));
         wbkgd(win, COLOR_PAIR(22) | FLAGS);
@@ -4643,14 +4638,12 @@ int select_gender() {
     mouseinterval(100);
 
     while (!confirmado) {
-        // Renderiza sombra (Usando seu par de cor 4 ou 9 dependendo do seu setup)
         werase(shadow);
         wattron(shadow, COLOR_PAIR(24)); 
         box(shadow, 0, 0);
         wattroff(shadow, COLOR_PAIR(24));
         wnoutrefresh(shadow);
 
-        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
         werase(win);
         wattron(win, COLOR_PAIR(22));
         wbkgd(win, COLOR_PAIR(22) | FLAGS);
@@ -4924,14 +4917,12 @@ int select_calendar_mode() {
     mouseinterval(100);
 
     while (!confirmado) {
-        // Renderiza sombra (Usando seu par de cor 4 ou 9 dependendo do seu setup)
         werase(shadow);
         wattron(shadow, COLOR_PAIR(24)); 
         box(shadow, 0, 0);
         wattroff(shadow, COLOR_PAIR(24));
         wnoutrefresh(shadow);
 
-        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
         werase(win);
         wattron(win, COLOR_PAIR(22));
         wbkgd(win, COLOR_PAIR(22) | FLAGS);
@@ -5245,14 +5236,12 @@ int select_location_type(char *type) {
     mouseinterval(100);
 
     while (!confirmado) {
-        // Renderiza sombra (Usando seu par de cor 4 ou 9 dependendo do seu setup)
         werase(shadow);
         wattron(shadow, COLOR_PAIR(24)); 
         box(shadow, 0, 0);
         wattroff(shadow, COLOR_PAIR(24));
         wnoutrefresh(shadow);
 
-        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
         werase(win);
         wattron(win, COLOR_PAIR(22));
         wbkgd(win, COLOR_PAIR(22) | FLAGS);
@@ -7167,7 +7156,7 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
     unsigned short term_w = 80, term_h = 24;
     getmaxyx(stdscr, term_h, term_w);
     
-    int w_width = 65, w_height = 10;
+    int w_width = 70, w_height = 11;
     WINDOW *win = newwin(w_height, w_width, (term_h - w_height)/2, (term_w - w_width)/2);
     WINDOW *shadow = newwin(w_height, w_width, (term_h - w_height)/2 + 1, (term_w - w_width)/2 + 1);
     
@@ -7199,14 +7188,12 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
     mouseinterval(100);
 
     while (!confirmado) {
-        // Renderiza sombra (Usando seu par de cor 4 ou 9 dependendo do seu setup)
         werase(shadow);
         wattron(shadow, COLOR_PAIR(24)); 
         box(shadow, 0, 0);
         wattroff(shadow, COLOR_PAIR(24));
         wnoutrefresh(shadow);
 
-        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
         werase(win);
         wattron(win, COLOR_PAIR(22));
         wbkgd(win, COLOR_PAIR(22) | FLAGS);
@@ -7220,26 +7207,29 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
 
         int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
         wattron(win, attr_confirm);
-        mvwprintw(win, 6, 9, _("[  CONFIRM  ]"));
+        mvwprintw(win, 6, 19, _("[  CONFIRM  ]"));
         wattroff(win, attr_confirm);
 
         wattron(win, COLOR_PAIR(57));
-        mvwprintw(win, 6, 22, "▖");
-        mvwprintw(win, 7, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+        mvwprintw(win, 6, 32, "▖");
+        mvwprintw(win, 7, 20,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
         wattroff(win, COLOR_PAIR(57));
 
         // Botão CANCEL
         int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
         wattron(win, attr_cancel);
-        mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
+        mvwprintw(win, 6, 38, _("[  CANCEL  ]"));
         wattroff(win, attr_cancel);
 
         wattron(win, COLOR_PAIR(57));
-        mvwprintw(win, 6, 40, "▖");
-        mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+        mvwprintw(win, 6, 50, "▖");
+        mvwprintw(win, 7, 39,    "▀▀▀▀▀▀▀▀▀▀▀▘");
         wattroff(win, COLOR_PAIR(57));
     
-   
+        wattron(win, COLOR_PAIR(23) | A_ITALIC);
+        mvwprintw(win, w_height - 2, 3, _("Let it empty to return all locations."));
+        wattroff(win, COLOR_PAIR(23) | A_ITALIC);
+
         mvwprintw(win, w_height - 1, 3, _("[ESC] to cancel."));
 
         wattron(win, COLOR_PAIR(22));
@@ -7249,7 +7239,7 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
 
         // Exibe a string usando a função de caracteres largos do ncursesw
         wattron(win, COLOR_PAIR(28) | A_REVERSE);
-        mvwprintw(win, 4, 2, ">                                                  ");
+        mvwprintw(win, 4, 2, ">                                                                 ");
         mvwaddwstr(win, 4, 4, w_buffer);
         wattroff(win, COLOR_PAIR(28) | A_REVERSE);
         
@@ -7326,10 +7316,10 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
                         
                         // 2. Define matematicamente as coordenadas exatas onde o botão "OK" reside
                         int linha_botao = 6;
-                        int col_inicio_botao_ok = 9;
+                        int col_inicio_botao_ok = 19;
                         int col_fim_botao_ok = col_inicio_botao_ok + 13;
                         
-                        int col_inicio_botao_cancel = 28;
+                        int col_inicio_botao_cancel = 38;
                         int col_fim_botao_cancel = col_inicio_botao_cancel + 12;
 
                         // 3. Verifica se o clique acertou a "caixa" (bounding box) do botão OK
@@ -7339,10 +7329,10 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
                             if (col_clique_janela >= col_inicio_botao_ok && col_clique_janela < col_fim_botao_ok) {                        
                                 botao_focado = 0;
                                 if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) {
-                                    mvwprintw(win, 6, 9, "              ");
+                                    mvwprintw(win, 6, 19, "              ");
                                     int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                                     wattron(win, attr_confirm);
-                                    mvwprintw(win, 7, 10, _("[  CONFIRM  ]"));
+                                    mvwprintw(win, 7, 20, _("[  CONFIRM  ]"));
                                     wattroff(win, attr_confirm);
 
                                     wnoutrefresh(win);
@@ -7351,12 +7341,12 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
 
                                     attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                                     wattron(win, attr_confirm);
-                                    mvwprintw(win, 6, 9, _("[  CONFIRM  ]"));
+                                    mvwprintw(win, 6, 19, _("[  CONFIRM  ]"));
                                     wattroff(win, attr_confirm);
                         
                                     wattron(win, COLOR_PAIR(57));
-                                    mvwprintw(win, 6, 22, "▖");
-                                    mvwprintw(win, 7, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+                                    mvwprintw(win, 6, 32, "▖");
+                                    mvwprintw(win, 7, 20,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
                                     wattroff(win, COLOR_PAIR(57));
 
                                     wnoutrefresh(win);
@@ -7370,11 +7360,11 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
                             // 🌟 CASO 2: Clicou exatamente no NO
                             else if (col_clique_janela >= col_inicio_botao_cancel && col_clique_janela < col_fim_botao_cancel) { 
                                 if (event.bstate & (BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED)) { 
-                                    mvwprintw(win, 6, 28, "             ");
+                                    mvwprintw(win, 6, 38, "             ");
                                     
                                     int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                                     wattron(win, attr_cancel);
-                                    mvwprintw(win, 7, 29, _("[  CANCEL  ]"));
+                                    mvwprintw(win, 7, 39, _("[  CANCEL  ]"));
                                     wattroff(win, attr_cancel);
 
                                     wnoutrefresh(win);
@@ -7384,12 +7374,12 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
 
                                     attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                                     wattron(win, attr_cancel);
-                                    mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
+                                    mvwprintw(win, 6, 38, _("[  CANCEL  ]"));
                                     wattroff(win, attr_cancel);
                         
                                     wattron(win, COLOR_PAIR(57));
-                                    mvwprintw(win, 6, 40, "▖");
-                                    mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                                    mvwprintw(win, 6, 50, "▖");
+                                    mvwprintw(win, 7, 39,    "▀▀▀▀▀▀▀▀▀▀▀▘");
                                     wattroff(win, COLOR_PAIR(57));
 
                                     wnoutrefresh(win);
@@ -7414,10 +7404,10 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
                 case 10: // Enter (\n)
                 case 13: // Carriage Return (\r)
                     if (botao_focado == 0) {
-                        mvwprintw(win, 6, 9, "              ");
+                        mvwprintw(win, 6, 19, "              ");
                         int attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                         wattron(win, attr_confirm);
-                        mvwprintw(win, 7, 10, _("[  CONFIRM  ]"));
+                        mvwprintw(win, 7, 20, _("[  CONFIRM  ]"));
                         wattroff(win, attr_confirm);
 
                         wnoutrefresh(win);
@@ -7426,12 +7416,12 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
 
                         attr_confirm = (botao_focado == 0) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                         wattron(win, attr_confirm);
-                        mvwprintw(win, 6, 9, _("[  CONFIRM  ]"));
+                        mvwprintw(win, 6, 19, _("[  CONFIRM  ]"));
                         wattroff(win, attr_confirm);
             
                         wattron(win, COLOR_PAIR(57));
-                        mvwprintw(win, 6, 22, "▖");
-                        mvwprintw(win, 7, 10,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
+                        mvwprintw(win, 6, 32, "▖");
+                        mvwprintw(win, 7, 20,    "▀▀▀▀▀▀▀▀▀▀▀▀▘");
                         wattroff(win, COLOR_PAIR(57));
 
                         wnoutrefresh(win);
@@ -7441,11 +7431,11 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
                         confirmado = 1;
                         break;
                     } else {
-                        mvwprintw(win, 6, 28, "             ");
+                        mvwprintw(win, 6, 38, "             ");
                                     
                         int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                         wattron(win, attr_cancel);
-                        mvwprintw(win, 7, 29, _("[  CANCEL  ]"));
+                        mvwprintw(win, 7, 39, _("[  CANCEL  ]"));
                         wattroff(win, attr_cancel);
 
                         wnoutrefresh(win);
@@ -7454,12 +7444,12 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
 
                         attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                         wattron(win, attr_cancel);
-                        mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
+                        mvwprintw(win, 6, 38, _("[  CANCEL  ]"));
                         wattroff(win, attr_cancel);
             
                         wattron(win, COLOR_PAIR(57));
-                        mvwprintw(win, 6, 40, "▖");
-                        mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                        mvwprintw(win, 6, 50, "▖");
+                        mvwprintw(win, 7, 39,    "▀▀▀▀▀▀▀▀▀▀▀▘");
                         wattroff(win, COLOR_PAIR(57));
 
                         wnoutrefresh(win);
@@ -7474,11 +7464,11 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
                     break;
                     
                 case 27: // ESC
-                    mvwprintw(win, 6, 28, "             ");
+                    mvwprintw(win, 6, 38, "             ");
                                         
                     int attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                     wattron(win, attr_cancel);
-                    mvwprintw(win, 7, 29, _("[  CANCEL  ]"));
+                    mvwprintw(win, 7, 39, _("[  CANCEL  ]"));
                     wattroff(win, attr_cancel);
 
                     wnoutrefresh(win);
@@ -7487,12 +7477,12 @@ int set_location_filter(char *name, size_t max_length, const char *country) {
 
                     attr_cancel = (botao_focado == 1) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(23);
                     wattron(win, attr_cancel);
-                    mvwprintw(win, 6, 28, _("[  CANCEL  ]"));
+                    mvwprintw(win, 6, 38, _("[  CANCEL  ]"));
                     wattroff(win, attr_cancel);
 
                     wattron(win, COLOR_PAIR(57));
-                    mvwprintw(win, 6, 40, "▖");
-                    mvwprintw(win, 7, 29,    "▀▀▀▀▀▀▀▀▀▀▀▘");
+                    mvwprintw(win, 6, 50, "▖");
+                    mvwprintw(win, 7, 39,    "▀▀▀▀▀▀▀▀▀▀▀▘");
                     wattroff(win, COLOR_PAIR(57));
 
                     wnoutrefresh(win);
@@ -7587,14 +7577,12 @@ int set_location_name(char *name, size_t max_length) {
     mouseinterval(100);
 
     while (!confirmado) {
-        // Renderiza sombra (Usando seu par de cor 4 ou 9 dependendo do seu setup)
         werase(shadow);
         wattron(shadow, COLOR_PAIR(24)); 
         box(shadow, 0, 0);
         wattroff(shadow, COLOR_PAIR(24));
         wnoutrefresh(shadow);
 
-        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
         werase(win);
         wattron(win, COLOR_PAIR(22));
         wbkgd(win, COLOR_PAIR(22) | FLAGS);
@@ -7994,14 +7982,12 @@ int set_state(char *name, size_t max_length) {
     mouseinterval(100);
 
     while (!confirmado) {
-        // Renderiza sombra (Usando seu par de cor 4 ou 9 dependendo do seu setup)
         werase(shadow);
         wattron(shadow, COLOR_PAIR(24)); 
         box(shadow, 0, 0);
         wattroff(shadow, COLOR_PAIR(24));
         wnoutrefresh(shadow);
 
-        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
         werase(win);
         wattron(win, COLOR_PAIR(22));
         wbkgd(win, COLOR_PAIR(22) | FLAGS);
@@ -8398,14 +8384,12 @@ int set_country(char *name, size_t max_length) {
     mouseinterval(100);
 
     while (!confirmado) {
-        // Renderiza sombra (Usando seu par de cor 4 ou 9 dependendo do seu setup)
         werase(shadow);
         wattron(shadow, COLOR_PAIR(24)); 
         box(shadow, 0, 0);
         wattroff(shadow, COLOR_PAIR(24));
         wnoutrefresh(shadow);
 
-        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
         werase(win);
         wattron(win, COLOR_PAIR(22));
         wbkgd(win, COLOR_PAIR(22) | FLAGS);
@@ -8804,7 +8788,6 @@ int set_elev() {
 
     wbkgd(win, COLOR_PAIR(22) | FLAGS);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(win) - 4;
 
     mousemask(BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
@@ -8827,7 +8810,7 @@ int set_elev() {
         mvwprintw(win, 0, col_fechar, "[");
         mvwprintw(win, 0, col_fechar + 2, "]");
     
-        wattron(win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(win, A_BOLD);
         mvwprintw(win, 0, col_fechar + 1, "✖");
         wattroff(win, A_BOLD);
 
@@ -9014,7 +8997,6 @@ int set_tz() {
 
     wbkgd(win, COLOR_PAIR(22) | FLAGS);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(win) - 4;
 
     mousemask(BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
@@ -9037,7 +9019,7 @@ int set_tz() {
         mvwprintw(win, 0, col_fechar, "[");
         mvwprintw(win, 0, col_fechar + 2, "]");
     
-        wattron(win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(win, A_BOLD);
         mvwprintw(win, 0, col_fechar + 1, "✖");
         wattroff(win, A_BOLD);
 
@@ -9235,7 +9217,6 @@ int set_dst() {
     int dst_selected = 0;
     int key;
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(win) - 4;
 
     mousemask(BUTTON1_CLICKED | BUTTON1_DOUBLE_CLICKED, NULL);
@@ -9257,7 +9238,7 @@ int set_dst() {
         mvwprintw(win, 0, col_fechar, "[");
         mvwprintw(win, 0, col_fechar + 2, "]");
     
-        wattron(win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(win, A_BOLD);
         mvwprintw(win, 0, col_fechar + 1, "✖");
         wattroff(win, A_BOLD);
 
@@ -9405,14 +9386,12 @@ int set_file_name(char *name, size_t max_length) {
     mouseinterval(100);
 
     while (!confirmado) {
-        // Renderiza sombra (Usando seu par de cor 4 ou 9 dependendo do seu setup)
         werase(shadow);
         wattron(shadow, COLOR_PAIR(24)); 
         box(shadow, 0, 0);
         wattroff(shadow, COLOR_PAIR(24));
         wnoutrefresh(shadow);
 
-        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
         werase(win);
         wattron(win, COLOR_PAIR(22));
         wbkgd(win, COLOR_PAIR(22) | FLAGS);
@@ -9793,14 +9772,12 @@ int set_chart_name(char *name, size_t max_length) {
     mouseinterval(100);
 
     while (!confirmado) {
-        // Renderiza sombra (Usando seu par de cor 4 ou 9 dependendo do seu setup)
         werase(shadow);
         wattron(shadow, COLOR_PAIR(24)); 
         box(shadow, 0, 0);
         wattroff(shadow, COLOR_PAIR(24));
         wnoutrefresh(shadow);
 
-        // Renderiza Janela Principal (Pares de cor 2 ou 13 conforme seu padrão)
         werase(win);
         wattron(win, COLOR_PAIR(22));
         wbkgd(win, COLOR_PAIR(22) | FLAGS);
@@ -10980,7 +10957,6 @@ int select_country(char *country_chart) {
     keypad(country_win, TRUE);
     //curs_set(0);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(country_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(country_win, COLOR_PAIR(22)); // Cor padrão para os colchetes
@@ -10988,7 +10964,7 @@ int select_country(char *country_chart) {
     mvwprintw(country_win, 0, col_fechar + 2, "]");
     wattroff(country_win, COLOR_PAIR(22));
 
-    wattron(country_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(country_win, COLOR_PAIR(22) | A_BOLD);
     mvwprintw(country_win, 0, col_fechar + 1, "✖");
     wattroff(country_win, COLOR_PAIR(22) | A_BOLD);
     
@@ -11027,7 +11003,7 @@ int select_country(char *country_chart) {
         mvwprintw(country_win, 0, col_fechar + 2, "]");
         wattroff(country_win, COLOR_PAIR(22));
 
-        wattron(country_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(country_win, COLOR_PAIR(22) | A_BOLD);
         mvwprintw(country_win, 0, col_fechar + 1, "✖");
         wattroff(country_win, COLOR_PAIR(22) | A_BOLD);
 
@@ -11310,7 +11286,6 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     keypad(country_win, TRUE);
     //curs_set(0);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(country_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(country_win, COLOR_PAIR(22)); // Cor padrão para os colchetes
@@ -11318,7 +11293,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     mvwprintw(country_win, 0, col_fechar + 2, "]");
     wattroff(country_win, COLOR_PAIR(22));
 
-    wattron(country_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(country_win, COLOR_PAIR(22) | A_BOLD);
     mvwprintw(country_win, 0, col_fechar + 1, "✖");
     wattroff(country_win, COLOR_PAIR(22) | A_BOLD);
     
@@ -11359,7 +11334,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         mvwprintw(country_win, 0, col_fechar + 2, "]");
         wattroff(country_win, COLOR_PAIR(22));
 
-        wattron(country_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(country_win, COLOR_PAIR(22) | A_BOLD);
         mvwprintw(country_win, 0, col_fechar + 1, "✖");
         wattroff(country_win, COLOR_PAIR(22) | A_BOLD);
 
@@ -11533,7 +11508,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                     mvwprintw(country_win, 0, col_fechar + 2, "]");
                                     wattroff(country_win, COLOR_PAIR(22));
 
-                                    wattron(country_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    wattron(country_win, COLOR_PAIR(22) | A_BOLD);
                                     mvwprintw(country_win, 0, col_fechar + 1, "✖");
                                     wattroff(country_win, COLOR_PAIR(22) | A_BOLD);
 
@@ -11618,7 +11593,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                     mvwprintw(country_win, 0, col_fechar + 2, "]");
                                     wattroff(country_win, COLOR_PAIR(22));
 
-                                    wattron(country_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    wattron(country_win, COLOR_PAIR(22) | A_BOLD);
                                     mvwprintw(country_win, 0, col_fechar + 1, "✖");
                                     wattroff(country_win, COLOR_PAIR(22) | A_BOLD);
 
@@ -11759,12 +11734,12 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                     mvwprintw(country_win, 1, 2, _("Country"));
                                     wattroff(country_win, A_BOLD);
 
-                                    wattron(country_win, COLOR_PAIR(22)); // Cor padrão para os colchetes
+                                    wattron(country_win, COLOR_PAIR(22));
                                     mvwprintw(country_win, 0, col_fechar, "[");
                                     mvwprintw(country_win, 0, col_fechar + 2, "]");
                                     wattroff(country_win, COLOR_PAIR(22));
 
-                                    wattron(country_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    wattron(country_win, COLOR_PAIR(22) | A_BOLD);
                                     mvwprintw(country_win, 0, col_fechar + 1, "✖");
                                     wattroff(country_win, COLOR_PAIR(22) | A_BOLD);
 
@@ -11840,6 +11815,27 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                     // 2. Verifica se foi um DUPLO CLIQUE
                                     if (event.bstate & BUTTON1_DOUBLE_CLICKED) {
                                         country_selected = 1;
+
+                                        for (int i = 0; i < max_display_items; i++) {
+                                            int item_index = i + country_scroll_offset;
+                                            if (item_index < country_count) {
+                                                int attr = (item_index == selected_country_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                                wattron(country_win, attr);
+                                                mvwprintw(country_win, i + 3, 1, " %s%*s ", countries[item_index].display_name, menu_width - 5 - get_visual_width(countries[item_index].display_name) - 1, "");
+                                                wattroff(country_win, attr);
+                                            }
+                                        }
+    
+                                        desenhar_scrollbar(country_win, country_scroll_offset, country_count, max_display_items, 1);
+                                        
+                                        if (bar == SCROLLBAR_YES) {
+                                            mvwaddstr(country_win, 1, menu_width - 2, "▲");
+                                            mvwaddstr(country_win, menu_height - 2, menu_width - 2, "▼");
+                                        }
+                                        
+                                        wnoutrefresh(country_win);
+                                        doupdate();
+    
                                         
                                         break; 
                                     }
@@ -11920,7 +11916,6 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     keypad(city_win, TRUE);
     //curs_set(0);
 
-    // 2. Desenha o botão [X] no canto superior direito
     col_fechar = getmaxx(city_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     //wattron(city_win, COLOR_PAIR(22)); // Cor padrão para os colchetes
@@ -11928,7 +11923,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
     mvwprintw(city_win, 0, col_fechar + 2, "]");
     //wattroff(city_win, COLOR_PAIR(22));
 
-    //wattron(city_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    //wattron(city_win, COLOR_PAIR(22) | A_BOLD);
     mvwprintw(city_win, 0, col_fechar + 1, "✖");
     //wattroff(city_win, COLOR_PAIR(22) | A_BOLD);
 
@@ -11966,7 +11961,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
         mvwprintw(city_win, 0, col_fechar + 2, "]");
         wattroff(city_win, COLOR_PAIR(22));
 
-        wattron(city_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(city_win, COLOR_PAIR(22) | A_BOLD);
         mvwprintw(city_win, 0, col_fechar + 1, "✖");
         wattroff(city_win, COLOR_PAIR(22) | A_BOLD);
         
@@ -12166,7 +12161,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                     mvwprintw(city_win, 0, col_fechar + 2, "]");
                                     wattroff(city_win, COLOR_PAIR(22));
 
-                                    wattron(city_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    wattron(city_win, COLOR_PAIR(22) | A_BOLD);
                                     mvwprintw(city_win, 0, col_fechar + 1, "✖");
                                     wattroff(city_win, COLOR_PAIR(22) | A_BOLD);
                                     
@@ -12277,7 +12272,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                     mvwprintw(city_win, 0, col_fechar + 2, "]");
                                     wattroff(city_win, COLOR_PAIR(22));
 
-                                    wattron(city_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    wattron(city_win, COLOR_PAIR(22) | A_BOLD);
                                     mvwprintw(city_win, 0, col_fechar + 1, "✖");
                                     wattroff(city_win, COLOR_PAIR(22) | A_BOLD);
                                     
@@ -12445,7 +12440,7 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                     mvwprintw(city_win, 0, col_fechar + 2, "]");
                                     wattroff(city_win, COLOR_PAIR(22));
 
-                                    wattron(city_win, COLOR_PAIR(22) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    wattron(city_win, COLOR_PAIR(22) | A_BOLD);
                                     mvwprintw(city_win, 0, col_fechar + 1, "✖");
                                     wattroff(city_win, COLOR_PAIR(22) | A_BOLD);
                                     
@@ -12542,6 +12537,47 @@ int load_city_coordinates(char *city_chart, char *country_chart, char *state_cha
                                     // 2. Verifica se foi um DUPLO CLIQUE
                                     if (event.bstate & BUTTON1_DOUBLE_CLICKED) {
                                         city_selected = 1;
+
+                                        for (int i = 0; i < max_display_items; i++) {
+                                            int item_index = i + city_scroll_offset;
+                                            if (item_index < city_count) {
+                                                int attr = (item_index == selected_city_index) ? (COLOR_PAIR(23) | A_REVERSE | A_BOLD) : COLOR_PAIR(22);
+                                                wattron(city_win, attr);
+                                                
+                                                // Create a proper formatted string with better UTF-8 handling
+                                                char display_line[256];
+                                                int city_width = get_visual_width(cities[item_index]);                
+                                                int adm_width = get_visual_width(states[item_index]) + get_visual_width(counties[item_index]) + (get_visual_width(counties[item_index]) > 0 ? 3 : 0);
+                                                int padding = (menu_width - 5) / 2 - city_width;
+                                                if (padding < 0) padding = 0;
+                                                int padding2 = (menu_width - 5) / 2 - adm_width - 1;
+                                                if (padding2 < 0) padding2 = 0;
+                                                
+                                                // Make sure we're handling UTF-8 properly - use mbstowcs for length calculation
+                                                snprintf(display_line, sizeof(display_line), " %s%*s%s%s%s%*s ", 
+                                                        cities[item_index], 
+                                                        padding, 
+                                                        "",
+                                                        counties[item_index],
+                                                        get_visual_width(counties[item_index]) > 0 ? " / " : "", 
+                                                        states[item_index],
+                                                        padding2,
+                                                        "");
+                                                
+                                                mvwprintw(city_win, i + 3, 1, "%s", display_line);
+                                                wattroff(city_win, attr);
+                                            }
+                                        }
+    
+                                        desenhar_scrollbar(city_win, city_scroll_offset, city_count, max_display_items, 1);
+    
+                                        if (bar1 == SCROLLBAR_YES) {
+                                            mvwaddstr(city_win, 1, menu_width - 2, "▲");
+                                            mvwaddstr(city_win, menu_height - 2, menu_width - 2, "▼");
+                                        } 
+                                        
+                                        wnoutrefresh(city_win);
+                                        doupdate();
                                         
                                         // Se a sua estrutura usar um break externo ou return para sair da janela:
                                         break; 

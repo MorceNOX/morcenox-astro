@@ -626,7 +626,6 @@ void display_temperament(PlotObject *plots, AspectMatrix *aspecto_matrix, int fa
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
     wattroff(table_win, A_BOLD);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -634,7 +633,7 @@ void display_temperament(PlotObject *plots, AspectMatrix *aspecto_matrix, int fa
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 
@@ -752,7 +751,6 @@ void display_temperament(PlotObject *plots, AspectMatrix *aspecto_matrix, int fa
     
     wattron(table_win, A_BOLD);
     mvwprintw(table_win, 25, 4, _("Dominant Temperament: "));
-    // O restante do seu switch case segue igual abaixo...
    
     char element1[10] = " ";
     char element2[10] = " ";
@@ -950,7 +948,6 @@ void abrir_janela_interpretacao_temperamento(ScoreTemperament score, ItemTempera
     wattroff(border_win, A_BOLD);
     
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(border_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(border_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -958,7 +955,7 @@ void abrir_janela_interpretacao_temperamento(ScoreTemperament score, ItemTempera
     mvwprintw(border_win, 0, col_fechar + 2, "]");
     wattroff(border_win, COLOR_PAIR(13));
 
-    wattron(border_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(border_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(border_win, 0, col_fechar + 1, "✖");
     wattroff(border_win, COLOR_PAIR(13) | A_BOLD);
 

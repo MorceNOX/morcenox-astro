@@ -251,7 +251,6 @@ void exibir_janela_tabela_profecoes(LinhaProfecao *cronograma_prof, int qtd_prof
     wbkgd(table_win, COLOR_PAIR(13) | FLAGS);
     wbkgd(scroll_pad, COLOR_PAIR(13) | FLAGS); 
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(table_win) - 4;
 
     wattron(table_win, COLOR_PAIR(13));
@@ -749,7 +748,6 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
     const char *title = _(" Annual Profections Panel ");
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -757,7 +755,7 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 
@@ -786,7 +784,7 @@ void display_profections(PlotObject *plots, int anos_alcochoden, double *cusps, 
     wprintw(table_win, _("%d years old"), idade);
     wattroff(table_win, A_BOLD | COLOR_PAIR(15));
 
-    // CRÍTICO: Checa se a idade atual coincide com o ciclo de pulsação do seu Alcochoden!
+    // CRÍTICO: Checa se a idade atual coincide com o ciclo de pulsação do Alcochoden!
     if (anos_alcochoden > 0 && (idade % anos_alcochoden == 0)) {
         wattron(table_win, COLOR_PAIR(11) | A_BOLD | A_BLINK);
         wprintw(table_win, _("  [CRITICAL ALCOCHODEN RETURN YEAR!]"));

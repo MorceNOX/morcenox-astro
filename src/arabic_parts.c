@@ -211,7 +211,6 @@ int load_and_calculate_arabic_parts(ChartObject *obj, int num_objects, double *c
             strcpy(p->trig, (const char *)sqlite3_column_text(stmt, 15));
         }
 
-        // Busca as longitudes físicas no seu array plots usando a função utilitária que criamos
         double lon_personal = get_longitude_by_id(id_personal, num_objects, obj);
         double lon_sig      = get_longitude_by_id(id_sig, num_objects, obj);
         double lon_trigger  = get_longitude_by_id(id_trigger, num_objects, obj);
@@ -470,7 +469,6 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
 
     wbkgd(table_win, COLOR_PAIR(13) | FLAGS);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -478,7 +476,7 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(table_win);
@@ -506,7 +504,7 @@ void display_arabic_parts(ChartObject *obj, double *cusps, int num_objects) {
         mvwprintw(table_win, 0, col_fechar + 2, "]");
         wattroff(table_win, COLOR_PAIR(13));
 
-        wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(table_win, COLOR_PAIR(13) | A_BOLD);
         mvwprintw(table_win, 0, col_fechar + 1, "✖");
         wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
         
@@ -1112,7 +1110,6 @@ void display_arabic_parts_solar_natal_confrontation(ChartObject *obj, double *cu
 
     wbkgd(table_win, COLOR_PAIR(13) | FLAGS);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -1120,7 +1117,7 @@ void display_arabic_parts_solar_natal_confrontation(ChartObject *obj, double *cu
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(table_win);
@@ -1150,7 +1147,7 @@ void display_arabic_parts_solar_natal_confrontation(ChartObject *obj, double *cu
         mvwprintw(table_win, 0, col_fechar + 2, "]");
         wattroff(table_win, COLOR_PAIR(13));
 
-        wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(table_win, COLOR_PAIR(13) | A_BOLD);
         mvwprintw(table_win, 0, col_fechar + 1, "✖");
         wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
         
@@ -1923,7 +1920,6 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
     wattroff(shadow, COLOR_PAIR(9)); 
     wnoutrefresh(shadow);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -1931,7 +1927,7 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
     mvwprintw(win, 0, col_fechar + 2, "]");
     wattroff(win, COLOR_PAIR(13));
 
-    wattron(win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(win, 0, col_fechar + 1, "✖");
     wattroff(win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(win);
@@ -1953,7 +1949,7 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
         mvwprintw(win, 0, col_fechar + 2, "]");
         wattroff(win, COLOR_PAIR(13));
 
-        wattron(win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(win, COLOR_PAIR(13) | A_BOLD);
         mvwprintw(win, 0, col_fechar + 1, "✖");
         wattroff(win, COLOR_PAIR(13) | A_BOLD);
 
@@ -2035,7 +2031,7 @@ void form_arabic_part(ChartObject *obj, int num_objects, int part_id_edicao) {
         // 2. Calcula o espaço horizontal disponível a partir da coluna 4
         // Descontamos 2 caracteres para proteger a moldura da janela
         int largura_util = w_max_x - 4 - 2;
-        if (largura_util > 120) largura_util = 120; // Limite máximo do seu campo
+        if (largura_util > 120) largura_util = 120;
 
         // 3. Limpa a área imprimindo os espaços em branco controlados pelo limite real
         mvwprintw(win, 16, 4, " ");
@@ -2681,7 +2677,6 @@ void display_part_aspects(ChartObject *obj, int num_objects, ArabicPartCalculada
     box(aspects_win, 0, 0);
     wbkgd(aspects_win, COLOR_PAIR(6) | FLAGS);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(aspects_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(aspects_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -2689,7 +2684,7 @@ void display_part_aspects(ChartObject *obj, int num_objects, ArabicPartCalculada
     mvwprintw(aspects_win, 0, col_fechar + 2, "]");
     wattroff(aspects_win, COLOR_PAIR(13));
 
-    wattron(aspects_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(aspects_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(aspects_win, 0, col_fechar + 1, "✖");
     wattroff(aspects_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(aspects_win);
@@ -2742,7 +2737,7 @@ void display_part_aspects(ChartObject *obj, int num_objects, ArabicPartCalculada
         mvwprintw(aspects_win, 0, col_fechar + 2, "]");
         wattroff(aspects_win, COLOR_PAIR(13));
 
-        wattron(aspects_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(aspects_win, COLOR_PAIR(13) | A_BOLD);
         mvwprintw(aspects_win, 0, col_fechar + 1, "✖");
         wattroff(aspects_win, COLOR_PAIR(13) | A_BOLD);
 

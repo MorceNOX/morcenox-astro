@@ -4684,7 +4684,6 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
     int sentido = 2;
     int tipo = 2;
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(table_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
@@ -4692,7 +4691,7 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(table_win);
@@ -4739,7 +4738,7 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
         mvwprintw(table_win, 0, col_fechar + 2, "]");
         wattroff(table_win, COLOR_PAIR(13));
 
-        wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(table_win, COLOR_PAIR(13) | A_BOLD);
         mvwprintw(table_win, 0, col_fechar + 1, "✖");
         wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
 

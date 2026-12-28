@@ -1776,13 +1776,12 @@ void del_chart() {
     keypad(chart_win, TRUE);
     curs_set(0);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(chart_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     mvwprintw(chart_win, 0, col_fechar, "[");
     mvwprintw(chart_win, 0, col_fechar + 2, "]");
 
-    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(chart_win, A_BOLD);
     mvwprintw(chart_win, 0, col_fechar + 1, "✖");
     wattroff(chart_win, A_BOLD);
 
@@ -1818,7 +1817,7 @@ void del_chart() {
         mvwprintw(chart_win, 0, col_fechar, "[");
         mvwprintw(chart_win, 0, col_fechar + 2, "]");
     
-        wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(chart_win, A_BOLD);
         mvwprintw(chart_win, 0, col_fechar + 1, "✖");
         wattroff(chart_win, A_BOLD);
         
@@ -1956,7 +1955,7 @@ void del_chart() {
                                     mvwprintw(chart_win, 0, col_fechar, "[");
                                     mvwprintw(chart_win, 0, col_fechar + 2, "]");
                                 
-                                    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    wattron(chart_win, A_BOLD);
                                     mvwprintw(chart_win, 0, col_fechar + 1, "✖");
                                     wattroff(chart_win, A_BOLD);
 
@@ -2034,7 +2033,7 @@ void del_chart() {
                                     mvwprintw(chart_win, 0, col_fechar, "[");
                                     mvwprintw(chart_win, 0, col_fechar + 2, "]");
                                 
-                                    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    wattron(chart_win, A_BOLD);
                                     mvwprintw(chart_win, 0, col_fechar + 1, "✖");
                                     wattroff(chart_win, A_BOLD);
 
@@ -2173,7 +2172,7 @@ void del_chart() {
                                     mvwprintw(chart_win, 0, col_fechar, "[");
                                     mvwprintw(chart_win, 0, col_fechar + 2, "]");
                                 
-                                    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    wattron(chart_win, A_BOLD);
                                     mvwprintw(chart_win, 0, col_fechar + 1, "✖");
                                     wattroff(chart_win, A_BOLD);
 
@@ -2242,17 +2241,7 @@ void del_chart() {
                                     // 2. Verifica se foi um DUPLO CLIQUE
                                     if (event.bstate & BUTTON1_DOUBLE_CLICKED) {
                                         
-                                        // 🌟 PRIMEIRO: Forçamos o laço a subir, redesenhar tudo com o novo realce e renderizar na tela física
-                                        werase(chart_win);
-                                        wattron(chart_win, COLOR_PAIR(22) | A_DIM);
-                                        box(chart_win, 0, 0);
-                                        wattroff(chart_win, COLOR_PAIR(22) | A_DIM);
-                                        
-                                        wattron(chart_win, A_BOLD);
-                                        mvwprintw(chart_win, 0, (menu_width - get_visual_width(title)) / 2, title);
-                                        wattroff(chart_win, A_BOLD);
-
-                                        // Redesenha os itens refletindo o novo "selected_chart_index" imediatamente
+                                        int display_count = (row_count < max_display_items) ? row_count : max_display_items;
                                         for (int i = 0; i < display_count; i++) {
                                             int item_index = i + chart_scroll_offset;
                                             if (item_index < row_count) {
@@ -2262,6 +2251,15 @@ void del_chart() {
                                                 wattroff(chart_win, attr);
                                             }
                                         }
+
+                                        desenhar_scrollbar3(chart_win, chart_scroll_offset, row_count, max_display_items, altura_barra, 1);
+
+                                        if (bar == SCROLLBAR_YES) {
+                                            mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                            mvwaddstr(chart_win, 2 + altura_barra, menu_width - 2, "▼");
+                                        }
+                                        wnoutrefresh(chart_win);
+                                        doupdate();
 
                                         chart_selected = 1;
                                         
@@ -2496,13 +2494,12 @@ void load_chart() {
     keypad(chart_win, TRUE);
     //curs_set(0);
     
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(chart_win) - 4; // Abre espaço para 3 caracteres: '[', 'X', ']'
 
     mvwprintw(chart_win, 0, col_fechar, "[");
     mvwprintw(chart_win, 0, col_fechar + 2, "]");
 
-    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(chart_win, A_BOLD);
     mvwprintw(chart_win, 0, col_fechar + 1, "✖");
     wattroff(chart_win, A_BOLD);
 
@@ -2542,7 +2539,7 @@ void load_chart() {
         mvwprintw(chart_win, 0, col_fechar, "[");
         mvwprintw(chart_win, 0, col_fechar + 2, "]");
     
-        wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+        wattron(chart_win, A_BOLD);
         mvwprintw(chart_win, 0, col_fechar + 1, "✖");
         wattroff(chart_win, A_BOLD);
 
@@ -2682,7 +2679,7 @@ void load_chart() {
                                     mvwprintw(chart_win, 0, col_fechar, "[");
                                     mvwprintw(chart_win, 0, col_fechar + 2, "]");
                                 
-                                    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    wattron(chart_win, A_BOLD);
                                     mvwprintw(chart_win, 0, col_fechar + 1, "✖");
                                     wattroff(chart_win, A_BOLD);
 
@@ -2760,7 +2757,7 @@ void load_chart() {
                                     mvwprintw(chart_win, 0, col_fechar, "[");
                                     mvwprintw(chart_win, 0, col_fechar + 2, "]");
                                 
-                                    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    wattron(chart_win, A_BOLD);
                                     mvwprintw(chart_win, 0, col_fechar + 1, "✖");
                                     wattroff(chart_win, A_BOLD);
 
@@ -2899,7 +2896,7 @@ void load_chart() {
                                     mvwprintw(chart_win, 0, col_fechar, "[");
                                     mvwprintw(chart_win, 0, col_fechar + 2, "]");
                                 
-                                    wattron(chart_win, A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+                                    wattron(chart_win, A_BOLD);
                                     mvwprintw(chart_win, 0, col_fechar + 1, "✖");
                                     wattroff(chart_win, A_BOLD);
 
@@ -2968,17 +2965,7 @@ void load_chart() {
                                     // 2. Verifica se foi um DUPLO CLIQUE
                                     if (event.bstate & BUTTON1_DOUBLE_CLICKED) {
                                         
-                                        // 🌟 PRIMEIRO: Forçamos o laço a subir, redesenhar tudo com o novo realce e renderizar na tela física
-                                        werase(chart_win);
-                                        wattron(chart_win, COLOR_PAIR(22) | A_DIM);
-                                        box(chart_win, 0, 0);
-                                        wattroff(chart_win, COLOR_PAIR(22) | A_DIM);
-                                        
-                                        wattron(chart_win, A_BOLD);
-                                        mvwprintw(chart_win, 0, (menu_width - get_visual_width(title)) / 2, title);
-                                        wattroff(chart_win, A_BOLD);
-
-                                        // Redesenha os itens refletindo o novo "selected_chart_index" imediatamente
+                                        int display_count = (row_count < max_display_items) ? row_count : max_display_items;
                                         for (int i = 0; i < display_count; i++) {
                                             int item_index = i + chart_scroll_offset;
                                             if (item_index < row_count) {
@@ -2988,6 +2975,15 @@ void load_chart() {
                                                 wattroff(chart_win, attr);
                                             }
                                         }
+
+                                        desenhar_scrollbar3(chart_win, chart_scroll_offset, row_count, max_display_items, altura_barra, 1);
+
+                                        if (bar == SCROLLBAR_YES) {
+                                            mvwaddstr(chart_win, 1, menu_width - 2, "▲");
+                                            mvwaddstr(chart_win, 2 + altura_barra, menu_width - 2, "▼");
+                                        }
+                                        wnoutrefresh(chart_win);
+                                        doupdate();
 
                                         chart_selected = 1;
                                         
@@ -3953,7 +3949,6 @@ void show_text_file(const char* filename, const char* title, int from_line) {
     nodelay(help_win, FALSE);
     keypad(help_win, TRUE);
 
-    // 2. Desenha o botão [X] no canto superior direito
     int col_fechar = getmaxx(help_win) - 4;
 
     mvwprintw(help_win, 0, col_fechar, "[");

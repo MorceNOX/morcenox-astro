@@ -2230,9 +2230,6 @@ void abrir_janela_interpretacao_estrelas(
     wattroff(pad, A_DIM);
     line_count += 3;
 
-    /* ======================================================================
-    LOOP DE ROLAGEM E MOUSE (Exatamente idêntico ao seu padrão)
-    ====================================================================== */
     int pad_line_pos = 0;
     int ch;
     int visible_height = (i_start_y + i_height - 4) - (i_start_y + 1) + 1;

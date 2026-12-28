@@ -529,15 +529,14 @@ void display_almutens(PontosHylegiacos pontos, PlotObject *plots, AspectMatrix *
     mvwprintw(table_win, 0, (table_width - get_visual_width(title)) / 2, title);
 
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(table_win) - 4; // Abre espaco para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(table_win) - 4;
 
-    wattron(table_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
+    wattron(table_win, COLOR_PAIR(13));
     mvwprintw(table_win, 0, col_fechar, "[");
     mvwprintw(table_win, 0, col_fechar + 2, "]");
     wattroff(table_win, COLOR_PAIR(13));
 
-    wattron(table_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(table_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(table_win, 0, col_fechar + 1, "✖");
     wattroff(table_win, COLOR_PAIR(13) | A_BOLD);
     wnoutrefresh(table_win);
@@ -979,15 +978,14 @@ void abrir_janela_interpretacao_almuten(int res_almuten[12], int qtd_vencedores,
     mvwprintw(border_win, 0, (i_width - get_visual_width(title)) / 2, title);
     wattroff(border_win, A_BOLD);
     
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(border_win) - 4; // Abre espaco para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(border_win) - 4;
 
     wattron(border_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
     mvwprintw(border_win, 0, col_fechar, "[");
     mvwprintw(border_win, 0, col_fechar + 2, "]");
     wattroff(border_win, COLOR_PAIR(13));
 
-    wattron(border_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(border_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(border_win, 0, col_fechar + 1, "✖");
     wattroff(border_win, COLOR_PAIR(13) | A_BOLD);
 
@@ -1622,15 +1620,14 @@ void abrir_janela_interpretacao_almuten_revolucao(int res_almuten[12], int qtd_v
     mvwprintw(border_win, 0, (i_width - get_visual_width(title)) / 2, title);
     wattroff(border_win, A_BOLD);
 
-    // 2. Desenha o botão [X] no canto superior direito
-    int col_fechar = getmaxx(border_win) - 4; // Abre espaco para 3 caracteres: '[', 'X', ']'
+    int col_fechar = getmaxx(border_win) - 4;
 
     wattron(border_win, COLOR_PAIR(13)); // Cor padrão para os colchetes
     mvwprintw(border_win, 0, col_fechar, "[");
     mvwprintw(border_win, 0, col_fechar + 2, "]");
     wattroff(border_win, COLOR_PAIR(13));
 
-    wattron(border_win, COLOR_PAIR(13) | A_BOLD); // Cor de destaque (ex: Vermelho) para o X
+    wattron(border_win, COLOR_PAIR(13) | A_BOLD);
     mvwprintw(border_win, 0, col_fechar + 1, "✖");
     wattroff(border_win, COLOR_PAIR(13) | A_BOLD);
 
