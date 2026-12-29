@@ -4009,7 +4009,7 @@ void display_primary_directions(PlotObject *plots, Promissor *sig, AspectMatrix 
                 bool eh_antiscia = d->promissor_type == PROM_ANTISCIUM || d->promissor_type == PROM_CONTRANTISCIUM;
 
                 char texto_evento[120];
-                if (d->aspecto_id == 10 || d->aspecto_id == 10) {
+                if (d->aspecto_id == 10 || d->aspecto_id == 11) {
                     snprintf(texto_evento, sizeof(texto_evento), " %s %s ← %s → %s ", 
                         d->promissor_glifo, d->promissor_name,
                         d->aspecto_symbol,
@@ -5106,7 +5106,7 @@ void display_primary_directions_parts(Promissor *prom, char *nome_anareta, char 
 
                 char texto_evento[120];
 
-                if (d->aspecto_id == 10 || d->aspecto_id == 10) {
+                if (d->aspecto_id == 10 || d->aspecto_id == 11) {
                     snprintf(texto_evento, sizeof(texto_evento), " %s %s ← %s → %s ", 
                         d->promissor_glifo, d->promissor_name,
                         d->aspecto_symbol,

@@ -5017,20 +5017,28 @@ void display_table_data(TipoChart tipo_chart, double jd, struct tm *local_time, 
     //char *hsol = plots[0].house;
     wattron(table_win, A_BOLD);
     //if (mapa_diurno(hsol)) {
-    if (MAPA_DIURNO_CIVIL) {
-        mvwprintw(table_win, 4, 55, "%s / ", _("Diurnal chart (Civil time)"));    
-    }
-    else {
-        mvwprintw(table_win, 4, 55, "%s / ", _("Nocturnal chart (Civil time)"));    
-    }
+    
+    if (MAPA_DIURNO_CIVIL != MAPA_DIURNO_GEOMETRICO) {
+        if (MAPA_DIURNO_CIVIL) {
+            mvwprintw(table_win, 4, 55, "%s / ", _("Diurnal chart (Civil time)"));    
+        }
+        else {
+            mvwprintw(table_win, 4, 55, "%s / ", _("Nocturnal chart (Civil time)"));    
+        }
 
-    if (MAPA_DIURNO_GEOMETRICO) {
-        wprintw(table_win, "%s", _("Diurnal chart (Astronomical time)"));    
+        if (MAPA_DIURNO_GEOMETRICO) {
+            wprintw(table_win, "%s", _("Diurnal chart (Astronomical time)"));    
+        }
+        else {
+            wprintw(table_win, "%s", _("Nocturnal chart (Astronomical time)"));    
+        }
+    } else {
+        if (MAPA_DIURNO_CIVIL) {
+            mvwprintw(table_win, 4, 55, "%s", _("Diurnal chart"));    
+        } else {
+            mvwprintw(table_win, 4, 55, "%s", _("Nocturnal chart"));
+        }
     }
-    else {
-        wprintw(table_win, "%s", _("Nocturnal chart (Astronomical time)"));    
-    }
-
     mvwprintw(table_win, 5, 55, "%s", (gender_id == 1)?_("Masculine chart"):((gender_id == 2)?_("Feminine chart"):_("Neuter gender chart")));    
     wattroff(table_win, A_BOLD);
     
@@ -10287,15 +10295,16 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
 
                             dig[i].row.mut_reception = 1;
                             dig[i].row.mut_reception_asp = 1;
-                        } else {
-                            dig[i].accidental += 1; 
+                        } 
+                        // else {
+                        //     dig[i].accidental += 1; 
 
-                            snprintf(mut, 30, "(%s|%s) ", plots[i].object, plots[j].object);
-                            strncat(row->mutual_reception, mut, 50 - strlen(row->mutual_reception) - 1);
+                        //     snprintf(mut, 30, "(%s|%s) ", plots[i].object, plots[j].object);
+                        //     strncat(row->mutual_reception, mut, 50 - strlen(row->mutual_reception) - 1);
 
-                            dig[i].row.mut_reception = 1;
-                            dig[i].row.mut_reception_asp = 0;
-                        }
+                        //     dig[i].row.mut_reception = 1;
+                        //     dig[i].row.mut_reception_asp = 0;
+                        // }
                     } 
           
                     if (ruler_dom_de_i) free(ruler_dom_de_i);

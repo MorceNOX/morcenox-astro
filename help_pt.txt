@@ -992,11 +992,11 @@ Posições, Dignidades e Regências
 • Regentes por domicílio, exaltação, triplicidade, termo e decanato;
 
 • Recepção mútua: 
-Esta coluna mostra o par de planetas que estão recebendo um ao outro, ou por domicílio, ou por exaltação, ou por triplicidade, ou por termo, ou por face (decanato). Quando há aspecto entre os planetas, o programa exibe os dois juntos separados por "|"; se não houver aspecto, estarão ainda separados por "|", mas representados entre parênteses "( )".
+Esta coluna apresenta os pares de planetas que se encontram em recepção mútua — seja por domicílio, exaltação, triplicidade, termo ou decanato. Isso ocorre quando dois planetas estão em aspecto, seja por grau ou por signo, e um deles se encontra sob o domínio do outro. Na tabela, eles aparecem separados pelo símbolo "|".
+
+A recepção sem aspecto é denominada "generosidade"; seguindo a Tradição, este programa — a partir da versão v1.66.8 — não a considera mais como uma dignidade.
 
 Quando dois planetas estiverem em Recepção Mútua, cada um deles receberá os pontos da acordo com a dignidade recebida. Abaixo segue a tabela com todas as pontuações de dignidades.
-
-Se não houver aspecto, a recepção é chamada de "generosidade" e será pontuada somente com 1 ponto, independente do tipo de recepção.
 
 Pode ocorrer mais de uma recepção mútua para o mesmo planeta. Neste caso, a linha do respectivo par também exibirá a recepção para o mesmo par de planetas.
 
@@ -1060,8 +1060,7 @@ Use [↓↑] para deslizar a tabela.
                             Orientalidade → +2 pontos
                         Não-Orientalidade → -2 pontos
 
-            Recepção mútua sem Aspecto*** → +1 ponto
-            Recepção mútua com Aspecto*** → +4 pontos se por
+                        Recepção mútua*** → +4 pontos se por
                                                exaltação, ou 
                                             +5 pontos se por 
                                                domicílio, ou

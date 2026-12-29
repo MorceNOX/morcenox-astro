@@ -990,11 +990,9 @@ Positions, Dignities & Rulership
 • Rulers by domicile, exaltation, triplicity, term and decan;
 
 • Mutual reception: 
-  This column shows the pairs of planets that are in mutual reception, either by domicile, exaltation, triplicity, term and decan. When there is an aspect between the planets, the table shows them separated by "|"; if not, they will be presented also separated by "|" but within parenhthesis "( )".
-  
-  The planets in reception, when there is an aspect between them, will be scored each one according to the kind of reception. You can see the values in the table right bellow.
-  
-  Reception without aspect is called "generosity" and it is scored by 1 only point, independent on the kind of reception.
+  This column shows the pairs of planets that are in mutual reception, either by domicile, exaltation, triplicity, term and decan. It occurs when the 2 planets are in aspect (by degree or by sign) and one is under the other's domain. The table shows them separated by "|".
+
+  Reception without aspect is called "generosity" and this program, following the Tradition, does not consider it as a dignity anymore since the version v1.66.8.
   
   It is possible more than one mutual reception for one planet. In this case you will see the line of the corresponding pair display the same pair of planets on mutual reception.
 
@@ -1058,8 +1056,7 @@ Use [↓↑] to scroll the table.
                        Orientality → +2 points
                     No Orientality → -2 points 
    
-Mutual Reception without Aspect*** → +1 point
-   Mutual Reception with Aspect*** → +4 points if by exaltation, or 
+               Mutual Reception*** → +4 points if by exaltation, or 
                                      +5 points if by domicile, or
                                      +3 points if by triplicity, or
                                      +2 points if by term, or

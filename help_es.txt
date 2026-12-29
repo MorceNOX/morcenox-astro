@@ -239,7 +239,7 @@ Atajos
         
         - F6 – Matriz de Aspectos con los Contrantiscios
         
-    * F4 – Horas Planetarias
+    • F4 – Horas Planetarias
     
         i – Análisis de la Hora Planetaria
     
@@ -977,11 +977,11 @@ Posiciones, Dignidades y Regencias
 • Regentes por domicilio, exaltación, triplicidad, término y decanato;
 
 • Recepción mutua:
-  Esta columna muestra los pares de planetas que se encuentran en situación de recepción mutua, ya sea por domicilio, exaltación, triplicidad, término o decanato. Cuando existe un aspecto entre los planetas, la tabla los presenta separados por “|”; de no ser así, también se mostrarán separados por “|”, pero entre paréntesis “()”.
+  Esta columna muestra los pares de planetas que se encuentran en recepción mutua, ya sea por domicilio, exaltación, triplicidad, término o decanato. Esto sucede cuando los dos planetas forman un aspecto entre sí —ya sea por grado o por signo— y uno de ellos se halla bajo el dominio del otro. En la tabla, aparecen separados por el símbolo «|».
+
+La recepción sin aspecto se denomina «generosidad» y, siguiendo la tradición, este programa ya no la considera una dignidad (desde la versión v1.66.8).
   
   Los planetas que se encuentran en posición de recepción, cuando existe un aspecto entre ellos, recibirán una puntuación individual según el tipo de recepción que presenten. Puede consultar los valores en la tabla que se muestra a continuación.
-  
-  La recepción sin ningún aspecto se denomina “generosidad” y se valora con solo 1 punto, independientemente del tipo de recepción en cuestión.
   
   Es posible que más de un planeta esté en recepción mutua. En este caso, verá que la línea correspondiente a esa pareja mostrará los mismos dos planetas en recepción mutua.
 
@@ -1044,8 +1044,7 @@ Utilice [↓↑] para desplazarse por la tabla.
                   Orientalidad → +2 puntos; 
                No Orientalidad → -2 puntos.
    
-Recepción mutua sin aspecto*** → +1 punto. 
-Recepción mutua con aspecto*** → +4 puntos si por exaltación, 
+            Recepción mutua*** → +4 puntos si por exaltación, 
                                o +5 puntos si por domicilio, 
                                o +3 puntos si por triplicidad, 
                                o +2 puntos si por término, 
