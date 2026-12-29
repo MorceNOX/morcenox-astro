@@ -271,6 +271,7 @@ int get_term_ruler(double longitude_total);
 int get_decan(double longitude_total);
 int get_decan_ruler(int ndec);
 
+void calcular_atmosfera_por_altitude(double elev_metros, double *pressao_mbar, double *temperatura_celsius);
 double get_sun_altitude(double tjd_ut, double lat, double lon, double elev);
 double find_sun_event(double jd_start_midnight_ut, double lat, double lon, double elev, bool is_sunrise);
 double normalize360(double val);

@@ -436,11 +436,17 @@ int compute_parans(double tjd_ut, double geo_lon, double geo_lat, double geo_alt
     double geopos[3] = {geo_lon, geo_lat, geo_alt};
     double tjd_start = tjd_ut - 0.5; // Janela de 24h centrada no nascimento
 
+    // CALCULO DINÂMICO DA ATMOSFERA PARA REFRAÇÃO
+    double pressao_local = 1013.25;
+    double temp_local = 15.0;
+    calcular_atmosfera_por_altitude(geo_alt, &pressao_local, &temp_local);
+
+
     int rsmi_list[4] = {
-        SE_CALC_RISE     | SE_BIT_DISC_CENTER | SE_BIT_NO_REFRACTION,
-        SE_CALC_SET      | SE_BIT_DISC_CENTER | SE_BIT_NO_REFRACTION,
-        SE_CALC_MTRANSIT | SE_BIT_DISC_CENTER | SE_BIT_NO_REFRACTION,
-        SE_CALC_ITRANSIT | SE_BIT_DISC_CENTER | SE_BIT_NO_REFRACTION
+        SE_CALC_RISE,
+        SE_CALC_SET,
+        SE_CALC_MTRANSIT,
+        SE_CALC_ITRANSIT
     };
 
     const char *angle_labels[4] = {
@@ -471,7 +477,7 @@ int compute_parans(double tjd_ut, double geo_lon, double geo_lat, double geo_alt
             double tret = 0.0;
             int ret = swe_rise_trans(
                 tjd_start, ipl, NULL, iflag,
-                rsmi_list[pa], geopos, 0.0, 0.0, &tret, serr
+                rsmi_list[pa], geopos, pressao_local, temp_local, &tret, serr
             );
             if (ret >= 0 && tret > 0.0) {
                 planet_hours[p][pa] = tjd_to_ut_hours(tret);
@@ -489,16 +495,16 @@ int compute_parans(double tjd_ut, double geo_lon, double geo_lat, double geo_alt
             double tret = 0.0;
             snprintf(star_buf, sizeof(star_buf), "%s", stars[s].meta->swe_name);
             int ret = swe_rise_trans(
-                tjd_start, SE_SUN, star_buf, iflag,
-                rsmi_list[sa], geopos, 0.0, 0.0, &tret, serr
+                tjd_start, 0, star_buf, iflag,
+                rsmi_list[sa], geopos, pressao_local, temp_local, &tret, serr
             );
 
             // Fallback usando designação Bayer (ex: ",M34") se o nome principal falhar
             if (ret < 0 && stars[s].meta->bayer != NULL) {
                 snprintf(star_buf, sizeof(star_buf), ",%s", stars[s].meta->bayer);
                 ret = swe_rise_trans(
-                    tjd_start, SE_SUN, star_buf, iflag,
-                    rsmi_list[sa], geopos, 0.0, 0.0, &tret, serr
+                    tjd_start, 0, star_buf, iflag,
+                    rsmi_list[sa], geopos, pressao_local, temp_local, &tret, serr
                 );
             }
 
@@ -1129,14 +1135,20 @@ HeliacalInfo get_star_heliacal_info(double tjd_ut, double geo_lon, double geo_la
     // }
 
     double geopos[3] = {geo_lon, geo_lat, geo_alt};
-    double datm[4]   = {1013.25, 15.0, 40.0, 0.0};
-    double dobs[6]   = {36.0, 1.0, 0.0, 0.0, 0.0, 0.0};
+
+    // CALCULO DINÂMICO DA ATMOSFERA PARA REFRAÇÃO
+    double pressao_local = 1013.25;
+    double temp_local = 15.0;
+    calcular_atmosfera_por_altitude(geo_alt, &pressao_local, &temp_local);
+
+    double datm[4]   = {pressao_local, temp_local, 40.0, 25.0};
+    double dobs[6]   = {25.0, 1.0, 0.0, 0.0, 0.0, 0.0};
 
     double dret[50];
     double xx_sun[6];
     char star_buf[SE_MAX_STNAME];
     char serr[AS_MAXCH];
-    int helflag = SE_HELFLAG_AV;
+    int32 helflag = SEFLG_SWIEPH | SEFLG_TOPOCTR | SE_HELFLAG_HIGH_PRECISION;
 
     // 1. Calcula a longitude atual do Sol (instantâneo) para estimar o ponto exato do ciclo anual
     if (swe_calc_ut(tjd_ut, SE_SUN, SEFLG_SWIEPH | SEFLG_TOPOCTR, xx_sun, serr) < 0) {
@@ -1231,10 +1243,20 @@ HeliacalInfo get_star_heliacal_info_original(double tjd_ut, double geo_lon, doub
     HeliacalInfo info = {HELIACAL_UNKNOWN, 0.0, 0.0, 0.0};
 
     double geopos[3] = {geo_lon, geo_lat, geo_alt};
-    // Atmosfera padrão: 1013.25 mbar, 15°C, 40% umidade, 0 (usa coeficiente padrão)
-    double datm[4] = {1013.25, 15.0, 40.0, 0.0};
-    // Observador padrão: idade 36, acuidade 1.0, demais zeros para usar default da Swiss Ephemeris
-    double dobs[6] = {36.0, 1.0, 0.0, 0.0, 0.0, 0.0};
+    // Atmosfera padrão: 1013.25 mbar, 15°C, 40% umidade, 25 (céu limpo)
+
+    // CALCULO DINÂMICO DA ATMOSFERA PARA REFRAÇÃO
+    double pressao_local = 1013.25;
+    double temp_local = 15.0;
+    calcular_atmosfera_por_altitude(geo_alt, &pressao_local, &temp_local);
+
+    double datm[4]   = {pressao_local, temp_local, 40.0, 25.0};
+    double dobs[6]   = {25.0, 1.0, 0.0, 0.0, 0.0, 0.0};
+
+
+    //double datm[4] = {1013.25, 15.0, 40.0, 25.0};
+    // Observador padrão: idade 25, acuidade 1.0, demais zeros para usar default da Swiss Ephemeris
+    //double dobs[6] = {25.0, 1.0, 0.0, 0.0, 0.0, 0.0};
 
     double dret[50];
     char star_buf[SE_MAX_STNAME];
@@ -1243,7 +1265,7 @@ HeliacalInfo get_star_heliacal_info_original(double tjd_ut, double geo_lon, doub
     
     // Inicia a busca 1 ano (366 dias) antes do nascimento para capturar o ciclo anual completo
     double tjd_search_start = tjd_ut - 366.0;
-    int32 helflag = SE_HELFLAG_AV; // Usa parâmetros médios padrão
+    int32 helflag = SEFLG_SWIEPH | SEFLG_TOPOCTR | SE_HELFLAG_HIGH_PRECISION;
 
     // 1. Busca o Nascer Helíaco no ano anterior ao nascimento
     snprintf(star_buf, sizeof(star_buf), "%s", star_meta->swe_name);

@@ -924,6 +924,47 @@ void calcular_atmosfera_por_altitude(double elev_metros, double *pressao_mbar, d
 }
 
 
+#define EARTH_RADIUS_M 6371000.0
+#define SUN_RADIUS_AU  0.004652417  // Raio físico do Sol em Unidades Astronômicas (~696.000 km)
+#define RAD2DEG        (180.0 / M_PI)
+
+// Retorna a diferença entre a altitude aparente do limbo superior e o horizonte real (0 = evento exato)
+double get_sun_limb_margin(double tjd_ut, double lat, double lon, double elev) {
+    double xx[6], xequ[3], xaz[3];
+    char serr[256];
+    double geopos[3] = {lon, lat, elev};
+
+    double tjd_et = tjd_ut + swe_deltat(tjd_ut);
+    int flag = SEFLG_SWIEPH | SEFLG_EQUATORIAL | SEFLG_TOPOCTR;
+
+    if (swe_calc(tjd_et, SE_SUN, flag, xx, serr) < 0) {
+        return -999.0;
+    }
+
+    xequ[0] = xx[0]; // RA
+    xequ[1] = xx[1]; // DEC
+    xequ[2] = xx[2]; // Distância real em UA (varia ~3% entre periélio e afélio)
+
+    double pressao_local = 1013.25;
+    double temp_local = 15.0;
+    calcular_atmosfera_por_altitude(elev, &pressao_local, &temp_local);
+       
+    swe_azalt(tjd_ut, SE_EQU2HOR, geopos, pressao_local, temp_local, xequ, xaz);
+
+    // 1. Semidiâmetro aparente exato do Sol no instante tjd_ut (varia de 15'45" a 16'18")
+    double sun_semidiameter = asin(SUN_RADIUS_AU / xequ[2]) * RAD2DEG;
+
+    double dret[4];
+    // Calcula a altura aparente real considerando altitude (elev), pressão, temperatura e lapse rate (0.0065)
+    double app_alt = swe_refrac_extended(xaz[1], elev, pressao_local, temp_local, 0.0065, SE_TRUE_TO_APP, dret);
+    double target_alt = -sun_semidiameter; // O dip já está embutido em dret / app_alt da swe_refrac_extended
+    return app_alt - target_alt;
+
+}
+
+
+
+
 // Helper to get the Sun's altitude at a specific Julian Day
 double get_sun_altitude(double tjd_ut, double lat, double lon, double elev) {
     double xx[6];          // Armazena os resultados de swe_calc
@@ -964,52 +1005,124 @@ double get_sun_altitude(double tjd_ut, double lat, double lon, double elev) {
 
 
 double find_sun_event(double jd_start_midnight_ut, double lat, double lon, double elev, bool is_sunrise) {
-    double target_alt = -50.0 / 60.0; // -0.8333333... exato da efeméride
-    double step = 1.0 / 24.0;        // Passo de 1 hora
-    
-    // Varre as 24 horas do dia UT (de 0.0 a 1.0)
-    for (double t = jd_start_midnight_ut; t < jd_start_midnight_ut + 1.0; t += step) {
-        double alt_now = get_sun_altitude(t, lat, lon, elev);
-        double alt_next = get_sun_altitude(t + step, lat, lon, elev);
+    double geopos[3] = {lon, lat, elev};
+    double pressao_local = 1013.25;
+    double temp_local = 15.0;
+    calcular_atmosfera_por_altitude(elev, &pressao_local, &temp_local);
 
-        bool crossed = false;
-        if (is_sunrise) {
-            if (alt_now < target_alt && alt_next >= target_alt) crossed = true;
-        } else {
-            if (alt_now >= target_alt && alt_next < target_alt) crossed = true;
-        }
+    int iflag = SEFLG_SWIEPH | SEFLG_TOPOCTR;
+    int rsmi  = is_sunrise ? SE_CALC_RISE : SE_CALC_SET;
+    double tret = 0.0;
+    char serr[256];
 
-        if (crossed) {
-            // Refinamento por Bisseção Numérica Estrita
-            double low = t;
-            double high = t + step;
-            
-            for (int i = 0; i < 25; i++) {
-                double mid = (low + high) / 2.0;
-                double mid_alt = get_sun_altitude(mid, lat, lon, elev);
-                
-                // Se estamos no Sunrise, a altitude cresce com o tempo
-                if (is_sunrise) {
-                    if (mid_alt < target_alt) {
-                        low = mid;
-                    } else {
-                        high = mid;
-                    }
-                } 
-                // Se estamos no Sunset, a altitude decresce com o tempo
-                else {
-                    if (mid_alt > target_alt) {
-                        low = mid; // Ainda não caiu o suficiente
-                    } else {
-                        high = mid; // Caiu demais, o ponto está para trás
-                    }
-                }
-            }
-            return (low + high) / 2.0; // Retorna o centro do intervalo refinado
-        }
-    }
-    return -1.0; // Evento não ocorre (ex: regiões polares)
+    // swe_rise_trans já busca o próximo evento a partir de jd_start_midnight_ut
+    int ret = swe_rise_trans(
+        jd_start_midnight_ut, SE_SUN, NULL, iflag, rsmi,
+        geopos, pressao_local, temp_local, &tret, serr
+    );
+
+    return (ret < 0) ? -1.0 : tret;
 }
+
+
+// double find_sun_event(double jd_start_midnight_ut, double lat, double lon, double elev, bool is_sunrise) {
+//     double step = 1.0 / 24.0; // Passo de 1 hora (3600 segundos)
+    
+//     // Varre as 24 horas do dia UT (de 0.0 a 1.0)
+//     for (double t = jd_start_midnight_ut; t < jd_start_midnight_ut + 1.0; t += step) {
+//         double margin_now  = get_sun_limb_margin(t, lat, lon, elev);
+//         double margin_next = get_sun_limb_margin(t + step, lat, lon, elev);
+
+//         // Verifica se ocorreu erro no swe_calc
+//         if (margin_now < -900.0 || margin_next < -900.0) {
+//             return -1.0;
+//         }
+
+//         // O evento exato ocorre quando a margem cruza o zero (0.0)
+//         bool crossed = false;
+//         if (is_sunrise) {
+//             if (margin_now < 0.0 && margin_next >= 0.0) crossed = true;
+//         } else {
+//             if (margin_now >= 0.0 && margin_next < 0.0) crossed = true;
+//         }
+
+//         if (crossed) {
+//             double low = t;
+//             double high = t + step;
+            
+//             // 30 iterações reduzem o intervalo de 3600s para ~0.0000033s
+//             for (int i = 0; i < 60; i++) {
+//                 double mid = (low + high) / 2.0;
+//                 double mid_margin = get_sun_limb_margin(mid, lat, lon, elev);
+                
+//                 if (is_sunrise) {
+//                     if (mid_margin < 0.0) {
+//                         low = mid;
+//                     } else {
+//                         high = mid;
+//                     }
+//                 } else {
+//                     if (mid_margin > 0.0) {
+//                         low = mid;
+//                     } else {
+//                         high = mid;
+//                     }
+//                 }
+//             }
+//             return (low + high) / 2.0;
+//         }
+//     }
+//     return -1.0; // Evento não ocorre (ex: regiões polares)
+// }
+
+
+// double find_sun_event(double jd_start_midnight_ut, double lat, double lon, double elev, bool is_sunrise) {
+//     double target_alt = -50.0 / 60.0; // -0.8333333... exato da efeméride
+//     double step = 1.0 / 24.0;        // Passo de 1 hora
+    
+//     // Varre as 24 horas do dia UT (de 0.0 a 1.0)
+//     for (double t = jd_start_midnight_ut; t < jd_start_midnight_ut + 1.0; t += step) {
+//         double alt_now = get_sun_limb_margin(t, lat, lon, elev);
+//         double alt_next = get_sun_limb_margin(t + step, lat, lon, elev);
+
+//         bool crossed = false;
+//         if (is_sunrise) {
+//             if (alt_now < target_alt && alt_next >= target_alt) crossed = true;
+//         } else {
+//             if (alt_now >= target_alt && alt_next < target_alt) crossed = true;
+//         }
+
+//         if (crossed) {
+//             // Refinamento por Bisseção Numérica Estrita
+//             double low = t;
+//             double high = t + step;
+            
+//             for (int i = 0; i < 30; i++) {
+//                 double mid = (low + high) / 2.0;
+//                 double mid_alt = get_sun_limb_margin(mid, lat, lon, elev);
+                
+//                 // Se estamos no Sunrise, a altitude cresce com o tempo
+//                 if (is_sunrise) {
+//                     if (mid_alt < target_alt) {
+//                         low = mid;
+//                     } else {
+//                         high = mid;
+//                     }
+//                 } 
+//                 // Se estamos no Sunset, a altitude decresce com o tempo
+//                 else {
+//                     if (mid_alt > target_alt) {
+//                         low = mid; // Ainda não caiu o suficiente
+//                     } else {
+//                         high = mid; // Caiu demais, o ponto está para trás
+//                     }
+//                 }
+//             }
+//             return (low + high) / 2.0; // Retorna o centro do intervalo refinado
+//         }
+//     }
+//     return -1.0; // Evento não ocorre (ex: regiões polares)
+// }
 
 
 // Função auxiliar para normalizar valores entre 0 e 360 graus
@@ -9206,9 +9319,14 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
 
         int phase_id = get_moon_quarter(angle);
 
-               
-
+        
         // 25. Rising Times
+
+        // CALCULO DINÂMICO DA ATMOSFERA PARA REFRAÇÃO
+        double pressao_local = 1013.25;
+        double temp_local = 15.0;
+        calcular_atmosfera_por_altitude(elev, &pressao_local, &temp_local);
+
         double rising_times[12];
         
         for (int i = 0; i < 11; i++) {
@@ -9224,26 +9342,22 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             double tret;
             char serr[256];
     
-            int result = swe_rise_trans(jd, planets[i], NULL, epheflag, rsmi, geopos, 0, 0, &tret, serr);
+            int result = swe_rise_trans(jd, planets[i], NULL, epheflag, rsmi, geopos, pressao_local, temp_local, &tret, serr);
     
-            if (result == ERR) {
-                fprintf(stderr, "Erro no calculo: %s\n", serr);
-                exit(1);
-            }
+            if (result != ERR) {
+                // O resultado 'tret' vem em Dia Juliano. Podemos converter para horas
+                double jd_diff = tret - jd;
+                double rise_hours = jd_diff * 24.0;
                 
-            // O resultado 'tret' vem em Dia Juliano. Podemos converter para horas
-            double jd_diff = tret - jd;
-            double rise_hours = jd_diff * 24.0;
-            
-            rising_times[i] = rise_hours;
-    
+                rising_times[i] = rise_hours;
+            }   
         }
         {
             double geopos_espelho[3] = {lon, -lat, elev}; // Latitude invertida
             double tret;
             char serr[256];
             // Calculamos usando o ID do Nodo Norte (planets[10]) na latitude invertida
-            int result = swe_rise_trans(jd, planets[10], NULL, SEFLG_SWIEPH | SEFLG_TOPOCTR, SE_CALC_RISE, geopos_espelho, 0, 0, &tret, serr);
+            int result = swe_rise_trans(jd, planets[10], NULL, SEFLG_SWIEPH | SEFLG_TOPOCTR, SE_CALC_RISE, geopos_espelho, pressao_local, temp_local, &tret, serr);
             if (result != ERR) {
                 double rise_hours = (tret - jd) * 24.0 + 12.0; // Soma 12 horas
                 if (rise_hours >= 24.0) rise_hours -= 24.0;    // Normaliza para o intervalo do dia
@@ -9267,26 +9381,22 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             double tret;
             char serr[256];
     
-            int result = swe_rise_trans(jd, planets[i], NULL, epheflag, rsmi, geopos, 0, 0, &tret, serr);
+            int result = swe_rise_trans(jd, planets[i], NULL, epheflag, rsmi, geopos, pressao_local, temp_local, &tret, serr);
     
-            if (result == ERR) {
-                fprintf(stderr, "Erro no calculo: %s\n", serr);
-                exit(1);
-            }
+            if (result != ERR) {
+                // O resultado 'tret' vem em Dia Juliano. Podemos converter para horas
+                double jd_diff = tret - jd;
+                double set_hours = jd_diff * 24.0;
                 
-            // O resultado 'tret' vem em Dia Juliano. Podemos converter para horas
-            double jd_diff = tret - jd;
-            double set_hours = jd_diff * 24.0;
-            
-            set_times[i] = set_hours;
-    
+                set_times[i] = set_hours;
+            }               
         }
         {
             double geopos_espelho[3] = {lon, -lat, elev}; // Latitude invertida
             double tret;
             char serr[256];
             // Calculamos usando o ID do Nodo Norte (planets[10]) na latitude invertida
-            int result = swe_rise_trans(jd, planets[10], NULL, SEFLG_SWIEPH | SEFLG_TOPOCTR, SE_CALC_SET, geopos_espelho, 0, 0, &tret, serr);
+            int result = swe_rise_trans(jd, planets[10], NULL, SEFLG_SWIEPH | SEFLG_TOPOCTR, SE_CALC_SET, geopos_espelho, pressao_local, temp_local, &tret, serr);
             if (result != ERR) {
                 double set_hours = (tret - jd) * 24.0 + 12.0; // Soma 12 horas
                 if (set_hours >= 24.0) set_hours -= 24.0;     // Normaliza para o intervalo do dia
@@ -9311,26 +9421,23 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             double tret;
             char serr[256];
     
-            int result = swe_rise_trans(jd, planets[i], NULL, epheflag, rsmi, geopos, 0, 0, &tret, serr);
+            int result = swe_rise_trans(jd, planets[i], NULL, epheflag, rsmi, geopos, pressao_local, temp_local, &tret, serr);
     
-            if (result == ERR) {
-                fprintf(stderr, "Erro no calculo: %s\n", serr);
-                exit(1);
-            }
+            if (result != ERR) {
+                // O resultado 'tret' vem em Dia Juliano. Podemos converter para horas
+                double jd_diff = tret - jd;
+                double mid_hours = jd_diff * 24.0;
                 
-            // O resultado 'tret' vem em Dia Juliano. Podemos converter para horas
-            double jd_diff = tret - jd;
-            double mid_hours = jd_diff * 24.0;
-            
-            mid_times[i] = mid_hours;
-    
+                mid_times[i] = mid_hours;
+            }               
+                
         }
         {
             double geopos[3] = {lon, lat, elev}; // Latitude NORMAL
             double tret;
             char serr[256];
             // O Meio do Céu do Nodo Sul é o Nadir (SE_CALC_ITRANSIT) do Nodo Norte
-            int result = swe_rise_trans(jd, planets[10], NULL, SEFLG_SWIEPH | SEFLG_TOPOCTR, SE_CALC_ITRANSIT, geopos, 0, 0, &tret, serr);
+            int result = swe_rise_trans(jd, planets[10], NULL, SEFLG_SWIEPH | SEFLG_TOPOCTR, SE_CALC_ITRANSIT, geopos, pressao_local, temp_local, &tret, serr);
             if (result != ERR) {
                 mid_times[11] = (tret - jd) * 24.0;
             }
@@ -9353,26 +9460,22 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
             double tret;
             char serr[256];
     
-            int result = swe_rise_trans(jd, planets[i], NULL, epheflag, rsmi, geopos, 0, 0, &tret, serr);
+            int result = swe_rise_trans(jd, planets[i], NULL, epheflag, rsmi, geopos, pressao_local, temp_local, &tret, serr);
     
-            if (result == ERR) {
-                fprintf(stderr, "Erro no calculo: %s\n", serr);
-                exit(1);
-            }
+            if (result != ERR) {
+                // O resultado 'tret' vem em Dia Juliano. Podemos converter para horas
+                double jd_diff = tret - jd;
+                double inf_hours = jd_diff * 24.0;
                 
-            // O resultado 'tret' vem em Dia Juliano. Podemos converter para horas
-            double jd_diff = tret - jd;
-            double inf_hours = jd_diff * 24.0;
-            
-            inf_times[i] = inf_hours;
-    
+                inf_times[i] = inf_hours;
+            }
         }
         {
             double geopos[3] = {lon, lat, elev}; // Latitude NORMAL
             double tret;
             char serr[256];
             // O Nadir do Nodo Sul é o Meio do Céu (SE_CALC_MTRANSIT) do Nodo Norte
-            int result = swe_rise_trans(jd, planets[10], NULL, SEFLG_SWIEPH | SEFLG_TOPOCTR, SE_CALC_MTRANSIT, geopos, 0, 0, &tret, serr);
+            int result = swe_rise_trans(jd, planets[10], NULL, SEFLG_SWIEPH | SEFLG_TOPOCTR, SE_CALC_MTRANSIT, geopos, pressao_local, temp_local, &tret, serr);
             if (result != ERR) {
                 inf_times[11] = (tret - jd) * 24.0;
             }
@@ -10222,15 +10325,20 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
                 
 
                 double sun_rising_time = plots[0].rising_time;
-                double sun_setting_time = plots[0].setting_time;
-
 
                 // Mercúrio Condicional Oriental/Ocidental
                 if (i == 2) {
-                    if (plots[i].rising_time < sun_rising_time || plots[i].rising_time > sun_setting_time) {
+                    double diff_hours = sun_rising_time - plots[i].rising_time;
+
+                    if (diff_hours > 12.0)  diff_hours -= 24.0;
+                    if (diff_hours < -12.0) diff_hours += 24.0;
+
+                    if (diff_hours > 0.0) {
+                        // Oriental
                         planet_gen = 1;
                     }
                     else {
+                        // Ocidental ou cazimi
                         planet_gen = 2;
                     }
                 }
@@ -10254,10 +10362,17 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
 
                 // Mercúrio Condicional Oriental/Ocidental
                 if (i == 2) {
-                    if (plots[i].rising_time < sun_rising_time || plots[i].rising_time > sun_setting_time) {
+                    double diff_hours = sun_rising_time - plots[i].rising_time;
+
+                    if (diff_hours > 12.0)  diff_hours -= 24.0;
+                    if (diff_hours < -12.0) diff_hours += 24.0;
+
+                    if (diff_hours > 0.0) {
+                        // Oriental
                         planet_sect = 1;
                     }
                     else {
+                        // Ocidental ou cazimi
                         planet_sect = 2;
                     }
                 }
@@ -10336,16 +10451,20 @@ int chart(struct tm *local_time, int tipo_time, int gregflag, double lat, double
 
                 int found = get_planet_orientality(plots[i].object, &planet_orientality);
 
+                double diff_hours = sun_rising_time - plots[i].rising_time;
 
-                if (plots[i].rising_time < sun_rising_time || plots[i].rising_time > sun_setting_time) {
+                if (diff_hours > 12.0)  diff_hours -= 24.0;
+                if (diff_hours < -12.0) diff_hours += 24.0;
+
+                if (diff_hours > 0.0) {
                     snprintf(row->orientality_str, 30, "%s", _("Orient"));
                     snprintf(orientality_str, 11, "%s", "Oriental");
-                }
-                else {
+
+                } else if (diff_hours < 0.0) {
                     snprintf(row->orientality_str, 30, "%s", _("Occid"));
                     snprintf(orientality_str, 11, "%s", "Occidental");
                 }
-
+                
                 if (strcmp(orientality_str, planet_orientality) == 0) {
                     row->orientality_color_pair = 8;
 
