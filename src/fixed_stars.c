@@ -1150,24 +1150,42 @@ HeliacalInfo get_star_heliacal_info(double tjd_ut, double geo_lon, double geo_la
     char serr[AS_MAXCH];
     int32 helflag = SEFLG_SWIEPH | SEFLG_TOPOCTR | SE_HELFLAG_HIGH_PRECISION;
 
-    // 1. Calcula a longitude atual do Sol (instantâneo) para estimar o ponto exato do ciclo anual
-    if (swe_calc_ut(tjd_ut, SE_SUN, SEFLG_SWIEPH | SEFLG_TOPOCTR, xx_sun, serr) < 0) {
+    // 1. Calcula a longitude atual do Sol para o chute inicial
+    if (swe_calc_ut(tjd_ut, SE_SUN, SEFLG_SWIEPH | SEFLG_TOPOCTR | SEFLG_SPEED, xx_sun, serr) < 0) {
         return info;
     }
     double sun_lon = xx_sun[0];
 
-    // Diferença angular positiva (0° a 360°): quantos graus o Sol já andou à frente da estrela
+    // Chute inicial usando velocidade média (~2 dias de margem máxima)
     double deg_after_conj = swe_degnorm(sun_lon - star->longitude);
-    double days_since_conj = deg_after_conj / 0.985647; // Velocidade média solar (~0.9856°/dia)
+    double tjd_last_conj  = tjd_ut - (deg_after_conj / 0.985647);
 
-    // Data aproximada da última conjunção Sol-Estrela
-    double tjd_last_conj = tjd_ut - days_since_conj;
+    // 2. Refinamento iterativo usando a posição e velocidade reais do Sol (Newton-Raphson)
+    for (int iter = 0; iter < 5; iter++) {
+        if (swe_calc_ut(tjd_last_conj, SE_SUN, SEFLG_SWIEPH | SEFLG_TOPOCTR | SEFLG_SPEED, xx_sun, serr) < 0) {
+            break;
+        }
+        
+        // Diferença angular assinada no intervalo [-180°, +180°]
+        double diff_deg = swe_difdeg2n(xx_sun[0], star->longitude);
+        
+        // Se já convergiu para menos de 0.0001° (~0.36 arcosegundos / ~8 segundos de tempo), encerra
+        if (fabs(diff_deg) < 0.0001) {
+            break;
+        }
+        
+        // Corrige a data usando a velocidade instantânea real do Sol (xx_sun[3] em graus/dia)
+        double sun_speed = (xx_sun[3] > 0.1) ? xx_sun[3] : 0.985647;
+        tjd_last_conj -= diff_deg / sun_speed;
+    }
+
 
     // Prepara o nome da estrela (usa o nome principal; se falhar, usa Bayer)
     snprintf(star_buf, sizeof(star_buf), "%s", star->meta->swe_name);
 
-    // 2. Busca o ÚLTIMO Nascer Helíaco (ocorre logo após a conjunção: iniciamos 5 dias antes da conjunção)
-    double search_rise_start = tjd_last_conj - 5.0;
+    // 2. Busca o ÚLTIMO Nascer Helíaco
+    // Inicia 150 dias antes da conjunção eclíptica para cobrir estrelas de alta latitude eclíptica (ex: Vega, Capella)
+    double search_rise_start = tjd_last_conj - 150.0;
     int ret_rise = swe_heliacal_ut(
         search_rise_start, geopos, datm, dobs, star_buf,
         SE_HELIACAL_RISING, helflag, dret, serr
@@ -1182,39 +1200,43 @@ HeliacalInfo get_star_heliacal_info(double tjd_ut, double geo_lon, double geo_la
     }
 
     if (ret_rise < 0) {
-        // Estrela circumpolar nesta latitude (nunca sofre ocultação solar)
-        info.state = HELIACAL_CIRCUMPOLAR;
+        // Distingue estrela nunca visível nesta latitude de estrela circumpolar (sempre visível)
+        if (fabs(geo_lat - star->declination) >= 90.0) {
+            info.state = HELIACAL_UNKNOWN;      // Nunca sobe acima do horizonte nesta latitude
+        } else {
+            info.state = HELIACAL_CIRCUMPOLAR;  // Sempre visível no céu noturno (nunca ocultada pelo Sol)
+        }
         return info;
     }
 
-    // Se o Nascer Helíaco encontrado ainda está no futuro (ou seja, o Sol acabou de passar pela estrela
-    // e ela ainda não reapareceu este ano), recuamos 1 ciclo anual (365.25 dias) para pegar o anterior
+    // Se o Nascer Helíaco encontrado está no futuro, recua 380 dias a partir do próprio evento
+    // para garantir que cairá antes do evento do ciclo anterior sem risco de repetição
     if (dret[0] > tjd_ut) {
         info.next_rising_tjd = dret[0];
-        if (swe_heliacal_ut(search_rise_start - 365.25, geopos, datm, dobs, star_buf,
+        if (swe_heliacal_ut(dret[0] - 380.0, geopos, datm, dobs, star_buf,
                             SE_HELIACAL_RISING, helflag, dret, serr) >= 0) {
             info.last_rising_tjd = dret[0];
         }
     } else {
         info.last_rising_tjd = dret[0];
-        // Calcula o próximo Nascer Helíaco (~1 ano depois) para exibir na coluna Next Rising
+        // Calcula o próximo Nascer Helíaco (~1 ano depois)
         if (swe_heliacal_ut(dret[0] + 330.0, geopos, datm, dobs, star_buf,
                             SE_HELIACAL_RISING, helflag, dret, serr) >= 0) {
             info.next_rising_tjd = dret[0];
         }
     }
 
-    // 3. Busca o ÚLTIMO Pôr Helíaco (ocorre antes da conjunção: iniciamos 65 dias antes da conjunção)
-    double search_set_start = tjd_last_conj - 65.0;
+    // 3. Busca o ÚLTIMO Pôr Helíaco
+    // Inicia 150 dias antes da conjunção eclíptica para cobrir estrelas tênues ou de alta latitude
+    double search_set_start = tjd_last_conj - 150.0;
     int ret_set = swe_heliacal_ut(
         search_set_start, geopos, datm, dobs, star_buf,
         SE_HELIACAL_SETTING, helflag, dret, serr
     );
 
     if (ret_set >= 0) {
-        // Se o Pôr Helíaco encontrado está no futuro (caso raro em altas latitudes), recua 1 ano
         if (dret[0] > tjd_ut) {
-            if (swe_heliacal_ut(search_set_start - 365.25, geopos, datm, dobs, star_buf,
+            if (swe_heliacal_ut(dret[0] - 380.0, geopos, datm, dobs, star_buf,
                                 SE_HELIACAL_SETTING, helflag, dret, serr) >= 0) {
                 info.last_setting_tjd = dret[0];
             }
@@ -1234,110 +1256,6 @@ HeliacalInfo get_star_heliacal_info(double tjd_ut, double geo_lon, double geo_la
 
     return info;
 }
-
-
-
-
-// Calcula o estado helíaco de uma estrela fixa na data natal tjd_ut
-HeliacalInfo get_star_heliacal_info_original(double tjd_ut, double geo_lon, double geo_lat, double geo_alt, const TraditionalStar *star_meta) {
-    HeliacalInfo info = {HELIACAL_UNKNOWN, 0.0, 0.0, 0.0};
-
-    double geopos[3] = {geo_lon, geo_lat, geo_alt};
-    // Atmosfera padrão: 1013.25 mbar, 15°C, 40% umidade, 25 (céu limpo)
-
-    // CALCULO DINÂMICO DA ATMOSFERA PARA REFRAÇÃO
-    double pressao_local = 1013.25;
-    double temp_local = 15.0;
-    calcular_atmosfera_por_altitude(geo_alt, &pressao_local, &temp_local);
-
-    double datm[4]   = {pressao_local, temp_local, 40.0, 25.0};
-    double dobs[6]   = {25.0, 1.0, 0.0, 0.0, 0.0, 0.0};
-
-
-    //double datm[4] = {1013.25, 15.0, 40.0, 25.0};
-    // Observador padrão: idade 25, acuidade 1.0, demais zeros para usar default da Swiss Ephemeris
-    //double dobs[6] = {25.0, 1.0, 0.0, 0.0, 0.0, 0.0};
-
-    double dret[50];
-    char star_buf[SE_MAX_STNAME];
-    char serr[AS_MAXCH];
-
-    
-    // Inicia a busca 1 ano (366 dias) antes do nascimento para capturar o ciclo anual completo
-    double tjd_search_start = tjd_ut - 366.0;
-    int32 helflag = SEFLG_SWIEPH | SEFLG_TOPOCTR | SE_HELFLAG_HIGH_PRECISION;
-
-    // 1. Busca o Nascer Helíaco no ano anterior ao nascimento
-    snprintf(star_buf, sizeof(star_buf), "%s", star_meta->swe_name);
-    int ret_rise = swe_heliacal_ut(
-        tjd_search_start, geopos, datm, dobs, star_buf,
-        SE_HELIACAL_RISING, helflag, dret, serr
-    );
-
-    // Fallback Bayer se necessário
-    if (ret_rise < 0 && star_meta->bayer != NULL) {
-        snprintf(star_buf, sizeof(star_buf), ",%s", star_meta->bayer);
-        ret_rise = swe_heliacal_ut(
-            tjd_search_start, geopos, datm, dobs, star_buf,
-            SE_HELIACAL_RISING, helflag, dret, serr
-        );
-    }
-
-    if (ret_rise < 0) {
-        // Na Swiss Ephemeris, erro em estrela brilhante geralmente indica estrela circumpolar
-        // (que nunca sofre ocultação helíaca nesta latitude) ou estrela abaixo do horizonte local
-        info.state = HELIACAL_CIRCUMPOLAR;
-        return info;
-    }
-
-    double rise1 = dret[0];
-    // Verifica se houve outro Nascer Helíaco mais próximo antes do nascimento
-    int ret_rise2 = swe_heliacal_ut(
-        rise1 + 10.0, geopos, datm, dobs, star_buf,
-        SE_HELIACAL_RISING, helflag, dret, serr
-    );
-    if (ret_rise2 >= 0 && dret[0] <= tjd_ut) {
-        info.last_rising_tjd = dret[0];
-        // Busca o próximo após o nascimento
-        if (swe_heliacal_ut(dret[0] + 10.0, geopos, datm, dobs, star_buf,
-                            SE_HELIACAL_RISING, helflag, dret, serr) >= 0) {
-            info.next_rising_tjd = dret[0];
-        }
-    } else {
-        info.last_rising_tjd = rise1;
-        info.next_rising_tjd = (ret_rise2 >= 0) ? dret[0] : 0.0;
-    }
-
-    // 2. Busca o Pôr Helíaco no ano anterior ao nascimento
-    int ret_set = swe_heliacal_ut(
-        tjd_search_start, geopos, datm, dobs, star_buf,
-        SE_HELIACAL_SETTING, helflag, dret, serr
-    );
-    if (ret_set >= 0) {
-        double set1 = dret[0];
-        int ret_set2 = swe_heliacal_ut(
-            set1 + 10.0, geopos, datm, dobs, star_buf,
-            SE_HELIACAL_SETTING, helflag, dret, serr
-        );
-        if (ret_set2 >= 0 && dret[0] <= tjd_ut) {
-            info.last_setting_tjd = dret[0];
-        } else {
-            info.last_setting_tjd = set1;
-        }
-    }
-
-    // 3. Compara qual evento ocorreu por último antes do nascimento
-    if (info.last_rising_tjd > 0.0 && info.last_setting_tjd > 0.0) {
-        if (info.last_rising_tjd > info.last_setting_tjd) {
-            info.state = HELIACAL_VISIBLE;
-        } else {
-            info.state = HELIACAL_HIDDEN;
-        }
-    }
-
-    return info;
-}
-
 
 
 

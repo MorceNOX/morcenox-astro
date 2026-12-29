@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:46-0300\n"
+"POT-Creation-Date: 2026-12-29 06:01-0300\n"
 "PO-Revision-Date: 2026-12-14 20:45-0300\n"
 "Last-Translator:  <>\n"
 "Language-Team: Spanish\n"
@@ -763,7 +763,7 @@ msgstr ""
 msgid " Almuten Figuris Spiritual Guide "
 msgstr " Almuten Figuras Guía Espiritual "
 
-#: src/almuten.c:998 src/almuten.c:1636 src/fixed_stars.c:1974
+#: src/almuten.c:998 src/almuten.c:1636 src/fixed_stars.c:1892
 #: src/solar_return.c:563 src/solar_return.c:1504
 msgid " [↓↑|JK: Scroll | Q|ESC: Return to Chart] "
 msgstr " [↓↑|JK: Desplazarse | Q|ESC: Volver al mapa] "
@@ -1699,7 +1699,7 @@ msgstr "Nombre de la parte"
 
 #: src/arabic_parts.c:526 src/arabic_parts.c:888 src/arabic_parts.c:1110
 #: src/arabic_parts.c:1365 src/arabic_parts.c:1607 src/arabic_parts.c:1898
-#: src/draw-chart.c:4204 src/draw-chart.c:5133 src/fixed_stars.c:1488
+#: src/draw-chart.c:4204 src/draw-chart.c:5133 src/fixed_stars.c:1406
 msgid "Position"
 msgstr "Posición"
 
@@ -3918,7 +3918,7 @@ msgstr "Zod. Long."
 msgid "House Pos."
 msgstr "Pos. Casa"
 
-#: src/draw-chart.c:5666 src/fixed_stars.c:1524 src/solar_return.c:2180
+#: src/draw-chart.c:5666 src/fixed_stars.c:1442 src/solar_return.c:2180
 msgid "Longitude"
 msgstr "Longitud"
 
@@ -5487,7 +5487,7 @@ msgstr "Subperíodo"
 msgid "End Date"
 msgstr "Fecha Final"
 
-#: src/firdaria.c:550 src/fixed_stars.c:1490
+#: src/firdaria.c:550 src/fixed_stars.c:1408
 msgid "Status"
 msgstr "Condición"
 
@@ -6007,12 +6007,12 @@ msgstr " Parans de estrellas fijas (orbe máx.: %.0f min | Total: %d) "
 msgid "Planet Angle"
 msgstr "Ángulo planeta"
 
-#: src/fixed_stars.c:604 src/fixed_stars.c:689 src/fixed_stars.c:1487
+#: src/fixed_stars.c:604 src/fixed_stars.c:689 src/fixed_stars.c:1405
 #: src/solar_return.c:2178
 msgid "Fixed Star"
 msgstr "Estrella fija"
 
-#: src/fixed_stars.c:605 src/fixed_stars.c:690 src/fixed_stars.c:1489
+#: src/fixed_stars.c:605 src/fixed_stars.c:690 src/fixed_stars.c:1407
 #: src/lunar.c:1139 src/solar_return.c:2179
 msgid "Nature"
 msgstr "Naturaleza"
@@ -6050,16 +6050,16 @@ msgstr ""
 msgid "No Parans found within %.0f minutes orb."
 msgstr "No se han encontrado Parans en un radio de %.0f minutos."
 
-#: src/fixed_stars.c:722 src/fixed_stars.c:1538
+#: src/fixed_stars.c:722 src/fixed_stars.c:1456
 msgid "Visible"
 msgstr "Visible"
 
-#: src/fixed_stars.c:724 src/fixed_stars.c:1540 src/solar_return.c:2248
+#: src/fixed_stars.c:724 src/fixed_stars.c:1458 src/solar_return.c:2248
 #: src/solar_return.c:2254
 msgid "Under Beams"
 msgstr "Bajo los rayos"
 
-#: src/fixed_stars.c:726 src/fixed_stars.c:1542
+#: src/fixed_stars.c:726 src/fixed_stars.c:1460
 msgid "Circumpolar"
 msgstr "Circumpolar"
 
@@ -6072,47 +6072,47 @@ msgstr ""
 "ESC: Volver | ↓/↑: Desplazarse | [S] Alternar Ordenar por planeta/órbita (%d-"
 "%d de %d)"
 
-#: src/fixed_stars.c:1405
+#: src/fixed_stars.c:1323
 #, c-format
 msgid " Heliacal Phases & Visibility (Stars: %d | Sorted by: %s) "
 msgstr " Fases helíacas y visibilidad (Estrellas: %d | Ordenadas por: %s) "
 
-#: src/fixed_stars.c:1426
+#: src/fixed_stars.c:1344
 #, c-format
 msgid "ESC: Return | ↓/↑: Scroll | [S] Sort criteria (%d-%d of %d)"
 msgstr ""
 "ESC: Volver | ↓/↑: Desplazarse | [S] Criterios de ordenación (%d-%d de %d)"
 
-#: src/fixed_stars.c:1429
+#: src/fixed_stars.c:1347
 msgid "ESC: Return | [S] Sort criteria"
 msgstr "ESC: Volver | [S] Criterios de ordenación"
 
-#: src/fixed_stars.c:1491
+#: src/fixed_stars.c:1409
 msgid "Last Rising"
 msgstr "Última Orto"
 
-#: src/fixed_stars.c:1492
+#: src/fixed_stars.c:1410
 msgid "Last Setting"
 msgstr "Ocaso Anterior"
 
-#: src/fixed_stars.c:1493
+#: src/fixed_stars.c:1411
 msgid "Next Rising"
 msgstr "Próximo Orto"
 
-#: src/fixed_stars.c:1494
+#: src/fixed_stars.c:1412
 msgid "Days Active"
 msgstr "Días de actividad"
 
-#: src/fixed_stars.c:1521
+#: src/fixed_stars.c:1439
 msgid "Heliacal Rising"
 msgstr "Orto Helíaco"
 
-#: src/fixed_stars.c:1546
+#: src/fixed_stars.c:1464
 #, c-format
 msgid "%3d days"
 msgstr "%3d días"
 
-#: src/fixed_stars.c:1861
+#: src/fixed_stars.c:1779
 msgid ""
 "Combines martial courage and initiative with Jupiterian nobility, "
 "leadership, and expansion."
@@ -6120,7 +6120,7 @@ msgstr ""
 "Combina el valor marcial y la iniciativa con la nobleza, el liderazgo y la "
 "expansión propios de Júpiter."
 
-#: src/fixed_stars.c:1864
+#: src/fixed_stars.c:1782
 msgid ""
 "Blends Saturnian endurance, gravity, and structure with Jupiterian authority "
 "and prudence."
@@ -6128,7 +6128,7 @@ msgstr ""
 "Combina la resistencia, la gravedad y la estructura saturninas con la "
 "autoridad y la prudencia jupiterinas."
 
-#: src/fixed_stars.c:1867
+#: src/fixed_stars.c:1785
 msgid ""
 "Unites sharp intellect, speed, and incisive speech with boldness, strategy, "
 "and executive drive."
@@ -6136,7 +6136,7 @@ msgstr ""
 "Combina una mente aguda, rapidez y un discurso incisivo con audacia, "
 "estrategia y capacidad de ejecución."
 
-#: src/fixed_stars.c:1870
+#: src/fixed_stars.c:1788
 msgid ""
 "Harmonizes artistic grace, charm, and social refinement with eloquence, wit, "
 "and versatility."
@@ -6144,7 +6144,7 @@ msgstr ""
 "Armoniza la gracia artística, el encanto y el refinamiento social con la "
 "elocuencia, el ingenio y la versatilidad."
 
-#: src/fixed_stars.c:1873
+#: src/fixed_stars.c:1791
 msgid ""
 "Fuses aesthetic magnetism and desire with passion, creative drive, and "
 "strong interpersonal energy."
@@ -6152,7 +6152,7 @@ msgstr ""
 "Combina el magnetismo estético y el deseo con la pasión, el impulso creativo "
 "y una fuerte energía interpersonal."
 
-#: src/fixed_stars.c:1876
+#: src/fixed_stars.c:1794
 msgid ""
 "Tempers affection and artistic taste with loyalty, restraint, realism, and "
 "lasting commitment."
@@ -6160,7 +6160,7 @@ msgstr ""
 "Combina el afecto y el gusto artístico con la lealtad, la moderación, el "
 "realismo y el compromiso duradero."
 
-#: src/fixed_stars.c:1879
+#: src/fixed_stars.c:1797
 msgid ""
 "Concentrates disciplined force, resilience under pressure, and austerity; "
 "requires patience to avoid harshness."
@@ -6168,7 +6168,7 @@ msgstr ""
 "Concentra la fuerza disciplinada, la resiliencia bajo presión y la "
 "austeridad; requiere paciencia para evitar la dureza."
 
-#: src/fixed_stars.c:1882
+#: src/fixed_stars.c:1800
 msgid ""
 "Gives deep concentration, analytical rigor, skepticism, and serious "
 "scholarly or technical focus."
@@ -6176,7 +6176,7 @@ msgstr ""
 "Proporciona una gran capacidad de concentración, rigor analítico, "
 "escepticismo y un enfoque académico o técnico serio."
 
-#: src/fixed_stars.c:1885
+#: src/fixed_stars.c:1803
 msgid ""
 "Heightens emotional intensity, instinctual courage, and sensitivity, "
 "requiring emotional balance."
@@ -6184,7 +6184,7 @@ msgstr ""
 "Aumenta la intensidad emocional, el valor instintivo y la sensibilidad, lo "
 "que requiere equilibrio emocional."
 
-#: src/fixed_stars.c:1888
+#: src/fixed_stars.c:1806
 msgid ""
 "Brings emotional sobriety, historical memory, endurance, and introspective "
 "depth."
@@ -6192,7 +6192,7 @@ msgstr ""
 "Aporta sobriedad emocional, memoria histórica, resistencia y profundidad "
 "introspectiva."
 
-#: src/fixed_stars.c:1891
+#: src/fixed_stars.c:1809
 msgid ""
 "Radiates solar vitality, command, and fierce willpower, demanding self-"
 "control to avoid excess."
@@ -6200,20 +6200,20 @@ msgstr ""
 "Irradia vitalidad solar, autoridad y una férrea fuerza de voluntad, lo que "
 "requiere autocontrol para evitar los excesos."
 
-#: src/fixed_stars.c:1894
+#: src/fixed_stars.c:1812
 msgid ""
 "Pure martial temperament: courage, decisiveness, conquest, and direct action."
 msgstr ""
 "Temperamento marcial puro: valentía, determinación, conquista y acción "
 "directa."
 
-#: src/fixed_stars.c:1897
+#: src/fixed_stars.c:1815
 msgid ""
 "Pure Venusian temperament: harmony, grace, beauty, and relational attraction."
 msgstr ""
 "Temperamento venusino puro: armonía, gracia, belleza y atracción relacional."
 
-#: src/fixed_stars.c:1900
+#: src/fixed_stars.c:1818
 msgid ""
 "Pure Mercurial temperament: agility of mind, communication, skill, and "
 "adaptability."
@@ -6221,7 +6221,7 @@ msgstr ""
 "Temperamento mercurial puro: agilidad mental, comunicación, destreza y "
 "adaptabilidad."
 
-#: src/fixed_stars.c:1903
+#: src/fixed_stars.c:1821
 msgid ""
 "Pure Jupiterian temperament: wisdom, generosity, protection, and dignified "
 "elevation."
@@ -6229,7 +6229,7 @@ msgstr ""
 "Temperamento jupiterino puro: sabiduría, generosidad, protección y elevación "
 "digna."
 
-#: src/fixed_stars.c:1906
+#: src/fixed_stars.c:1824
 msgid ""
 "Pure Saturnian temperament: gravity, perseverance, detachment, and "
 "structural mastery."
@@ -6237,7 +6237,7 @@ msgstr ""
 "Temperamento saturnino puro: gravedad, perseverancia, desapego y dominio "
 "estructural."
 
-#: src/fixed_stars.c:1908
+#: src/fixed_stars.c:1826
 msgid ""
 "Classical planetary temperament governing how the star channels its "
 "influence."
@@ -6245,19 +6245,19 @@ msgstr ""
 "Temperamento planetario clásico que rige la forma en que la estrella "
 "canaliza su influencia."
 
-#: src/fixed_stars.c:1954
+#: src/fixed_stars.c:1872
 msgid " Solar Return Fixed Stars & Delineation "
 msgstr " Estrellas fijas y delineación en la revolución solar "
 
-#: src/fixed_stars.c:1955
+#: src/fixed_stars.c:1873
 msgid " Radical Fixed Stars & Delineation "
 msgstr " Estrellas fijas radicales y delineación "
 
-#: src/fixed_stars.c:2011
+#: src/fixed_stars.c:1929
 msgid "FIXED STARS ACTIVATED IN THE SOLAR RETURN\n"
 msgstr "ESTRELLAS FIJAS ACTIVADAS EN LA REVOLUCIÓN SOLAR\n"
 
-#: src/fixed_stars.c:2017
+#: src/fixed_stars.c:1935
 msgid ""
 "Below is the classical delineation of the fixed stars anchored by "
 "conjunction, parallel, or local paran in your Solar Return chart, governing "
@@ -6269,11 +6269,11 @@ msgstr ""
 "Solar, que rigen temas destacados para este ciclo anual.\n"
 "\n"
 
-#: src/fixed_stars.c:2022
+#: src/fixed_stars.c:1940
 msgid "FIXED STARS ACTIVATED IN THE RADIX BLUEPRINT\n"
 msgstr "ESTRELLAS FIJAS ACTIVADAS EN EL PLANO RADIX\n"
 
-#: src/fixed_stars.c:2028
+#: src/fixed_stars.c:1946
 msgid ""
 "In traditional astrology, fixed stars do not cast rays like wandering "
 "planets; they act through bodily conjunction, equatorial parallel, or local "
@@ -6287,18 +6287,18 @@ msgstr ""
 "la delineación de las estrellas ancladas en su carta natal.\n"
 "\n"
 
-#: src/fixed_stars.c:2045
+#: src/fixed_stars.c:1963
 #, c-format
 msgid "[CRITICAL MONITOR] FIXED STARS CONJUNCT NATAL HYLEG (%s %s)\n"
 msgstr ""
 "[MONITOR CRÍTICO] ESTRELLAS FIJAS EN CONJUNCIÓN CON EL HYLEG NATAL (%s %s)\n"
 
-#: src/fixed_stars.c:2070
+#: src/fixed_stars.c:1988
 #, c-format
 msgid "[*] %s (%s) IS CONJUNCT YOUR NATAL HYLEG (Orb: %.2f°)\n"
 msgstr "[*] %s (%s) ESTÁ EN CONJUNCIÓN CON TU HYLEG NATAL (orbe: %.2f°)\n"
 
-#: src/fixed_stars.c:2086
+#: src/fixed_stars.c:2004
 msgid ""
 "No fixed stars from the classical catalog fall in direct bodily conjunction "
 "with your Natal Hyleg.\n"
@@ -6308,113 +6308,113 @@ msgstr ""
 "directa con su Natal Hyleg.\n"
 "\n"
 
-#: src/fixed_stars.c:2114
+#: src/fixed_stars.c:2032
 msgid "CLASSICAL"
 msgstr "CLÁSICA"
 
-#: src/fixed_stars.c:2117
+#: src/fixed_stars.c:2035
 msgid "ROYAL STAR"
 msgstr "ESTRELLA REAL"
 
-#: src/fixed_stars.c:2121
+#: src/fixed_stars.c:2039
 msgid "NEBULA"
 msgstr "NEBULOSA"
 
-#: src/fixed_stars.c:2126
+#: src/fixed_stars.c:2044
 msgid "CRITICAL"
 msgstr "CRÍTICA"
 
-#: src/fixed_stars.c:2129
+#: src/fixed_stars.c:2047
 msgid "BEHENIAN"
 msgstr "BEHENIANA"
 
-#: src/fixed_stars.c:2135
+#: src/fixed_stars.c:2053
 #, c-format
 msgid "    ★  %s (%s) — %s | Nature: %s | %s | Mag: %.2f"
 msgstr "   ★  %s (%s) — %s | Naturaleza: %s | %s | Mag.: %.2f"
 
-#: src/fixed_stars.c:2140
+#: src/fixed_stars.c:2058
 msgid "MALEFIC"
 msgstr "MALÉFICA"
 
-#: src/fixed_stars.c:2140
+#: src/fixed_stars.c:2058
 msgid "BENEFIC"
 msgstr "BENÉFICA"
 
-#: src/fixed_stars.c:2140
+#: src/fixed_stars.c:2058
 msgid "MIXED"
 msgstr "MEZCLADA"
 
-#: src/fixed_stars.c:2148
+#: src/fixed_stars.c:2066
 msgid "Visible in Sky (Direct, public, and manifest expression)"
 msgstr "Visible en el cielo (expresión directa, pública y manifiesta)"
 
-#: src/fixed_stars.c:2150
+#: src/fixed_stars.c:2068
 msgid "Under the Sun's Beams (Latent, private, or internal expression)"
 msgstr "Bajo los rayos del sol (expresión latente, privada o interna)"
 
-#: src/fixed_stars.c:2152
+#: src/fixed_stars.c:2070
 msgid "Circumpolar (Continuously above the local horizon)"
 msgstr "Circumpolar (continuamente por encima del horizonte local)"
 
-#: src/fixed_stars.c:2156
+#: src/fixed_stars.c:2074
 #, c-format
 msgid " • Heliacal Condition: %s\n"
 msgstr " • Condición helíaca: %s\n"
 
-#: src/fixed_stars.c:2163
+#: src/fixed_stars.c:2081
 msgid " • Active Solar Return Connections:\n"
 msgstr " • Conexiones activas de revolución solar:\n"
 
-#: src/fixed_stars.c:2163
+#: src/fixed_stars.c:2081
 msgid " • Active Radical Connections:\n"
 msgstr " • Conexiones radicales activas:\n"
 
-#: src/fixed_stars.c:2171
+#: src/fixed_stars.c:2089
 #, c-format
 msgid "   [*] BODILY CONJUNCTION WITH %s %s (Orb: %.2f°)\n"
 msgstr "   [*] CONJUNCIÓN FÍSICA CON %s %s (Orbe: %.2f°)\n"
 
-#: src/fixed_stars.c:2180
+#: src/fixed_stars.c:2098
 #, c-format
 msgid "   [*] PARALLEL OF DECLINATION WITH %s %s (Orb: %.2f°)\n"
 msgstr "   [*] PARALELO DE DECLINACIÓN CON %s %s (Órbita: %.2f°)\n"
 
-#: src/fixed_stars.c:2184
+#: src/fixed_stars.c:2102
 #, c-format
 msgid "   [*] CONTRA-PARALLEL OF DECLINATION WITH %s %s (Orb: %.2f°)\n"
 msgstr "   [*] CONTRAPARALELO DE DECLINACIÓN CON %s %s (Órb.: %.2f°)\n"
 
-#: src/fixed_stars.c:2193
+#: src/fixed_stars.c:2111
 msgid "SOLAR RETURN PARAN"
 msgstr "PARAN DE LA REVOLUCIÓN SOLAR"
 
-#: src/fixed_stars.c:2193
+#: src/fixed_stars.c:2111
 msgid "NATAL PARAN"
 msgstr "PARAN NATAL"
 
-#: src/fixed_stars.c:2194
+#: src/fixed_stars.c:2112
 #, c-format
 msgid "   [*] %s: Star %s while %s %s is %s (Orb: %.1f min)\n"
 msgstr "   [*] %s: Iniciar %s mientras %s %s esté %s (Órb: %.1f min)\n"
 
-#: src/fixed_stars.c:2211
+#: src/fixed_stars.c:2129
 #, c-format
 msgid " • Planetary Temperament (%s):\n"
 msgstr " • Temperamento planetario (%s):\n"
 
-#: src/fixed_stars.c:2221
+#: src/fixed_stars.c:2139
 msgid " • Traditional Delineation:\n"
 msgstr " • Delineación tradicional:\n"
 
-#: src/fixed_stars.c:2234
+#: src/fixed_stars.c:2152
 #, c-format
 msgid ""
 "   [★ RADIX REINFORCEMENT] This star is also anchored in your Natal Chart!\n"
 msgstr ""
 "   [★ REFUERZO RADIX] Esta estrella también está anclada en tu carta natal.\n"
 
-#: src/fixed_stars.c:2244
+#: src/fixed_stars.c:2162
 msgid ""
 "No fixed stars form tight conjunctions, parallels, or narrow-orb parans in "
 "this natal chart.\n"
@@ -6424,7 +6424,7 @@ msgstr ""
 "parans de angosto en esta carta natal.\n"
 "\n"
 
-#: src/fixed_stars.c:2251
+#: src/fixed_stars.c:2169
 msgid ""
 "  [FIXED STARS END] - Press 'Q' or ESC to return to the Chart interface.\n"
 msgstr ""
